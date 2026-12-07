@@ -9,16 +9,10 @@ Continuous platform improvement: where the platform's engineering is planned and
   (`model-task/`), the record of the work.
 - `task/<label>`: a work in progress, transient: a fresh branch holding
   a copy of `model-task/` and the task's work.
-
-## A task layer
-
-1. Made from `main`'s `model-task/`, copied into a fresh branch; its
-   work is written in the layer only.
-2. Nothing outside the layer depends on its files, paths or commits.
-3. What leaves it names where it lands: code goes to its package's or
-   module's repository; a record copied into `main` names the task,
-   the packages and their commits there.
-4. On completion: its record copied into `main`, the layer deleted.
+- `digests`: the digests kept, the measures and the types (the
+  `digests` README).
+- `digest-<yyyy-mm>`: a month's findings and session-digests,
+  housekept (the `digests` README).
 
 ## The sources
 
