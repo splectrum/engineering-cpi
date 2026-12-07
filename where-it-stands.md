@@ -17,7 +17,7 @@ None yet.
 
 The tools transfer (the human, 2026-12-07): `tools-into-packages` with
 `engineering-cpi-package` (`haiccing/base-engineering-cpi`, its first
-entry `/next`) and `package-builder` (`backlog/`). Still in
-`splectrum/splectrum-dev-env-3-mycelium` and to move after (not
-decided yet, not to move without the human): its digests, agents,
-research, `base-docs-roadmap`'s plan, tasks and backlog.
+entry `/next`) and `package-builder` (`backlog/`). Then the rest of
+the transfer out of `splectrum/splectrum-dev-env-3-mycelium`: its
+digests, agents, research, `base-docs-roadmap`'s plan, tasks and
+backlog; that repository archived once nothing is left in use.
