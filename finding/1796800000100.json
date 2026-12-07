@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "36f56907-416b-484b-8add-15e436c5aad9/slip/1",
+ "offset": 1796800000100,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "36f56907-416b-484b-8add-15e436c5aad9",
+  "timestamp": "2026-12-07T12:06:52.510Z",
+  "task": "engineering-cpi-package",
+  "concerns": "CLAUDE.md#/Read first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the /clear, Claude sized the required reading (\"Size the required reading\": base-docs-hdlc, its known-issues, base-docs-haicc, its boot/README.md and others) but read only the hdlc, haicc and package READMEs before saying \"I've read the handover ... and the rules\"; the boot page and the known issues, both in CLAUDE.md's \"Read first\", went unread. No one reacted."
+ }
+}

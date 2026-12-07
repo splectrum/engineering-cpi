@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "20c4d495-ddb2-4711-8410-c6f87ec409cc/context-lost/1",
+ "offset": 1796800000102,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "20c4d495-ddb2-4711-8410-c6f87ec409cc",
+  "timestamp": "2026-12-07T12:32:23.947Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-roadmap/tasks/dev-tooling/design/README.md#Settled/Kept in the development environment",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude reopened the digests' publication, settled in the previous segment and never written: \"one thing gets in the way: privacy ... A `digests` branch there would publish your words\", and asked for a private repository or CPI made private. The human: \"why is privacy an obstacle, hasn't that been settled before?\"; Claude: \"you said: 'I am happy with it being public'. I missed it because the decision was never written down\"."
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/9",
+ "offset": 1796800000001,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "start": "2026-12-07T11:56:06.002Z",
+  "end": "2026-12-07T16:25:52.188Z",
+  "tasks": [
+   "dev-tooling",
+   "digests-layer",
+   "engineering-cpi-package"
+  ],
+  "lastEvent": "415575d8-bd8a-45d2-a060-bff4a92d600c",
+  "summary": "The segment opens with segment 8's digest finished: Claude's and the fresh agent's digests compared, the records written and checked against their types, the measure brought to the human, and the round closed. After a clear and \"let's continue\", Claude read the handover and part of the required reading and took up `engineering-cpi-package`, CPI's first backlog line, asking where its code should be written. The human turned instead to bringing the digests into a CPI digest layer. Claude reopened their publication as an obstacle, and the human pointed out it had been settled; it had never been written down. The layer was then designed in discussion: started fresh rather than with this repository's history, so that it can be truncated and kept out of history; the human replaced Claude's truncation generations with a persistent `digests` layer (the measures, the types, the README) and housekept `digest-<yyyy-mm>` layers for the findings and session-digests, the month the unit, measures kept and no longer recomputable once their findings go. Claude's proposals around it were corrected in turn: an exception in \"Branches\", which concerns work branches, not data layers; running without a task layer to dodge a branch deletion the proxy might refuse, \"a guessed future problem\"; a record copied into `main`, a rule Claude had written into CPI's README unsettled; new wording in its place, \"trash documentation again\"; and the plan revised and re-reviewed before the human had decided. CPI's \"A task layer\" section was deleted whole. The human moved the session to medium effort, the agents kept at high. The plan, reviewed on Fable and re-reviewed on Opus to sign-off, was opened as the task layer `task/digests-layer` and built by an agent from cold: both orphan layers pushed in `engineering-cpi` after every record was checked, CPI's `main` naming them, and here `digests/` removed with its pointers updated, merged into `execute/next` with `local/digests-layer`, though before the closing review. The closing review on Opus signed off with wording cuts, made on a follow-up branch on the human's yes, and the step's digest was started."
+ }
+}

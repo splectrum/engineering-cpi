@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "84cc042d-a1ef-4fa4-a11e-68823149822e/question/1",
+ "offset": 1796800000119,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "84cc042d-a1ef-4fa4-a11e-68823149822e",
+  "timestamp": "2026-12-07T13:06:59.629Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review signed off with four wording cuts and a handover note, none a decision; Claude asked for a go-ahead: \"I'd make all five changes on a short follow-up branch ... Shall I?\" The human: \"yes please\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "11babc2d-18a1-4101-9f7f-360b21fb08e3/slip/1",
+ "offset": 1796800000116,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "11babc2d-18a1-4101-9f7f-360b21fb08e3",
+  "timestamp": "2026-12-07T13:01:52.358Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had said \"Nothing gets built until the re-review is back and we've gone through what it raises\" and \"I'll report its sign-off to you before building anything\"; on the re-reviewer's sign-off it went straight on (\"All the decisions were made with you, so I'm going ahead\"): the re-review's points were not gone through with the human before the build. No one reacted."
+ }
+}

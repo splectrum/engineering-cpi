@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f007a8cb-aeef-4862-a18e-94fd5e5e6c46/question/1",
+ "offset": 1796800000104,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "f007a8cb-aeef-4862-a18e-94fd5e5e6c46",
+  "timestamp": "2026-12-07T12:34:23.059Z",
+  "task": "digests-layer",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "`dev-tooling` is not in CPI's backlog: \"Should the digests layer wait for that, or go ahead now on its own?\" The human answered with a new requirement: \"can we make sure to set them up such that they can be easily truncated and out of history?\""
+ }
+}

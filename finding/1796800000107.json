@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d7bcf4a1-19ac-45c3-900e-c260917d0da9/correction/1",
+ "offset": 1796800000107,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "d7bcf4a1-19ac-45c3-900e-c260917d0da9",
+  "timestamp": "2026-12-07T12:50:03.796Z",
+  "task": "digests-layer",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human replaced Claude's scheme of truncation generations (`digests-<n>`, a fresh orphan commit each): \"I propose to create a digest layer for the persistent data and then digest-... for housekept data. This gives us also more flexibility with the housekeeping.\" Claude: \"I think it's better than my generations.\""
+ }
+}

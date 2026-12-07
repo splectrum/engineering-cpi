@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a1c4d843-455f-433a-96dc-49f0f37b4c10/slip/1",
+ "offset": 1796800000120,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "a1c4d843-455f-433a-96dc-49f0f37b4c10",
+  "timestamp": "2026-12-07T16:22:49.855Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's points, brought in on `step/digests-layer-fixes`, were merged into `execute/next`, `local/digests-layer` moved and both repositories pushed without putting them back to a reviewer to confirm each closed. No one reacted."
+ }
+}

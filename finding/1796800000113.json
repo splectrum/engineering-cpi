@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2b64a55f-4de0-414c-b4c4-1620712bb2f8/correction/1",
+ "offset": 1796800000113,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "2b64a55f-4de0-414c-b4c4-1620712bb2f8",
+  "timestamp": "2026-12-07T12:57:16.032Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After \"trash documentation\", Claude took its own cut-down as agreed, revised the plan and started a re-review without putting the reading back. The human: \"why are you off doing stuff again before a dicision\"; Claude: \"I took my own fix as agreed and went straight on\"."
+ }
+}

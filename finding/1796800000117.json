@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "de19a422-fcaa-4d47-b66b-329e6427ff09/slip/1",
+ "offset": 1796800000117,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "de19a422-fcaa-4d47-b66b-329e6427ff09",
+  "timestamp": "2026-12-07T13:02:40.979Z",
+  "task": "digests-layer",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/A development step, a branch of its own",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's brief to the builder merged the step into `execute/next` and made `local/digests-layer` before the closing review (\"after merging it plainly into execute/next, make local/digests-layer at that merge\"); a step is merged when it is done. The closing review noted it (\"the step was merged into `execute/next` before this closing review\"); Claude did not bring that note to the human."
+ }
+}

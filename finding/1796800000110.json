@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "eddebf55-b901-4a1f-9e4b-582b1cbaca61/correction/1",
+ "offset": 1796800000110,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "eddebf55-b901-4a1f-9e4b-582b1cbaca61",
+  "timestamp": "2026-12-07T12:53:16.205Z",
+  "task": "digests-layer",
+  "concerns": "engineering-cpi/README.md#Layers",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed running the step without a CPI task layer, since \"A task layer would add a branch that this session can't delete afterwards\": \"Go ahead without a task layer?\" The human: \"And I think you should delete it anyway, you are trying to solve a guessed future problem\"."
+ }
+}

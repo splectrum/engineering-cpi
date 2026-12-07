@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6778ef07-7498-4ac4-9019-10ea3eb15e48/slip/1",
+ "offset": 1796800000118,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "6778ef07-7498-4ac4-9019-10ea3eb15e48",
+  "timestamp": "2026-12-07T13:04:43.061Z",
+  "task": "digests-layer",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The builder's merge commit into `execute/next` went out without the attribution lines the brief asked for (\"the merge commit into `execute/next` went out without the attribution lines\"); pushed, left as it is. Claude reported it; no one acted. The attribution is the session's instruction, not the documentation's: written cannot be told."
+ }
+}
