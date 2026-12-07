@@ -11,8 +11,7 @@ regression); every package and module pushed to its repository.
 
 ## In progress
 
-- `digests-layer` (`task/digests-layer`): the digests moved into CPI's
-  layers `digests` and `digest-<yyyy-mm>`.
+None yet.
 
 ## Next
 
