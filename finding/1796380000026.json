@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bc12fc31-c2b4-4b36-ad19-0dc3dfdfa55a/slip/1",
+ "offset": 1796380000026,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "bc12fc31-c2b4-4b36-ad19-0dc3dfdfa55a",
+  "timestamp": "2026-12-04T12:16:58.169Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/The rules are checked",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Having verified only part of the transient rule (\"refuses any mention of dev-env-<n> or steps/<n>\"), Claude recommended to the human option (a), \"the roadmap says 'the development repository'\", which the human took. The pattern refuses those very words (\"\\bdev(?:elopment)?[ -]repo...\"); the sign-off review ran it and found it (\"Both checks would fail on the decided wording\"), and the wording went back to the human."
+ }
+}

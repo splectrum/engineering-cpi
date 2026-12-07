@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "af302bcc-d9b9-4d1c-acb1-efb7dd356c00/slip/1",
+ "offset": 1796700000088,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "af302bcc-d9b9-4d1c-acb1-efb7dd356c00",
+  "timestamp": "2026-12-07T07:01:26.060Z",
+  "task": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The base-docs-hdlc naming question pressed across the human's turns: \"Still open with you\", again at 07:02 (\"Which do you want?\"), the fourth and fifth time, while the human asked about other things."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "babe7cb5-5b21-4c00-a8f7-02c44ecca320/slip/1",
+ "offset": 1796600000003,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "babe7cb5-5b21-4c00-a8f7-02c44ecca320",
+  "timestamp": "2026-12-05T18:01:20.342Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/A development step, a branch of its own",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The digest's records committed and pushed directly on execute/next, not on a step branch of its own; Claude said so afterwards: \"I committed the digest directly on execute/next instead of on a step branch of its own. I've left it as it is\"."
+ }
+}

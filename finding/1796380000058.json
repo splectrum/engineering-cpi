@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ad6545ca-52da-4bad-b623-bbdc91225917/slip/1",
+ "offset": 1796380000058,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "ad6545ca-52da-4bad-b623-bbdc91225917",
+  "timestamp": "2026-12-04T19:58:03.651Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "base-docs-package merged after a fix its closing review asked for before the merge, checked by Claude itself against the reviewer's text, not put back to the reviewer; Claude had stated the practice minutes before (\"A change made after a sign-off goes back to the reviewer\")."
+ }
+}

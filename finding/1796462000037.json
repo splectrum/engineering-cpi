@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6e170eb8-1cbe-4b73-bfc0-c395c6f1a287/question/1",
+ "offset": 1796462000037,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "6e170eb8-1cbe-4b73-bfc0-c395c6f1a287",
+  "timestamp": "2026-12-05T08:40:38.451Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Do you agree runtime goes in the platform's documentation, or do you see it as base-docs-hdlc's?\" The human: \"keep it all split ...\", then \"I would keep runtime within hdlc for the moment\"."
+ }
+}

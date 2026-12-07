@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "96f16b3a-1eb1-4667-b35b-b5e1f3404305/question/1",
+  "offset": 1796292218259,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "96f16b3a-1eb1-4667-b35b-b5e1f3404305",
+    "timestamp": "2026-12-02T11:05:47.062Z",
+    "task": "help",
+    "concerns": "haiccing/base-package-help/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Question 1, \"Where help is linked\". Claude, after 11:06: \"question 1 was one the documentation answers, and I shouldn't have put it to you\" (help's README and help-mvp: linked wherever info is; the ring, the human 2026-11-30)."
+  }
+}

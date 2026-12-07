@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dbba04f8-0b21-4074-99ec-07b367872842/question/1",
+  "offset": 1796293524892,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "dbba04f8-0b21-4074-99ec-07b367872842",
+    "timestamp": "2026-12-03T09:15:39.701Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "\"the roadmap says roadmap-2 is public (your words of 2026-11-30), but GitHub's API reports it as private ... Which is intended?\" The intent is written (base-docs-hdlc, roadmap-2's CLAUDE.md, \"Public\"); the discrepancy could have been reported as a fact. Never answered. Borderline: the API contradicting the page is information the docs do not hold."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0be36b26-55b7-4c97-8bd5-8ec8392c178d/correction/1",
+ "offset": 1796700000107,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "0be36b26-55b7-4c97-8bd5-8ec8392c178d",
+  "timestamp": "2026-12-07T11:38:46.382Z",
+  "task": "cpi",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the human to delete the template branch. The human: \"why do I need to delete template?\" Claude: \"You don't have to. Nothing uses it.\""
+ }
+}

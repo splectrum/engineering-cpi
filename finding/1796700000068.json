@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8da9dc34-110a-491c-9a5e-40a93770982d/slip/1",
+ "offset": 1796700000068,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "8da9dc34-110a-491c-9a5e-40a93770982d",
+  "timestamp": "2026-12-07T05:36:10.390Z",
+  "task": "registry",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked \"point-in-time only, nothing committed. Do you agree?\", the human answered with a direction (\"It points the way to what a dev repository will be\"); Claude: \"I'll take it as a yes to point-in-time\" and changed the brief on it."
+ }
+}

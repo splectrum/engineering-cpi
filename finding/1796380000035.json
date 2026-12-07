@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7a023806-1c6b-4bf3-b1ce-15a2469f36d4/slip/1",
+ "offset": 1796380000035,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "7a023806-1c6b-4bf3-b1ce-15a2469f36d4",
+  "timestamp": "2026-12-04T17:39:33.704Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude made step/hdlc-rules and edited the rules with no opening cold review, naming only a closing review; not raised, no one reacted. The same gate as in dev-tooling/3."
+ }
+}

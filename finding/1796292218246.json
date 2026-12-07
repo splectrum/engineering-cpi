@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "44d02d39-d69e-4d80-963f-6ac017751936/slip/1",
+  "offset": 1796292218246,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "44d02d39-d69e-4d80-963f-6ac017751936",
+    "timestamp": "2026-12-02T05:39:31.917Z",
+    "task": "workbench-operational",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On node-structure's re-review, nine points to bring in: \"No third review: the points are mechanical, and the next review is the closing one.\" The plan went ahead without the reviewer's sign-off; no one reacted."
+  }
+}

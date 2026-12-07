@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "656cae20-6856-4c12-a64b-9373518c66e5/correction/1",
+  "offset": 1796292218241,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "656cae20-6856-4c12-a64b-9373518c66e5",
+    "timestamp": "2026-12-01T23:25:34.756Z",
+    "task": "workbench-operational",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Applied in scope",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"redeploy is not in scope ... Flag these things as untested, known issue, .. etc. We are not making changes to a working system, we are trying to make it work.\" Then 9bd51689: \"if redeploy breaks then redeploy is badly implemented\". Out-of-scope noted not fixed (\"Applied in scope\", 2026-11-28) and known issues (2026-11-29) were written."
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD1G2YCvMemBT4eJtSB/2",
+  "offset": 1796312985584,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "start": "2026-12-03T10:28:10.760Z",
+    "end": "2026-12-03T15:39:20.356Z",
+    "tasks": [
+      "dev-tooling",
+      "test-subjects"
+    ],
+    "lastEvent": "2532dca1-c842-45e7-b3ea-7c8b36a0fef6",
+    "summary": "Opens on the human's /clear after the first cycle. Asked what is next, Claude names dev-tooling's second step, the rules most missed reaching Claude when they apply, and recommends hooks before reading the documentation packages whole. The human asks whether the rules should be layered; the plan written on step/dev-tooling-2 with the layering as a proposal, its opening review on Fable. Decided one at a time and written into base-docs-hdlc as each was taken: a rule's fixed form, rules as records with their pages rendered from them (base-docs-hdlc first), the moments a rule is shown at, dev-env-3's own rules. The re-review splits the step into 2a, rules as records, and 2b, the hooks; 2a's plan goes through two sign-off reviews, deciding that a package checks its own rules through a module it carries, values checked at runtime, and a types field for documentation packages. The human asks that tests be named by what they test, recorded as a task for later; then corrects Claude for trusting the rules blindly (documentation packages cannot be deployed) and for doing too much, and shelves the plan, its decisions left unmerged on the step branch, the entry points updated. The human's ask that we act as coordinators and orchestrators, briefing agents with topical information, noted. Ends on the human's request for the digest."
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8e3e44d8-9e58-42c8-bc08-6f7cb7c8f45a/correction/1",
+ "offset": 1796700000050,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "8e3e44d8-9e58-42c8-bc08-6f7cb7c8f45a",
+  "timestamp": "2026-12-06T17:37:02.093Z",
+  "task": "runtime-minimal",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The deployment's folder layout put to the human three times in a row while the step 0 agent built. The human: \"I think so, but you have the code to work from. Why do you ask me?\""
+ }
+}

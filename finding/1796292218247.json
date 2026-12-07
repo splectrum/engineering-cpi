@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "8cce285c-7de3-4fbf-8427-dd2f4fb47594/question/1",
+  "offset": 1796292218247,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "8cce285c-7de3-4fbf-8427-dd2f4fb47594",
+    "timestamp": "2026-12-02T07:13:50.402Z",
+    "task": "crud",
+    "concerns": "CLAUDE.md#Working here/Package-scoped changes, tested on the package's footprint; a batch the local build and test unit; the long test non-blocking",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Then crud. I can start its design while the local run goes on ... Do you want me to start that now?\" The rules say the next round goes on on execute/next meanwhile; the human (687ce8f1): \"do we wait for the next work, or start?\""
+  }
+}

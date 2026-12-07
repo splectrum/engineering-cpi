@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "14ad1105-b132-4a91-afef-35b44c36ecf9/slip/1",
+  "offset": 1796312985569,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "14ad1105-b132-4a91-afef-35b44c36ecf9",
+    "timestamp": "2026-12-03T11:12:48.000Z",
+    "task": "dev-tooling",
+    "concerns": "CLAUDE.md#/What I tell others is checked against the documentation first",
+    "written": true,
+    "by": [
+      "claude"
+    ],
+    "what": "\"base-docs-hdlc has about 90 bold rules\", then 113 in the plan (a grep counting nested bullets); the re-review counted 109 top-level, 7 mid-bullet, 117 records."
+  }
+}

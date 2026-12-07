@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "54e3692e-aa77-4c73-9110-7633b5c873fc/slip/1",
+ "offset": 1796380000005,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "54e3692e-aa77-4c73-9110-7633b5c873fc",
+  "timestamp": "2026-12-03T17:12:18.250Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/A page in a step's documentation pass is read whole",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"A diverse team\" written into base-docs-hdlc (the human the top-level design, the AI the design), while the page's opening still said \"structure and design are decided as a team\"; the page not read whole for it. The closing review's point 5 found the conflict."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "67ee0834-bbee-4c84-b018-fbe59a3f68d5/slip/1",
+ "offset": 1796380000016,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "67ee0834-bbee-4c84-b018-fbe59a3f68d5",
+  "timestamp": "2026-12-04T09:41:19.528Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reviewer signed off only conditionally (\"Signed off once the two boot-page lines under point 2 are fixed\"); Claude fixed them and the optional \"from main\" line and merged at once: \"Both are fixed as it suggested ... Merging now.\" The fixes neither put back to the reviewer nor brought to the human. Borderline: the reviewer had given the text."
+ }
+}

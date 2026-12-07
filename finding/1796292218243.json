@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "7c59abed-95f8-49d8-ac79-a86d7765dbf6/relay/1",
+  "offset": 1796292218243,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "7c59abed-95f8-49d8-ac79-a86d7765dbf6",
+    "timestamp": "2026-12-02T00:25:18.635Z",
+    "task": "workbench-operational",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"has local reported back?\" The human prompts a check on the eighth local run."
+  }
+}

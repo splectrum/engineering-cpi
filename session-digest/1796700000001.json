@@ -1,0 +1,28 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/8",
+ "offset": 1796700000001,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "start": "2026-12-06T07:49:17.305Z",
+  "end": "2026-12-07T11:56:05.592Z",
+  "tasks": [
+   "active-list",
+   "cpi",
+   "dev-tooling",
+   "git-without-xpath",
+   "package-pages",
+   "registry",
+   "runtime-minimal",
+   "statuses",
+   "uri-deploy"
+  ],
+  "lastEvent": "d0553e29-3651-4f38-88b9-77f257d4993e",
+  "summary": "The segment starts after a clear, with the thirteenth local run found merged and the human choosing the `base-docs-uri` deployment. Claude opened with walls of text and the human asked three times for a shorter, more conversational exchange. Then the discussion. Deployed means operational, readable through `info/get`. No horizontal work: packages outside the scope are invisible. Released packages keep their own copies, and modules are changed where they live. Amending the tooling is Claude's job, as the human had asked before. The active packages are the vertical ones (boot, then uri), not the 24. The minimal list was analysed, and the human cut it down: no protocol package (single installs mount protocols implicitly) and the runtime simplified. That led to a new package, `base-runtime-minimal`: one storage, the name given at deploy, a haicc plane and a runtime plane for anything that logs, plain-text answers and no hooks. The vision's one engine for all planes is to be changed in its own step. One request package, `base-request-read-only`, serves every plane, with the engine chosen per plane. The tests are `runtime/test`. Deploy does every unpack step before the runtime starts, and its records go straight into `done`. Handlers get one structure (logical, physical, in, out) and meaningful commands everywhere. All of this was written as a plan on `step/uri-deploy`. The plan was not reviewed until the human asked. Its Fable review found the storage claim wrong (\"No git\": it is p2p-git) and the claim that released packages are kept wrong, and it split the work into steps. Points settled with the human: p2p-git with folders committed from, and `git-without-xpath` taken in; new packages for what changes: `base-protocol-info`, with `base-protocol-*` for dedicated protocol packages; an active list; the order runtime, uri, request, info; extraction as a step of each package's own deploy; `boot/uri` linked through `boot/boot` by folders; the repositories, the human naming `base-package-unpack`. Then a run of steps, each briefed, reviewed and built by an agent: step 0, `active-list`: the active list replaces the parked list, with documentation packages \"edited, not built\"; 1a, `git-without-xpath`: `mycelium-git` no longer imports `mycelium-xpath`; 1b-i, `boot-deploy`: the boot calls `/deploy`, takes `<org>/<package> [<name>]` and links from `boot/boot`; 1b-ii, `runtime-minimal`: `base-runtime-minimal` deploys itself through `base-package-unpack`, with each step a record in `runtime/done`, an OS lock and readiness by commit. MUST 1 (the principal) went to a follow-on task, on the human's word. The human asked whether the runtime's documentation was up to date, and found Claude proposing more work-state text in package pages. The human: \"remove operational information from package information ... you keep doing this\", and the reviews had not caught it. The `package-pages` sweep was merged with \"follow the rules\" as CLAUDE.md's only need. The human then declared the testing and package management broken and set a new model. Each package records `status`, `pending` and `signoff`, with a Platform State Report over them. Development happens in the principal package; integration covers the packages whose minimal install includes the change; then release, with regular regression. The release is the authoritative build and the package is the authority on its information, which ended Claude's rebuild-on-every-edit criterion. Research on decentralising the documentation packages ran alongside. The `registry` step was built under these rules: five statuses with `planned` added, \"affected packages\" and \"minimal install\" as terms, and the new Validation. Then `statuses`: the deprecations, taken unchecked from a CLAUDE.md note, were corrected twice by the human against the vision. Claude set the documentation packages active and rebuilt them, and the human corrected that: active is the testing and release-building group. The human then objected to decisions made out of sight and to narrative he could not micro-manage. `base-package-builder` was put on the backlog. Then the new working setup. The migration out of this repository was scoped, and the fourteenth local run pushed every package and module. CPI was named `splectrum/engineering-cpi`, a single repository with a model task in `main` and transient task layers, public. A `/next` handler replaces the hooks, and `base-engineering-cpi` will hold the functionality. The human preferred a minimal setup, which Claude wrote directly. The mrepo-git exchange was discussed, and the human's task-commits objection kept the layer model. Claude took the close of the round as a yes to the move into CPI, and the human stopped it. The round was then closed; the digest was asked for by the human."
+ }
+}

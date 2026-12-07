@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7424846f-ce5f-44bf-ade3-8721db276704/question/1",
+ "offset": 1796380000011,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "7424846f-ce5f-44bf-ade3-8721db276704",
+  "timestamp": "2026-12-03T18:07:02.400Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After the rest of CLAUDE.md was gone through, Claude lists what the rules leave in the step (the handover, the closing cold review on Opus, its points with the human, the merge and local/claude-md) and asks \"Shall I go on with those?\": a go-ahead on the documented route. The human: \"And go on.\""
+ }
+}

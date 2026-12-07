@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "87576447-7eb4-4b31-8edc-3847034851e7/question/1",
+  "offset": 1796292218253,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "87576447-7eb4-4b31-8edc-3847034851e7",
+    "timestamp": "2026-12-02T08:47:01.738Z",
+    "task": "crud",
+    "concerns": "haiccing/base-docs-xpath/README.md#Logical and physical/A query says where, never how many",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Do you want a limit the command can give ...?\" Settled 2026-11-24: \"A query says where, never how many\"; the reader takes as many as it wants."
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "c4f525b2-c646-4446-a64b-18e7f9f00cac/slip/1",
+  "offset": 1796293524889,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "c4f525b2-c646-4446-a64b-18e7f9f00cac",
+    "timestamp": "2026-12-03T09:00:44.123Z",
+    "task": "dev-tooling",
+    "concerns": "CLAUDE.md#/Read first",
+    "written": true,
+    "by": [
+      "claude"
+    ],
+    "what": "The first answer given after reading the roadmap and the handover, not base-docs-hdlc, base-docs-haicc, boot and known-issues whole, as \"Read first, before any work\" asks; sections were read as needed later. Not visible in the transcript: found by Claude alone."
+  }
+}

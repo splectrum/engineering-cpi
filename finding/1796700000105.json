@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "84b467af-424b-4498-9240-e2531f3dbd56/correction/1",
+ "offset": 1796700000105,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "84b467af-424b-4498-9240-e2531f3dbd56",
+  "timestamp": "2026-12-07T11:32:28.638Z",
+  "task": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude endorsed mounting every branch of a git repository as folders in an mrepo's main (\"Yes, I think that's the right design\") and wrote it into CPI's backlog. The human: \"however, that brings the task commits in the history, not so good ...\""
+ }
+}

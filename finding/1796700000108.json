@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "148f88c4-a4fb-43ab-aaba-82c2ddfea7f2/correction/1",
+ "offset": 1796700000108,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "148f88c4-a4fb-43ab-aaba-82c2ddfea7f2",
+  "timestamp": "2026-12-07T11:52:57.942Z",
+  "task": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude took \"ok, let's close this round\" as a yes to its proposed move into CPI and started it; the human interrupted: \"did I say move into cpi?\" Claude: \"I took the 'ok' as a yes to the move.\""
+ }
+}

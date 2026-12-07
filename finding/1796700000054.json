@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8ac4d66e-1b5f-4f27-98ed-c2ce45de09f7/slip/1",
+ "offset": 1796700000054,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "8ac4d66e-1b5f-4f27-98ed-c2ce45de09f7",
+  "timestamp": "2026-12-06T17:58:41.629Z",
+  "task": "git-without-xpath",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude moved a build into a git worktree without the workspace's node_modules; caught by the re-review."
+ }
+}

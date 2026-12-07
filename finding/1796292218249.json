@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "80045502-17c6-47e7-9113-81485e7e26f2/correction/1",
+  "offset": 1796292218249,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "80045502-17c6-47e7-9113-81485e7e26f2",
+    "timestamp": "2026-12-02T07:36:43.544Z",
+    "task": "crud",
+    "concerns": "haiccing/base-docs-avro/README.md#Data shapes/Every data record a data change record, in the record envelope",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"At the moment we are only dealing with data change records, so it add a data change record to the topic. (That also means that update is not in play).\" Written 2026-11-30 (\"Every data record a data change record\")."
+  }
+}

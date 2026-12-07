@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "48edb83f-1056-4646-bdf6-814d6246449e/question/1",
+ "offset": 1796600000055,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "48edb83f-1056-4646-bdf6-814d6246449e",
+  "timestamp": "2026-12-06T05:40:42.930Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I record these as decisions or open points in a renaming task, module-names?\" A decision is written as it is taken. The human: \"yes, record them in a module-names task\"."
+ }
+}

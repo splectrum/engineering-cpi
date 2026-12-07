@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/3",
+ "offset": 1796380000017,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "start": "2026-12-03T16:43:49.423Z",
+  "end": "2026-12-04T09:41:37.109Z",
+  "tasks": [
+   "dev-tooling"
+  ],
+  "lastEvent": "45631c86-5885-4b08-9338-85f593eb6059",
+  "summary": "Opens after the /clear on the human's question how to approach the shelved, unwieldy step-2a plan. Claude recommends re-cutting step 2 around the hooks; the human proposes instead to make the documentation packages install and test properly, resolve obvious issues and evaluate the rules, and, on learning CLAUDE.md is this repository's, to offload its rules to their proper packages. Claude proposes moving nine 'easy' rules alone; the human asks to go through all of them one by one, on step/claude-md, with no opening cold review. Decided one at a time and written as taken: base-docs-hdlc's team rules simplified into 'A diverse team' with roles (the human top-level design and oversight, the AI design, implementation and operation), tailored agents with the AI orchestrating, continuous improvement Work's opening, 'Natural language first' in the vision; rules questioned in design and followed in implementation inside 'Two modes'; 'Minimal approaches' dropped as covered by KISS; the boot rewritten as code generations, not 'schema-less', and marked for review; 'Parked' sharpened; 'Localised, then the ripples' extended to documentation. On the human's 'muddled' remark the default becomes removal, the reviews and digests flagging what is missing; CLAUDE.md is cut to what is only this repository's, its commands moved into base-docs-hdlc 'Tooling' on the human's word. The closing cold review on Opus finds the boot page contradicting itself, a ring exception stated as settled, ripples left unlisted and the hdlc opening at odds with the new roles; each gone through with the human, the human giving the boot view (simple, enough to start what follows) and asking for a thorough review of installability, after an overnight account hold. The minor notes settled, the conditional sign-off's two boot lines fixed, the step merged into execute/next with local/claude-md and the handover updated; the digest cycle begins."
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "dd7651e5-42be-4812-a2aa-db7961725969/correction/1",
+  "offset": 1796292218260,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "dd7651e5-42be-4812-a2aa-db7961725969",
+    "timestamp": "2026-12-02T11:06:59.235Z",
+    "task": "help",
+    "concerns": "CLAUDE.md#/The documented design is read before a step is designed, and the step set beside it",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"1. how was help implemented before, did you read the documentation?\" Claude: \"No, I hadn't read that before asking.\""
+  }
+}

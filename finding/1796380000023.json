@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "13449cc8-9a07-4b84-bd78-279b2ce27f41/slip/1",
+ "offset": 1796380000023,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "13449cc8-9a07-4b84-bd78-279b2ce27f41",
+  "timestamp": "2026-12-04T12:06:12.585Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude put the lists to the human as covering roadmap-2's 87 tasks, but its fates added up to 85 (4 + 13 + 21 + 36 + 11): xpath-phase-2 and xpath-remainder, both in the inventory, had no fate. Not checked before the human agreed the shape; the brief's opening review found it (point 4, \"87 against 85\"); Claude: \"My slip\"."
+ }
+}

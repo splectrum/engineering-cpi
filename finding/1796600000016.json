@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0b1e4def-fa1b-4c7f-8bee-5a93455bae51/correction/1",
+ "offset": 1796600000016,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "0b1e4def-fa1b-4c7f-8bee-5a93455bae51",
+  "timestamp": "2026-12-05T20:18:41.360Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude recommended copying all five modules the boot reaches, mycelium included; the human: \"I would consider the mycelium modules as pre-requisites, so only the code used from mrepo has to be extracted.\""
+ }
+}

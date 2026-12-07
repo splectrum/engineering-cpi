@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "91b55775-d77e-4c9b-a2ec-89665996fa71/correction/1",
+  "offset": 1796292218244,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "91b55775-d77e-4c9b-a2ec-89665996fa71",
+    "timestamp": "2026-12-02T05:20:21.008Z",
+    "task": "structure-registration",
+    "concerns": "CLAUDE.md#/Simple and consistent first; a rule is worth changing",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On Claude's three-part rule for links in main only: \"What does this mean; Links already end a chunk only in main? We need a simple design\"; then c7517155: \"A solution must work everywhere without exception.\""
+  }
+}

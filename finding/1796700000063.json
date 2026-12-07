@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4990ee2e-26b7-44dd-b5db-dadefd8d79e5/question/1",
+ "offset": 1796700000063,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "4990ee2e-26b7-44dd-b5db-dadefd8d79e5",
+  "timestamp": "2026-12-07T04:57:43.667Z",
+  "task": "registry",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Three open points: modules, the status meanings, the template's test modules. The human: \"modules need some information as well ... We probably need a last pacakge signoff, last integration signoff, last full regression test?\""
+ }
+}

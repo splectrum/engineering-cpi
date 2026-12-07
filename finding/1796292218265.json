@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "9468b679-7ef0-49f5-b5c5-ad703b95e5a4/correction/1",
+  "offset": 1796292218265,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "9468b679-7ef0-49f5-b5c5-ad703b95e5a4",
+    "timestamp": "2026-12-02T12:45:11.544Z",
+    "task": "help",
+    "concerns": "CLAUDE.md#/We are a team",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"you should also think for yourself. You are the prime user and you try to please me.\"; 6aeb87aa: \"You have to be equal partner otherwise we make mistakes.\"; 732f7de5: \"you build on our decisions, not to please me\"."
+  }
+}

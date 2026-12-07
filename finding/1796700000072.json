@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "87804a1a-644a-4272-bd55-30bad9c5e9c9/slip/1",
+ "offset": 1796700000072,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "87804a1a-644a-4272-bd55-30bad9c5e9c9",
+  "timestamp": "2026-12-07T06:07:15.331Z",
+  "task": "registry",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude told the human it would leave the module copies carrying status and pending, against the brief's \"never in the copies\". Caught by the closing review: \"The first contradicts what I just told you.\""
+ }
+}

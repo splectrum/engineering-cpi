@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "bcb3e6c4-3c22-4edc-870c-7b814933403b/slip/1",
+ "offset": 1796500000003,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "bcb3e6c4-3c22-4edc-870c-7b814933403b",
+  "timestamp": "2026-12-05T09:24:30.305Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Say what is being done",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The digest's commit message said the fresh agent held \"26 more\" findings; the count was 21. Claude told the human and left the pushed message."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "eaf62174-8de5-413a-875c-1cda11ff3c4d/correction/1",
+ "offset": 1796700000017,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "eaf62174-8de5-413a-875c-1cda11ff3c4d",
+  "timestamp": "2026-12-06T08:18:04.063Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Asked to confirm \"active\" against the tools' sense (\"Today 24 packages are active\") right after the human had laid it out. The human: \"no, there are no 24 packages 'active', we did the first with boot, and now the second lot with uri docs. You seem to have it so difficult to take my word for it ...\"."
+ }
+}

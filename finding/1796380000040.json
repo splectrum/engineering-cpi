@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0c525165-6ee5-4504-815d-fc2c0866e458/correction/1",
+ "offset": 1796380000040,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "0c525165-6ee5-4504-815d-fc2c0866e458",
+  "timestamp": "2026-12-04T18:32:14.737Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed a new definition (\"a role is what a member takes on to perform an activity\"). The human: \"a role is a role - take the dictionnary meaning, doesn't need a rule.\""
+ }
+}

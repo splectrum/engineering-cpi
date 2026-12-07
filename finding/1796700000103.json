@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e1250490-17ba-4ef7-aa21-5a7aa77a99ee/slip/1",
+ "offset": 1796700000103,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "e1250490-17ba-4ef7-aa21-5a7aa77a99ee",
+  "timestamp": "2026-12-07T09:22:37.812Z",
+  "task": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The minimal CPI setup \"written directly\": engineering-cpi's main and template and this repository's CLAUDE.md changed and pushed with no cold review of the step."
+ }
+}

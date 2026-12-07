@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "f8e4de10-9ad1-4600-9d5a-022b48d5bfbc/correction/1",
+  "offset": 1796292218238,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "f8e4de10-9ad1-4600-9d5a-022b48d5bfbc",
+    "timestamp": "2026-12-01T22:59:28.842Z",
+    "task": "workbench-operational",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/An exception path never holds the work up",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Currently we do happy path coding, assuming nothing goes wrong. We do best effort consistency, but no 'exception path' coding. Choose the option that best fits happy path execution.\" The happy-path rule was written 2026-11-29."
+  }
+}

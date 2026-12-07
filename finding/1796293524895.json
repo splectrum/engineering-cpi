@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "845db4f8-1d18-4e39-a72f-cf62fd2cfe5a/slip/1",
+  "offset": 1796293524895,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "845db4f8-1d18-4e39-a72f-cf62fd2cfe5a",
+    "timestamp": "2026-12-03T09:27:13.712Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Branches/A development step, a branch of its own",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The step's work (base-docs-hdlc's new rule, CLAUDE.md, then digests/ with its types and records, the handover) is committed straight onto execute/next (9568799, a7d99645, 727d8c7f), never on a step/dev-tooling branch made from it; the SPLectral design step beside it had step/splectral. No one reacted."
+  }
+}

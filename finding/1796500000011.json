@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "264dbb5e-dc73-4346-8c0c-7590bf442eeb/correction/1",
+ "offset": 1796500000011,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "264dbb5e-dc73-4346-8c0c-7590bf442eeb",
+  "timestamp": "2026-12-05T12:39:23.069Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After Claude proposed a step of its own, the human: \"do you have a good overview of what I wanted to say?\" Claude: \"I may have been answering too narrowly.\""
+ }
+}

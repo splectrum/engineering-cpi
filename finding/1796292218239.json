@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "efb4ee96-08c0-458f-bdfa-ccc2aba61890/correction/1",
+  "offset": 1796292218239,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "efb4ee96-08c0-458f-bdfa-ccc2aba61890",
+    "timestamp": "2026-12-01T23:09:47.973Z",
+    "task": "workbench-operational",
+    "concerns": "pear-full-square/mrepo-base-haicc/external/goto/README.md#Design/Selection first",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Claude argued goto need not read as stored since \"it doesn't read data\": \"that is incorrect: although it doesn't read data it may return a property pointer\"; followed by 7743cf72 and 67a4ab20 (goto is a valid end command, returns positions). A new decision, written that night."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e361030b-7c5a-4142-9fb6-907f84df728c/slip/1",
+ "offset": 1796380000056,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "e361030b-7c5a-4142-9fb6-907f84df728c",
+  "timestamp": "2026-12-04T19:20:00.277Z",
+  "task": "dev-tooling",
+  "concerns": "CLAUDE.md#/The reviews and the digest, here",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Every brief's re-review went back to its Fable opening reviewer by message (\"the same reviewer, who already has its first reading\"), where the rule has re-reviews on Opus: hdlc, haicc, package, avro, xpath, vision, roadmap."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ecd84f57-ec5a-4f36-b724-cbfe83cf9a77/correction/1",
+ "offset": 1796700000019,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "ecd84f57-ec5a-4f36-b724-cbfe83cf9a77",
+  "timestamp": "2026-12-06T08:30:09.741Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Step 1's answer carried step 2's findings with it. The human: \"you are running ahead again.\" with three decisions: info in full; no protocol package, single package installs mount the minimally required protocols implicitly; the runtime revisited and simplified."
+ }
+}

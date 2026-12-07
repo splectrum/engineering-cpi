@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ab56cfa5-3524-4aaf-a392-ca55507a1c65/slip/1",
+ "offset": 1796462000034,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "ab56cfa5-3524-4aaf-a392-ca55507a1c65",
+  "timestamp": "2026-12-05T08:31:36.418Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The minimal-installs task's \"Settled\" written with three points of Claude's own: a package named only as subject, contents \"read in the install as one whole\", and the subsets and hydrator taken in. The closing review's must; Claude: \"I had added three things of my own\"."
+ }
+}

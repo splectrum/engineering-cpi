@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cf271b30-6590-4b64-97ad-acbb544684b9/correction/1",
+ "offset": 1796462000016,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "cf271b30-6590-4b64-97ad-acbb544684b9",
+  "timestamp": "2026-12-05T05:20:43.277Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-vision/README.md#Help and haici/Documentation kept distilled, hydrated for its install",
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude recommended \"don't make it a role\". The human: \"What you probably mean is: it is not a role for internal use ... a test of overall effectiveness ... supporting documentation for e.g. first time users.\" Written null: the agreed vision entry already gave hydrations a review purpose (\"so the documentation's evolution can be judged\"), but the first-time users were new."
+ }
+}

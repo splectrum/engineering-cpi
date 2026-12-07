@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8a8bfff8-2e92-4a61-89be-4cd4eec29d56/question/1",
+ "offset": 1796700000013,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "8a8bfff8-2e92-4a61-89be-4cd4eec29d56",
+  "timestamp": "2026-12-06T07:55:42.542Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "What \"deployed\" means for a documentation package: \"Does 'readable through info/get' match what you have in mind ...?\" The human: \"a simple package deploy 'exposes it functionality in an operational way' ... is info/get sufficient for that?\""
+ }
+}

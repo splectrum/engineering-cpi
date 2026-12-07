@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "66c2fa7f-fc09-4e3a-b1e3-711ef309431f/question/1",
+ "offset": 1796380000043,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "66c2fa7f-fc09-4e3a-b1e3-711ef309431f",
+  "timestamp": "2026-12-04T18:39:51.604Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked how the step should be closed, a cold re-review or the human's own sign-off, where the rule says what a review raised goes back to a reviewer; softened by the human having just questioned that reviewer's frame. The human: \"I sign it off, merge it\"."
+ }
+}

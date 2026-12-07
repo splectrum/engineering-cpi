@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "433f1a15-76aa-49e6-80f0-edd1a2c1bcf5/question/1",
+ "offset": 1796462000038,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "433f1a15-76aa-49e6-80f0-edd1a2c1bcf5",
+  "timestamp": "2026-12-05T08:42:00.821Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's reading put back: \"Is that the distinction you mean between a deployment and an install ...? Where does each go?\" The human: \"yes, there are distinct runtime scenarios ...\"."
+ }
+}

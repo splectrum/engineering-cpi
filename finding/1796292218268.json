@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "6820a904-b85a-4eb9-b112-2fbe06c05681/question/1",
+  "offset": 1796292218268,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 6,
+    "event": "6820a904-b85a-4eb9-b112-2fbe06c05681",
+    "timestamp": "2026-12-03T05:01:36.986Z",
+    "task": "haici",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Branches",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Tags pushed from the container are lost: \"Branches instead of tags (my recommendation) ... Which do you prefer?\" A new situation (local runs paused, 03:19)."
+  }
+}

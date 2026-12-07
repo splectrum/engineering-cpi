@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3e60067a-8c40-4180-8ff2-83b88c7a0819/slip/1",
+ "offset": 1796700000056,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "3e60067a-8c40-4180-8ff2-83b88c7a0819",
+  "timestamp": "2026-12-06T18:26:22.491Z",
+  "task": "runtime-minimal",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude tried to force-push over a branch; refused, a new branch used."
+ }
+}

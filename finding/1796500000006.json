@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b5c73a06-9173-4254-ae29-1ec961873757/question/1",
+ "offset": 1796500000006,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "b5c73a06-9173-4254-ae29-1ec961873757",
+  "timestamp": "2026-12-05T11:53:10.965Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reading put back, then: a documentation package of its own or inside base-docs-avro? The human: \"a docs package of its own, base-docs-xpath-physical\"."
+ }
+}

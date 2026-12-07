@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5635cd10-43cd-441d-8658-04c856e75979/context-lost/1",
+  "offset": 1796293524890,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "context-lost",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "5635cd10-43cd-441d-8658-04c856e75979",
+    "timestamp": "2026-12-03T09:01:12.665Z",
+    "task": "dev-tooling",
+    "concerns": "roadmap-2/roadmap/plan/README.md#Phase 1: the dev tooling first, then the workbench operational",
+    "written": false,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "At the session's start the human asks about \"a change of plan\" made in another session; Claude reads the committed plan (bc170df: SPLectral, workbench, then dev-tooling) as the proposal and pushes back: \"I'd move a minimal slice of dev-tooling up to run alongside SPLectral stage 1\". The reorder the human had settled in the other session's conversation (\"park the implementation on this once the design is done\") was not yet written: the other session committed it at 09:05 (ac4da0a), four minutes later. The human: \"1. I have asked to park the splectral implementation once the plan is done.\" (69fe1810). Cross-session: the matter was settled in another conversation, not this one's."
+  }
+}

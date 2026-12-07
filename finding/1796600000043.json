@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0aae9fbd-1db0-4a79-bd74-d36b36f02d62/correction/1",
+ "offset": 1796600000043,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "0aae9fbd-1db0-4a79-bd74-d36b36f02d62",
+  "timestamp": "2026-12-05T22:05:32.762Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-package/README.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude recommended exempting the boot from the template's test modules; the human: \"I say no, keep the tests the same everywhere.\""
+ }
+}

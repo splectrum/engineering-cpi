@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "92b6b816-bad9-4726-99c8-a7f8875e6460/slip/1",
+ "offset": 1796380000062,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "92b6b816-bad9-4726-99c8-a7f8875e6460",
+  "timestamp": "2026-12-04T19:58:20.368Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Say what is being done",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The handover's word totals for base-docs-package written as \"about 15,700 to 14,500\" without counting; caught and corrected by Claude itself a minute later (14861 to 13771). The fresh agent noted it, not counting it."
+ }
+}

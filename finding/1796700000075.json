@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "42357236-ea4b-40c7-935c-94aef88015b8/correction/1",
+ "offset": 1796700000075,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "42357236-ea4b-40c7-935c-94aef88015b8",
+  "timestamp": "2026-12-07T06:20:49.664Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed three modules deprecated from CLAUDE.md's \"Retiring now\" note, unchecked. The human: \"why were these deprecated?\""
+ }
+}

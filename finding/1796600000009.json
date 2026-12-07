@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d5818c80-fd32-40d8-bebc-d2fa7cf2faf3/question/1",
+ "offset": 1796600000009,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "d5818c80-fd32-40d8-bebc-d2fa7cf2faf3",
+  "timestamp": "2026-12-05T18:52:59.187Z",
+  "task": "minimal-installs",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Is that what 'minimal' means here: the smallest deployment that runs? Or should the ring's contribution be kept apart from the package's own?\" Not answered; the human asked for an overview of the packages, then for a minimal boot."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f8a3a94a-c7c3-4bfd-8ee3-ce8687bc12d6/slip/1",
+ "offset": 1796700000052,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "f8a3a94a-c7c3-4bfd-8ee3-ce8687bc12d6",
+  "timestamp": "2026-12-06T17:51:26.434Z",
+  "task": "runtime-minimal",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The 1b brief sent to review with claims against the code: runtime/inbox and runtime/done as branches (runtime is a solo layer in mycelium-git) and \"tools/bare tools/ring-test.js --changed\" (no such option). Caught by its opening review."
+ }
+}

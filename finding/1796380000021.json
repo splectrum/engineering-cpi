@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "47775f6d-d414-48e9-a95d-62fbd9186644/correction/1",
+ "offset": 1796380000021,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "47775f6d-d414-48e9-a95d-62fbd9186644",
+  "timestamp": "2026-12-04T11:43:22.143Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Correcting itself, Claude explained base-docs-hdlc's \"Branches\" as describing \"a development repository like dev-env-3\". The human: \"this repo is not yet 'a development repo' it is a predecessor that is still in use.\" Written nowhere before (no page said dev-env-3 is a predecessor): a new statement."
+ }
+}

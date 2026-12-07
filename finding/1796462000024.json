@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0570488d-64df-488d-a07c-16b57e5cb780/correction/4",
+ "offset": 1796462000024,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "0570488d-64df-488d-a07c-16b57e5cb780",
+  "timestamp": "2026-12-05T05:49:59.667Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step's scope, taken from the vision",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked the human to choose (a) or (b): where earlier hydrations are kept. The human: \"with (a) and (b) you are going beyond what is in scope ... Not on the table now.\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "fca3e7ce-542d-4c88-b4e2-c7422571fe7c/correction/1",
+ "offset": 1796462000015,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "fca3e7ce-542d-4c88-b4e2-c7422571fe7c",
+  "timestamp": "2026-12-05T05:14:59.514Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Roles",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude answered \"Yes\" to the hydrator being a reading aid for it and drafted a role and a step. The human: \"you have to figure out what you want as hydration - if it doesn't sever a purpose then the question is: do we need it?\" Roles read \"Each made when the work needs it\". Claude: \"I said yes too quickly\"."
+ }
+}

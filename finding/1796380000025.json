@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ca4068ce-6c1a-42be-a891-6b01d83ec8f8/slip/1",
+ "offset": 1796380000025,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "ca4068ce-6c1a-42be-a891-6b01d83ec8f8",
+  "timestamp": "2026-12-04T12:08:35.725Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Minutes after the remedy was settled (\"we create the right prompt and ask an agent to do the work from cold\"), Claude did part of the step itself, before the brief and its opening review: \"Removing commit-bench and handback.md now, since both are decided and mechanical\", editing tools/README.md, CLAUDE.md and the lists, pushed. Its edit dropped every line naming commit-bench from tools/README.md and left \"## Measuring\" a table header with no rows; the closing review found it (point 5). The removal itself was the human's decision."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b83af57a-82a3-467e-9166-f930d652a689/slip/1",
+ "offset": 1796600000048,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "b83af57a-82a3-467e-9166-f930d652a689",
+  "timestamp": "2026-12-06T05:10:20.145Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude told the human the twelfth local run was \"prepared and waiting\" and wrote it \"Replaced, never run\" in the handover; its note had been on main since 5 December. Found by Claude itself when merging main, the handover corrected."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "608aeaa3-69e1-4ef0-8828-1adad56c6f1f/correction/1",
+ "offset": 1796462000011,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "608aeaa3-69e1-4ef0-8828-1adad56c6f1f",
+  "timestamp": "2026-12-05T05:04:15.719Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Every part has one concern",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed adding \"its meaning and its titles unchanged\" to the distiller's sentence after the test. The human: \"It should stop at 'within itself'. You add constraints that are not the distiller's responsibility ... Don't try to fix an issue with the landscape by making the agent walking it responsible for it.\""
+ }
+}

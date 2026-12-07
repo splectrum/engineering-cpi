@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "86dc16da-4cbc-4a90-aa8a-e712277809b1/slip/1",
+ "offset": 1796462000013,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "86dc16da-4cbc-4a90-aa8a-e712277809b1",
+  "timestamp": "2026-12-05T05:06:05.783Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked \"are we ready for clear?\", Claude skipped the digest of three closed steps: \"I'd fold it into the next digest rather than run one now for so little.\" The clear followed with no digest."
+ }
+}

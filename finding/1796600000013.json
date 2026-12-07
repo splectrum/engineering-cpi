@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3daf29e4-3634-4707-840f-87bf1c944634/question/1",
+ "offset": 1796600000013,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "3daf29e4-3634-4707-840f-87bf1c944634",
+  "timestamp": "2026-12-05T19:56:34.279Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Several OSes active against the root at local/boot: a position argument proposed, \"Is that right?\" The human: \"or we change the naming setup: we start with boot/boot and the OS equivalents are boot/os-1\"."
+ }
+}

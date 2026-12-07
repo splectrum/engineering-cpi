@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c0159e6d-3ba9-456d-8f24-59e3f5ca1e2c/question/1",
+ "offset": 1796700000051,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "c0159e6d-3ba9-456d-8f24-59e3f5ca1e2c",
+  "timestamp": "2026-12-06T17:47:34.306Z",
+  "task": "active-list",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Step 0 signed off by its closing review: \"Shall I merge it into execute/next?\", asked again after the human's \"what is the next step?\". A step is closed on that sign-off. The human: \"yes, merge and go ahead with 1a and 1b\"."
+ }
+}

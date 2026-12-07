@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6471551f-c619-416f-a218-3aacf5e6aca5/slip/1",
+ "offset": 1796380000001,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "6471551f-c619-416f-a218-3aacf5e6aca5",
+  "timestamp": "2026-12-03T16:47:56.965Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Natural language",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Again two questions put at once (\"(a) Is this a step of dev-tooling ... or a task of its own ... (b) Does the rules evaluation start with base-docs-hdlc and CLAUDE.md, or cover all seven packages at once?\"), against \"one question at a time\"; neither answered, the human asking about CLAUDE.md instead."
+ }
+}

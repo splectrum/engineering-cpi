@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "02780e3b-13a1-4990-8e65-9aef05335138/correction/1",
+  "offset": 1796292218240,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "02780e3b-13a1-4990-8e65-9aef05335138",
+    "timestamp": "2026-12-01T23:22:58.556Z",
+    "task": "workbench-operational",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"what is the reason? what is so special about one reader or not?\" Claude concedes it repeated a plan claim \"as if it mattered\". No rule restated: Claude's reasoning refuted, so written is not applicable."
+  }
+}

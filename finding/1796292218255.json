@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "2697aa35-06ad-4c3d-ac93-f0bbd5f946f4/correction/1",
+  "offset": 1796292218255,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "2697aa35-06ad-4c3d-ac93-f0bbd5f946f4",
+    "timestamp": "2026-12-02T08:52:29.019Z",
+    "task": "crud",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/An exception path never holds the work up",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Where in the rules does it say that you have to think where it might go wrong. On the contrary, we are doing happy path implementation at the moment (on record).\" The same rule corrected ten hours earlier in this segment (f8e4de10)."
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ed92a7fc-66e1-4f2e-8e39-1cbb3e59f6df/slip/1",
+ "offset": 1796500000015,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "ed92a7fc-66e1-4f2e-8e39-1cbb3e59f6df",
+  "timestamp": "2026-12-05T12:49:53.466Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The brief's draft marked points not agreed as agreed or the human's (the functional namespace's module form, AVRO's data names, a logical name without its extension, the phase list), and gave marks not the vision's; caught by the opening review, not by the human."
+ }
+}

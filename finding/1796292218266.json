@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "55670508-d980-4513-8764-bb24f331f474/relay/1",
+  "offset": 1796292218266,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 5,
+    "event": "55670508-d980-4513-8764-bb24f331f474",
+    "timestamp": "2026-12-03T00:51:41.900Z",
+    "task": "browser-peer",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"I had a side conversation about the browser as another contained environment to run a node. Can you document it in a note?\" The other conversation pasted whole."
+  }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "21454d8d-a8bc-44bd-9e9a-9d28afb4b335/question/1",
+ "offset": 1796380000052,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "21454d8d-a8bc-44bd-9e9a-9d28afb4b335",
+  "timestamp": "2026-12-04T19:45:57.871Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Shall I work through all of them one at a time?\", a go-ahead on the agreed route. The human: \"yes, work through them all\"."
+ }
+}

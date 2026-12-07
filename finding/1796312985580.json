@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "7932dca0-afde-477f-9f3e-dc5a681039bb/slip/1",
+  "offset": 1796312985580,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "7932dca0-afde-477f-9f3e-dc5a681039bb",
+    "timestamp": "2026-12-03T15:20:36.000Z",
+    "task": "dev-tooling",
+    "concerns": "CLAUDE.md#/The documented design is read before a step is designed, and the step set beside it",
+    "written": true,
+    "by": [
+      "claude"
+    ],
+    "what": "2a's plan placed rule-in-situ in the rig's deploy test and widened scope.js's listOf, without reading ring-test.js, ring.sh or the boot's lay: the sign-off review found both false (no documentation package is deployed; the rig would break)."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4b3b987d-95e7-4ad3-890a-3dd966b4cd5c/slip/1",
+ "offset": 1796600000067,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "4b3b987d-95e7-4ad3-890a-3dd966b4cd5c",
+  "timestamp": "2026-12-06T06:42:35.952Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "In the brief, a rule of Claude's under the agreed mark (\"each layer depending only on those below it\"), then \"upward\" for today's imports; caught by the re-reviews."
+ }
+}

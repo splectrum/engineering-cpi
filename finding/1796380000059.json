@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ba91469d-6501-4622-8220-80e6b8551e43/slip/1",
+ "offset": 1796380000059,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "ba91469d-6501-4622-8220-80e6b8551e43",
+  "timestamp": "2026-12-04T20:15:05.725Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "base-docs-xpath merged after its two post-sign-off wording fixes without the reviewer confirming them (\"exactly the reviewer's text\")."
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD3QaJg6w838zRfqwFR/4",
+  "offset": 1796291147879,
+  "timestamp": "2026-12-03T09:45:47.878Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "start": "2026-12-02T09:12:43.910Z",
+    "end": "2026-12-02T13:33:36.159Z",
+    "tasks": [
+      "crud",
+      "docs-mrepo",
+      "help",
+      "workbench-operational"
+    ],
+    "lastEvent": "a6f4da24-8551-44c4-a4a7-05f31a04c72f",
+    "summary": "Opens on the third compaction (auto). Crud's closing review (an XPath selector on a topic's own position selects nothing, not refused), the step merged and handed to the local agent as the eleventh run. The next step is argued: help first, then the docs mrepo inserted before it, minimal (its list, read from what is in the sources, not a boot fixture); designed, reviewed, built and merged. Help's design: a question the documentation answered, help briefly taken out of the runtime ring on a misreading and put back, the human asking Claude to act as an equal partner and prime user; help in every list beside info, a group package later, annotate deterministic, help staged (the command first, position and queries later), the help <URI> direct form for later stages. Re-review points applied and the build of help stage 1 started."
+  }
+}

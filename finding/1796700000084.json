@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9e4b07f4-a8b9-4c6b-9c5f-e3f49e0d5c35/slip/1",
+ "offset": 1796700000084,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "9e4b07f4-a8b9-4c6b-9c5f-e3f49e0d5c35",
+  "timestamp": "2026-12-07T06:40:51.127Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Schema migration",
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Ten packages active where three were meant; found by the human's question."
+ }
+}

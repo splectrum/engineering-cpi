@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "73de415a-1284-42b3-a312-2f74e4790334/correction/1",
+  "offset": 1796292218264,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "73de415a-1284-42b3-a312-2f74e4790334",
+    "timestamp": "2026-12-02T12:44:14.210Z",
+    "task": "help",
+    "concerns": "roadmap-2/tasks/workbench-operational/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Help is not in the runtime ring and reads from the docs mrepo --> does that make sense?\" Claude had corrected the documented ring (proposed at fca7542d) from a reading of one sentence of the human; it reverts."
+  }
+}

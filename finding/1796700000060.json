@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d3ef30dc-a1df-419e-b354-0e12d6f24d9a/correction/1",
+ "offset": 1796700000060,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "d3ef30dc-a1df-419e-b354-0e12d6f24d9a",
+  "timestamp": "2026-12-07T04:36:54.801Z",
+  "task": "package-pages",
+  "concerns": "CLAUDE.md#/Read first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed a standing review check written into CLAUDE.md. The human: \"The only thing that claude.md needs is: 'follow the rules'.\""
+ }
+}

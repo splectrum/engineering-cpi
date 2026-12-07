@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "f26709cb-aa1a-4adf-8049-2e06b9937de4/correction/1",
+  "offset": 1796293524894,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "f26709cb-aa1a-4adf-8049-2e06b9937de4",
+    "timestamp": "2026-12-03T09:19:16.750Z",
+    "task": "dev-tooling",
+    "concerns": "CLAUDE.md#What is here",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Claude proposed keeping the digests \"in dev-env-3 under steps/, or in a private repository\"; the human: \"What about setting up a new structure for it, rather than mixing it with existing data?\" steps/ holds what is current only, the history git's (the human, 2026-11-18); Claude then concedes: \"not in steps/, which by our rule holds only what's current\"."
+  }
+}

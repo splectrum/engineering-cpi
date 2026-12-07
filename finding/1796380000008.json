@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3d2410ed-d53f-441a-8713-bf591af6f7a0/correction/1",
+ "offset": 1796380000008,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "3d2410ed-d53f-441a-8713-bf591af6f7a0",
+  "timestamp": "2026-12-03T17:27:00.766Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-haicc/boot/README.md#Build time/Successive implementations",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed removing \"Schema-less and schema-aware code are disjoint\" as \"All of this is already written\", citing the boot page's \"The schema-less boot\" as settled. The human: \"Boot is not schemaless, this is confused text. Boot cycles through different code generations that each execute independently\". The human's model was already on that page (\"Successive implementations\", 30 Nov), conflicting with its own heading; Claude repeated the text instead of raising the conflict."
+ }
+}

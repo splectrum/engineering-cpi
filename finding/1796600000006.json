@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9c1baba9-ce3d-4a20-b965-83c1c6541b86/question/1",
+ "offset": 1796600000006,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "9c1baba9-ce3d-4a20-b965-83c1c6541b86",
+  "timestamp": "2026-12-05T18:25:05.495Z",
+  "task": "minimal-installs",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I add it to the minimal-installs task as an open point?\" The human: \"Add it to the minimal-installs task as open\"."
+ }
+}

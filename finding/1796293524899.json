@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "ae1b740e-1711-4cf6-a6f0-8086a7ac9974/slip/1",
+  "offset": 1796293524899,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "ae1b740e-1711-4cf6-a6f0-8086a7ac9974",
+    "timestamp": "2026-12-03T10:04:22.612Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Closed the same way",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Closing the step proposed as \"I digest this segment, a fresh agent digests it ..., we compare, you confirm the findings, then you compact\": no closing cold review of what was built against the plan and the documentation, which comes before the digest (CLAUDE.md: \"Built, the step is closed by a cold review ... Then the digest and the compaction\"). The human agreed; no one reacted to the missing review."
+  }
+}

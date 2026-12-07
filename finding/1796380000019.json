@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7764084c-074e-4c26-bb67-0da3219902dd/slip/1",
+ "offset": 1796380000019,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "7764084c-074e-4c26-bb67-0da3219902dd",
+  "timestamp": "2026-12-04T11:27:30.006Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/A fact lives once, beside what it documents",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The first brief written for work from cold (roadmap-2's CLAUDE.md) contradicted itself twice: it gave \"that it is public\" as an example of what is kept, though base-docs-hdlc's \"From vision to work\" held it with the same quote, and it quoted the human's removal default (\"remove it and let our review process flag up if something is missing\") while saying a rule no package holds is \"left in CLAUDE.md meanwhile\". The Fable opening review caught both (points 1 and 2) before any agent ran; the gate worked."
+ }
+}

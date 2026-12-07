@@ -1,0 +1,20 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD1G2YCvMemBT4eJtSB/1",
+  "offset": 1796312985583,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "start": "2026-12-03T09:00:26.088Z",
+    "end": "2026-12-03T10:25:51.131Z",
+    "tasks": [
+      "dev-tooling"
+    ],
+    "lastEvent": "50c742f3-655c-4cd5-b01d-8e00b0cc94ce",
+    "summary": "The session's start, no compaction, to the human's /clear. The human asks Claude's view of the plan change putting tooling first; Claude agrees and pushes back on the order, the missing measure and the hand-off loop; the reorder had been settled in another session and was written meanwhile. Settled and written as taken in roadmap-2 tasks/dev-tooling: the measures proposed and prioritised by Claude, the hand-off loop and context loss in scope. The digests' structure proposed from base-docs-avro and built, segments the unit, kept in dev-env-3. The cycle of digest and compaction written into base-docs-hdlc and CLAUDE.md; a baseline agent digests the main session's last segments, the definitions settled and the baseline recounted. The step's close, the remainder after the human's go: the handover written, the two digests made apart and compared (the fresh agent finding what Claude missed, slips above all), a closing review on Opus found the records against three written data rules and a duplicate key, fixed on a step branch made then and signed off on a second re-review. The human asks why times differ between AVRO and JSON. The merged findings confirmed and the structure agreed by the human; Claude takes that agreement as also settling that building before it was no slip, unconfirmed; the step merged into execute/next with its local/dev-tooling branch, the segment's records and the first measure written."
+  }
+}

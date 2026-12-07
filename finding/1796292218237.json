@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "35b7b0d5-c2ea-478f-8195-4b2880643905/slip/1",
+  "offset": 1796292218237,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "35b7b0d5-c2ea-478f-8195-4b2880643905",
+    "timestamp": "2026-12-01T22:51:14.156Z",
+    "task": "workbench-operational",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On the links plan's re-review, with points still to go through: \"A third review isn't required by our rules; whether to run one is your call.\" The sign-off rule (2026-11-28) puts a review's points back to a reviewer before a plan goes ahead; no one reacted. Said again at ccf27923, counted there as a question."
+  }
+}

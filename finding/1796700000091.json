@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3df9b1d5-2dc8-4ff4-9694-1c9460dc0bbb/slip/1",
+ "offset": 1796700000091,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "3df9b1d5-2dc8-4ff4-9694-1c9460dc0bbb",
+  "timestamp": "2026-12-07T07:24:16.750Z",
+  "task": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Release",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The fourteenth run's prompt released base-docs-haicc, dormant and not changed in development, as the manifest's carrier; told the human after: \"I've had base-docs-haicc released too, even though it's dormant\", forty minutes after promising an interpretation goes to the human before acting."
+ }
+}

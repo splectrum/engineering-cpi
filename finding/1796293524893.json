@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "dbba04f8-0b21-4074-99ec-07b367872842/slip/1",
+  "offset": 1796293524893,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "dbba04f8-0b21-4074-99ec-07b367872842",
+    "timestamp": "2026-12-03T09:15:39.701Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "A long design proposal (three levels, five bullet groups) ending in \"Two things for you\", two questions at once; again \"Do you agree with these four?\" (8f192841, four definitions at once) and \"Two things to decide next\" (ae1b740e). One question at a time, short, no walls of text; no one reacted. Judgment: the human answered each point."
+  }
+}

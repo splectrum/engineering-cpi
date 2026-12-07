@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "86e3a355-66a4-4d83-991c-844f520b5bf7/correction/1",
+ "offset": 1796700000043,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "86e3a355-66a4-4d83-991c-844f520b5bf7",
+  "timestamp": "2026-12-06T16:59:43.453Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-roadmap/tasks/boot-boot/README.md#Settled",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude widened the work: boot/boot needing a new boot protocol package and a writing engine. The human: \"Here we don't have an mrepo (no git etc) but we have folders - the structure remained, as does the linking ... Isn't that logical?\" The minimal boot by folder operations was settled."
+ }
+}

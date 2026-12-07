@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fe7b6c03-108d-4a7e-b980-d6bbfa6350b8/slip/1",
+ "offset": 1796380000061,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "fe7b6c03-108d-4a7e-b980-d6bbfa6350b8",
+  "timestamp": "2026-12-04T20:19:55.288Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "base-docs-roadmap's closing review likewise given to its Fable opening reviewer."
+ }
+}

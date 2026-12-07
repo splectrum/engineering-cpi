@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a5267fec-c198-463c-8fc0-857a2afee2ef/correction/1",
+ "offset": 1796700000040,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "a5267fec-c198-463c-8fc0-857a2afee2ef",
+  "timestamp": "2026-12-06T16:48:41.403Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude listed the remaining review points compressed past following, one of them already settled. The human: \"the remaining points are weird ... which info actions - we said all to haicc ... the reader ??? why can't the app reach boot/uri ??? was the contents of the first bullet point badly explained ???\" Claude: \"I explained them badly, too compressed to follow.\""
+ }
+}

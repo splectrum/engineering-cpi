@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5bdde1c5-eeed-4f12-b516-bae1399e8ca8/correction/1",
+ "offset": 1796380000034,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "5bdde1c5-eeed-4f12-b516-bae1399e8ca8",
+  "timestamp": "2026-12-04T17:39:17.339Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/What settled is recorded",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed replacing \"A decision and its reason\" with a new rule and keeping \"the entry points kept current\". The human: \"Cut them back rather than trying to fix, we can always (re)add.\""
+ }
+}

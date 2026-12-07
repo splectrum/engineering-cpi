@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e813d140-4184-457c-be41-6135298b6d88/question/1",
+ "offset": 1796380000050,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "e813d140-4184-457c-be41-6135298b6d88",
+  "timestamp": "2026-12-04T19:17:26.404Z",
+  "task": "dev-tooling",
+  "concerns": "steps/2-rebuild/handover-next.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"cut only, or condense too?\" while citing \"cut back rather than fix\" itself, which the handover holds. The human: \"yes, cut only, condensing later\". Written read as true by the fresh agent (borderline), false by Claude."
+ }
+}

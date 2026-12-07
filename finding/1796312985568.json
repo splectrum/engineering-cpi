@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "52e4a531-1ef0-47c7-b2e7-6bdfaeceaa23/slip/1",
+  "offset": 1796312985568,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "52e4a531-1ef0-47c7-b2e7-6bdfaeceaa23",
+    "timestamp": "2026-12-03T10:34:51.000Z",
+    "task": "dev-tooling",
+    "concerns": "CLAUDE.md#/What I tell others is checked against the documentation first",
+    "written": true,
+    "by": [
+      "claude"
+    ],
+    "what": "Counts told the human unchecked: \"9 findings cite CLAUDE.md's own rules ... Twelve more cite base-docs-hdlc's process rules\"; the opening review recounted 8 and 18."
+  }
+}

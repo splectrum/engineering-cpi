@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "040f03ff-3aee-4cb2-8d92-3410366ac7eb/slip/1",
+ "offset": 1796700000047,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "040f03ff-3aee-4cb2-8d92-3410366ac7eb",
+  "timestamp": "2026-12-06T17:22:08.406Z",
+  "task": "active-list",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The step 0 brief claimed \"Every other test kept passing\" and runs that fail as written (four of six scope tests break, the pattern check 3 problems, run 3 crashes), and missed a reader of parked.js. Caught by its cold review (six MUSTs)."
+ }
+}

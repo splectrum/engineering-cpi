@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3f438e35-8acf-4558-af09-84cf8fc22fb5/slip/1",
+  "offset": 1796312985566,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "3f438e35-8acf-4558-af09-84cf8fc22fb5",
+    "timestamp": "2026-12-03T10:24:49.348Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "After \"Yes, confirm the merged set, proposal agreed\", Claude reads \"agreed\" as also settling that building before agreement is no slip (\"I read 'agreed' as also meaning ...\") and records it without the reading confirmed."
+  }
+}

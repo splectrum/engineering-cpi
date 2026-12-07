@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "34c3dc8b-e1c9-4f52-9887-4fe88a0f6794/question/1",
+ "offset": 1796600000040,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "34c3dc8b-e1c9-4f52-9887-4fe88a0f6794",
+  "timestamp": "2026-12-05T21:57:58.356Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Whether the minimal boot may go without the store."
+ }
+}

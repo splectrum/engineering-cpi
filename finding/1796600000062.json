@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5b32aed2-d528-43d5-8d8b-33da6573aa36/question/1",
+ "offset": 1796600000062,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "5b32aed2-d528-43d5-8d8b-33da6573aa36",
+  "timestamp": "2026-12-06T06:19:14.110Z",
+  "task": "module-names",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Four points where the vision held earlier agreed decisions (one rule for code, the prefix, family, git as substrate, words). The human answered all: \"visions organisation will need to change\", family within its definition, \"I prefer git to sit at the base layer - but within mycelium\", the fulfilment request."
+ }
+}

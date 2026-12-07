@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "abf125ba-d77e-4186-99c9-22a861e7e45d/correction/1",
+ "offset": 1796462000020,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "abf125ba-d77e-4186-99c9-22a861e7e45d",
+  "timestamp": "2026-12-05T05:39:47.761Z",
+  "task": "dev-tooling",
+  "concerns": "steps/2-rebuild/handover-next.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed adding the colouring to the hydrator's agent file. The human: \"it is vision only, otherwise you start constraining on the role itself\". The handover held his \"not 'trust the distiller' and start constraining it\"."
+ }
+}

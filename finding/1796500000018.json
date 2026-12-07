@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1a5796e1-c3a7-467a-9879-9227ac68351d/question/1",
+ "offset": 1796500000018,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "1a5796e1-c3a7-467a-9879-9227ac68351d",
+  "timestamp": "2026-12-05T16:23:10.064Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The corrected reading put back with an example: \"Is that right?\" The human: \"yes, that's right\", the physical selection in XPath too."
+ }
+}

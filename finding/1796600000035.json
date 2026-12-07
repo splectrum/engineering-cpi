@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "36c5c52b-ef05-4924-96ce-c810238804e4/question/1",
+ "offset": 1796600000035,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "36c5c52b-ef05-4924-96ce-c810238804e4",
+  "timestamp": "2026-12-05T21:34:15.698Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Which position for the one sources location, <work>/sources/ or ~/.haicc/sources/."
+ }
+}

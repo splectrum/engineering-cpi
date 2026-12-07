@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "02519798-89d1-4944-a8b1-fcb1770dc247/correction/1",
+ "offset": 1796500000010,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "02519798-89d1-4944-a8b1-fcb1770dc247",
+  "timestamp": "2026-12-05T12:09:39.468Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/Worked from the packages",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The human: \"was this proposal not yet in the docs packages?\", then \"has all this documentation been moved to docs packages?\": Claude had taken the type handlers' design as documented; it had stayed in roadmap-2, brought over as a backlog line only; the sweep then found much more left behind."
+ }
+}

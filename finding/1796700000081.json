@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3203db34-533c-4520-8128-1fbe7ab3da00/correction/1",
+ "offset": 1796700000081,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "3203db34-533c-4520-8128-1fbe7ab3da00",
+  "timestamp": "2026-12-07T06:40:16.149Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/The release is the authoritative build, the package the authority on its information",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude set the seven documentation packages active and rebuilt them with the rig (261 regenerated files), half an hour after the rule that information changes need no rebuild. The human: \"you are excessively rebuilding again on non-active packages ....\""
+ }
+}

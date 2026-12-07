@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "65ed1868-2974-4209-a64a-c81b521badf8/correction/1",
+ "offset": 1796500000024,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "65ed1868-2974-4209-a64a-c81b521badf8",
+  "timestamp": "2026-12-05T17:12:40.274Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude re-asked its own open question, whether XPath's walk applies the variants, four times while the human was on names. The human: \"don't worry about XPath here, what we discuss is the package URI structure\"."
+ }
+}

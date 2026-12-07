@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "187d87e5-866e-4367-9667-4811b6755f4e/question/1",
+  "offset": 1796292218251,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "187d87e5-866e-4367-9667-4811b6755f4e",
+    "timestamp": "2026-12-02T08:45:01.938Z",
+    "task": "crud",
+    "concerns": "haiccing/base-docs-xpath/README.md#Logical and physical/A query says where, never how many",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"(a) or (b) for read?\" (latest record only, or a general reader). Claude then concedes: \"That follows from what we'd decided, and I shouldn't have put it as a question.\""
+  }
+}

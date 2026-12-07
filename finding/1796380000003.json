@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "961288ea-5a1c-435f-b3bd-b9478a7b73f7/correction/1",
+ "offset": 1796380000003,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "961288ea-5a1c-435f-b3bd-b9478a7b73f7",
+  "timestamp": "2026-12-03T16:55:35.970Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had sorted CLAUDE.md's 15 rules and proposed removing nine \"easy\" ones alone (\"I can do these alone\"), the table and placements serving as plan and review. The human: \"Let's go through all, as I wonder how many easy ones are actually needed. Do one by one.\" A change to the working practices is always discussed; two of the nine then proved wrong (the boot text, rule 5; Claude's claim on rule 7)."
+ }
+}

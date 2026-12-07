@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7ff4168e-3d46-4b3a-8382-2fd2515473eb/correction/1",
+  "offset": 1796312985576,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "7ff4168e-3d46-4b3a-8382-2fd2515473eb",
+    "timestamp": "2026-12-03T15:17:07.093Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-package/test/README.md#Its own tests",
+    "written": false,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "On Claude's three test categories, generic, pattern and own: \"Own test is meaningless. It is a test of something\". A change to the written category, a new decision; Claude agrees and proposes every test named by its subject."
+  }
+}

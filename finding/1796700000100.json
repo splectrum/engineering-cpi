@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "46ab5c1f-584a-44d4-93d0-fd67b32ecbe1/question/1",
+ "offset": 1796700000100,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "46ab5c1f-584a-44d4-93d0-fd67b32ecbe1",
+  "timestamp": "2026-12-07T09:12:12.849Z",
+  "task": "cpi",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The /next handler: what it reads, how it is triggered (\"Or would you rather have no hooks at all?\"), where it lives. The human: \"it has access to what it needs. We trigger it when moving from one to the next ... Preferrably a package\"."
+ }
+}

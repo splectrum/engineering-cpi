@@ -1,0 +1,21 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/5",
+ "offset": 1796500000001,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "start": "2026-12-05T05:09:17.789Z",
+  "end": "2026-12-05T09:24:47.290Z",
+  "tasks": [
+   "dev-tooling",
+   "minimal-installs"
+  ],
+  "lastEvent": "5047bccf-9e6c-4e13-927b-ed353e04dad5",
+  "summary": "Starts from the handover. The hydrator: Claude agrees too quickly that it is a reading aid for itself, then recommends against it; the human gives it two purposes, a test of the documentation and support for first-time users, and its definition, a defined set of distilled documentation written out in prose: the second role, with its agent; its colouring kept in the vision only; the human corrects its integration into the HDLC, two words for one thing and an out-of-scope choice. Commit scope: no micro commits, \"each its own commit\" dropped. The local run: one run for every local branch, replacing the never-run twelfth; the rig passed here, release.js fixed, the prompt on main. The packages listed by documentation complexity, the functional packages' coverage audited, the references between packages analysed; the human settles that pages name no other package, a term found in the install's documentation, and minimal installs as the unit, contents runtime, structure build time; the task written and reviewed, then halted (\"running ahead\"), unmerged. Self-containment split into the general principle, package (build time, base-docs-package) and deployment and install (runtime, base-docs-hdlc for now); its restatements cleaned in and outside the two, the human's three corrections applied, merged. The handover updated, the digest made; minimal installs next. Its tail: the two digests compared, the records written and checked, merged, the local branch made."
+ }
+}

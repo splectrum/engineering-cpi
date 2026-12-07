@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c2e6c905-9d8b-4e76-b54b-1dcf5b4f00bb/slip/1",
+ "offset": 1796700000055,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "c2e6c905-9d8b-4e76-b54b-1dcf5b4f00bb",
+  "timestamp": "2026-12-06T18:08:33.118Z",
+  "task": "git-without-xpath",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation",
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude reverted a one-word README fix to avoid a rebuild: the old reflex of a change making a report stale."
+ }
+}

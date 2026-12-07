@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "13449cc8-9a07-4b84-bd78-279b2ce27f41/slip/2",
+ "offset": 1796380000024,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "13449cc8-9a07-4b84-bd78-279b2ce27f41",
+  "timestamp": "2026-12-04T12:06:12.585Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The fates were proposed from each task's status line without reading the tasks (\"not from me reading all 87 folders. So treat each as a proposal to check\"); four put in \"Dropped as built, already settled in the packages\" (crud, platform-orgs, avro-foundation, request-numbers) still had open work. Claude disclosed the basis, and its brief told the agent to report a fate that looked wrong; the cold agent, reading each, did. Claude: \"The lists were wrong in places, and that's my mistake.\""
+ }
+}

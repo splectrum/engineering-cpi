@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d9871b7b-e2cd-4edb-9586-28908efcde28/slip/1",
+ "offset": 1796380000004,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "d9871b7b-e2cd-4edb-9586-28908efcde28",
+  "timestamp": "2026-12-03T16:59:15.361Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The step step/claude-md built from its first rule on with no opening cold review and no plan listing its actions: Claude had proposed skipping the Fable opening review (\"that's against the rule as written, so it's your call\"); the human's answer (\"Do one by one\") did not decide it, and none ran. Only the closing review ran; no one reacted."
+ }
+}

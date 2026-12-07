@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2ad7ac81-c5b5-40a2-929d-6af1184c2f74/question/1",
+ "offset": 1796600000072,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "2ad7ac81-c5b5-40a2-929d-6af1184c2f74",
+  "timestamp": "2026-12-06T07:10:02.913Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I run the digest now, before you compact?\" The rule says a step ends in a digest. The human: \"yes, do the digest\"."
+ }
+}

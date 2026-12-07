@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "03e9fff9-1fb8-4818-9457-1dc30d26f66e/correction/1",
+ "offset": 1796380000047,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "03e9fff9-1fb8-4818-9457-1dc30d26f66e",
+  "timestamp": "2026-12-04T18:53:07.392Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked the human to confirm the 13 findings, as the rule requires. The human: \"I am not the one to review one by one, that doesn't scale.\" A new decision against the written rule."
+ }
+}

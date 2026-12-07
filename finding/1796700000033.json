@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "44778254-7076-4f0a-9bc3-f3ab30f38bdc/correction/1",
+ "offset": 1796700000033,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "44778254-7076-4f0a-9bc3-f3ab30f38bdc",
+  "timestamp": "2026-12-06T16:03:22.665Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The plan was handed to the human to read with no cold review. The human: \"has it been reviewed?\" Claude: \"No, it hasn't, and it should have been before I gave it to you.\""
+ }
+}

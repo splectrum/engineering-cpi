@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ebdeecd9-fd82-40a5-a4da-3d8d663f1821/correction/1",
+ "offset": 1796500000019,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "ebdeecd9-fd82-40a5-a4da-3d8d663f1821",
+  "timestamp": "2026-12-05T16:45:58.800Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-avro/README.md#Core types/Types are a package's, never a module's",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude had decided in the brief that the functional namespace is an exception to that rule. The human: \"do you think so? The functional mapping are not 'types' in that sense, they are type mappings\"."
+ }
+}

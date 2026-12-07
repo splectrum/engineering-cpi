@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0253d245-7156-48cd-8802-495057941768/correction/1",
+ "offset": 1796700000026,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "0253d245-7156-48cd-8802-495057941768",
+  "timestamp": "2026-12-06T12:56:43.561Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had the engine chosen per runtime package (\"which runtime package is in its list\"). The human: \"But what if a repo wants multiple types (e.g. runtime, haicc, splectral)? Then a runtime would have several.\" Claude: \"that undoes my ... answer\"."
+ }
+}

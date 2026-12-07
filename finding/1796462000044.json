@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f1db29b1-f831-4cd0-8a64-950ba1637481/correction/3",
+ "offset": 1796462000044,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "f1db29b1-f831-4cd0-8a64-950ba1637481",
+  "timestamp": "2026-12-05T09:02:07.057Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The cleanup retitled the vision item (\"A package's types sealed with it, collated upward\", its body marking it built) instead of removing it. The human: \"do we still need it in vision? I would say no, it is reality now.\" The rule and the vision's intro say what is built leaves the vision."
+ }
+}

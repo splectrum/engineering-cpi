@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "4cc19bda-008e-408b-b39b-a9ebcf87528f/correction/1",
+  "offset": 1796292218254,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "4cc19bda-008e-408b-b39b-a9ebcf87528f",
+    "timestamp": "2026-12-02T08:48:35.424Z",
+    "task": "crud",
+    "concerns": "haiccing/base-docs-xpath/README.md#Logical and physical/A query says where, never how many",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"what is the specification of XPathRequest? It is all in there.\" (after 39463396, \"what does the rules say about results sets?\"); then 4904d9a4: \"There are no limits.\""
+  }
+}

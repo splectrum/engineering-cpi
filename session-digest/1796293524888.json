@@ -1,0 +1,20 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD1G2YCvMemBT4eJtSB/1",
+  "offset": 1796293524888,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "start": "2026-12-03T09:00:26.088Z",
+    "end": "2026-12-03T10:06:23.878Z",
+    "tasks": [
+      "dev-tooling"
+    ],
+    "lastEvent": "4d8038c8-a5bd-44c9-a81c-059c4b321c2f",
+    "summary": "The session's start, no compaction, to the human's go to close the step. The human asks Claude's view of the plan change putting tooling first; Claude agrees and pushes back on the order, the missing measure and the hand-off loop; the reorder had been settled in another session and was written meanwhile. Settled and written as taken in roadmap-2 tasks/dev-tooling: the measures proposed and prioritised by Claude, the hand-off loop and context loss in scope, the discussion held in this session. The digests' structure proposed from base-docs-avro, built and, at the close, agreed; segments the unit, kept in dev-env-3, a structure of their own. The cycle of digest and compaction written into base-docs-hdlc and CLAUDE.md. A baseline agent digests the main session's last segments; the definitions settled from it and the baseline recounted, with a first measure. The step's close: the two digests apart and compared, a closing review on Opus finding the records against three written rules, fixed and signed off on re-review; the merged findings confirmed by the human."
+  }
+}

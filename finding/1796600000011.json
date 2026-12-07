@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a0cf3adc-e569-450e-a405-ea20de880b0f/slip/1",
+ "offset": 1796600000011,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "a0cf3adc-e569-450e-a405-ea20de880b0f",
+  "timestamp": "2026-12-05T19:39:40.643Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A test run's last lines are read",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The command committed and pushed the boot-boot task with a failing pre-release report (fc9e6eb2): \"my command didn't check the result before committing\"; fixed forward by Claude."
+ }
+}

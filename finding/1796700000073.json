@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c6970d76-c650-4ed9-906b-c656bade652d/correction/1",
+ "offset": 1796700000073,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "c6970d76-c650-4ed9-906b-c656bade652d",
+  "timestamp": "2026-12-07T06:16:35.178Z",
+  "task": "statuses",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude raised module copies carrying state as a clash. \"I don't see the clash with module information, put in what you like.\""
+ }
+}

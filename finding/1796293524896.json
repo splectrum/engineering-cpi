@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "54294184-dc97-4b94-b0cf-23570d60c02a/question/1",
+  "offset": 1796293524896,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "54294184-dc97-4b94-b0cf-23570d60c02a",
+    "timestamp": "2026-12-03T09:27:22.385Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Applied in scope",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "tools/release.js aborts (sources/splectral/manifest.json missing): \"I haven't looked into it or fixed it, since it's outside this step ... Shall I look into it, or note it in known-issues?\" What is found out of a step's scope is noted, not fixed (also \"What is out of a step's scope is flagged ... a known issue\"). Never answered; noted only in the handover, after the segment."
+  }
+}

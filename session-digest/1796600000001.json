@@ -1,0 +1,21 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/6",
+ "offset": 1796600000001,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "start": "2026-12-05T11:42:04.269Z",
+  "end": "2026-12-05T18:01:34.866Z",
+  "tasks": [
+   "minimal-installs",
+   "dev-tooling"
+  ],
+  "lastEvent": "bdcb45b2-3ff0-44a6-8f14-7f6e23e438e0",
+  "summary": "Starts after a clear, from the handover and the documentation. The human: the docs packages first; which are standalone; XPath split, logical pure XPath, the physical a documentation package of its own, enough packages to force self-containment (the task's Settled). AVRO's concerns; variants static and dynamic, namespaces apart; asked whether that design was in the docs packages, it was not: a sweep of roadmap-2 by three agents found design, decisions, stale text and issues left behind (left-behind.md). Type handlers and XPath first: a brief, its opening review on Fable, re-reviews on Opus, the human's decisions on the way (the variants the mapping between logical and physical; physical selection in XPath, in chunks; a functional mapping not a type; modules expose mappings within the package that exposes them, gathered at deploy from a deployable package's list, each run in its package; a package's internal names by their path in it; handlers mapped on their input, chains checked). Done by an agent from cold into the vision, closed by its closing review, merged, the local branch, the handover; the digest asked for, made, its two digests compared, its records checked and committed; then a clear."
+ }
+}

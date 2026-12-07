@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6104f9d1-2659-4136-bf39-3d9502c36c41/slip/1",
+ "offset": 1796600000061,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "6104f9d1-2659-4136-bf39-3d9502c36c41",
+  "timestamp": "2026-12-06T06:13:05.202Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"base narrowed to the package specification's generation\" written under Settled though the human had not answered it; found by Claude before the commit and moved to Proposed."
+ }
+}

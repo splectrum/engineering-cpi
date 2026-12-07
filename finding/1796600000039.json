@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cfd90131-7eb6-4478-9ab7-2b06197cdcc9/question/1",
+ "offset": 1796600000039,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "cfd90131-7eb6-4478-9ab7-2b06197cdcc9",
+  "timestamp": "2026-12-05T21:49:20.322Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The opening review's two points: where the boot's deploy runs (M1) and the template's test modules (M2). M2 re-asked at the end of three replies while the human was on M1; the human: \"I say no, keep the tests the same everywhere.\""
+ }
+}

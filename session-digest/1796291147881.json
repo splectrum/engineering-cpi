@@ -1,0 +1,25 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD3QaJg6w838zRfqwFR/6",
+  "offset": 1796291147881,
+  "timestamp": "2026-12-03T09:45:47.878Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 6,
+    "start": "2026-12-03T03:16:00.405Z",
+    "end": "2026-12-03T09:10:17.517Z",
+    "tasks": [
+      "haici",
+      "help",
+      "container",
+      "swarm-cluster",
+      "splectral",
+      "dev-tooling"
+    ],
+    "lastEvent": "0937ed1d-552d-4d31-b13d-bd7017d69439",
+    "summary": "Opens on the fifth compaction (auto); runs to the last event digested. The human pauses the local runs; batches become branches local/<label>. Haici stage 1 built and closed. Help stage 2 designed (the position read as the command would, after the human overruled a review point on physical reading), reviewed and built. Container's design: the pair, then a correction on the flag, a pair as a node split between host and container, a swarm protocol driven by a settings document; container deferred. A phase plan written (SPLectral, workbench and dev tooling before swarm); SPLectral stage 1 designed (components as ordinary packages, the server asking rather than folding), reviewed and re-reviewed; its implementation parked to put dev tooling first."
+  }
+}

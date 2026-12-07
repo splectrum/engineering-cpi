@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "2e0d0da6-1d7a-4df0-8894-8e5812788183/relay/1",
+  "offset": 1796292218262,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "2e0d0da6-1d7a-4df0-8894-8e5812788183",
+    "timestamp": "2026-12-02T12:39:13.128Z",
+    "task": "docs-mrepo",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"has local reported back?\" (the eleventh run)."
+  }
+}

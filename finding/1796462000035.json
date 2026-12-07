@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "32ab29af-2b6a-485b-bbb5-2d55817f4deb/slip/1",
+ "offset": 1796462000035,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "32ab29af-2b6a-485b-bbb5-2d55817f4deb",
+  "timestamp": "2026-12-05T08:31:45.175Z",
+  "task": "minimal-installs",
+  "concerns": "CLAUDE.md#Working here/Every run in the background",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Pre-releases run in the foreground: base-docs-roadmap's twice, base-docs-hdlc's after a re-wrap (with \"& wait\"); the rule: \"a test, a pre-release, a rebuild, its output to a file in the scratchpad; only a command of seconds in the foreground\"."
+ }
+}

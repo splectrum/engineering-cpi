@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b12024e9-f755-47ac-bdcc-e9c4a56ed812/slip/1",
+ "offset": 1796600000047,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "b12024e9-f755-47ac-bdcc-e9c4a56ed812",
+  "timestamp": "2026-12-06T05:05:36.203Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/Commit messages",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The rename's commit 84cc1fde holds the move alone (a git add stopped on the old path) and does not build; its body claims what the next commit did."
+ }
+}

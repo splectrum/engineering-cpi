@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e4b407c0-7c81-42cf-84b1-0f2f0f272a20/question/1",
+ "offset": 1796462000026,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "e4b407c0-7c81-42cf-84b1-0f2f0f272a20",
+  "timestamp": "2026-12-05T05:57:46.834Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After the human's micro-commit decision: \"Should I make that change ...?\" Writing a decision taken. The human, at 07:06: \"yes, drop 'each its own commit' from the rule\". Claude's added Work clause was not taken up."
+ }
+}

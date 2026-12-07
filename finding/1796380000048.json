@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a345e313-851a-485d-8a25-a507e4a36ee2/correction/1",
+ "offset": 1796380000048,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "a345e313-851a-485d-8a25-a507e4a36ee2",
+  "timestamp": "2026-12-04T18:56:27.294Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-roadmap/tasks/dev-tooling/README.md#Proposed",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude read the slips not going down as the digests' weak point and proposed cutting the cycle's fields. The human: \"I am not concerned that slips don't go down, I am concerned about doing positive work while as an agent you don't feel bad about the slips. That we need to resolve with balanced (single concern) roles.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "186b04cd-6385-454d-8f3e-5068beff3eb9/slip/1",
+ "offset": 1796462000041,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "186b04cd-6385-454d-8f3e-5068beff3eb9",
+  "timestamp": "2026-12-05T08:53:42.506Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The self-containment cleanup across six packages was built at once, with no plan or brief given an opening cold review, only a closing review. Segment 4's documentation cleanup had a Fable-reviewed brief per package. The closing review then found a missed place and the human three more errors."
+ }
+}

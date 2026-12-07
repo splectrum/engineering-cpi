@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "78ce15ff-96e1-4835-a6cd-796ad4359fdc/correction/1",
+ "offset": 1796462000032,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "78ce15ff-96e1-4835-a6cd-796ad4359fdc",
+  "timestamp": "2026-12-05T07:38:52.779Z",
+  "task": "dev-tooling",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude listed what \"has to be settled first\" (which docs packages a minimal install carries, how a term is found) and offered to write the decision. The human: \"you want to settle something you can't as it depends on what gets included. And it sorts itself out.\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "eda8db85-1f93-44b1-8822-b3ca8835cdac/slip/1",
+ "offset": 1796600000007,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "eda8db85-1f93-44b1-8822-b3ca8835cdac",
+  "timestamp": "2026-12-05T18:45:00.690Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Few pushes",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Every edit committed and pushed on its own: about forty commits and pushes over four steps (three in six minutes for three lines of minimal-installs' Open; ten on the module-names brief), the stop hook asking at each turn's end."
+ }
+}

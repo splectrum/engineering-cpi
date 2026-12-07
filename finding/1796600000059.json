@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0a1bb759-293f-4036-a81e-9586cbec3b0d/correction/1",
+ "offset": 1796600000059,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "0a1bb759-293f-4036-a81e-9586cbec3b0d",
+  "timestamp": "2026-12-06T06:10:28.154Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-vision/README.md#Mycelium/One object, from its input to its output",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude held request and execute's interfaces \"not drawn yet\", looking for them in code. The human: \"the interface for request and execute are there: the request streaming record and the data and metadata execution state layers.\" Claude: \"I was looking for the interfaces in code, and they are in data.\""
+ }
+}

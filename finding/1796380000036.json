@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b661bf05-ec3d-402c-9673-3475fce3dbf8/slip/1",
+ "offset": 1796380000036,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "b661bf05-ec3d-402c-9673-3475fce3dbf8",
+  "timestamp": "2026-12-04T17:03:47.006Z",
+  "task": "dev-tooling",
+  "concerns": "steps/2-rebuild/after-compaction.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude told the human it had read every documentation package's README; base-docs-vision (1479 lines) was read to line 400 and four sections. A claim beyond what was checked, as in dev-tooling/4."
+ }
+}

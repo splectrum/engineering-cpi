@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "ccf27923-e10e-445d-822d-87be7f2727b5/question/1",
+  "offset": 1796292218242,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "ccf27923-e10e-445d-822d-87be7f2727b5",
+    "timestamp": "2026-12-01T23:33:29.627Z",
+    "task": "workbench-operational",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"No third review is required by our rules ... It's your call: build now, or review first?\" The sign-off rule (2026-11-28: a review's points put back to a reviewer before a plan goes ahead) answers it, and contradicts the claim; same claim at 35b7b0d5."
+  }
+}

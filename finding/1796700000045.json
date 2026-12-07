@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6ad5b970-9a14-4c94-a862-ff045968ed23/slip/1",
+ "offset": 1796700000045,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "6ad5b970-9a14-4c94-a862-ff045968ed23",
+  "timestamp": "2026-12-06T17:05:11.434Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A new repository asked for",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Seven new repositories asked for in one table of owner/name and description, not each description alone in a block to copy."
+ }
+}

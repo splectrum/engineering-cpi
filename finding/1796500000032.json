@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "11fa0f85-6bb2-4a8e-b351-5b53064beaf1/slip/1",
+ "offset": 1796500000032,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "11fa0f85-6bb2-4a8e-b351-5b53064beaf1",
+  "timestamp": "2026-12-05T12:50:03.348Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Few pushes",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "One step in about sixteen commits, each pushed, the stop hook asking at each turn's end; the human's commit scope is a cycle that ends in a clear."
+ }
+}

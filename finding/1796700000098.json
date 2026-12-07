@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7fa491c8-97ad-465f-a5ef-86c146b38244/slip/1",
+ "offset": 1796700000098,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "7fa491c8-97ad-465f-a5ef-86c146b38244",
+  "timestamp": "2026-12-07T08:58:07.232Z",
+  "task": "cpi",
+  "concerns": "digests/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The CPI setup brief moved the digests, private by the human's decision (\"the human's words the digests quote stay here\"), into a public repository. Caught by its opening review; the human then accepted it public."
+ }
+}

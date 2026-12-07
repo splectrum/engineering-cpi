@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ea9fb246-7e38-4ab8-b940-a036299a7479/question/1",
+ "offset": 1796700000048,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "ea9fb246-7e38-4ab8-b940-a036299a7479",
+  "timestamp": "2026-12-06T17:30:22.915Z",
+  "task": "active-list",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Documentation packages we edit stay released ... Is that right?\" The human: \"we update docs packages with documentation, but they are not being built yet.\" Recorded as \"edited, not built\", reversed by the human at 06:25 on 12-07."
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "fd917c67-4368-49f7-a9ab-5948be714d54/relay/1",
+  "offset": 1796292218263,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "fd917c67-4368-49f7-a9ab-5948be714d54",
+    "timestamp": "2026-12-02T12:41:41.409Z",
+    "task": "help",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"final note done\": the human tells Claude the local agent's note is complete."
+  }
+}

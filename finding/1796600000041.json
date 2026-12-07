@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e9545923-317c-4840-9443-d238a5cb33e1/correction/1",
+ "offset": 1796600000041,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "e9545923-317c-4840-9443-d238a5cb33e1",
+  "timestamp": "2026-12-05T22:00:49.432Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude made the placed bundle's addons an issue for the boot; the human: \"so what is the issue then? the top package deploy can do all that is necessary\"."
+ }
+}

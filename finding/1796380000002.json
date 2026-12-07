@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "62d66b1d-7990-4020-b3fd-42e3454e5558/slip/1",
+ "offset": 1796380000002,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "62d66b1d-7990-4020-b3fd-42e3454e5558",
+  "timestamp": "2026-12-03T16:53:04.483Z",
+  "task": "dev-tooling",
+  "concerns": "CLAUDE.md#/What I tell others is checked against the documentation first",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude tells the human \"Packages are self-contained is partly in hdlc ... The part that isn't there is 'released on its own whatever state the others are in; never everything at once', which I'd add to hdlc 'Products'\", unchecked: hdlc \"Products\" held it whole with the same quote. Claude caught it itself an hour later (dc14d3e7: \"I need to correct what I told you earlier ... That was wrong\"); the human did not react."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8393273e-76cf-4cb7-9b3d-7204f4c4179b/slip/1",
+ "offset": 1796380000006,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "8393273e-76cf-4cb7-9b3d-7204f4c4179b",
+  "timestamp": "2026-12-03T17:17:32.617Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human agreed rule 2 as a rule of its own in \"Collaboration\" and added a thought on the two modes; Claude wrote and pushed its own reading instead: \"I changed one thing from what we agreed for rule 2 ... One addition of mine: a conflict met while implementing goes back to design ... Tell me if that isn't how you see it.\" Built before the reading was confirmed; the human did not react to it."
+ }
+}

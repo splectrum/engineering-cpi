@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "66c0904e-a1a2-49bc-9485-9c0b9d18f877/correction/1",
+ "offset": 1796500000022,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "66c0904e-a1a2-49bc-9485-9c0b9d18f877",
+  "timestamp": "2026-12-05T17:07:49.036Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-vision/README.md#Packages",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's reading kept the first level out of the path. The human: \"there is not top level folder here?\""
+ }
+}

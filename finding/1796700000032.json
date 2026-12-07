@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "74b9163c-7509-486c-827a-ed5c12897f9f/slip/2",
+ "offset": 1796700000032,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "74b9163c-7509-486c-827a-ed5c12897f9f",
+  "timestamp": "2026-12-06T13:35:56.641Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Few pushes",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan committed and pushed at each settled point (13:35, 16:20, 16:29, 16:43, 17:01, 17:21: six pushes of one page), several after the stop hook's prompt."
+ }
+}

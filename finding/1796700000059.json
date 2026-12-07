@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6f6e8c18-1dea-47d7-9eb4-32755ea88a06/correction/1",
+ "offset": 1796700000059,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "6f6e8c18-1dea-47d7-9eb4-32755ea88a06",
+  "timestamp": "2026-12-07T04:33:36.394Z",
+  "task": "package-pages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The reviews passed briefs asking for work state in package pages. The human: \"How come that even the review doesn't catch this? It should have told you you were making requests against the rules.\" Claude: its review prompts said \"do not argue the plan's decisions back\" and never named the documentation rules."
+ }
+}

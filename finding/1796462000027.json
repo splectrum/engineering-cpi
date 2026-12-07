@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1b6bb4cc-b136-4de7-9a97-d8deaaafe37b/question/1",
+ "offset": 1796462000027,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "1b6bb4cc-b136-4de7-9a97-d8deaaafe37b",
+  "timestamp": "2026-12-05T05:59:27.321Z",
+  "task": null,
+  "concerns": "steps/2-rebuild/handover-next.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I write that prompt now, so it's ready? Or wait until you say local is back?\" The handover had the prompt written when local is back. The human: \"yes please\"."
+ }
+}

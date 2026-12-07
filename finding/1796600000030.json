@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "36311bf5-9364-43cb-90b0-5d17c87a99e8/correction/1",
+ "offset": 1796600000030,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "36311bf5-9364-43cb-90b0-5d17c87a99e8",
+  "timestamp": "2026-12-05T21:17:51.018Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude said `bare <bundle> /deploy <folder>` would reach deploy.js, unchecked. The human: \"if it exists already the use it. But you were telling me other stuff it seems.\", then \"is the package docs documentation so bad that you had no clear picture?\" Claude: \"Partly the documentation, partly me\"."
+ }
+}

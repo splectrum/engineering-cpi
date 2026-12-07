@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "38029f19-16a2-47ff-990b-6214742cd4c3/slip/1",
+ "offset": 1796380000009,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "38029f19-16a2-47ff-990b-6214742cd4c3",
+  "timestamp": "2026-12-03T17:30:56.781Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/It follows the implementation",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Rewriting the boot page and four READMEs after the human's correction, Claude made the warm boot \"a generation of the boot of its own\" that \"executes on its own\", though it runs as a request on the boot mrepo's runtime. Not put back to the human; the closing review found it (point 2: \"The boot README contradicts itself on the generations\"); Claude: \"I checked it, and it's my mistake.\""
+ }
+}

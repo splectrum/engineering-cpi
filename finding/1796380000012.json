@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ffbc722c-5ac0-40d1-88d0-24a491e43933/correction/1",
+ "offset": 1796380000012,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "ffbc722c-5ac0-40d1-88d0-24a491e43933",
+  "timestamp": "2026-12-03T18:11:10.384Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude kept the validation commands in CLAUDE.md as this repository's (\"The commands: kept, with their explanations shortened\"). The human: \"The commands block should go to HDLC, and cut here.\" The old CLAUDE.md had kept them by design (\"here, how each is run\"): a new decision."
+ }
+}

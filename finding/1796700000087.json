@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c00a0cc6-e41e-49bf-bc18-d0dc2cbf6862/correction/1",
+ "offset": 1796700000087,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "c00a0cc6-e41e-49bf-bc18-d0dc2cbf6862",
+  "timestamp": "2026-12-07T06:45:06.682Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/Stronger in fewer words",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude answered the review with a table of meaning changes and \"Shall I apply 1 and 3 to 6 as shown?\" The human: \"there is a lot of narrative that has been put in that may not make sense, then get rid of it. I can't micro manage your errors, that doesn't work.\""
+ }
+}

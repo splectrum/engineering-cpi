@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0adaeed9-78db-4140-be71-1f5139555104/slip/1",
+ "offset": 1796500000031,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "0adaeed9-78db-4140-be71-1f5139555104",
+  "timestamp": "2026-12-05T11:56:46.162Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A report certifies the content it was run on",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Two commits on step/minimal-installs changed base-docs-roadmap without its pre-release, its report stale; found by Claude at the step's end and run then."
+ }
+}

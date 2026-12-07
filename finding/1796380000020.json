@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5b1cd962-add0-453b-a4c7-77251fb29f22/correction/1",
+ "offset": 1796380000020,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "5b1cd962-add0-453b-a4c7-77251fb29f22",
+  "timestamp": "2026-12-04T11:42:39.189Z",
+  "task": "dev-tooling",
+  "concerns": "roadmap-2/CLAUDE.md#/Commits",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Following the opening reviewer's point 3, Claude proposed a step-branch rule for roadmap-2 (\"a step branch is made from execute/main and merged back into it ... it goes in roadmap-2's CLAUDE.md\"), carrying base-docs-hdlc's \"Branches\" into a repository whose own CLAUDE.md gives a plain flow (commits on execute/main, merged into main). The human: \"but roadmap-2 is another repo?\""
+ }
+}

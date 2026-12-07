@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "34889558-421b-4a7b-ad79-8863a12cf85c/relay/1",
+  "offset": 1796292218248,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "34889558-421b-4a7b-ad79-8863a12cf85c",
+    "timestamp": "2026-12-02T07:17:53.282Z",
+    "task": "crud",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"the ninth run was skipped, make everything ready for the tenth.\" The local run's status carried by the human."
+  }
+}

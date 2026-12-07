@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "579f70af-51ff-4184-9b8b-260006e4f3c3/question/1",
+ "offset": 1796600000010,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "579f70af-51ff-4184-9b8b-260006e4f3c3",
+  "timestamp": "2026-12-05T19:05:49.641Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "warm-boot's place: \"Do you see it that way, or out of the boot entirely?\" Not answered; the human asked whether the initial deploy environment is deployed with deploy."
+ }
+}

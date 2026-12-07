@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b808d4e8-91e0-4037-8cc1-cd5e7d299ba4/slip/1",
+ "offset": 1796700000020,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "b808d4e8-91e0-4037-8cc1-cd5e7d299ba4",
+  "timestamp": "2026-12-06T08:34:58.903Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude said the filesystem storage is \"every layer ... a folder\" and \"needs no Corestore\", and the plan wrote \"One storage: filesystem. No git\"; filesystem is p2p-git in <dir>/.git. Caught by the plan's cold review; Claude: \"I told you wrongly that it meant 'no git'\"."
+ }
+}

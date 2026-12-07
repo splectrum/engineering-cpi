@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7de986ba-c9ef-44ec-87e1-5f6d848b5b68/correction/1",
+ "offset": 1796462000031,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "7de986ba-c9ef-44ec-87e1-5f6d848b5b68",
+  "timestamp": "2026-12-05T07:35:38.377Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-package/README.md#READMEs/Self-contained",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed that a package refers only to packages in its list. The human: \"if the packages are included in the install, then a search on the docs should return that information without having to name packages\". Claude: \"That's a better rule than mine.\""
+ }
+}

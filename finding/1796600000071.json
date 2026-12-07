@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ff35731b-8666-4870-ab54-b67739f3b673/question/1",
+ "offset": 1796600000071,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "ff35731b-8666-4870-ab54-b67739f3b673",
+  "timestamp": "2026-12-06T07:04:56.248Z",
+  "task": "module-names",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's notes left for the human: \"constant layer\" defined once? fold with \"Lazy and functional\"? the \"never moved\" conflict. Not answered in the span; left in the handover."
+ }
+}

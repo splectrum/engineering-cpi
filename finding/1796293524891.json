@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "86a0ae7b-bd5f-4c08-baf0-e6fd4523d65f/relay/1",
+  "offset": 1796293524891,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "86a0ae7b-bd5f-4c08-baf0-e6fd4523d65f",
+    "timestamp": "2026-12-03T09:12:44.086Z",
+    "task": "dev-tooling",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "Claude asks that the other session read tasks/dev-tooling/ before adding to it (\"We're both writing to roadmap-2\"); the human carries it across: \"Discussion happens here, the other session was notified\". Claude then rewrites the task's note (6d74534)."
+  }
+}

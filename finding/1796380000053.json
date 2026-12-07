@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "01415564-b70c-46dd-9813-70b600a4b45f/question/1",
+ "offset": 1796380000053,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "01415564-b70c-46dd-9813-70b600a4b45f",
+  "timestamp": "2026-12-04T20:07:45.508Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked about the vision's agreed marks and leaving the roadmap's task records as they are: touching meaning, a question rightly asked. The human: \"agreed on vision and roadmap, go ahead\"."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0c9fd55a-ea37-4fdb-8c90-dcc54aadb97d/correction/1",
+ "offset": 1796700000086,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "0c9fd55a-ea37-4fdb-8c90-dcc54aadb97d",
+  "timestamp": "2026-12-07T06:43:00.843Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Interpretations made inside a script, reported as counts. The human: \"why do you take those decisions in a way I can't see it or it is difficult to check?\""
+ }
+}

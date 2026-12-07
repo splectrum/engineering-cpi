@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5a5bce66-b0f0-4385-a9f6-76b58e1a5bc9/correction/1",
+ "offset": 1796700000079,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "5a5bce66-b0f0-4385-a9f6-76b58e1a5bc9",
+  "timestamp": "2026-12-07T06:34:37.174Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked the builder's criteria and \"Does that order suit you?\" with the statuses step still open. The human: \"I think you can execute code that operates on the repo we are working in and making changes to it no?\" Claude: \"I've been asking about things I can simply do.\""
+ }
+}

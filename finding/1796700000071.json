@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "40829037-4265-4a43-b2e4-7baf6f182cbd/correction/1",
+ "offset": 1796700000071,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "40829037-4265-4a43-b2e4-7baf6f182cbd",
+  "timestamp": "2026-12-07T05:55:10.652Z",
+  "task": "registry",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude mapped the old validation levels onto the new flow and asked to confirm. The human had just said the rules are rewritten here (\"Rules have to be updated, we are changing them here\"): \"we set new validation rules, why as about the old ones?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e4f23716-cdca-4334-9db0-bd5fef189b0e/slip/1",
+ "offset": 1796380000057,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "e4f23716-cdca-4334-9db0-bd5fef189b0e",
+  "timestamp": "2026-12-04T19:47:32.453Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Say what is being done",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude wrote \"The two questions above, on the vision's agreed marks ...\" and later \"still wait on your answer\", when the first ask had gone out only as a status narration inside a working turn, not as a message; checked by Claude against the transcript. The questions were put as a message at 20:07:45."
+ }
+}

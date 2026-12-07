@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0be97e7c-f9b5-4919-b854-60f727b4b966/question/1",
+  "offset": 1796312985572,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "0be97e7c-f9b5-4919-b854-60f727b4b966",
+    "timestamp": "2026-12-03T13:39:40.519Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A package tests what it provides",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "\"Next: does a package check its own rules? ... Agree?\", the recommendation itself citing the rules that answer it (\"A package tests what it provides\", \"The rules are checked\"), put as a scope change for 2a. The human (8dcffb24): \"Packages are self contained, including tests. Test tools can be put in a module and included.\""
+  }
+}

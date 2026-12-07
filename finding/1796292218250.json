@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "13baf4ae-1b86-42c3-b56f-f2d1afab42d0/correction/1",
+  "offset": 1796292218250,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "event": "13baf4ae-1b86-42c3-b56f-f2d1afab42d0",
+    "timestamp": "2026-12-02T08:42:18.938Z",
+    "task": "crud",
+    "concerns": "roadmap-2/tasks/crud/README.md",
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"a position with data becomes a topic, and only a topic. --> wrong: data can only be added to topics that exist already (creating topics not in scope)\". Decided an hour earlier in this segment (0a9dd94b); whether written by then cannot be checked (roadmap-2's history is shallow)."
+  }
+}

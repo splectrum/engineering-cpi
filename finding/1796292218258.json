@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "37c4bc82-2130-405c-8ccc-e8c3b2db37d7/question/1",
+  "offset": 1796292218258,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 4,
+    "event": "37c4bc82-2130-405c-8ccc-e8c3b2db37d7",
+    "timestamp": "2026-12-02T10:58:54.270Z",
+    "task": "crud",
+    "concerns": "CLAUDE.md#Execution/Local involved as soon as there is something to build, test and release",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"crud can go to the local agent as the eleventh run ... Shall I prepare it?\" The rules hand a batch to the local agent as soon as there is something to build and test."
+  }
+}

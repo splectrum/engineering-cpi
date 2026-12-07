@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "434786bb-b0a2-4456-ace2-57f3715beb3e/slip/1",
+ "offset": 1796462000029,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "434786bb-b0a2-4456-ace2-57f3715beb3e",
+  "timestamp": "2026-12-05T06:45:15.034Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/A development step, a branch of its own",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The tools/release.js fix (an organisation with no manifest skipped) was committed straight to execute/next, no step/<label> branch and no review, then merged into execute/main for the local run."
+ }
+}

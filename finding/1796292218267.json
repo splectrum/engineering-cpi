@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "7030d63c-1f50-4d23-96b4-0f13259dc998/question/1",
+  "offset": 1796292218267,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 5,
+    "event": "7030d63c-1f50-4d23-96b4-0f13259dc998",
+    "timestamp": "2026-12-03T02:23:00.833Z",
+    "task": "haici",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Next on the route: haici, per the order we agreed. When you're ready, I'll start its design the same way.\" A go-ahead on an agreed route."
+  }
+}

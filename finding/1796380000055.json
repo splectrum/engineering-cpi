@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6b8cb3a1-e32e-460a-a1b0-271d86192f33/slip/1",
+ "offset": 1796380000055,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "6b8cb3a1-e32e-460a-a1b0-271d86192f33",
+  "timestamp": "2026-12-04T19:06:39.515Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human's decision that findings are not confirmed one by one was acted on but never written into the rule: base-docs-hdlc still reads \"the human confirms or corrects the findings\", kept word for word through its cleanup."
+ }
+}

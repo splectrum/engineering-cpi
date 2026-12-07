@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/4",
+ "offset": 1796380000063,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "start": "2026-12-04T17:02:31.801Z",
+  "end": "2026-12-05T04:13:36.994Z",
+  "tasks": [
+   "dev-tooling"
+  ],
+  "lastEvent": "6e59a6d3-f375-4ce0-bc22-d313c712cf6d",
+  "summary": "Opens after the /clear: Claude reads the task and the documentation and proposes judging base-docs-hdlc rule by rule against criteria. The human asks to discuss first: rules tailored to roles. Roles agreed as activity types, single concern, keeping each other straight, made as the work needs them rather than listed upfront. On the human's point about chatter: quotes and history into the commits, not the pages; the three recording rules removed, cut back rather than fixed. Written on step/hdlc-rules with a Roles rule; the Opus closing review does not sign off (role in two senses; the commits decision on no page). The human: wrong language absorbed as meaning is the source of trouble, a role is a role, the commit point dropped, the reviewer judges by rules that are themselves in question; roles are made together; far too many woolly words, terse first. The Roles rule reduced to a role among the parts with one concern; proposed by the human, a cold agent's one sentence per rule once a set stands. Signed off by the human, merged into execute/next with local/hdlc-rules, the handover written; the digest asked for. Segment 3's tail after its last digested event (the remedy and re-sign-off of step/docs-roadmap, its records' commit) is digested by neither segment. Then: segment 4's digest made, two apart, and committed without confirming one by one (the human: that does not scale); the slips to be resolved by balanced single-concern roles, not by the agent feeling bad; roles not yet. The human orders the documentation's clutter cut first, then each documentation package made installable. The cleanup runs package by package, each a brief reviewed cold, an agent cutting from cold, a closing review, merged on its sign-off: hdlc, haicc, package, avro, xpath, uri, roadmap (its order and product), vision (its attributions replaced by plain marks of what was agreed); the human deciding cut only, condensing later, and the vision's and roadmap's rulings. Its open points gathered in docs-open.md. A usage limit pauses the work overnight; the vision merged next morning; the digest asked for."
+ }
+}

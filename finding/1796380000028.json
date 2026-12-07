@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0494522d-213c-407f-b8ad-2656e5e4c75f/slip/1",
+ "offset": 1796380000028,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "0494522d-213c-407f-b8ad-2656e5e4c75f",
+  "timestamp": "2026-12-04T16:27:21.134Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Bringing the closing review to the human, Claude said \"The pages changed only in the allowed ways\", though the reviewer had found a fact lost (\"the types dev-env/digests/<type> until the dev tooling's package holds them ... restore or accept\") and titles beyond what the brief allowed (\"extra structure\"); it also left out the bare \"CLAUDE.md\" mentions \"not listed as kept\" and the .avsc doc strings the reviewer said to \"list as a ripple for the human\". Only points 2 and 3 were put to the human; the rest were neither fixed nor gone through. No one reacted."
+ }
+}

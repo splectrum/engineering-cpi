@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4e73740a-8284-44fe-ac85-a94f0f3e23e1/correction/1",
+ "offset": 1796600000005,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "4e73740a-8284-44fe-ac85-a94f0f3e23e1",
+  "timestamp": "2026-12-05T18:24:54.913Z",
+  "task": "minimal-installs",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had said the info layer \"as built contradicts\" the task, \"its per-package layout is wrong for runtime\". The human: \"by having the documentation per package it is able to deal with package internal dependency differences, which is good.\""
+ }
+}

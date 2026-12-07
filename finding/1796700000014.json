@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1bb5b6bb-ada0-4498-aeeb-7f9178250356/correction/1",
+ "offset": 1796700000014,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "1bb5b6bb-ada0-4498-aeeb-7f9178250356",
+  "timestamp": "2026-12-06T08:04:17.150Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-roadmap/tasks/boot-boot/README.md#Settled/Vertical, not horizontal",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude had proposed an unpacking module given to every package by the template and weighed XPath predicates in mycelium-xpath. The human: \"no horizontal work, please!!! Consider the packages outside the current scope as invisible ... Please take self-containment seriously.\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "da496a13-8b7a-4cfc-a721-b66b365215b6/correction/1",
+  "offset": 1796312985574,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 2,
+    "event": "da496a13-8b7a-4cfc-a721-b66b365215b6",
+    "timestamp": "2026-12-03T15:10:54.542Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-avro/README.md#Data shapes/Build time and runtime apart",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "Claude put the value check as an in-situ test \"where the package is deployed\"; the human: \"What you mean is that those are checked at runtime\". Claude: \"'At runtime' is the right term\"."
+  }
+}

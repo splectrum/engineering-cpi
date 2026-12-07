@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bf26cfda-7298-4d15-b0aa-d6d24269eb1a/correction/1",
+ "offset": 1796500000026,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "bf26cfda-7298-4d15-b0aa-d6d24269eb1a",
+  "timestamp": "2026-12-05T17:17:51.764Z",
+  "task": "minimal-installs",
+  "concerns": "steps/2-rebuild/brief-vision-left-behind.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed rewording the agreed \"modules expose mappings\" to modules exposing functions only. The human: \"yes, the modules do, but within the package that exposes the module.\""
+ }
+}

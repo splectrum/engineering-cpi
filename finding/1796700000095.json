@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ed1e6f10-efbb-4932-bb39-8f1f882ef106/question/1",
+ "offset": 1796700000095,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "ed1e6f10-efbb-4932-bb39-8f1f882ef106",
+  "timestamp": "2026-12-07T08:22:24.454Z",
+  "task": "cpi",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "One repository, main, template and task layers: \"Shall I go with that? If so, please create it.\" The human: \"what happens to a task layer when deleted?\""
+ }
+}

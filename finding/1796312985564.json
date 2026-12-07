@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "8c300398-81a7-40fb-8803-3f6a97357cd9/question/1",
+  "offset": 1796312985564,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "8c300398-81a7-40fb-8803-3f6a97357cd9",
+    "timestamp": "2026-12-03T10:22:33.135Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Then: does a step that only designs and writes data, like this one, need an opening cold review?\" The rule makes the cold review mandatory for every task step before it is built, and the step's missing opening review was already counted a slip. Never answered; asked again after the /clear (979e87f6: \"Still open from you ... I think yes\")."
+  }
+}

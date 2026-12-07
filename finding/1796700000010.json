@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "abcd71ef-797f-4b14-babe-f38c86caea38/correction/1",
+ "offset": 1796700000010,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "abcd71ef-797f-4b14-babe-f38c86caea38",
+  "timestamp": "2026-12-06T07:53:13.279Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude opened the discussion with four points, each a wall of text. The human: \"can I ask to do a summary of the points first ... There is so much information printed that i need to scroll a lot\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5663d4ba-2d3c-41bc-9660-8db0ebdb0500/slip/1",
+ "offset": 1796462000014,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "5663d4ba-2d3c-41bc-9660-8db0ebdb0500",
+  "timestamp": "2026-12-05T05:06:22.476Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The handover written with Claude's proposals as decided: the editor still the first role, the meaning reviewer and cross-checker as roles. The closing review caught it; Claude: \"the same slip as before: things I proposed written as if decided\"."
+ }
+}

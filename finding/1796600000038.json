@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fec2c01f-81b8-440b-914e-ff5d96eebe00/correction/1",
+ "offset": 1796600000038,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "fec2c01f-81b8-440b-914e-ff5d96eebe00",
+  "timestamp": "2026-12-05T21:44:23.705Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The task kept the cascade under \"Proposed\" \"because you haven't confirmed it\". The human: \"isn't that covered by the top package deploy? Once the packages from the list are in place it invoke each to do their unpacking, no?\""
+ }
+}

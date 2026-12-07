@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "149a36a3-c5d3-4325-846f-34f4424bed78/slip/1",
+ "offset": 1796380000060,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "149a36a3-c5d3-4325-846f-34f4424bed78",
+  "timestamp": "2026-12-04T20:16:55.569Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "base-docs-uri's closing review given to the brief's Fable opening reviewer (\"it already knows the page\"): neither cold nor on Opus (CLAUDE.md)."
+ }
+}

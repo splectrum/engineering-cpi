@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "93969492-be70-406a-a8a7-a97783f9c36c/correction/1",
+ "offset": 1796700000066,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "93969492-be70-406a-a8a7-a97783f9c36c",
+  "timestamp": "2026-12-07T05:26:09.270Z",
+  "task": "registry",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A report certifies the content it was run on",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude kept the work state out of package.json so a report would not go stale (and had reverted a one-word README fix to avoid a rebuild). The human: \"We can update the package without it becoming stale. It is the release that is 'authorative' ... You have been applying unreasonable criteria for testing.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6c0cb125-4830-4439-90f2-364e7d567d4d/question/1",
+ "offset": 1796700000061,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "6c0cb125-4830-4439-90f2-364e7d567d4d",
+  "timestamp": "2026-12-07T04:55:13.827Z",
+  "task": "registry",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Five points on the human's package list (held or derived, where it lives, modules, status meanings, the template's test modules). The human: \"create a script that updates the registry from the package - reporting ... write all this information in the packages themselves\"."
+ }
+}

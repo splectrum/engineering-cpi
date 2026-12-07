@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0570488d-64df-488d-a07c-16b57e5cb780/correction/1",
+ "offset": 1796462000021,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "0570488d-64df-488d-a07c-16b57e5cb780",
+  "timestamp": "2026-12-05T05:49:59.667Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-vision/README.md#Help and haici/Documentation kept distilled, hydrated for its install",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The vision entry linked the hydrator to base-docs-hdlc's \"Roles\" and kept Claude's proposals. The human: \"we only defined a role, didn't discuss 'integrating it' into the hdlc, that is premature.\""
+ }
+}

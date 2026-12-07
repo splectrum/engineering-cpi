@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1e0ffa80-f710-40cb-a1c4-aa4024cb49b7/slip/1",
+ "offset": 1796462000018,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "1e0ffa80-f710-40cb-a1c4-aa4024cb49b7",
+  "timestamp": "2026-12-05T05:26:16.573Z",
+  "task": "dev-tooling",
+  "concerns": "CLAUDE.md#Working here/Every run in the background",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "While two pre-releases ran: `sleep 1; true`, described as \"No-op while waiting\"; the rule says \"waited for by its notice, never by sleeping\". Minor. The run's output also went to a wrong scratchpad path."
+ }
+}

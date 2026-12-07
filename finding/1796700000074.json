@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5c02c538-b92f-4829-a6c3-6bc6c253c4c4/question/1",
+ "offset": 1796700000074,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "5c02c538-b92f-4829-a6c3-6bc6c253c4c4",
+  "timestamp": "2026-12-07T06:16:55.373Z",
+  "task": "statuses",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Whether base-docs-roadmap's plans, tasks and backlog belong in the operational repository. Not answered then; settled later: \"cpi creates plans and tasks - the backlog\"."
+ }
+}

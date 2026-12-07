@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "75578ae5-1fc4-47dd-a7c0-14132df737d2/correction/1",
+ "offset": 1796462000036,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "75578ae5-1fc4-47dd-a7c0-14132df737d2",
+  "timestamp": "2026-12-05T08:36:42.932Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude put back its corrected reading and, without waiting for confirmation, wrote the minimal-installs task, placed it in the plan, took installable-packages off the backlog and had it reviewed. The human: \"you are running ahead beyond where we should be. I am not ready yet to tackle the 'minimal install'.\""
+ }
+}

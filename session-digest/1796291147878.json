@@ -1,0 +1,22 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD3QaJg6w838zRfqwFR/3",
+  "offset": 1796291147878,
+  "timestamp": "2026-12-03T09:45:47.878Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 3,
+    "start": "2026-12-01T22:50:35.636Z",
+    "end": "2026-12-02T09:12:43.810Z",
+    "tasks": [
+      "workbench-operational",
+      "structure-registration",
+      "crud"
+    ],
+    "lastEvent": "a23aa10e-1b4b-4475-8a68-58226b0a8f56",
+    "summary": "Opens on the second compaction (auto). The links step's decisions (the shortcut moved into the avro layer behind exec.runtime.link, goto selecting through exec.xpath and returning its selection, child.js reading through exec.xpath, a link a mandatory chunk end) are gone through one by one, re-reviewed on Opus, built, closed and handed over. Then the node-structure step: .node.json retired, a position a folder kept by .keep, kinds as variants, a link a position in any layer, structure registration for other layers put on the backlog; built and merged. The rig's stage 0 fixed, the tenth local run prepared (the ninth skipped). The crud design starts: create, read and delete of data change records on existing topics, tombstones, read returning the full XPath set (an MVP, happy path); its plan re-reviewed and the build begun."
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "cc77cdbc-ee1a-4c1e-9c6a-d322dfccebfa/slip/1",
+ "offset": 1796600000027,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "cc77cdbc-ee1a-4c1e-9c6a-d322dfccebfa",
+  "timestamp": "2026-12-05T20:58:37.977Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude told the human the storage modules and mycelium-value import upward as a layering fault; the imports are in their tests only (found by the closing review the next day)."
+ }
+}

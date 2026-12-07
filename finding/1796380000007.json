@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a9d86272-62ed-469d-a32a-8b18f911a1a9/correction/1",
+ "offset": 1796380000007,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "a9d86272-62ed-469d-a32a-8b18f911a1a9",
+  "timestamp": "2026-12-03T17:21:05.134Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude said \"Minimal approaches that work\" \"isn't in any package\" and proposed a new rule \"Narrowly within the brief\" in \"Work\". The human: \"Not needed. KISS covers it. And difference of opinion is discussed and decision taken - that is collaborative, is already there imo\": KISS is in base-docs-hdlc's opening, the collaboration in \"A diverse team\", written minutes before."
+ }
+}

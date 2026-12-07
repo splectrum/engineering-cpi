@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d3776ec1-c3a9-4bdc-b092-df4c7d13ba7a/correction/1",
+ "offset": 1796380000033,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "d3776ec1-c3a9-4bdc-b092-df4c7d13ba7a",
+  "timestamp": "2026-12-04T17:24:13.668Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/What is there is used as it is",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude listed seven roles upfront, then split the orchestrator into three. The human: \"rather than determine them upfront, why not create roles as we need stuff done?\" Claude's reply quoted the written principle itself."
+ }
+}

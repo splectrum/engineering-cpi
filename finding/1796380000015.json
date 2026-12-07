@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6984a8a9-0ba0-4ff5-8583-51cd068d2b1c/slip/1",
+ "offset": 1796380000015,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "6984a8a9-0ba0-4ff5-8583-51cd068d2b1c",
+  "timestamp": "2026-12-03T18:21:22.856Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/It follows the implementation",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Fixing point 2, Claude wrote that the boot mrepo's runtime \"with the warm boot ... gives the mrepo registry its start\" and left the page's \"a generation needing no registry\" under \"Senses of boot\". The sign-off found both: \"nothing at boot calls warm-boot/mrepos. So the warm boot reads the folder form; it starts nothing.\" Claude had said \"While writing it I nearly got one fact wrong\"."
+ }
+}

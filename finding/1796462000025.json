@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ef10444f-b068-40b3-9ecd-8d4390c3f5cd/correction/1",
+ "offset": 1796462000025,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "ef10444f-b068-40b3-9ecd-8d4390c3f5cd",
+  "timestamp": "2026-12-05T05:57:21.606Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Package-scoped changes, tested on the package's footprint",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude called a two-package commit its slip under \"each its own commit\". The human: \"I don't like micro commits. We have here now a cycle then ends in a clear. For me that is the scope of a commit.\" A new decision against the written rule."
+ }
+}

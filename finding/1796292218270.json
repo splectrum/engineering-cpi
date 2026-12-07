@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "025e12a9-0007-493e-982d-7b2e834b02da/correction/1",
+  "offset": 1796292218270,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 6,
+    "event": "025e12a9-0007-493e-982d-7b2e834b02da",
+    "timestamp": "2026-12-03T05:26:26.664Z",
+    "task": "help",
+    "concerns": "haiccing/base-docs-xpath/README.md#Logical and physical",
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Claude, with its review, said reading the position physically breaks base-docs-xpath's rule: \"this is not wrong. You draw conclusions on current structure implementation, but there are no constraints on what physical can be used.\" The page can be read both ways."
+  }
+}

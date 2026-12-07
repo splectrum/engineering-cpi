@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "990e28a7-0cf3-4d2c-9715-ee45edef35aa/correction/1",
+ "offset": 1796700000076,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "990e28a7-0cf3-4d2c-9715-ee45edef35aa",
+  "timestamp": "2026-12-07T06:21:53.808Z",
+  "task": "statuses",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's answer still had two of them removed by a parked design. The human: \"read the notes and realise that is not the case\". The vision, agreed: folded into mycelium-value, renamed into mycelium-container, not removed."
+ }
+}

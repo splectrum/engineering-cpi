@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ddd8c09a-6bff-4b5a-917b-63a7e6e8518d/correction/1",
+ "offset": 1796500000023,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "ddd8c09a-6bff-4b5a-917b-63a7e6e8518d",
+  "timestamp": "2026-12-05T17:09:00.528Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-vision/README.md#Packages",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's second reading put the level in front of the organisation. The human: \"you keep doing it wrong: haiccing/base-package-runtime/types/hook/script\"."
+ }
+}

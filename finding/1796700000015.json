@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a8168d19-1079-4fe1-b71e-078e073741ee/correction/1",
+ "offset": 1796700000015,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "a8168d19-1079-4fe1-b71e-078e073741ee",
+  "timestamp": "2026-12-06T08:07:25.585Z",
+  "task": "uri-deploy",
+  "concerns": "haiccing/base-docs-roadmap/tasks/boot-boot/README.md#Pending required changes/Validation's principal ring",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude called the tooling's horizontal scope \"one clash\" and asked to work around it. The human: \"it is not a clash, it is your work to amend the tooling. I have made the request before, but then it isn't executed\". It stood as a pending change in boot-boot since segment 7; Claude: \"I left it as a pending item instead of doing it.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ee94e3cf-f543-48f4-a9a3-35f1949f68be/question/1",
+ "offset": 1796462000017,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "ee94e3cf-f543-48f4-a9a3-35f1949f68be",
+  "timestamp": "2026-12-05T05:22:53.190Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Roles",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the human's hydrator definition: \"Should the definition name them, or do you want the level left to the hydrator?\" The human: \"ok, make it defined set rather than full\"."
+ }
+}

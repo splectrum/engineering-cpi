@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d016a084-a376-422f-87f7-6861fa0c3895/correction/1",
+ "offset": 1796500000017,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "d016a084-a376-422f-87f7-6861fa0c3895",
+  "timestamp": "2026-12-05T16:22:56.984Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system/Structure as data",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed the variants read by the physical selection. The human: \"this is incorrect, the AVRO variants expresses the mapping between logical and physical. The logical doesn't 'read', it gets transformed.\""
+ }
+}

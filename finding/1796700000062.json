@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ed59d35e-1165-480b-89a6-e93e6402b56a/correction/1",
+ "offset": 1796700000062,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "ed59d35e-1165-480b-89a6-e93e6402b56a",
+  "timestamp": "2026-12-07T04:57:39.230Z",
+  "task": "registry",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude wrote the registry brief and started its opening review with its own points still open; the human stopped the review: \"yes because we were discussing\". Claude: \"I went straight to a brief while points were still open.\""
+ }
+}

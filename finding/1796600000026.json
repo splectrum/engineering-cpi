@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0f9e3740-8bfd-4e8b-8b63-92335b591adb/correction/1",
+ "offset": 1796600000026,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "0f9e3740-8bfd-4e8b-8b63-92335b591adb",
+  "timestamp": "2026-12-05T20:58:17.787Z",
+  "task": "git-without-xpath",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude named mycelium-git and mycelium-topic-folder as the boot's prerequisites. The human: \"are these the only two?\" Claude: \"No. I answered from what I had already looked at, not from checking.\""
+ }
+}

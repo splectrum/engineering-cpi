@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6f9823b6-0958-49d7-8143-334bbb010ad8/slip/1",
+ "offset": 1796600000024,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "6f9823b6-0958-49d7-8143-334bbb010ad8",
+  "timestamp": "2026-12-05T20:54:20.245Z",
+  "task": "git-without-xpath",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The sameName question pressed at the end of four replies (\"One answer still needed before I revise the plan\") while the human was on the rule, the vertical approach and the module's name: one question at a time; no one reacted."
+ }
+}

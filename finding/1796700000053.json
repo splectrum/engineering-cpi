@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dfde006e-82ce-4af2-9484-b7d5704a3aa6/slip/1",
+ "offset": 1796700000053,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "dfde006e-82ce-4af2-9484-b7d5704a3aa6",
+  "timestamp": "2026-12-06T17:56:27.521Z",
+  "task": "git-without-xpath",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The 1a brief moved into a separate worktree with no node_modules or sources/ (both git-ignored), so none of its tests could start. Caught by the re-review; the worktree dropped."
+ }
+}

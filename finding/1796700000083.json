@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9e4b07f4-a8b9-4c6b-9c5f-e3f49e0d5c35/correction/1",
+ "offset": 1796700000083,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "9e4b07f4-a8b9-4c6b-9c5f-e3f49e0d5c35",
+  "timestamp": "2026-12-07T06:40:51.127Z",
+  "task": "statuses",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude read \"built and signed off like any other package\" as \"set them active\". The human: \"How many packages have you flagged as active?\" then \"we can make change to the repo of a package, doesn't mean it is active: i.e. that it is in the testing and release building group.\""
+ }
+}

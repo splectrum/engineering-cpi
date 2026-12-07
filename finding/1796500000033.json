@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "09379731-6320-464a-b531-e5903ff8fddd/slip/1",
+ "offset": 1796500000033,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "09379731-6320-464a-b531-e5903ff8fddd",
+  "timestamp": "2026-12-05T17:49:38.341Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "After the closing review's sign-off, a rewrap and a wording change (its note a) committed and merged on Claude's own check, not confirmed by the reviewer."
+ }
+}

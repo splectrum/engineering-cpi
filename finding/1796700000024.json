@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "141f7937-4b53-4855-829c-cc1d52f679df/question/1",
+ "offset": 1796700000024,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "141f7937-4b53-4855-829c-cc1d52f679df",
+  "timestamp": "2026-12-06T08:50:15.928Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Two things to decide: attachments (info/get's avro/string) and hooks. The human: \"plain text answers (natural language default), and no hooks\"."
+ }
+}

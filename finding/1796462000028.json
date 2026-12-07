@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f2958fda-abe8-4360-9331-78197877c0d0/question/1",
+ "offset": 1796462000028,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "f2958fda-abe8-4360-9331-78197877c0d0",
+  "timestamp": "2026-12-05T06:01:10.940Z",
+  "task": null,
+  "concerns": "steps/2-rebuild/handover-local.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I go with one run?\", replacing the never-run twelfth. The human: \"yes, one run\"."
+ }
+}

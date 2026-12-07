@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "258847da-7ca3-4e65-b2d4-20b007cd680f/question/1",
+ "offset": 1796700000036,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "258847da-7ca3-4e65-b2d4-20b007cd680f",
+  "timestamp": "2026-12-06T16:20:55.594Z",
+  "task": "uri-deploy",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "info changed in place or a new package, \"Which do you prefer?\", asked again after the stop hook's commit. The human: \"I propose to have the protocols under the base-protocol name, so we can create a new info package\"."
+ }
+}

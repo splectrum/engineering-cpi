@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7ded1de4-e628-433d-a49b-6ab6eba9b8ff/slip/1",
+ "offset": 1796380000000,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "7ded1de4-e628-433d-a49b-6ab6eba9b8ff",
+  "timestamp": "2026-12-03T16:44:33.310Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Natural language",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked how to approach the unwieldy plan, Claude ends on three decisions at once: \"For you to decide: (a) Re-cut step 2 as above? (b) Which two moments and which rules? ... (c) Add the plan-size rule\"; the rule: \"one question at a time\". No one reacted; the human answered with another approach."
+ }
+}

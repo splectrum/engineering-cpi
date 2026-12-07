@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "373097b4-4429-44ec-b29b-4f3136fa657d/slip/1",
+ "offset": 1796380000013,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "373097b4-4429-44ec-b29b-4f3136fa657d",
+  "timestamp": "2026-12-03T18:11:29.181Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A package is deployed on its own and tested there",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Moving the commands, Claude wrote into hdlc \"Tooling\" \"A package changed inside a ring is tested through the ring that holds it\", dropping CLAUDE.md's pointer to the open task installable-packages, so a package stated an exception as settled against \"the general approach\". Found by the closing review (point 3); now a known issue."
+ }
+}

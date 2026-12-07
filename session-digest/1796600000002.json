@@ -1,0 +1,24 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/7",
+ "offset": 1796600000002,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "start": "2026-12-05T18:06:18.357Z",
+  "end": "2026-12-06T07:36:25.683Z",
+  "tasks": [
+   "minimal-installs",
+   "boot-boot",
+   "git-without-xpath",
+   "module-names",
+   "dev-tooling"
+  ],
+  "lastEvent": "e7da1796-ae99-49cf-b31c-e718251b5f78",
+  "summary": "Starts after a clear, the human asking for a layer for a deployment's docs. The info layer already there and kept per package (the human), its scope the deployment, no merged prose; Claude as primary user on self-containment; that and a deployment-level schema registry (the avro layer prepopulated at deploy from the list's types, runtime types from another registry) written into minimal-installs as open. Then the deployment: the boot install carrying far too many packages, the human wanting a minimal deploy environment and the boot phases self-contained; the boot component's two faces split, the minimal boot base-boot-boot (the human's name), a named OS in cascading namespaces, boot/<name>. Its reach into modules: the mycelium modules prerequisites (the human), mycelium-git's import of mycelium-xpath a bad dependency, git-without-xpath written and planned, its opening review answered with the human's vertical approach, then the module's name and Claude taking the vision as authoritative; the human asking whether the boot needs git at all: folder operations only, git-without-xpath parked. The minimal boot redesigned in a long exchange: each package unpacks itself through its run.js, its deploy's last action starting the runtime; no boot runtime; one sources location, <work>/sources, sourcing kept apart from it (air-gapped); the boot placing the given package and its addons and invoking deploy there; the template's tests the same everywhere. The brief reviewed (Fable, then a re-review), built by a fresh agent on stand-ins, its module renamed base-boot-boot (one name in two organisations), the rig, the closing review, the three steps merged, the handover; the thirteenth local run prepared (the twelfth found already run). Then module names: family, kind, name; a main module takes its package's name; more package kinds; mycelium without a family; request and execute not mycelium's; constant layers (mycelium with git at its base, XPath in three parts, the processing core) whose interfaces are data; the fulfilment request as the standard pattern; the module-names task, then the vision updated through a brief, its opening review, four re-reviews each catching a reading of Claude's written as agreed, a writer from cold and a closing review; merged, the handover; the digest asked for."
+ }
+}

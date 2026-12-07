@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6f9e54bf-aebe-444c-836f-1a9a6f646e77/question/1",
+ "offset": 1796600000032,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "6f9e54bf-aebe-444c-836f-1a9a6f646e77",
+  "timestamp": "2026-12-05T21:23:46.883Z",
+  "task": "boot-boot",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The runtime's start split from its deploy: \"Does that match what you meant ...?\" The human: \"once all is unpacked then the last action of the package deploy (internal) function could be to invoke the runtime\"."
+ }
+}

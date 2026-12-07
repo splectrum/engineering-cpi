@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d1b62c36-be94-42a9-b514-ddff2053f14a/correction/1",
+ "offset": 1796600000056,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "d1b62c36-be94-42a9-b514-ddff2053f14a",
+  "timestamp": "2026-12-06T05:56:51.347Z",
+  "task": "module-names",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed splitting mycelium's parts out of mrepo-base-request and -execute. The human: \"mrepo-base-request and mrepo-base-execute are not mycelium's concern IMO\". Claude: \"my reading was wrong.\""
+ }
+}

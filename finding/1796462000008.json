@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f8452058-afb8-4f45-93bd-5740e20ed68a/correction/1",
+ "offset": 1796462000008,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 4,
+  "event": "f8452058-afb8-4f45-93bd-5740e20ed68a",
+  "timestamp": "2026-12-05T04:51:14.388Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/Stronger in fewer words",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude drafted the distiller as a block (concern, takes in, hands on, does, does not, reads, checked by), minutes after merging \"a rule a headline and its sentence\". The human: \"I would have done distiller and a single compact sentence\". Claude: \"The form was mine\"."
+ }
+}

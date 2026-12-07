@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "bfa9275b-7e0a-4a1d-a07e-2568606d951f/question/1",
+ "offset": 1796600000044,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "bfa9275b-7e0a-4a1d-a07e-2568606d951f",
+  "timestamp": "2026-12-05T22:14:14.658Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan signed off by its re-review: \"Shall I hand the plan to a fresh agent to build base-boot-boot?\" The rule lets a plan go ahead on that sign-off. The human: \"yes, go ahead\"."
+ }
+}

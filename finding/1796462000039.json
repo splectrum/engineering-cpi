@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5b1db6a5-40ee-4b4d-b37e-0ce97f1c208c/slip/1",
+ "offset": 1796462000039,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "5b1db6a5-40ee-4b4d-b37e-0ce97f1c208c",
+  "timestamp": "2026-12-05T08:47:07.692Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Deployment self-containment written as carrying \"the packages of its list, their documentation, their types\", beyond the human's words and against base-docs-avro (nothing preloaded). The closing review's must; Claude: \"You hadn't said that\"."
+ }
+}

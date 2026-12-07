@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "8c300398-81a7-40fb-8803-3f6a97357cd9/question/2",
+  "offset": 1796312985565,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "8c300398-81a7-40fb-8803-3f6a97357cd9",
+    "timestamp": "2026-12-03T10:22:33.135Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"do you agree to the structure as built? And does building it before you'd agreed count as a slip?\" The second half is answered by what is written: a proposal is agreed before it is built (\"How a task reads\"), and a slip is a rule broken that no one reacted to (design.md, the definitions); the re-review had called it one."
+  }
+}

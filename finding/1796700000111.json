@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d0553e29-3651-4f38-88b9-77f257d4993e/slip/1",
+ "offset": 1796700000111,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "d0553e29-3651-4f38-88b9-77f257d4993e",
+  "timestamp": "2026-12-07T11:56:05.592Z",
+  "task": "cpi",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude committed to main while the local agent was running on it; the push was rejected and the commit dropped (reset to origin/main)."
+ }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD3QaJg6w838zRfqwFR/5",
+  "offset": 1796291147880,
+  "timestamp": "2026-12-03T09:45:47.878Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 5,
+    "start": "2026-12-02T13:33:36.248Z",
+    "end": "2026-12-03T03:16:00.181Z",
+    "tasks": [
+      "help",
+      "docs-mrepo",
+      "howto",
+      "runnable-howtos",
+      "browser-peer",
+      "haici"
+    ],
+    "lastEvent": "436cfd42-a80e-4554-b5b6-7c992c40ec18",
+    "summary": "Opens on the fourth compaction (auto). Help stage 1 built and closed (closing review points applied), the docs mrepo and help handed to the local agent as the twelfth run. The order of the next steps agreed (how-to runner, haici, help stage 2, container, swarm, SPLectral with the workbench). The how-to runner designed (Fable opening review, Opus re-review), built and closed; howtos.sh 35/35. A side conversation about a browser as a node, pasted by the human, recorded as a note. Haici's design started, kept as a package of its own after a misreading; its review points decided."
+  }
+}

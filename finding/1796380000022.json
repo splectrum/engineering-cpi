@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "39f6aa33-a5e9-4905-a38e-134b1e3a1a1c/correction/1",
+ "offset": 1796380000022,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 3,
+  "event": "39f6aa33-a5e9-4905-a38e-134b1e3a1a1c",
+  "timestamp": "2026-12-04T11:55:24.560Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "In a design discussion Claude had cited back as standing hdlc's \"Branches\" and \"a repository of their own ... not in a package\", and had adopted the reviewer's demand to fit roadmap-2 to them. The human: \"We need to rethink the rules stuff because now bad information is used to make it worse. Rules of all sorts are accepted without critical thinking\". \"Two modes\" (rules questioned in design) was written the day before; the same pattern as segment 2's correction for trusting the rules blindly."
+ }
+}

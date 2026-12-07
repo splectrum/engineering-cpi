@@ -1,0 +1,23 @@
+{
+  "topic": "/finding",
+  "key": "5bb9f44d-6ee7-4848-b1dc-308fdad8e0eb/correction/1",
+  "offset": 1796292218272,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD3QaJg6w838zRfqwFR",
+    "segment": 6,
+    "event": "5bb9f44d-6ee7-4848-b1dc-308fdad8e0eb",
+    "timestamp": "2026-12-03T07:38:43.635Z",
+    "task": "container",
+    "concerns": "pear-full-square/mrepo-base-request/lib/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On a container flag on boot/deploy: \"that is not what a flag is for\". flags.js has said since 2026-11-30 that a flag is what is asked of the way a request is handled, beside what it asks for; the pair's old pages still described --flags container."
+  }
+}

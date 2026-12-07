@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f623c2fc-c703-4c07-9de2-dd54a0c55486/question/1",
+ "offset": 1796700000064,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "f623c2fc-c703-4c07-9de2-dd54a0c55486",
+  "timestamp": "2026-12-07T05:06:41.013Z",
+  "task": "registry",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Is a sign-off the tests passing, or your decision after a review?\" The human: \"test passing (includes closing cold review)\" and the flow: development sign-off, integration, release, regression."
+ }
+}

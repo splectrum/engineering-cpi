@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d6b9e3a5-6789-48e2-a8af-f96661c1867e/question/1",
+ "offset": 1796500000014,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 6,
+  "event": "d6b9e3a5-6789-48e2-a8af-f96661c1867e",
+  "timestamp": "2026-12-05T12:47:04.211Z",
+  "task": "minimal-installs",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I write that brief?\" The human: \"yes, and check for other information that may be left behind\"."
+ }
+}

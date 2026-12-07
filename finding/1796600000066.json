@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f232676f-d6dc-459c-a2c8-96366349749c/slip/1",
+ "offset": 1796600000066,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "f232676f-d6dc-459c-a2c8-96366349749c",
+  "timestamp": "2026-12-06T06:38:09.267Z",
+  "task": "module-names",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/How a task reads",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "In the brief, \"the request record and the XPathRequest its first instances (built)\" handed over as agreed, Claude's reading; caught by the re-review."
+ }
+}

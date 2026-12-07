@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "75c292dd-739b-48df-b0c0-d7fc5c19cad6/correction/1",
+ "offset": 1796700000110,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 8,
+  "event": "75c292dd-739b-48df-b0c0-d7fc5c19cad6",
+  "timestamp": "2026-12-07T11:54:01.993Z",
+  "task": "dev-tooling",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Seven steps closed and merged in the segment without a digest, and the round closed with \"This segment's digest ... can be digested later\". The human: \"have you done the digest stuff?\" Claude: \"No, I haven't, and it should happen before the clear.\""
+ }
+}

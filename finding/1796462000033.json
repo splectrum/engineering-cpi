@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fc4d0c7b-b160-428d-bbe1-666c61f95920/correction/1",
+ "offset": 1796462000033,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 5,
+  "event": "fc4d0c7b-b160-428d-bbe1-666c61f95920",
+  "timestamp": "2026-12-05T08:31:05.635Z",
+  "task": "minimal-installs",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's reading had a package's build-time documentation describe what it brings and is made of. The human: \"The contents of the packages is a concern for runtime. The structure of that contents is a concern for build time.\" Claude: \"Here is my corrected reading\"."
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "49710a38-2163-495e-8fec-41db68da4e21/slip/1",
+  "offset": 1796293524897,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+    "segment": 1,
+    "event": "49710a38-2163-495e-8fec-41db68da4e21",
+    "timestamp": "2026-12-03T09:45:35.223Z",
+    "task": "dev-tooling",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+    "written": true,
+    "by": [
+      "claude",
+      "fresh-agent"
+    ],
+    "what": "\"I'll write the two topics, their types and a short README\": digests/ built (types, 38 records, README, CLAUDE.md entry) with no plan of the step listing its actions, no opening cold review (on Fable) and no collaborative review of one; the step's scope never stated. No one reacted. Hard to classify: decisions written as taken in design mode need no review; the structure's types and records are built."
+  }
+}

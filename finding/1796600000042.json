@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8a3539f4-f3d3-4069-bc9a-9c4574276498/correction/1",
+ "offset": 1796600000042,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 7,
+  "event": "8a3539f4-f3d3-4069-bc9a-9c4574276498",
+  "timestamp": "2026-12-05T22:02:19.343Z",
+  "task": "boot-boot",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Under the human's questions Claude swung between (a) the boot places the package and (b) deploy run from the sources four times, reading \"so what is the issue then?\" as backing (b). The human: \"not necessarily: the deploy action (here boot) sets up the packages folder, puts in the top package, links the addons and then can invoke deploy there, no?\""
+ }
+}
