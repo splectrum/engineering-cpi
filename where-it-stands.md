@@ -11,7 +11,8 @@ regression); every package and module pushed to its repository.
 
 ## In progress
 
-None yet.
+- `tools-into-packages` (`task/tools-into-packages`): the tools of
+  `tools/` moved into packages, a step a package.
 
 ## Next
 
