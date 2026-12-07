@@ -9,10 +9,8 @@ Continuous platform improvement: where the platform's engineering is planned and
   (`model-task/`), the record of the work.
 - `task/<label>`: a work in progress, transient: a fresh branch holding
   a copy of `model-task/` and the task's work.
-- `digests`: the digests kept, the measures and the types (the
+- `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the
   `digests` README).
-- `digest-<yyyy-mm>`: a month's findings and session-digests,
-  housekept (the `digests` README).
 
 ## The sources
 
