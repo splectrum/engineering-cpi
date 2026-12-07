@@ -15,4 +15,4 @@ None yet.
 
 ## Next
 
-The backlog's first task: `base-package-hdlc` with `/next`.
+The backlog's first task: `base-engineering-cpi` with `/next`.

@@ -2,7 +2,7 @@
 
 The tasks that have come up and need doing, a line each, the first the next.
 
-- `package-hdlc`: `haiccing/base-package-hdlc`, the lifecycle code as a package, its first entry `/next` (on `main`: the tasks in progress and their next action, else the backlog's first; on a task layer: the step in hand and its next action), run at each transition; developed, signed off, released.
+- `engineering-cpi-package`: `haiccing/base-engineering-cpi` (its module `pear-full-square/base-engineering-cpi`), CPI's functionality as a package, invoked through its entries; its first entry `/next` (on `main`: the tasks in progress and their next action, else the backlog's first; on a task layer: the step in hand and its next action), run at each transition; developed, signed off, released. The lifecycle tools (the Platform State Report, the testing flow, the task layers, release) join it as they move.
 - `environment-setup`: the environment's setup script building the tool packages at their release commits, so every session starts with them.
 - `task-layer-tools`: opening a task layer from `template` with the packages and modules a task names; closing it (rule 3 checked, the record into `main`, the layer deleted).
 - `working-setup-rules`: `base-docs-hdlc` given the working setup (CPI, its layers, a task layer's rules); its pages naming the old setup brought to it.
@@ -12,6 +12,7 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `roadmap-into-cpi`: `base-docs-roadmap`'s plan, tasks and backlog moved here; the roadmap package keeps the aim, the phases, the product.
 - `decentralising`: the research's `pending` entries written into their packages; `known-issues` moved into them; the documentation packages' work state removed (`splectrum-dev-env-3-mycelium`, `steps/2-rebuild/research-*.md`).
 - `template-facets`: the template listing every facet a package can have and the tools for each; the how-tos of one package moved to it.
+- `dev-on-haicc`: CPI run on the platform: deployed from its package as an mrepo, its layers the mrepo's, its entries protocol actions, its records typed.
 - `vision-working-setup`: `base-docs-vision` given the direction: the lifecycle package, CPI, a task layer per work in progress.
 - `packages-and-modules`: the principal of a module carried ahead of its package; 13 modules without one.
 - `uri-deploy`: its remaining steps: `base-docs-uri` deployed with the runtime, `base-request-read-only`, `base-protocol-info`.
