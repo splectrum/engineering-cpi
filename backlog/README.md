@@ -13,6 +13,7 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `decentralising`: the research's `pending` entries written into their packages; `known-issues` moved into them; the documentation packages' work state removed (`splectrum-dev-env-3-mycelium`, `steps/2-rebuild/research-*.md`).
 - `template-facets`: the template listing every facet a package can have and the tools for each; the how-tos of one package moved to it.
 - `dev-on-haicc`: CPI run on the platform: deployed from its package as an mrepo, its layers the mrepo's, its entries protocol actions, its records typed.
+- `mrepo-git-exchange`: import and export between an mrepo and a plain git repository: its layers as the branches and back, with history (`mycelium-git`'s copy between backends, bundles as the transport); the layers' configs and variants mapped; what makes CPI's move onto the platform an import.
 - `vision-working-setup`: `base-docs-vision` given the direction: the lifecycle package, CPI, a task layer per work in progress.
 - `packages-and-modules`: the principal of a module carried ahead of its package; 13 modules without one.
 - `uri-deploy`: its remaining steps: `base-docs-uri` deployed with the runtime, `base-request-read-only`, `base-protocol-info`.
