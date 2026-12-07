@@ -3,6 +3,7 @@
 The tasks that have come up and need doing, a line each, the first the next.
 
 - `engineering-cpi-package`: `haiccing/base-engineering-cpi` (its module `pear-full-square/base-engineering-cpi`), CPI's functionality as a package, invoked through its entries; its first entry `/next` (on `main`: the tasks in progress and their next action, else the backlog's first; on a task layer: the step in hand and its next action), run at each transition; developed, signed off, released. The lifecycle tools (the Platform State Report, the testing flow, the task layers, release) join it as they move.
+- `engineering-platform`: `haiccing/base-engineering-platform` (its module `pear-full-square/base-engineering-platform`), the SPLectrum engineering platform as data: every organisation, package and module and its state, loaded into an mrepo and selected with XPath; the Platform State Report a selection over it; the builder and CPI ask it rather than carrying `tools/lib/orgs.js` and `ours.js`.
 - `environment-setup`: the environment's setup script building the tool packages at their release commits, so every session starts with them.
 - `task-layer-tools`: opening a task layer (a fresh branch, `model-task/` copied in) with the packages and modules a task names; closing it (the layer deleted). A cloud session's git proxy refuses deleting a branch: the closing's deletion done where it is allowed.
 - `working-setup-rules`: `base-docs-hdlc` given the working setup (CPI, its layers); its pages naming the old setup brought to it.
