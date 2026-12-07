@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/5",
+ "offset": 1796380000046,
+ "timestamp": "2026-12-04T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/4"
+  ],
+  "correctionsRepeated": 3,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 3,
+  "stepsUnassisted": null,
+  "slips": 3,
+  "findings": 13,
+  "summary": "A design discussion of the rules. The two digests made apart: the fresh agent's held all ten of Claude's and three more (a wall of text, a reading built on unconfirmed, a question the sign-off rule answers). Not confirmed one by one: the human, \"I am not the one to review one by one, that doesn't scale\"; two corrections' written left open where the digests disagree, so repeated corrections are three to five of seven. The corrections share one pattern, Claude producing too much: a method before the discussion, roles listed ahead, fixes instead of cuts, definitions instead of plain words. The slips repeat earlier ones: the opening review neither held nor raised, a claim beyond what was read. The human, on what to do with them: not fewer slips by concern, but balanced single-concern roles that keep each other straight, so the work stays positive."
+ }
+}

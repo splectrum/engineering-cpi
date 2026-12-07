@@ -1,0 +1,23 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/8",
+ "offset": 1796500000034,
+ "timestamp": "2026-12-05T18:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/5",
+   "session_01WxkeD1G2YCvMemBT4eJtSB/6"
+  ],
+  "correctionsRepeated": 4,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 2,
+  "stepsUnassisted": null,
+  "slips": 5,
+  "findings": 31,
+  "summary": "Segment 5's tail and segment 6: a design segment led by the human, the docs packages split by concern and the type handlers' and XPath's design brought into the vision. The corrections are Claude's readings of the human's design (who reads the variants, the namespace exception, the URI's first level twice in two minutes, input against output), Claude pressing its own open question across the human's turns, and the human, not Claude, finding that design had stayed in roadmap-2. Most questions were readings put back, as the rules ask; the human's answers moved the design on. The slips: Claude's points marked as agreed again, caught this time by the opening review before anything was built; commits and pushes too many for a step; and two gates around small edits (a report left stale, fixes after a sign-off merged on Claude's own check). The review gates held. The rules most concerned: Collaboration's \"Finish the discussion before building\" and \"Point by point, briefly\"; Documentation's \"Worked from the packages\"; Work's \"How a task reads\" and \"Signed off by the reviewer\"; \"Few pushes\"."
+ }
+}

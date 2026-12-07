@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/4",
+ "offset": 1796380000031,
+ "timestamp": "2026-12-04T17:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/3"
+  ],
+  "correctionsRepeated": 2,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 0,
+  "stepsUnassisted": null,
+  "slips": 8,
+  "findings": 11,
+  "summary": "Segment 3's continuation, after step/claude-md's digest: work done from cold, first tried. The cold agent's work was sound and every gate before the work (the briefs' opening reviews, their sign-offs) ran and caught Claude's errors: lists made from status lines without reading the tasks, a wording not tested, a brief contradicting itself. Claude's slips sit in its orchestrating part: claims to the human overstating what was checked, a closing review's points not all brought to the human, a merge before the reviewer's sign-off (as in the step before). The corrections are rules applied where they do not belong, the human: 'Rules of all sorts are accepted without critical thinking'. The fresh agent saw Claude's digest while paging, so the comparison is not fully independent; Claude's held 7 of its 11."
+ }
+}

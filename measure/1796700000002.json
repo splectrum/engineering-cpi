@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/10",
+ "offset": 1796700000002,
+ "timestamp": "2026-12-07T12:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/8"
+  ],
+  "correctionsRepeated": 23,
+  "contextLost": 0,
+  "relays": 1,
+  "questionsDocumented": 2,
+  "stepsUnassisted": null,
+  "slips": 21,
+  "findings": 102,
+  "summary": "Segment 8: the base-docs-uri deployment designed with the human point by point, then built in four steps (the active list, git-without-xpath, the boot calling /deploy, base-runtime-minimal); the package pages swept of work state; the testing and package management redesigned by the human (principal package, integration over a minimal install's dependents, regression; status, pending and signoff in each package; the release the authoritative build) and the Platform State Report built; the statuses set; the working setup moved to engineering-cpi. The corrections fall in four patterns. Running ahead: acting on a reading before the human agreed (the step-2 items, a brief sent to review mid-discussion, the move into CPI on an 'ok', the documentation packages made active, a dormant package released as the manifest's carrier). Asking what the code settles: the layout three times, the order of work, a table of fixes put for approval ('I can't micro manage your errors'). The old model applied after the new one was decided: rebuilding on information changes, the work's state in package pages ('you keep doing this'), sign-offs kept out of package.json. Interpretations hidden in execution, reported as counts. Written rules the human restated: self-containment and the vertical approach ('no horizontal work'), the plan's cold review ('has it been reviewed?'), the digest at a step's end, 'Point by point, briefly' (answers too long, five times). The reviews caught false claims about the code (the storage, the rebuild, a tool option, the solo runtime layer, a worktree, the public digests) but not breaches the briefs asked for: Claude's review prompts kept them off the rules; the human: 'How come that even the review doesn't catch this?'. A note in CLAUDE.md read as fact (three modules marked deprecated). No context lost after the clear; one relay. Found by both: 22. The fresh agent alone: most of the questions (36 the documentation did not answer, one naming question asked five times unanswered), the repositories asked for without their descriptions in a block, a reply taken as agreement. Claude alone: its own slips not visible in the human's words (a force-push tried, a worktree without node_modules, a README fix reverted to avoid a rebuild, a commit to main during the local run, the 261-file rebuild). The rules most concerned: base-docs-hdlc 'Validation' and 'Schema migration' (changed in the segment), 'Documentation' (self-containment), Collaboration's 'Check before asking' and 'Point by point, briefly', Work's 'Two modes' and 'Every task step'."
+ }
+}

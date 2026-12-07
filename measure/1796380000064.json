@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/6",
+ "offset": 1796380000064,
+ "timestamp": "2026-12-05T05:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/4"
+  ],
+  "correctionsRepeated": 1,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 4,
+  "stepsUnassisted": null,
+  "slips": 8,
+  "findings": 16,
+  "summary": "Segment 4's continuation, the documentation packages' cleanup: a long autonomous stretch, the work done by cold agents from reviewed briefs, every error that reached a review caught. Few corrections, about the digest cycle itself and roles made ahead of need. Most questions asked leave to continue on a route already set. The slips sit where the orchestrator was its own check: reviewers reused instead of fresh ones on the right model, two merges on its own check of post-sign-off fixes, a decision acted on but not written, a question referred to that had not been asked as a message, a number written uncounted. The fresh agent found eight the working agent did not; one of its findings, checked against the transcript, did not hold and was left out. The patterns, each the check it lacks: gates bent for speed, a gate-keeper separate from the one moving the work; decisions and references not reaching the page or the human, a scribe."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/7",
+ "offset": 1796462000045,
+ "timestamp": "2026-12-05T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/4",
+   "session_01WxkeD1G2YCvMemBT4eJtSB/5"
+  ],
+  "correctionsRepeated": 6,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 3,
+  "stepsUnassisted": null,
+  "slips": 9,
+  "findings": 42,
+  "summary": "Segment 4's tail and segment 5: the roles designed, self-containment split, the local run prepared, minimal installs set as next. The corrections cluster in design: Claude producing and settling ahead of the human (choices beyond scope, points that sort themselves out once the work is done, a task written before the human was ready) and constraining a role instead of trusting its mission, once against what the handover held. The slips are Claude's own words written as the human's (the vision's agreed mark, the handover, a task's Settled, the runtime bullets), each caught by a fresh closing review, and gates skipped for small work (a tool fix with no branch, a cleanup with no opening review, runs in the foreground). The long implementation stretch drew none. The fresh agent held every finding of Claude's but one, and all of segment 4's tail, which Claude's context no longer had. The rules most concerned: Collaboration's \"A diverse team\" and \"Finish the discussion before building\"; Work's \"How a task reads\", \"A step's scope, taken from the vision\" and \"From vision to work\"; \"Roles\"."
+ }
+}

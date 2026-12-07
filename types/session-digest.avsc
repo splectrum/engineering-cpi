@@ -1,0 +1,52 @@
+{
+  "type": "record",
+  "name": "devEnv.digests.sessionDigest",
+  "doc": "A segment of a Claude Code session, between two compactions (roadmap-2 tasks/dev-tooling/design.md); its counts are its findings'",
+  "fields": [
+    {
+      "name": "session",
+      "type": "string",
+      "doc": "the session's id: read, with lastEvent, where the next digest resumes"
+    },
+    {
+      "name": "segment",
+      "type": "int",
+      "doc": "1 the session's start, one more at each compaction: with session, the key, and what a finding's session and segment point to"
+    },
+    {
+      "name": "start",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "its first event: findings fall in the segment by it"
+    },
+    {
+      "name": "end",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "its last event digested: findings fall in the segment by it"
+    },
+    {
+      "name": "tasks",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "default": [],
+      "doc": "the roadmap labels worked on: the measures per task taken from them"
+    },
+    {
+      "name": "lastEvent",
+      "type": "string",
+      "doc": "the last event digested, where the next digest resumes"
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "doc": "what the segment did, in words; no times or counts, which the fields and the findings hold"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "type": "record",
+  "name": "devEnv.digests.measure",
+  "doc": "The measures over a span of segments, derived from their findings, kept to compare over time (roadmap-2 tasks/dev-tooling/design.md)",
+  "fields": [
+    {
+      "name": "segments",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "doc": "the session-digests' keys it is taken from: its span theirs"
+    },
+    {
+      "name": "correctionsRepeated",
+      "type": "int",
+      "doc": "measure 1: corrections of what was already written; compared over time"
+    },
+    {
+      "name": "contextLost",
+      "type": "int",
+      "doc": "measure 2; compared over time"
+    },
+    {
+      "name": "relays",
+      "type": "int",
+      "doc": "measure 3, the relays; their time not yet measured; compared over time"
+    },
+    {
+      "name": "questionsDocumented",
+      "type": "int",
+      "doc": "measure 4: questions the documentation answered; compared over time"
+    },
+    {
+      "name": "stepsUnassisted",
+      "type": [
+        "null",
+        "int"
+      ],
+      "default": null,
+      "doc": "measure 5: null until the steps' closes are recorded"
+    },
+    {
+      "name": "slips",
+      "type": "int",
+      "doc": "rules broken that no one reacted to; compared over time"
+    },
+    {
+      "name": "findings",
+      "type": "int",
+      "doc": "every finding in the span; compared over time"
+    },
+    {
+      "name": "summary",
+      "type": "string",
+      "doc": "what the numbers say, in words, not the numbers again: the rules most concerned"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "type": "record",
+  "name": "devEnv.digests.finding",
+  "doc": "An observation in a segment of a Claude Code session: what of the work needed the human, pointing to its evidence (roadmap-2 tasks/dev-tooling/design.md)",
+  "fields": [
+    {
+      "name": "kind",
+      "type": "string",
+      "doc": "a kind, a name, so a string (base-docs-avro, Data shapes, \"Values that are names stay strings\"): correction, the human correcting what Claude did, planned or said; context-lost, after a compaction or at a session start, a matter settled only in the conversation, not yet written anywhere, asked again, reopened or acted against (a written one is a correction or a question); relay, the human carrying information between Claude and another agent; question, Claude asking the human, a go-ahead on an agreed route among them; slip, a rule broken that no one reacted to. One observation, one finding: an act the human then corrects is the correction. Acted on: the measures aggregate on it"
+    },
+    {
+      "name": "session",
+      "type": "string",
+      "doc": "the session's id: with event, the evidence's address, read to check the finding"
+    },
+    {
+      "name": "segment",
+      "type": "int",
+      "doc": "the segment, 1 the session's start, one more at each compaction: with session, the session-digest it belongs to"
+    },
+    {
+      "name": "event",
+      "type": "string",
+      "doc": "the evidence's event uuid in the session"
+    },
+    {
+      "name": "timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "when it happened: findings ordered and spanned by it"
+    },
+    {
+      "name": "task",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "the roadmap label of the work, aggregated per step"
+    },
+    {
+      "name": "concerns",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "the rule or decision, aggregated on (the rules most concerned): its file's path from its repository's root, the repository named first when it is not dev-env-3 (roadmap-2/tasks/crud/README.md), then #, its section, / and the rule's bold title verbatim, a final full stop dropped (haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer); a rule under no section, # then / (CLAUDE.md#/The reviews and the digest, here); a rule names it as it stood when the finding was made; the path alone, or with its section, where no rule is titled"
+    },
+    {
+      "name": "written",
+      "type": [
+        "null",
+        "boolean"
+      ],
+      "default": null,
+      "doc": "whether it was documented at the time: the measures tell a repeated correction from a new decision, a question the documentation answered from one it did not; null where it cannot be told, said in what"
+    },
+    {
+      "name": "by",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "doc": "who found it, names: claude (the agent that worked the segment), fresh-agent (one digesting it from the transcript), human; a finding both digests hold names both; aggregated on: how much the working agent undercounts, the findings without claude"
+    },
+    {
+      "name": "what",
+      "type": "string",
+      "doc": "what happened, in words, with a short quote"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "topic": "/measure",
+  "key": "dev-tooling/1",
+  "offset": 1796293524900,
+  "timestamp": "2026-12-03T10:25:24.888Z",
+  "headers": {
+    "valueType": "dev-env/digests/measure"
+  },
+  "value": {
+    "segments": [
+      "session_01WxkeD1G2YCvMemBT4eJtSB/1"
+    ],
+    "correctionsRepeated": 1,
+    "contextLost": 1,
+    "relays": 1,
+    "questionsDocumented": 3,
+    "stepsUnassisted": null,
+    "slips": 5,
+    "findings": 11,
+    "summary": "dev-tooling's first step, the cycle's first run. Slips outnumber everything else, the step's own process rules among them (a step branch, the opening and the closing reviews, one question at a time), and Claude's own digest missed a third of the findings, slips above all, which the fresh agent caught: its digest earns its place. The one context lost was a race between two sessions, the decision written minutes after it was read."
+  }
+}

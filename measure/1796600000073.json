@@ -1,0 +1,23 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/9",
+ "offset": 1796600000073,
+ "timestamp": "2026-12-06T08:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/6",
+   "session_01WxkeD1G2YCvMemBT4eJtSB/7"
+  ],
+  "correctionsRepeated": 15,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 4,
+  "stepsUnassisted": null,
+  "slips": 13,
+  "findings": 70,
+  "summary": "Segment 6's tail and segment 7: a design segment led by the human through four tasks, the minimal boot the largest, then module names. The corrections are mostly Claude's readings and claims turned by the human's short questions: statements about the code made without checking (the deploy entry, the boot's prerequisites, mycelium-git's uses), written text taken as authoritative instead of questioned (the vision's mycelium list, the existing sources list), the human's short questions read as permission or as backing (\"technically can\", the (a)/(b) swing), and asking again what was answered. Two corrections went back to written rules the human had to restate: the air gap's separation of sourcing from the sources, and a new repository's description in a block. The vertical approach recurs as the human's way against the rule's ring. The slips repeat segment 6's: Claude's own readings written as agreed (caught by the reviews four times on one brief, once by Claude itself), too many commits and pushes, a question pressed across the human's turns; new ones are a failing report committed by an unchecked command, a stale claim about the local run, and a closed step left without its digest. Most questions were readings and design choices put back, as the rules ask; a few go-aheads the documentation already answered. No context lost after the clear, no relays. Claude alone found a step merged with its closing review's points still open with the human, a commit that does not build, and a claim about the code stated unchecked (imports found to be tests only); the fresh agent alone a new repository asked for without its description, a closed step left without its digest, and a question pressed across the human's turns. The rules most concerned: Collaboration's \"Check before asking\" and \"Point by point, briefly\"; Work's \"Two modes, design and implementation\" and \"How a task reads\"; \"Few pushes\"."
+ }
+}

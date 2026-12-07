@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/3",
+ "offset": 1796380000018,
+ "timestamp": "2026-12-04T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/3"
+  ],
+  "correctionsRepeated": 3,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 1,
+  "stepsUnassisted": null,
+  "slips": 11,
+  "findings": 17,
+  "summary": "step/claude-md, CLAUDE.md's rules moved to their packages one by one with the human. Slips dominate, rules Claude knows and did not apply at the moment: one question at a time, the opening cold review skipped as 'your call', a page not read whole, a conditional sign-off taken as given, claims and facts written unchecked (the boot text wrong twice, caught by the closing review and its sign-off). The corrections are Claude adding or widening rules when the aim was to cut them. Claude's own digest held 9 of the 17 findings; the fresh agent's alone held the process slips, as in the step before."
+ }
+}

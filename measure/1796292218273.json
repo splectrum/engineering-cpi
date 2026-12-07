@@ -1,0 +1,25 @@
+{
+  "topic": "/measure",
+  "key": "baseline",
+  "offset": 1796292218273,
+  "timestamp": "2026-12-03T10:03:38.237Z",
+  "headers": {
+    "valueType": "dev-env/digests/measure"
+  },
+  "value": {
+    "segments": [
+      "session_01WxkeD3QaJg6w838zRfqwFR/3",
+      "session_01WxkeD3QaJg6w838zRfqwFR/4",
+      "session_01WxkeD3QaJg6w838zRfqwFR/5",
+      "session_01WxkeD3QaJg6w838zRfqwFR/6"
+    ],
+    "correctionsRepeated": 12,
+    "contextLost": 0,
+    "relays": 6,
+    "questionsDocumented": 10,
+    "stepsUnassisted": null,
+    "slips": 2,
+    "findings": 36,
+    "summary": "The baseline, recounted under the definitions of 2026-12-03. Most corrections restated what was written, and no settled matter was lost at a compaction that was not written: what is lost is the documentation not reaching Claude, not decisions left unwritten. The rules most concerned: base-docs-xpath, \"A query says where, never how many\"; base-docs-hdlc, \"Autonomy first\", \"Signed off by the reviewer\", \"An exception path never holds the work up\". Corrections concentrate in segment 3, the design of links, node structure and crud."
+  }
+}

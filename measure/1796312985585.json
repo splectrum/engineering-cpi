@@ -1,0 +1,23 @@
+{
+  "topic": "/measure",
+  "key": "dev-tooling/2",
+  "offset": 1796312985585,
+  "timestamp": "2026-12-03T15:49:45.564Z",
+  "headers": {
+    "valueType": "dev-env/digests/measure"
+  },
+  "value": {
+    "segments": [
+      "session_01WxkeD1G2YCvMemBT4eJtSB/1",
+      "session_01WxkeD1G2YCvMemBT4eJtSB/2"
+    ],
+    "correctionsRepeated": 6,
+    "contextLost": 0,
+    "relays": 0,
+    "questionsDocumented": 4,
+    "stepsUnassisted": null,
+    "slips": 7,
+    "findings": 19,
+    "summary": "dev-tooling's second step, designed and shelved, with segment 1's close. Corrections dominate and repeat what was written, all against how Claude treats rules: trusting them instead of raising their conflicts, working around one with new mechanism, a plan grown past its brief, a documented answer left unread until the human pointed to it. Slips are Claude telling the human counts and claims unchecked and designing without reading the code the plan relies on. Each digest missed findings the other held: Claude's own slips of checking were found by Claude alone, the process slips after the clear by the fresh agent alone."
+  }
+}
