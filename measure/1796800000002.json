@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/11",
+ "offset": 1796800000002,
+ "timestamp": "2026-12-07T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/9"
+  ],
+  "correctionsRepeated": 4,
+  "contextLost": 1,
+  "relays": 0,
+  "questionsDocumented": 1,
+  "stepsUnassisted": null,
+  "slips": 5,
+  "findings": 21,
+  "summary": "Segment 9: the digests moved into CPI's layers, a persistent `digests` and housekept `digest-<yyyy-mm>`, designed with the human point by point, built by an agent from cold, closed by its review. The corrections fall in two patterns. Elaboration: Claude solved problems no one had raised (truncation generations, an exception to \"Branches\" for data layers, no task layer to dodge a refused deletion, new rules in place of one it had invented) and the human cut each back ('a guessed future problem', 'trash documentation again', 'Look more like process to me'); the human's own design, two kinds of layer, replaced Claude's. Running ahead: a fix taken as agreed and sent to re-review before the human decided, the build and the closing fixes started on reviewers' sign-offs without the points gone through. One context lost: the digests' publication, settled in segment 8 and never written, raised again as an obstacle. A rule Claude had written unreviewed into CPI was cited as settled; the human did not recognise it. The plan, though reviewed twice, merged the step before its closing review. The human moved the session to medium effort, the agents at high, to compare in the next measures. Found by both: 7, every correction and the context lost. The fresh agent alone: the questions (8, most of them real design choices, one a go-ahead the documentation answered), the required reading cut short after the clear, the build and fixes run past the collaborative review, the merge commit without its attribution. Claude alone: none. The rules most concerned: base-docs-hdlc 'Collaboration', 'Documentation' (stronger in fewer words), 'Branches', 'Work' (every task step, signed off by the reviewer)."
+ }
+}
