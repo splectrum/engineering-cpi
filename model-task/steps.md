@@ -7,10 +7,17 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 3. Plan: `plan.md`, made together. —
 - [ ] 4. Plan review: in cycles, until settled. —
 - [ ] 5. Workspace setup: the package, into `workspace/`. —
-- [ ] 6. Implementation: `plan.md`. —
-- [ ] 7. Package testing: cloud. —
-- [ ] 8. Implementation review and signoff. —
-- [ ] 9. Push: local. —
-- [ ] 10. Integration tests: local. —
-- [ ] 11. Release: local. —
-- [ ] 12. Task closure: the `wip/` line removed, the layer deleted (local). —
+- [ ] 6. Module update: its moved-on modules updated. —
+- [ ] 7. Baseline test: cloud. —
+- [ ] 8. Implementation: `plan.md`. —
+- [ ] 9. Package testing: cloud. —
+- [ ] 10. Implementation review and signoff. —
+- [ ] 11. Push: local. —
+- [ ] 12. Integration tests: local. —
+- [ ] 13. Release: local. —
+- [ ] 14. Ripple: the packages carrying a changed module noted, pushed (local). —
+- [ ] 15. Task closure: the `wip/` line removed, the layer deleted (local). —
+
+## Notes
+
+- 6–7: a module update that fails is a new task, done first; this one waits.
