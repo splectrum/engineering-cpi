@@ -1,0 +1,13 @@
+# scripts/
+
+The local scripts for a task's steps, run with Bare from the layer's root: `bare <cpi>/scripts/<script>.js`.
+
+- `open.js <label>`: the layer `task/<label>` from `main`'s `model-task/` (step 2).
+- `setup.js <org>/<package>`: the package into `workspace/`, the base; run again, its `node_modules` restored (step 5).
+- `update.js <org>/<package>`: the moved-on module copies replaced (step 6).
+- `test.js <org>/<package>`: the package's full test set, its totals (steps 7, 9).
+
+## Notes
+
+- Install, once: `npm install --ignore-scripts` in `scripts/`.
+- Bare: 1.36 (`bare-type` pinned for it).

@@ -3,13 +3,14 @@
 // signoff apart); the moved-on ones replaced, the package's movedOn removed,
 // committed. A moved-on module with other dependencies or test files stops
 // the update: a new task first. Run from the layer's root.
-//   bare scripts/update.js <org>/<package>
+//   bare <cpi>/scripts/update.js <org>/<package>
 import process from 'bare-process'
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'bare-fs'
-import { run, git } from './lib/run.js'
+import { run, git, inLayer } from './lib/run.js'
 
 const name = process.argv[2]
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare scripts/update.js <org>/<package>'); process.exit(2) }
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/update.js <org>/<package>'); process.exit(2) }
+inLayer()
 const pkg = `workspace/${name}`
 const STATE = ['status', 'pending', 'signoff']
 const SKIP = ['.git', 'LICENSE', 'record', 'log', 'node_modules']

@@ -1,10 +1,10 @@
 // Open: a task's layer, task/<label>, made from main's model-task/ and pushed.
-//   bare scripts/open.js <label>
+//   bare <cpi>/scripts/open.js <label>
 import process from 'bare-process'
 import { git } from './lib/run.js'
 
 const label = process.argv[2]
-if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare scripts/open.js <label>'); process.exit(2) }
+if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare <cpi>/scripts/open.js <label>'); process.exit(2) }
 const branch = `task/${label}`
 
 git('fetch', '-q', 'origin', 'main')

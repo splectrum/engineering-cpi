@@ -1,11 +1,11 @@
 // Package testing: the workspace's package's full test set, run with the Bare
 // running this script; its totals. Run from the layer's root.
-//   bare scripts/test.js <org>/<package>
+//   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
 
 const name = process.argv[2]
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare scripts/test.js <org>/<package>'); process.exit(2) }
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
 const r = spawnSync(process.execPath, ['test/run.js', 'full'], { cwd: `workspace/${name}`, stdio: ['ignore', 'pipe', 'inherit'] })
 const last = String(r.stdout).trim().split('\n').at(-1)
 let res
