@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "bare-bundle": "1.11.0",
     "bare-fs": "4.8.4",
     "bare-process": "4.5.1",
     "bare-subprocess": "6.2.2"
