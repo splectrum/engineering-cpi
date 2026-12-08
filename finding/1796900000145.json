@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f194f5a2-4193-422b-83dc-3eab11a81f80/correction/1",
+ "offset": 1796900000145,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "f194f5a2-4193-422b-83dc-3eab11a81f80",
+  "timestamp": "2026-12-07T19:35:51.238Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked again for `pear-full-square/base-engineering-platform` to be created. The human: \"did you check the repo, I created it\"; Claude: \"No, I didn't, and I should have. ... I repeated the request from my notes instead of checking first, against \"Check before asking\".\""
+ }
+}

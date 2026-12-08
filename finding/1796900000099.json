@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9c751a0f-b288-400d-97a5-abd348b8b5ce/slip/1",
+ "offset": 1796900000099,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "9c751a0f-b288-400d-97a5-abd348b8b5ce",
+  "timestamp": "2026-12-07T19:55:42.000Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude sent the reviewer a confirmation request in the same call as the edit, which failed; the reviewer reviewed an unchanged brief."
+ }
+}

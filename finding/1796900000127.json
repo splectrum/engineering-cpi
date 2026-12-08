@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6822b3d9-dfdd-4655-a474-7258b0c10e76/correction/1",
+ "offset": 1796900000127,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "6822b3d9-dfdd-4655-a474-7258b0c10e76",
+  "timestamp": "2026-12-07T18:15:01.068Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Item 11, Claude set out the rig's four stages and the new model at length before recommending it go: \"Agreed?\" The human: \"we already discussed / decided rules for testing that are a lot simpler ... ring isn't needed, we have easy rules for testing - please check them to refresh your memory.\""
+ }
+}

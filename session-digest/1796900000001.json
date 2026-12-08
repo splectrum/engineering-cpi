@@ -1,0 +1,23 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/9",
+ "offset": 1796900000001,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "start": "2026-12-07T11:56:06.002Z",
+  "end": "2026-12-08T04:40:49.240Z",
+  "tasks": [
+   "dev-tooling",
+   "digests-layer",
+   "engineering-cpi-package",
+   "tools-into-packages"
+  ],
+  "lastEvent": "e8def549-e50e-4aed-ab93-3fe51332bc5e",
+  "summary": "The segment opens with segment 8's digest finished and, after a clear, Claude taking up `engineering-cpi-package` from a partial reading of the required pages. The human turned instead to bringing the digests into CPI: Claude reopened their publication, settled before but never written, and the layer was designed in discussion, the human replacing Claude's truncation generations with a kept `digests` layer and monthly housekept `digest-<yyyy-mm>` layers. Claude's elaborations around it were cut back one by one (an exception in \"Branches\", skipping the task layer, a record copied into `main`, new wording in its place), and CPI's \"A task layer\" section was deleted. Built by an agent from cold after a Fable review and an Opus re-review, merged before its closing review, its fixes merged without the closing reviewer's confirmation; the step's digest was then made, the confirmation obtained after, and the task closed, its branch left for deletion by hand. On CPI's package, Claude's single `cpi` protocol was corrected to two concerns, named `cpi-plan` and `cpi-task` by the human, and Claude raised the conflict of one package with two protocols; the human rewrote the rule as one concern per package. Asked which tools need a new home, Claude listed them, the repositories were created, and the shared organisations module became `base-engineering-platform`, the SPLectrum engineering platform as data. The human then set the course: existing code transferred first, as it is, what cannot be mounted a known issue, each tool discussed in turn. Going through the tools, the human corrected Claude repeatedly: a copy kept by hand where one module serves, an `sh` script kept and misnamed, checks across packages against self-containment, the scope and the ring that had advised unreasonable testing where \"Validation\" is simple, the product pushes still needed, the setup scripts belonging to `base-linux-haicc` and partly duplicates of it, `docker.sh` to the container package. The decisions were written into a new task layer, `task/tools-into-packages`, its brief split per package. Step 1, `base-engineering-platform`, was reviewed on Fable; told \"why ask, amend as needed\", Claude settled the review's points itself, then miscounted what it had asked, \"very unreliable\" in the human's words; re-reviewed by the same Fable agent, built by an agent, closed on Opus with its fixes and signed off, merged without the closing points gone through with the human. Asked to create a repository that already existed, the human pointed out it was there. Step 2, `base-package-builder`, went through an opening review and several re-reviews, again on the Fable agent; the human's \"we don't need duplicates\" removed the code and info checks instead of moving them, with the rig and the scope; built, closed on Opus and merged, `pkgm-base-manager` removed and its archiving asked. The human deferred step 1's digest to run with step 2's, and the segment ends with that digest started in CPI's layers."
+ }
+}

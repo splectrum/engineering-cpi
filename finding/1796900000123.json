@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4de4da8e-a93c-427c-b22b-99ece6a878fc/question/1",
+ "offset": 1796900000123,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "4de4da8e-a93c-427c-b22b-99ece6a878fc",
+  "timestamp": "2026-12-07T18:09:34.279Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 8, `info-extract.js` into the builder, each package running it on itself: \"Does that hold?\" The human: \"it holds\"."
+ }
+}

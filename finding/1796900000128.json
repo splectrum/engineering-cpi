@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "96381dce-9287-4674-aaa0-5006fbdb41e0/question/1",
+ "offset": 1796900000128,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "96381dce-9287-4674-aaa0-5006fbdb41e0",
+  "timestamp": "2026-12-07T18:27:03.913Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "A go-ahead on the agreed route, the tools taken one at a time: \"Shall I go on with item 12, `release.js`?\" The human: \"yes please\"."
+ }
+}

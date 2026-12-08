@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b7610dde-d40a-4ca0-b9a8-73683070730f/correction/1",
+ "offset": 1796900000132,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "b7610dde-d40a-4ca0-b9a8-73683070730f",
+  "timestamp": "2026-12-07T18:38:19.176Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-linux-haicc/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 14, Claude proposed the environment scripts \"move to CPI's `main`, into a `setup/` folder\". The human: \"they belong to the linux bare app package for the platform install.\" Claude: `base-linux-haicc` is \"the first step of haicc on Linux: sh scripts\", the right home."
+ }
+}

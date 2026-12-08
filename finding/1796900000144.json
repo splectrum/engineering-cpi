@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "14885e37-7e37-45bd-a9f3-d58966e01c97/question/1",
+ "offset": 1796900000144,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "14885e37-7e37-45bd-a9f3-d58966e01c97",
+  "timestamp": "2026-12-07T19:25:26.353Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Step 1 closed, the rule a digest: \"Shall I run the digest now, or go on to step 2 and digest the two steps together?\" The human: \"go step 2 now\"."
+ }
+}

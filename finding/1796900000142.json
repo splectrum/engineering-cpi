@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1facdbaa-5cdd-4563-899f-ea3972a2c7a4/correction/1",
+ "offset": 1796900000142,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "1facdbaa-5cdd-4563-899f-ea3972a2c7a4",
+  "timestamp": "2026-12-07T19:05:08.208Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude announced four decisions, asked one, then reported \"I settled the four open points myself\" in other words and order. The human: \"I thought you said 4 decisions?\", then \"what you do makes you very unreliable\". Claude: when it says N items, the list has exactly N, numbered, in the same words."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e5211345-1344-4438-b765-8974a101c618/slip/1",
+ "offset": 1796900000146,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "e5211345-1344-4438-b765-8974a101c618",
+  "timestamp": "2026-12-07T19:47:30.478Z",
+  "task": "tools-into-packages",
+  "concerns": "CLAUDE.md#/The reviews and the digest, here",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Step 2's re-reviews (four rounds) were sent to the opening reviewer, the Fable agent (`ab91bea5723efe46a`): \"Re-read step 2 whole; confirm each of your points 1-16 closed\"; re-reviews run on Opus. It signed off on Fable. No one reacted."
+ }
+}

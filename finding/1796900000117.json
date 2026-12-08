@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c64f5486-2203-4386-9d0c-a44719b5ee3c/correction/1",
+ "offset": 1796900000117,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "c64f5486-2203-4386-9d0c-a44719b5ee3c",
+  "timestamp": "2026-12-07T17:57:20.120Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Item 6, Claude proposed `package-template.sh` moved as an `sh` script. The human: \"why an sh script?\" Claude: \"No reason that holds. ... Against our own rules it doesn't fit\": a tool prints one line of JSON a result, Bare only, `sh` at the machine level."
+ }
+}

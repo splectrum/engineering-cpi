@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dc06c4f8-1fca-49ba-96ff-507396df3913/question/1",
+ "offset": 1796900000105,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "dc06c4f8-1fca-49ba-96ff-507396df3913",
+  "timestamp": "2026-12-07T17:22:58.519Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The shared module's unit, the platform's data selected with XPath: \"Which name, `inventory` or `reporting`?\" The human answered with a third: \"probably better base-engineering-platform, what do you think?\""
+ }
+}

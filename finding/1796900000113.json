@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e1ed8ba5-a497-4e3a-847d-2f4bb723a2fd/question/1",
+ "offset": 1796900000113,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "e1ed8ba5-a497-4e3a-847d-2f4bb723a2fd",
+  "timestamp": "2026-12-07T17:47:59.501Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 2, `package-assemble.js` into the builder module, carrying `pkgm-base-manager`'s used part, a script with known issues: \"Does that hold?\" The human: \"it does\"."
+ }
+}

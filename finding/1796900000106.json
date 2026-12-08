@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5016ab78-9e3e-4b22-8246-9558937ce4bd/correction/1",
+ "offset": 1796900000106,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "5016ab78-9e3e-4b22-8246-9558937ce4bd",
+  "timestamp": "2026-12-07T17:33:53.073Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's order had the builder keep \"its own copy of what it uses from `orgs.js` and `ours.js`\". The human: \"can't we implement base-engineering-platform with these are initial functions, and later add the mrepo xpath selectors?\" Claude: \"Yes, and that's better. It follows \"one concern, one place\" ... instead of two copies kept by hand\"."
+ }
+}

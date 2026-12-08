@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c338e624-99ad-4d10-8139-cfc5e951b885/correction/1",
+ "offset": 1796900000147,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "c338e624-99ad-4d10-8139-cfc5e951b885",
+  "timestamp": "2026-12-07T19:48:47.435Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The reviewer found that carrying the builder in each package duplicates the checks each package already runs; Claude asked what decision 7 meant. The human: \"we don't need duplicates, you should have told me that\"; Claude: \"I had the fact ... I didn't follow it through to the conclusion that carrying the builder would duplicate it, and I didn't tell you.\""
+ }
+}

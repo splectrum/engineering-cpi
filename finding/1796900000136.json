@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "eec47953-245d-4d85-8c72-b008fad52e8f/question/1",
+ "offset": 1796900000136,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "eec47953-245d-4d85-8c72-b008fad52e8f",
+  "timestamp": "2026-12-07T18:44:31.064Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Every part has one concern",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Does it go to `base-linux-haicc` (the machine level), or does it wait for `base-package-container`?\" for `docker.sh`, which only the container tests use. The human: \"docker.sh has to go to the package that deals with containers.\""
+ }
+}

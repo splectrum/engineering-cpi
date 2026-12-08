@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a6f70346-bf84-4e01-87f0-3a3b7d9fe2b2/correction/1",
+ "offset": 1796900000120,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "a6f70346-bf84-4e01-87f0-3a3b7d9fe2b2",
+  "timestamp": "2026-12-07T18:04:46.863Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Item 7, Claude proposed the pattern check run per package \"against the package's own how-tos and its template's\". The human: \"that means that you break the self-containment rule\"; Claude: \"You're right: checking a package against its template's how-tos makes its verification depend on another package\"."
+ }
+}

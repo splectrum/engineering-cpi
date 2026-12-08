@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "589a7b0e-e3e8-45e6-b960-632f3d0dd0f9/correction/1",
+ "offset": 1796900000107,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "589a7b0e-e3e8-45e6-b960-632f3d0dd0f9",
+  "timestamp": "2026-12-07T17:37:48.870Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's order put the new code (`engineering-cpi-package`, `cpi-plan/next` and `cpi-task/next`) before the tools' transfer. The human: \"I would like to transfer the existing code first, or do you have a reason for doing new first?\" Claude: \"No strong reason.\""
+ }
+}

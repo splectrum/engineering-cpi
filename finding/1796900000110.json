@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1ed31b8b-e324-48e0-b9a2-cef28f36370a/correction/1",
+ "offset": 1796900000110,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "1ed31b8b-e324-48e0-b9a2-cef28f36370a",
+  "timestamp": "2026-12-07T17:44:11.035Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude described `ORGS` as \"the four organisations\" with their templates and dependencies. The human: \"there are more than four orgs\"; Claude listed `pear-full-square`, `splectrum` and `bare-for-pear` beside the four package organisations."
+ }
+}

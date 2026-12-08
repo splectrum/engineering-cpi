@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "60b438a8-027f-4dbb-a119-3fd41710a17f/question/1",
+ "offset": 1796900000103,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "60b438a8-027f-4dbb-a119-3fd41710a17f",
+  "timestamp": "2026-12-07T16:51:19.597Z",
+  "task": "engineering-cpi-package",
+  "concerns": "haiccing/base-docs-haicc/README.md#Terms/protocol",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the human's \"I don't mind having it in one package\", Claude raised the conflict with \"one package, one protocol\" rather than working around it: \"Which do you want: two packages, or the rule changed to allow one package with both protocols?\" The rule said two packages; whether it gives way was not written. The human: \"maybe we should change the rule as one overall concern for protocols per package\"."
+ }
+}

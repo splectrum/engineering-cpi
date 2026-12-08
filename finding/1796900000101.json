@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "361c99c5-5fa3-42af-b026-4a931054d2c2/correction/1",
+ "offset": 1796900000101,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "361c99c5-5fa3-42af-b026-4a931054d2c2",
+  "timestamp": "2026-12-07T16:45:41.427Z",
+  "task": "engineering-cpi-package",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Every part has one concern",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude recommended one protocol `cpi` for CPI and its tasks, a task \"a position\": \"One protocol `cpi`, with the task as a position?\" The human: \"are you sure? cpi and task have different context, different concerns\"; Claude: \"You're right. They have different concerns\"."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f7cb1f9d-0750-42cd-b131-0b01511d124a/correction/1",
+ "offset": 1796900000130,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "f7cb1f9d-0750-42cd-b131-0b01511d124a",
+  "timestamp": "2026-12-07T18:34:18.227Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Products/Each package and module has a repository of its own",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Item 13, Claude recommended not transferring `products.sh` and `packages.sh`, to go when this repository is archived. The human: \"don't we need it for the end of cycle push and build?\" Claude: \"Yes, you're right.\""
+ }
+}

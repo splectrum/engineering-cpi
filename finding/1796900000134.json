@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a18cd7b1-5d1d-427e-a380-91fb66512e54/correction/1",
+ "offset": 1796900000134,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "a18cd7b1-5d1d-427e-a380-91fb66512e54",
+  "timestamp": "2026-12-07T18:42:14.242Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/What is there is used as it is",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's reading had all four scripts move into `base-linux-haicc` without checking what it already has. The human: \"are the scripts duplicates of what is already in the release?\" Claude found `ensure-bare.sh` and `bare` each \"Yes, a duplicate in function\" of `haicc sources download bare` and `haicc prereq`."
+ }
+}

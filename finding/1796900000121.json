@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7a2d9853-e700-498b-80d6-184a011fbd98/correction/1",
+ "offset": 1796900000121,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "7a2d9853-e700-498b-80d6-184a011fbd98",
+  "timestamp": "2026-12-07T18:05:46.540Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Shared in development, copied into packages",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude kept `code-check.js` moving \"into the builder unchanged\", its cross-package check a known issue. The human: \"when it is moved to builder, then it will be copied into each package and executed by the package. We transfer it to the builder for that purpose.\""
+ }
+}

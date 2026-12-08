@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "bcdd86e3-0f01-4cf9-9b5b-e94746c581b0/question/1",
+ "offset": 1796900000138,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 9,
+  "event": "bcdd86e3-0f01-4cf9-9b5b-e94746c581b0",
+  "timestamp": "2026-12-07T18:48:48.513Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Every tool decided, the next steps by the rules listed (the task layer, the brief, the cold review, the build): \"Shall I start the brief?\" The human: \"of course, split at least per package\"."
+ }
+}
