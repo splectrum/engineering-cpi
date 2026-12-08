@@ -23,3 +23,4 @@ A task's steps, each ticked and annotated in its layer.
 ## Notes
 
 - 6–7: a module update that fails is a new task, done first; this one waits.
+- 15, 16: after the layer, recorded in the closing commit on `main` and the digest layers.
