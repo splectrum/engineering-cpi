@@ -2,4 +2,4 @@
 
 The tasks in progress, each on its layer `task/<label>`.
 
-- `tools-into-packages`: every tool of `splectrum-dev-env-3-mycelium`'s `tools/` moved into its package; that repository archived after.
+- `tools-into-packages`: `sources/` in CPI, ignored, filled by `scripts/sources.js` from the repositories; the build chain (assembly, bundle, release, the Platform State Report) run against it, without dev-env-3.
