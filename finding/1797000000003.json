@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "220b6d45-652c-4e24-b57f-de5e1e60181b/correction/1",
+ "offset": 1797000000003,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "220b6d45-652c-4e24-b57f-de5e1e60181b",
+  "timestamp": "2026-12-08T05:06:10.375Z",
+  "task": "dev-tooling",
+  "concerns": "engineering-cpi/CLAUDE.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "CLAUDE.md cut and pushed in dev-env with nothing recorded in CPI. The human: \"are you not working in cpi?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "902b0228-c021-4006-a1e1-7605c497429b/correction/1",
+ "offset": 1797000000017,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "902b0228-c021-4006-a1e1-7605c497429b",
+  "timestamp": "2026-12-08T08:30:06.413Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "A go-ahead asked for each commit and push. The human: \"commit and push, don't ask this time.\""
+ }
+}

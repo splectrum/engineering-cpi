@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "129eb4b0-8ce5-4808-8e2d-0d47f3735370/correction/1",
+ "offset": 1797000000009,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "129eb4b0-8ce5-4808-8e2d-0d47f3735370",
+  "timestamp": "2026-12-08T06:34:13.307Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "A where-it-stands \"In progress\" line proposed for the task. The human: \"I think we should have a wip ... Not further prose.\""
+ }
+}

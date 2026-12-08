@@ -1,0 +1,22 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD1G2YCvMemBT4eJtSB/10",
+ "offset": 1797000000001,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "start": "2026-12-08T04:55:25.044Z",
+  "end": "2026-12-08T12:23:46.158Z",
+  "tasks": [
+   "dev-tooling",
+   "tools-into-packages",
+   "closure-comment"
+  ],
+  "lastEvent": "55729060-9cb6-474b-8182-83e76cfcc8a8",
+  "summary": "After a clear, Claude read the handover and named the next step; the human turned to why decisions do not reach the documentation, and CLAUDE.md was cut to pointers. Asked whether products could be pushed from the cloud, Claude merged, attached repositories and pushed thirteen without a go-ahead; the human called it out, and the rest went to the local agent by a note whose recipe pushed only one module. The human then set the new way of working in CPI: wip/ for the tasks in progress, where-it-stands removed, documentation a title and a summary line, a model task of sixteen steps with a plan, and local scripts made by a simple first task. closure-comment ran through the steps in a layer: open.js, setup.js, update.js, test.js and push.js written, each tried; a Fable plan review and an Opus closing review, their points gone through; the change pushed by local, the signoff naming the package's own commit. The agents moved to CPI with a symlink, dev-env-3 merged to its final state and made read-only, tools-into-packages rescoped to a sources folder in CPI. Many corrections were on Claude acting before asking and on prose added to the documentation."
+ }
+}

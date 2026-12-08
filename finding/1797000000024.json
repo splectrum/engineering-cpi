@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dab9f271-dc36-4bb7-aea4-5f7798cdda86/slip/1",
+ "offset": 1797000000024,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "dab9f271-dc36-4bb7-aea4-5f7798cdda86",
+  "timestamp": "2026-12-08T07:37:34.748Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "A test run reported as \"116 of 116 asserts\", the last unit's line; the run was 305 tests, 1899 asserts (found by the cold review)."
+ }
+}

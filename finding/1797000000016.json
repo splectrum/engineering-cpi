@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ced09a33-1fb9-49d9-ab54-0fecd10dd172/correction/1",
+ "offset": 1797000000016,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "ced09a33-1fb9-49d9-ab54-0fecd10dd172",
+  "timestamp": "2026-12-08T08:11:55.534Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "The ripple designed through the GitHub API from the cloud. The human: \"ripple is done by local, not here. Local has local copies of all packages\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ee855fa7-0054-42b8-86ac-78c0f2ccf715/context-lost/1",
+ "offset": 1797000000002,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "ee855fa7-0054-42b8-86ac-78c0f2ccf715",
+  "timestamp": "2026-12-08T05:05:14.206Z",
+  "task": "dev-tooling",
+  "concerns": "CLAUDE.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "CLAUDE.md 166 lines of state though minimal ones had been asked for. The human: \"I have asked for claude.md that are minimal, this is not being done.\""
+ }
+}

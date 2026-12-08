@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9c77181f-8c2c-4e10-8267-cccca3811222/correction/1",
+ "offset": 1797000000013,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "9c77181f-8c2c-4e10-8267-cccca3811222",
+  "timestamp": "2026-12-08T07:16:03.166Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "The steps file written with more text than title and summary, after the rule was given. The human: \"I want the text added held to a minimum\"."
+ }
+}

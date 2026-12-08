@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4125ba27-a8a5-46f8-9494-8c360bf9678d/correction/1",
+ "offset": 1797000000011,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "4125ba27-a8a5-46f8-9494-8c360bf9678d",
+  "timestamp": "2026-12-08T06:40:39.775Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "where-it-stands deleted with its references left. The human: \"Delete means clean up references as well. The rule ... title + simple, short, comprehensive summary line.\""
+ }
+}

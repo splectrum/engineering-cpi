@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7291da70-a093-4569-aa83-6186b33466ac/correction/1",
+ "offset": 1797000000015,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "7291da70-a093-4569-aa83-6186b33466ac",
+  "timestamp": "2026-12-08T08:09:25.844Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Two design questions parked in the plan as \"open questions\" instead of discussed. The human: \"why not discuss?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fd5d5195-2dc9-4af6-b320-cfd51d4dde99/correction/1",
+ "offset": 1797000000014,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "fd5d5195-2dc9-4af6-b320-cfd51d4dde99",
+  "timestamp": "2026-12-08T07:59:43.541Z",
+  "task": "closure-comment",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "closure-comment put in wip/ with no backlog line, no agreed change, no agreed label. The human: \"why the task/closure comment - we haven't done / created a task yet\"."
+ }
+}

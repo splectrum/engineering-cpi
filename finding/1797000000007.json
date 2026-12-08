@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f3cbf1c3-65d3-4e08-baf2-dd0d6343d4ad/slip/1",
+ "offset": 1797000000007,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "f3cbf1c3-65d3-4e08-baf2-dd0d6343d4ad",
+  "timestamp": "2026-12-08T05:48:01.128Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The prompt's recipe for local pushed one module of three (products.sh needs the folder in the working tree); local worked around it; not raised."
+ }
+}

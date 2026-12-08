@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "44319ecb-5bf1-4492-9c88-c4da36733a93/correction/1",
+ "offset": 1797000000018,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "44319ecb-5bf1-4492-9c88-c4da36733a93",
+  "timestamp": "2026-12-08T11:33:02.132Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Steps named by number only. The human: \"what is 12 and 13, can you give the step labels?\""
+ }
+}

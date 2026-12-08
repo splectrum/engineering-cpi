@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "be908f1a-64bf-43af-b625-36b47810cb1f/correction/1",
+ "offset": 1797000000004,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "be908f1a-64bf-43af-b625-36b47810cb1f",
+  "timestamp": "2026-12-08T05:24:23.342Z",
+  "task": "tools-into-packages",
+  "concerns": "CLAUDE.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Asked \"can you do product push from here?\" and given a scope, Claude merged main, attached 13 repositories and pushed 13 products. The human: \"I was asking questions, you went and tried to do it. Where is collaboration?\""
+ }
+}

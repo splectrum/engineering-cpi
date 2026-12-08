@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f3cb1206-55bd-4efb-84d6-806ad2dfede0/correction/1",
+ "offset": 1797000000010,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "f3cb1206-55bd-4efb-84d6-806ad2dfede0",
+  "timestamp": "2026-12-08T06:36:06.390Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "wip/ lines added to CLAUDE.md and README. The human: \"You add far too much prose that poisons the documentation\"."
+ }
+}

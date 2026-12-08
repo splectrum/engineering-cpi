@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "41c7df04-252a-4bf0-a18d-9d4755a15bda/correction/1",
+ "offset": 1797000000008,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "41c7df04-252a-4bf0-a18d-9d4755a15bda",
+  "timestamp": "2026-12-08T06:00:40.211Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step's scope, taken from the vision",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude laid out scripts, two packages and a rules change as one task. The human: \"do you think we can achieve this all in one task? I thought to do a simple task\"."
+ }
+}

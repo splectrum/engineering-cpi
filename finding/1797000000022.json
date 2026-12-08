@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2c4aca9c-5316-449c-adb2-7b056e38502c/question/1",
+ "offset": 1797000000022,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "2c4aca9c-5316-449c-adb2-7b056e38502c",
+  "timestamp": "2026-12-08T11:13:41.590Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Do you sign off at e4841c2 on that basis?\" The human: \"yes\"."
+ }
+}

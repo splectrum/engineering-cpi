@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "788fda1d-623d-4b05-85a0-8ab5be2caf47/correction/1",
+ "offset": 1797000000012,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "788fda1d-623d-4b05-85a0-8ab5be2caf47",
+  "timestamp": "2026-12-08T06:58:09.560Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Copying in placed at step 2. The human: \"Isn't that only know at plan completion?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "de8f7f0c-8f64-4b9d-8880-004b5132801d/correction/1",
+ "offset": 1797000000019,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "de8f7f0c-8f64-4b9d-8880-004b5132801d",
+  "timestamp": "2026-12-08T12:20:13.387Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "A release proposed from the archived dev-env-3. The human: \"we are now working in cpi, dev env 3 is read only\"."
+ }
+}

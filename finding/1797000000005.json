@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "176a1d5b-d2ea-447b-809b-57c3bb9587c6/correction/1",
+ "offset": 1797000000005,
+ "timestamp": "2026-12-08T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "176a1d5b-d2ea-447b-809b-57c3bb9587c6",
+  "timestamp": "2026-12-08T05:24:50.555Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude reported \"the ten packages\" and pushed three modules after without stopping. The human: \"I though you only did 10?\""
+ }
+}
