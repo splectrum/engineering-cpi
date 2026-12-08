@@ -7,7 +7,10 @@ Continuous platform improvement: where the platform's engineering is planned and
 - `main`: the permanent state: the backlog (`backlog/`), the model
   task (`model-task/`), the record of the work.
 - `task/<label>`: a work in progress, transient: a fresh branch holding
-  a copy of `model-task/` and the task's work.
+  a copy of `model-task/` and the task's work, checked out at a fixed
+  path, not a scratchpad. What changes CPI itself (`scripts/`,
+  `model-task/`, its pages) is committed on `main`, the layer recording
+  it.
 - `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the
   `digests` README).
 
@@ -16,3 +19,14 @@ Continuous platform improvement: where the platform's engineering is planned and
 Each package and module in its own repository (`haiccing/…`,
 `splectrum/…`, `pear-full-square/…`); the rules in
 `haiccing/base-docs-hdlc`.
+
+`sources/`, ignored: working folders, not state, brought up to date at
+a task's start (`scripts/sources.sh`):
+
+- `code/`: every repository of `scripts/sources.json` cloned read-only
+  at `<org>/<repo>`, never committed from cloud; the root the builder
+  and the Platform State Report read (`--root=sources/code`).
+- `release/`: the latest published release, as `haicc` downloads it
+  (`haicc/`, its own folder; `bin/haicc`).
+- `build/`: a build from `code/`, compared with the release
+  (`scripts/diff.js`).

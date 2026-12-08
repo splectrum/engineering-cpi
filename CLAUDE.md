@@ -3,6 +3,7 @@
 Follow the rules. Where to look:
 
 - The rules: `haiccing/base-docs-hdlc`'s `README.md` (public, cloned
-  read-only to `/home/user/haiccing/base-docs-hdlc`).
+  read-only to `/home/user/haiccing/base-docs-hdlc`; once `sources/`
+  is filled, also in `sources/code/haiccing/base-docs-hdlc`).
 - The tasks to do: `backlog/README.md`; a work in progress: its layer,
   `task/<label>`.
