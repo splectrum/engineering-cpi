@@ -2,6 +2,7 @@
 
 A task's steps, each ticked and annotated in its layer.
 
+- [ ] 0. Clear: the session's context cleared before the task starts. —
 - [ ] 1. Record: the backlog line moved to `wip/`. —
 - [ ] 2. Open: `task/<label>`, the model copied in. —
 - [ ] 3. Plan: `plan.md`, made together. —
@@ -17,6 +18,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 13. Release: local. —
 - [ ] 14. Ripple: the packages carrying a changed module noted, pushed (local). —
 - [ ] 15. Task closure: the `wip/` line removed, the layer deleted (local). —
+- [ ] 16. Digest: the task's conversation, kept in the digest layers. —
 
 ## Notes
 
