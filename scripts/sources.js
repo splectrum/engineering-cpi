@@ -14,7 +14,9 @@
 //           an alias or an omission differing between two stops it, naming
 //           them. The copies are not checked: npm's integrity is a tarball's.
 //   release sources/release/, written by haicc (sources.sh): counted here.
-//   bare <cpi>/scripts/sources.js
+//   bare <cpi>/scripts/sources.js [--fetched=<org>/<repo>...]
+//     --fetched  fetched already, by sources.sh (base-linux-haicc), counted
+//                with those fetched here; cloned by it, not counted
 import process from 'bare-process'
 import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
 import { spawn, spawnSync } from 'bare-subprocess'
