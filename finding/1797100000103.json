@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "724ab893-75f5-49cd-88eb-1d619467d921/question/1",
+ "offset": 1797100000103,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "724ab893-75f5-49cd-88eb-1d619467d921",
+  "timestamp": "2026-12-08T15:52:53.929Z",
+  "task": "tools-into-packages",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I plan from the repositories alone, with dev-env-3 used for nothing?\", the route the task line already set, asked three times (again after the access question and after the human's note on the move) until \"please do from repositories alone, self-containment is very important\"."
+ }
+}

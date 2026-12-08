@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "After Claude's rounds on where the pre-release is tested: \"ok, avoid the confusion. Change the integration testing: put a build folder in the workspace and add the additional package releases and deploy from there\"."
  }

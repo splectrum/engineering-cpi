@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The scope asked a third time (\"Should this task make only `sources.json`, `sources.js` and the new start step, or also the scripts for steps 12 and 13?\"); the human: \"This task should do it all, I don't think it is a lot.\""
  }

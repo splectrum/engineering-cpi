@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The task dropped from `wip/` was not put back in the backlog; the human: \"have you moved the tools-in packages back to backlog?\""
  }

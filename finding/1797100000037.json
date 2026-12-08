@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Note that this step is done by local, not cloud (separate copies) ... Being in release does not mean signed off\"."
  }

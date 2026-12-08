@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"The work is committed on `main` ... Shall I write that into the plan?\" The human: \"yes\"."
  }

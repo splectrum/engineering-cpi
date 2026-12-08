@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The human carried the local agent's result: \"local finished\"; later \"branches removed\"."
  }

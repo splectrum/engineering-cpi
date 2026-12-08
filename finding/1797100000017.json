@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should I check whether `task/digests-layer` is really finished, and if so write a note to the local agent to delete it ...?\" The human: \"I'll get the branches removed\"."
  }

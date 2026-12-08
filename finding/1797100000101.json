@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3dc8fc80-6f01-4a5b-af3d-7a95106867f3/slip/1",
+ "offset": 1797100000101,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "3dc8fc80-6f01-4a5b-af3d-7a95106867f3",
+  "timestamp": "2026-12-08T12:39:33.700Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The session's first report ended in two questions at once (\"Should I make the edit ...?\" and \"Should step 2 open a fresh ... layer ...?\"), against \"one question at a time\". No one reacted."
+ }
+}

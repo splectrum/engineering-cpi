@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3c79a579-bd37-4842-ad98-45a368426de6/question/1",
+ "offset": 1797100000105,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "3c79a579-bd37-4842-ad98-45a368426de6",
+  "timestamp": "2026-12-08T16:07:49.351Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reading put back: \"Is that the reading, with the comparison done that way: by `content` hash first, then a file diff of the differing bundles?\" The human: \"great.\""
+ }
+}

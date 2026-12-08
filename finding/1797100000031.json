@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude read the steps wrongly; the human: \"sources is a cpi script (not task) ... 12. local deploys the 'affected' packages ... The integration test are runtime tests. That provides release signoff.\""
  }

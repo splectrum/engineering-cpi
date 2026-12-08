@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude asked whether an empty integration set signs off; the human: \"it is not by accident replace it with dryrun - tells how many will run, and then the run\"."
  }

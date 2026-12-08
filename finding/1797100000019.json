@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude read dev-env-3 to plan the task; the human: \"why do you want to read dev env 3?\", then \"please do from repositories alone, self-containment is very important\"."
  }

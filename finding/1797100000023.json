@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude proposed a `bundles/` folder built over the release; the human: \"The bundles you build can easily be different from the latest release. When we develop we want the latest release bundles for the packages in the list.\""
  }

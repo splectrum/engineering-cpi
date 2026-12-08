@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f054f2f0-f3f1-416c-a2a4-926a96d39db5/question/1",
+ "offset": 1797100000108,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "f054f2f0-f3f1-416c-a2a4-926a96d39db5",
+  "timestamp": "2026-12-08T16:35:06.572Z",
+  "task": "tools-into-packages",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan drafted, the mandatory next step: \"Step 4 is the plan review ... Shall I start the review?\" The human answered the plan's open point instead."
+ }
+}

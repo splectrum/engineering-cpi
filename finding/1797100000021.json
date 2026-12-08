@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should the root get another name, such as `dev/`, with `<root>/sources/` left as the bundles?\" The human answered with a design: clone all the packages read-only in `cpi/sources`."
  }

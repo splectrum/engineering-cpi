@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5b8753f8-0511-43b7-a686-47fc0d5f0846/question/1",
+ "offset": 1797100000106,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "5b8753f8-0511-43b7-a686-47fc0d5f0846",
+  "timestamp": "2026-12-08T16:21:33.140Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The scope asked a second time: \"Do the scripts for steps 12 to 14 belong in this task, or only `sources.json`, `sources.js` and the new start step?\" Not answered; the human corrected the reading instead."
+ }
+}

@@ -1,23 +1,24 @@
 {
  "topic": "/finding",
- "key": "01bafd4b-e0aa-43a4-93d4-34963a6f8f1a/question/1",
+ "key": "7b1f9a39-5eb3-428e-b90c-251370b882dc/correction/1",
  "offset": 1797100000056,
  "timestamp": "2026-12-08T19:30:00.000Z",
  "headers": {
   "valueType": "dev-env/digests/finding"
  },
  "value": {
-  "kind": "question",
+  "kind": "correction",
   "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
   "segment": 2,
-  "event": "01bafd4b-e0aa-43a4-93d4-34963a6f8f1a",
-  "timestamp": "2026-12-08T18:51:21.794Z",
+  "event": "7b1f9a39-5eb3-428e-b90c-251370b882dc",
+  "timestamp": "2026-12-08T18:53:21.697Z",
   "task": "tools-into-packages",
   "concerns": null,
-  "written": null,
+  "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
-  "what": "\"Should I remove, after the overlay, the files the task deleted since the setup commit (option A)?\" The human chose another: \"delete files with thombstones, and remove after copy\"."
+  "what": "For re-review point 23 (deleted module files coming back) Claude recommended removing the files deleted since the setup commit (`git diff --diff-filter=D`). The human: \"delete files with thombstones, and remove after copy\"."
  }
 }

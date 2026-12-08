@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Integration",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Shall I use the documentation's words, with that one line?\" The human: \"yes\"."
  }

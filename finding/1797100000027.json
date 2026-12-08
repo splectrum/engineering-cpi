@@ -1,23 +1,24 @@
 {
  "topic": "/finding",
- "key": "4831bff1-ee56-4e50-954a-8b96b70849dc/question/1",
+ "key": "b8feceeb-a598-41b6-837e-b2273a112823/correction/1",
  "offset": 1797100000027,
  "timestamp": "2026-12-08T19:30:00.000Z",
  "headers": {
   "valueType": "dev-env/digests/finding"
  },
  "value": {
-  "kind": "question",
+  "kind": "correction",
   "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
   "segment": 1,
-  "event": "4831bff1-ee56-4e50-954a-8b96b70849dc",
-  "timestamp": "2026-12-08T16:10:38.450Z",
+  "event": "b8feceeb-a598-41b6-837e-b2273a112823",
+  "timestamp": "2026-12-08T16:12:01.236Z",
   "task": "tools-into-packages",
   "concerns": null,
-  "written": null,
+  "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
-  "what": "\"Does that order work, with the repository list kept in a committed file?\" The human: \"can local do the list?\""
+  "what": "Claude planned the repository list \"kept up to date by hand or by the local agent\" in `scripts/repos.json`. The human: \"can local do the list?\""
  }
 }

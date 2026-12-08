@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Shall I make the closing commit on main and remove the task's `wip/` line?\" The human: \"go ahead\"."
  }

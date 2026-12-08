@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should `publish.js` get the same dry run before its run?\" The human: \"yes\"."
  }

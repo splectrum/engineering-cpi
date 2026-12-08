@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "164360b1-d0c6-4654-8302-793ac21ee3d2/slip/1",
+ "offset": 1797100000110,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "164360b1-d0c6-4654-8302-793ac21ee3d2",
+  "timestamp": "2026-12-08T18:40:58.685Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Given the human's design as a question, Claude answered \"That's the better design ... I'll build it.\" and built and pushed it without the reading confirmed. No one reacted."
+ }
+}

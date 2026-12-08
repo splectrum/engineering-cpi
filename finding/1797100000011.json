@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should I make those two changes (remove the `wip/` line, add the closure to `local.md`) and push them to `claude/beautiful-heisenberg-ikkape`?\" The human: \"write a note to local to do it\"."
  }

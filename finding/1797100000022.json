@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude started cloning every repository of both organisations, the archived ones too; the human interrupted: \"don't include archived\"."
  }

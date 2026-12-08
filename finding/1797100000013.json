@@ -1,23 +1,24 @@
 {
  "topic": "/finding",
- "key": "c8147608-3656-4a55-b6e1-8b62bfc2d501/question/1",
+ "key": "e06c90dc-c1d1-4f0e-b6f3-28ff7298879f/correction/1",
  "offset": 1797100000013,
  "timestamp": "2026-12-08T19:30:00.000Z",
  "headers": {
   "valueType": "dev-env/digests/finding"
  },
  "value": {
-  "kind": "question",
+  "kind": "correction",
   "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
   "segment": 1,
-  "event": "c8147608-3656-4a55-b6e1-8b62bfc2d501",
-  "timestamp": "2026-12-08T12:54:10.030Z",
+  "event": "e06c90dc-c1d1-4f0e-b6f3-28ff7298879f",
+  "timestamp": "2026-12-08T12:54:45.619Z",
   "task": "tools-into-packages",
   "concerns": null,
-  "written": null,
+  "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
-  "what": "\"Should I add `tools-into-packages` as the first line of the backlog with that wording ... and push it to `claude/beautiful-heisenberg-ikkape`?\" The human: \"push it to main\"."
+  "what": "Claude proposed pushing the backlog line to its session branch `claude/beautiful-heisenberg-ikkape`, for the human to merge. The human: \"push it to main\", then \"can't you work from main?\""
  }
 }

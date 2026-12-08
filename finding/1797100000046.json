@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude proposed checking one real `deployed` set in this task; the human: \"we don't do integration testing here, doesn't apply\"."
  }

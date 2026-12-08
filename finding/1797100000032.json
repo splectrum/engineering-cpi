@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Integration",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"12. these are packages that have the modified package in their include list - it is not the modified package itself that is deployed\"."
  }

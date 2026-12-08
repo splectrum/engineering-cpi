@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Are you taking note of all the info around sources? Shouldn't we do subfolders in sources: package, release, build?\" The design was only in the conversation, and the layout the human's."
  }

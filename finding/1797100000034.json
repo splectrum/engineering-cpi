@@ -1,23 +1,24 @@
 {
  "topic": "/finding",
- "key": "ed2930ec-fd2f-4c78-9e79-36472ae303c0/correction/1",
+ "key": "f054f2f0-f3f1-416c-a2a4-926a96d39db5/context-lost/1",
  "offset": 1797100000034,
  "timestamp": "2026-12-08T19:30:00.000Z",
  "headers": {
   "valueType": "dev-env/digests/finding"
  },
  "value": {
-  "kind": "correction",
+  "kind": "context-lost",
   "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
   "segment": 1,
-  "event": "ed2930ec-fd2f-4c78-9e79-36472ae303c0",
-  "timestamp": "2026-12-08T16:41:35.724Z",
+  "event": "f054f2f0-f3f1-416c-a2a4-926a96d39db5",
+  "timestamp": "2026-12-08T16:35:06.572Z",
   "task": "tools-into-packages",
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
-  "what": "Claude left open where the scripts are written; the human: \"the scripts are written for the scripts folder in main ... This task concerns the cpi repo only. Note that sources code is never committed from cloud.\""
+  "what": "After the clear, Claude left open \"whether the scripts are written on `main` directly, as the earlier scripts were, or in the layer and merged\", though before it the human had settled working on `main` (\"Should I commit and push straight to `main` from now on?\" \"yes please\"), written nowhere then. The human: \"the scripts are written for the scripts folder in main.\""
  }
 }

@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Roles",
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Shall I add the reviewer profile and then use it for step 4?\" The human: \"ok reviewer now But I prefer to add a designer later on\"."
  }

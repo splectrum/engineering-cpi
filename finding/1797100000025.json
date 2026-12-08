@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should it stay `package/`, or become `repos/`?\" The human: \"we can do package and module or go for a single code folder\"."
  }

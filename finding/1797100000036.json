@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Shall I write those three into the plan?\" (step 10 in its non-package form, the digest kept, the package steps marked) The human: \"yes\"."
  }

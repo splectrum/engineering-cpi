@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should I put `identical-copies` first in the backlog and add the pre-release to step 10?\" The human: \"yes\"."
  }

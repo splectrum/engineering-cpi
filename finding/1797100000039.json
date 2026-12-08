@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude proposed dropping `build/`; the human: \"no, build is for local build ... These are folders to help the work done, not 'state' folders\"."
  }

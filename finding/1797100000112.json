@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ea8c44fc-d6fa-4a79-993c-f5362bb9c09b/slip/1",
+ "offset": 1797100000112,
+ "timestamp": "2026-12-08T19:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "ea8c44fc-d6fa-4a79-993c-f5362bb9c09b",
+  "timestamp": "2026-12-08T19:03:47.589Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Closed the same way",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Step 10 ticked done on the reviewer's sign-off, though the closing review's and re-reviews' technical points (3 to 16, 20 to 22, 24 to 28) were fixed by Claude and only reported, not gone through together (\"then gone through together; a step is done when that is\"). No one reacted."
+ }
+}

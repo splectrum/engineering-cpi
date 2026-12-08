@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude named the list `scripts/repos.json`; the human: \"why not a sources.json file?\""
  }

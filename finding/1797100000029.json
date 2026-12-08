@@ -16,7 +16,8 @@
   "concerns": "engineering-cpi/model-task/steps.md",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude scoped the task without the release steps; the human: \"have you read what tools we need for release (task steps)?\""
  }

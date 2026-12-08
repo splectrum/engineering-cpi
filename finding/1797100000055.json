@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude proposed a scratch root; after \"why scratch root?\" and \"where do we keep the code in the task workspace?\", the human gave the design: \"why don't you start with copying the sources module repos into the workspace and the copy the package internal module code on top of it?\""
  }

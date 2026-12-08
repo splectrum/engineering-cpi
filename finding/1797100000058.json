@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should I write the digest for this session into `digest-2026-12` now?\" The human: \"yes please\"."
  }

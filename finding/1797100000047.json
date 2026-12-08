@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude had filed its \"Proposed\" section as left to it, unagreed; the review caught it (point 42): \"Do you agree to the plan's 'Proposed' section?\" The human: \"can you explain point 42?\", then \"agreed\"."
  }

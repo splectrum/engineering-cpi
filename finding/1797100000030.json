@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Release",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The human set the frame: \"11, 12, 13 and 14 are run locally ... All test run from the internal package test ... Release is a single package build-test-release cycle ... this is not a package and not build. Only committed and pushed.\""
  }
