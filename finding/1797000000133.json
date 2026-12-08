@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c4970d09-0894-4a9c-8196-133d173fa59c/correction/1",
+ "offset": 1797000000133,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "c4970d09-0894-4a9c-8196-133d173fa59c",
+  "timestamp": "2026-12-08T07:29:18.296Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude recommended keeping module copies stripped of their state, since with identical copies \"a module's state change is a change to every package that carries it\". The human: \"the real cost is the real benefit: a change to a module remains local to the packages that are being rebuild\"; Claude: \"I had it the wrong way round.\""
+ }
+}

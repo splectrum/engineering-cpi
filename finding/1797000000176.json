@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7e357cb5-606d-45aa-bebe-714559c58275/question/1",
+ "offset": 1797000000176,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "7e357cb5-606d-45aa-bebe-714559c58275",
+  "timestamp": "2026-12-08T12:23:17.988Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The digest owed before the clear, with the `wip/` line: \"Should I do 1 and 2 now, and start 3?\" The human: \"ok, update the tools task and do the digest\"."
+ }
+}

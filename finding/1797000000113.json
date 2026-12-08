@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "922779fc-1ee5-48c2-b161-0eedef3e0733/slip/1",
+ "offset": 1797000000113,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "922779fc-1ee5-48c2-b161-0eedef3e0733",
+  "timestamp": "2026-12-08T05:48:35.109Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked to put the local note on `main` as well, Claude committed it directly on dev-env's `main` from a worktree and pushed it (`86db7827`), then merged `main` back into `execute/next`; `main` changes only by plain merges from `execute/main`, never by direct commits. No one reacted."
+ }
+}

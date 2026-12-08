@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3d4ba5f5-7094-4d1f-a850-df3e9ea52ddb/question/1",
+ "offset": 1797000000101,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "3d4ba5f5-7094-4d1f-a850-df3e9ea52ddb",
+  "timestamp": "2026-12-08T04:56:00.926Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the /clear, step 3 of `tools-into-packages` set out from the task layer: \"Shall I start step 3's plan?\" The human answered with a question on the paused local runs and \"we need to review the functionality - many mistakes were made in the last step\"."
+ }
+}

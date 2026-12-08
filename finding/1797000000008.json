@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step's scope, taken from the vision",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude laid out scripts, two packages and a rules change as one task. The human: \"do you think we can achieve this all in one task? I thought to do a simple task\"."
  }

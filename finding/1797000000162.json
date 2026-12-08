@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8e219c32-3f60-4b7a-bb33-b2c539ad7b1f/slip/1",
+ "offset": 1797000000162,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "8e219c32-3f60-4b7a-bb33-b2c539ad7b1f",
+  "timestamp": "2026-12-08T11:31:31.650Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The review of `push.js` raised six points; Claude fixed five (\"I'll fix items 1, 2, 4, 5 and 6 now\"), tested them and handed step 11 to local without putting the fixes back to the reviewer or going through them with the human; the step-10 review's fixes (points 5 to 9) were not put back either. No one reacted."
+ }
+}

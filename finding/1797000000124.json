@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1b7f1943-01ad-42b0-8056-a616d05c1466/correction/1",
+ "offset": 1797000000124,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "1b7f1943-01ad-42b0-8056-a616d05c1466",
+  "timestamp": "2026-12-08T06:42:50.146Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had said \"At each step I do the step, write down how it went\"; step 1 was done without a note. The human: \"Do you take note of the steps?\"; Claude: \"I haven't been keeping a note of the steps yet. Step 1 was done just now without being written down.\""
+ }
+}

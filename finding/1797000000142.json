@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3ad916eb-6a7e-4828-831e-bf0c3f4c5939/correction/1",
+ "offset": 1797000000142,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "3ad916eb-6a7e-4828-831e-bf0c3f4c5939",
+  "timestamp": "2026-12-08T07:43:00.868Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's setup step took the package as it is. The human: \"There is a preparation step we don't have yet. ... as part of workspace setup these modules should be updated to most recent version and the package tested\"."
+ }
+}

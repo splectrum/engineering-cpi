@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dab9f271-dc36-4bb7-aea4-5f7798cdda86/correction/2",
+ "offset": 1797000000137,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "dab9f271-dc36-4bb7-aea4-5f7798cdda86",
+  "timestamp": "2026-12-08T07:37:34.748Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude stated \"`modules/node_modules/` isn't committed; the builder writes it at assembly. So a package cloned into `workspace/` can't run its tests as it is\" and offered three ways round it. The human: \"7. The package should contain all the tests\"; Claude found `modules/node_modules/` committed (4,345 files) and the full set passing from a plain copy with Bare alone."
+ }
+}

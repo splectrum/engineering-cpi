@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The ripple designed through the GitHub API from the cloud. The human: \"ripple is done by local, not here. Local has local copies of all packages\"."
  }

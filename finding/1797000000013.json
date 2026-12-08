@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The steps file written with more text than title and summary, after the rule was given. The human: \"I want the text added held to a minimum\"."
  }

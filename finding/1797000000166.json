@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f8a62d14-af8d-467a-b3ea-dc82c964b9d3/relay/1",
+ "offset": 1797000000166,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "f8a62d14-af8d-467a-b3ea-dc82c964b9d3",
+  "timestamp": "2026-12-08T12:12:30.047Z",
+  "task": "closure-comment",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Step 11, the push, run by the local agent from `local.md` on CPI's `main`: the human relayed \"local has reported back\", and Claude read the layer for the pushed commits."
+ }
+}

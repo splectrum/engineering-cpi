@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "wip/ lines added to CLAUDE.md and README. The human: \"You add far too much prose that poisons the documentation\"."
  }

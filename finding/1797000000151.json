@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2d658ac0-3e4d-4953-915f-8bf4c84d8c3c/question/1",
+ "offset": 1797000000151,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "2d658ac0-3e4d-4953-915f-8bf4c84d8c3c",
+  "timestamp": "2026-12-08T08:11:59.470Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I draft `plan.md` now?\" The human: \"yes\"."
+ }
+}

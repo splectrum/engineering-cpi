@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c3e1cb64-2fa6-483a-84a0-8ced8e1e3334/question/1",
+ "offset": 1797000000110,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "c3e1cb64-2fa6-483a-84a0-8ced8e1e3334",
+  "timestamp": "2026-12-08T05:24:32.400Z",
+  "task": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the correction, three options for the three modules not pushed: \"Which do you want? I won't do anything until you say.\" The human: \"can you lease a note to local to push the remaining repos?\""
+ }
+}

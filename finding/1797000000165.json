@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4ea55e04-9022-4caf-91fb-fbe4a3d14415/slip/1",
+ "offset": 1797000000165,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "4ea55e04-9022-4caf-91fb-fbe4a3d14415",
+  "timestamp": "2026-12-08T11:38:57.144Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Before the archive, Claude merged `execute/next` straight into dev-env's `main` (`8a620181`), not through `execute/main`, as it had proposed (\"I'd merge `execute/next` into it first, a plain merge\"). No one reacted."
+ }
+}

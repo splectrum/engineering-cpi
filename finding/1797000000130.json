@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "48853866-55b8-41ac-89b3-38e0af582d1e/correction/1",
+ "offset": 1797000000130,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "48853866-55b8-41ac-89b3-38e0af582d1e",
+  "timestamp": "2026-12-08T07:11:09.326Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's nine steps (record, open, plan, plan review, copy in, implement, review, push, close) had no package testing, sign-off, integration or release. The human gave steps 3 to 12: \"... 7. Package Testing 8. Implementation Review 9. Package Signoff and Push 10. Integration Tests 11. Release 12. Task Closure\"."
+ }
+}

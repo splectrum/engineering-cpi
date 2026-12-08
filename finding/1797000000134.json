@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "31ecace3-5144-4757-9684-503e9cde9f6c/question/1",
+ "offset": 1797000000134,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "31ecace3-5144-4757-9684-503e9cde9f6c",
+  "timestamp": "2026-12-08T07:29:27.154Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Identical copies decided, touching two packages: \"A. Keep `closure-comment` as the first task ... B. Make this the first task ... Which?\" The human: \"we are going to create local scripts first and then update the packages with these amendments\"."
+ }
+}

@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Stale state in CLAUDE.md and the handover (local runs \"paused\" after runs resumed): decisions acted on, the statements they replaced never rewritten. The human: \"I don't know why claude does not get updated after decisions\"."
  }

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "081bbc13-f593-470e-bf42-22314cb3077c/question/1",
+ "offset": 1797000000159,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "081bbc13-f593-470e-bf42-22314cb3077c",
+  "timestamp": "2026-12-08T08:39:14.395Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The comment's new text given before it is built, as the plan review asked: \"Shall I make the change with this text?\" The human: \"yes\"."
+ }
+}

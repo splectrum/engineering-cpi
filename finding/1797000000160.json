@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6de9689b-fa27-4dc3-8245-d76ab0492260/question/1",
+ "offset": 1797000000160,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "6de9689b-fa27-4dc3-8245-d76ab0492260",
+  "timestamp": "2026-12-08T11:23:07.940Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Closed the same way",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's nine points and its signoff recommendation: \"Do you sign off at `e4841c2` on that basis? And do you agree I fix 1, 3 and 5-9 in the scripts and the plan before writing `push.js`?\" The human: \"yes\"."
+ }
+}

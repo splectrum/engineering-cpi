@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ee959153-65da-42e5-85c3-7ac73432c301/correction/1",
+ "offset": 1797000000155,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "ee959153-65da-42e5-85c3-7ac73432c301",
+  "timestamp": "2026-12-08T08:29:13.219Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The task had been started without clearing the session's context. The human, queued with his review answers: \"and we forgot the clear before a task start\"; Claude added step 0, Clear, to the model and the layer, unticked: \"not done: added during the task\"."
+ }
+}

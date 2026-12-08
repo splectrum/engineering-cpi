@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1fac0589-8248-4300-b60b-fdd9f1c18313/question/1",
+ "offset": 1797000000167,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "1fac0589-8248-4300-b60b-fdd9f1c18313",
+  "timestamp": "2026-12-08T12:13:51.841Z",
+  "task": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The agents `distiller` and `hydrator`: \"Do you want them in CPI's `.claude/agents/`?\" The human: \"can't we have the file in another folder, e.g. agents?\""
+ }
+}

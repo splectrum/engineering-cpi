@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "98d07136-3635-4cab-bd95-41278db56409/question/1",
+ "offset": 1797000000120,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "98d07136-3635-4cab-bd95-41278db56409",
+  "timestamp": "2026-12-08T06:01:38.378Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should the steps go into `model-task/`, or would you rather keep them somewhere else?\" The human: \"I propose we go through the steps here and complete it and then have a review done on the overall result?\""
+ }
+}

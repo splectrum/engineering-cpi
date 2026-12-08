@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7d34f9b2-8e91-4a97-8902-0e6da757aa7e/slip/1",
+ "offset": 1797000000158,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "7d34f9b2-8e91-4a97-8902-0e6da757aa7e",
+  "timestamp": "2026-12-08T08:34:15.798Z",
+  "task": "closure-comment",
+  "concerns": "CLAUDE.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan review's sign-off (cycle 1, then points 3 and 8) was sent to the opening reviewer, the Fable agent (`afd40994183be6dd8`): \"Sign-off request for your 12 points on the closure-comment plan\"; a step's reviews after its first run on Opus. No one reacted."
+ }
+}

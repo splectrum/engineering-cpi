@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ee1b09c0-5b4c-451e-9a70-5c94ae206758/question/1",
+ "offset": 1797000000107,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "ee1b09c0-5b4c-451e-9a70-5c94ae206758",
+  "timestamp": "2026-12-08T05:10:53.208Z",
+  "task": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Who should write to the product repositories after the switch: the cloud session directly, or still only the local agent?\" The human answered with a question: \"can you do product push from here?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dab9f271-dc36-4bb7-aea4-5f7798cdda86/correction/1",
+ "offset": 1797000000136,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "dab9f271-dc36-4bb7-aea4-5f7798cdda86",
+  "timestamp": "2026-12-08T07:37:34.748Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed the task's scripts as plain `sh` (`open.sh`, `setup.sh`, `test.sh`, `push.sh`, `close.sh`). The human: \"can we do js scripts?\""
+ }
+}

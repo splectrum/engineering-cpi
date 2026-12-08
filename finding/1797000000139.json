@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6e6115f0-bf85-46d1-911e-bb94683c46af/question/1",
+ "offset": 1797000000139,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "6e6115f0-bf85-46d1-911e-bb94683c46af",
+  "timestamp": "2026-12-08T07:38:04.816Z",
+  "task": "closure-comment",
+  "concerns": "CLAUDE.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"JS scripts: yes. One question: Bare or Node?\", though Claude said \"The rule is Bare only\". The human: \"bare for the scripts.\""
+ }
+}

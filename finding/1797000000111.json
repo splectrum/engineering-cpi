@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c0995a4d-c760-4659-8b59-b37e765d4db2/question/1",
+ "offset": 1797000000111,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "c0995a4d-c760-4659-8b59-b37e765d4db2",
+  "timestamp": "2026-12-08T05:27:56.500Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Put the note on `main` as well, so the local agent finds it there?\", the local agent's prompts having \"always been read from `main`\". The human: \"put on main as well\"."
+ }
+}

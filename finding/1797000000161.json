@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f1a40746-0b6f-4d69-956b-f65b86f7a0db/question/1",
+ "offset": 1797000000161,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "f1a40746-0b6f-4d69-956b-f65b86f7a0db",
+  "timestamp": "2026-12-08T11:25:45.573Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Point 4 is still open, though. What do steps 12 (integration) and 13 (release) mean for this change?\" The human: \"no meaning for this change, this will come into play in later task, no worries\"."
+ }
+}

@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Two design questions parked in the plan as \"open questions\" instead of discussed. The human: \"why not discuss?\""
  }

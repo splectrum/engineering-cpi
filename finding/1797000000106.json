@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "59af7b61-ce32-4878-b296-ad833dc6dd0c/question/1",
+ "offset": 1797000000106,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "59af7b61-ce32-4878-b296-ad833dc6dd0c",
+  "timestamp": "2026-12-08T05:06:18.540Z",
+  "task": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I make these three changes in `engineering-cpi` and push the task layer and `main`?\" The human did not answer it and turned to the transfer: \"When are we ready to work with sources in cpi?\""
+ }
+}

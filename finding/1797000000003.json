@@ -16,7 +16,8 @@
   "concerns": "engineering-cpi/CLAUDE.md",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "CLAUDE.md cut and pushed in dev-env with nothing recorded in CPI. The human: \"are you not working in cpi?\""
  }

@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "A release proposed from the archived dev-env-3. The human: \"we are now working in cpi, dev env 3 is read only\"."
  }

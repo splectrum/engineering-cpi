@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "cc9cf692-0d40-4658-beb5-c113bbb2d7eb/slip/1",
+ "offset": 1797000000141,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "cc9cf692-0d40-4658-beb5-c113bbb2d7eb",
+  "timestamp": "2026-12-08T07:38:56.815Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A test run's last lines are read",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude reported the package's full set from a plain copy as \"116 of 116 asserts, exit 0\", the last unit's summary line (`pkgm-base-check`); the full set is 16 units, 305 tests, 1,899 asserts. Found by the plan's cold reviewer, not the human; Claude: \"my mistake\"."
+ }
+}

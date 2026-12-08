@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b2d6e81c-7cca-432b-a8e5-2cc201efa9d0/question/1",
+ "offset": 1797000000174,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "b2d6e81c-7cca-432b-a8e5-2cc201efa9d0",
+  "timestamp": "2026-12-08T12:20:20.511Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"So I'd rescope `tools-into-packages` in `wip/` to: ... Should I change the `wip/` line to that?\" The human answered with a design: \"we could set up a sources folder in cpi with a script to populate it, and have the folder ignored by git.\""
+ }
+}

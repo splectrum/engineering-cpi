@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "850d5ab2-ede9-4e31-89de-88bd2872e513/question/1",
+ "offset": 1797000000152,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "850d5ab2-ede9-4e31-89de-88bd2872e513",
+  "timestamp": "2026-12-08T08:12:27.746Z",
+  "task": "closure-comment",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "`plan.md` drafted at step 3, made together: \"What would you change?\" The human: \"no change, go ahead\"."
+ }
+}

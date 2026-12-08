@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude answered \"can I clear now?\" without the digest. The human: \"didn't you do the digest?\""
  }

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b1dc5858-0d06-445e-a85d-9e653f2c46e1/question/1",
+ "offset": 1797000000128,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "b1dc5858-0d06-445e-a85d-9e653f2c46e1",
+  "timestamp": "2026-12-08T06:56:00.151Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Listing the model's eight steps, Claude left out the digest the rules require: \"One step from the rules is missing: 'A step ends in a digest and a compaction'. I left it out. Does it belong as a ninth step, after Close?\", and left it out again later. The human, at the plan review: \"wip done before the digest (I think we forgot that in the list)\"."
+ }
+}

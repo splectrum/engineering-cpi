@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9b630acd-892e-4612-88ea-d7ed73379b13/question/1",
+ "offset": 1797000000146,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "9b630acd-892e-4612-88ea-d7ed73379b13",
+  "timestamp": "2026-12-08T08:02:25.052Z",
+  "task": "closure-comment",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked \"do we need a script?\", Claude proposed `open.js` or opening by hand: \"Which do you prefer? The label is still open too.\" The human: \"Create an open js script for it.\""
+ }
+}

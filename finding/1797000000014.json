@@ -16,7 +16,8 @@
   "concerns": "engineering-cpi/model-task/steps.md",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "closure-comment put in wip/ with no backlog line, no agreed change, no agreed label. The human: \"why the task/closure comment - we haven't done / created a task yet\"."
  }

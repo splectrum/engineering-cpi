@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5ee8dbf2-b9b6-4058-8582-9c18ceae61f4/question/1",
+ "offset": 1797000000144,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "5ee8dbf2-b9b6-4058-8582-9c18ceae61f4",
+  "timestamp": "2026-12-08T07:47:36.213Z",
+  "task": "closure-comment",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The model's 15 steps and the note on a failed module update: \"Commit and push this to CPI's `main`?\" The human: \"yes\"."
+ }
+}

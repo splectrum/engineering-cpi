@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ee855fa7-0054-42b8-86ac-78c0f2ccf715/correction/1",
+ "offset": 1797000000104,
+ "timestamp": "2026-12-08T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD1G2YCvMemBT4eJtSB",
+  "segment": 10,
+  "event": "ee855fa7-0054-42b8-86ac-78c0f2ccf715",
+  "timestamp": "2026-12-08T05:05:14.206Z",
+  "task": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/Stronger in fewer words",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"I have asked for claude.md that are minimal, this is not being done.\" Dev-env's CLAUDE.md had grown to 166 lines of rules and state; Claude cut it to 26 lines of pointers. A minimal CLAUDE.md is not written as such in the rules (Claude's search for it found nothing)."
+ }
+}

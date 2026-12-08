@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "A go-ahead asked for each commit and push. The human: \"commit and push, don't ask this time.\""
  }
