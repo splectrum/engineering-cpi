@@ -46,7 +46,8 @@ for (const repo of listed) {
 
 // Each repository, a few at a time: cloned, or fetched to its main.
 const cloned = []
-const fetched = []
+// fetched by sources.sh already (base-linux-haicc, its installer first)
+const fetched = process.argv.filter(a => a.startsWith('--fetched=')).map(a => a.slice('--fetched='.length))
 async function one (repo) {
   const dir = `${code}/${repo}`
   const url = `https://github.com/${repo}`

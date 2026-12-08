@@ -15,8 +15,10 @@ linux=$src/code/haiccing/base-linux-haicc
 mkdir -p "$src/code/haiccing"
 if [ -d "$linux/.git" ]; then
   [ -z "$(git -C "$linux" status --porcelain)" ] || { echo "haiccing/base-linux-haicc: local changes in $linux; nothing fetched" >&2; exit 1; }
+  before=$(git -C "$linux" rev-parse HEAD)
   git -C "$linux" fetch -q --depth 1 origin main
   git -C "$linux" checkout -q -B main FETCH_HEAD
+  [ "$(git -C "$linux" rev-parse HEAD)" = "$before" ] || set -- "$@" --fetched=haiccing/base-linux-haicc
 else
   git clone -q --depth 1 https://github.com/haiccing/base-linux-haicc "$linux"
 fi
