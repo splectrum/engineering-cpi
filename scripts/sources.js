@@ -15,7 +15,7 @@
 //   release sources/release/, written by haicc (sources.sh): counted here.
 //   bare <cpi>/scripts/sources.js
 import process from 'bare-process'
-import { readFileSync, writeFileSync, existsSync, readdirSync } from 'bare-fs'
+import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
 import { spawn, spawnSync } from 'bare-subprocess'
 import { run } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
