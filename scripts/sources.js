@@ -1,0 +1,129 @@
+// Sources, after sources.sh: sources/code/ brought to sources.json's
+// repositories, the root written over them, and what it all is, one line of
+// JSON. Run by sources.sh on haicc's Bare; again, nothing new is fetched.
+//   code/   each repository cloned shallow, without modules/node_modules/;
+//           an active package (its package.json's status) widened to whole;
+//           a clone there fetched to its main; a clone with local changes
+//           stops it, named (never reset); a clone not listed said, kept.
+//   root    code/package.json: workspaces, the pear-full-square clones with a
+//           package.json; dependencies, the npm: aliases the active packages
+//           carry; assemble.omit, what they omitted. code/node_modules/, the
+//           active packages' own modules/node_modules/ merged;
+//           code/package-lock.json, from their third-party.json. A version,
+//           an alias or an omission differing between two stops it, naming
+//           them. The copies are not checked: npm's integrity is a tarball's.
+//   release sources/release/, written by haicc (sources.sh): counted here.
+//   bare <cpi>/scripts/sources.js
+import process from 'bare-process'
+import { readFileSync, writeFileSync, existsSync, readdirSync } from 'bare-fs'
+import { spawn, spawnSync } from 'bare-subprocess'
+import { run } from './lib/run.js'
+import { cpi, sources, readJson } from './lib/sources.js'
+
+const code = `${sources}/code`
+const listed = readJson(`${cpi}/scripts/sources.json`).code
+const SPARSE = ['/*', '!/modules/node_modules/']
+const git = (dir, ...args) => run('git', ['-C', dir, ...args])
+const fail = (why) => { console.error(why); process.exit(1) }
+const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
+
+// A command, asynchronously: its exit status and its stderr.
+const exec = (cmd, args) => new Promise(resolve => {
+  const p = spawn(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'] })
+  let err = ''
+  p.stderr.on('data', d => { err += d })
+  p.on('exit', status => resolve({ status, err: err.trim() }))
+})
+
+// What a clone is to become, said before the network is used.
+for (const repo of listed) {
+  const dir = `${code}/${repo}`
+  if (existsSync(`${dir}/.git`) && git(dir, 'status', '--porcelain')) fail(`${repo}: local changes in ${dir}; nothing fetched`)
+}
+
+// Each repository, a few at a time: cloned, or fetched to its main.
+const cloned = []
+const fetched = []
+async function one (repo) {
+  const dir = `${code}/${repo}`
+  const url = `https://github.com/${repo}`
+  if (!existsSync(`${dir}/.git`)) {
+    const r = await exec('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', url, dir])
+    if (r.status !== 0) fail(`${repo}: clone: ${r.err}`)
+    git(dir, 'sparse-checkout', 'set', '--no-cone', ...SPARSE)
+    git(dir, 'checkout', '-q')
+    cloned.push(repo)
+  } else {
+    const before = git(dir, 'rev-parse', 'HEAD')
+    const r = await exec('git', ['-C', dir, 'fetch', '-q', '--depth', '1', 'origin', 'main'])
+    if (r.status !== 0) fail(`${repo}: fetch: ${r.err}`)
+    if (git(dir, 'rev-parse', 'FETCH_HEAD') !== before) { git(dir, 'checkout', '-q', '-B', 'main', 'FETCH_HEAD'); fetched.push(repo) }
+  }
+  // active: whole; else sparse (a package no longer active left whole)
+  const sparse = String(spawnSync('git', ['-C', dir, 'config', 'core.sparseCheckout'], { stdio: ['ignore', 'pipe', 'ignore'] }).stdout).trim() === 'true'
+  if (sparse && isActive(dir)) git(dir, 'sparse-checkout', 'disable')
+}
+const queue = [...listed]
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()) }))
+
+const unlisted = ['haiccing', 'pear-full-square'].flatMap(o => existsSync(`${code}/${o}`) ? readdirSync(`${code}/${o}`).map(r => `${o}/${r}`) : [])
+  .filter(r => existsSync(`${code}/${r}/.git`) && !listed.includes(r))
+
+// The root, from the active packages' own copies.
+const active = listed.filter(r => r.startsWith('haiccing/') && isActive(`${code}/${r}`)).sort()
+const workspaces = readdirSync(`${code}/pear-full-square`).sort().map(m => `pear-full-square/${m}`)
+  .filter(m => listed.includes(m) && existsSync(`${code}/${m}/package.json`))
+const third = new Map() // name -> { entry, from }
+const aliases = {}
+let omitted = null
+for (const pkg of active) {
+  const tp = readJson(`${code}/${pkg}/modules/third-party.json`)
+  const om = JSON.stringify([...tp.omitted].sort())
+  if (omitted !== null && om !== omitted.list) fail(`omitted differs: ${omitted.from} ${omitted.list}, ${pkg} ${om}`)
+  omitted ??= { list: om, from: pkg }
+  for (const e of tp.modules) {
+    const had = third.get(e.name)
+    if (had && had.entry.version !== e.version) fail(`${e.name}: ${had.from} ${had.entry.version}, ${pkg} ${e.version}`)
+    if (!had) third.set(e.name, { entry: e, from: pkg })
+    // an alias: the tarball another name's (fs from bare-node-fs)
+    const real = /^https:\/\/registry\.npmjs\.org\/(.+)\/-\//.exec(e.resolved || '')?.[1]
+    if (real && real !== e.name) {
+      const spec = `npm:${real}@${e.version}`
+      if (aliases[e.name] && aliases[e.name] !== spec) fail(`${e.name}: aliases ${aliases[e.name]}, ${spec} (${pkg})`)
+      aliases[e.name] = spec
+    }
+  }
+}
+const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1))
+writeFileSync(`${code}/package.json`, JSON.stringify({
+  name: 'cpi-sources-code',
+  private: true,
+  description: 'Written by engineering-cpi\'s scripts/sources.js: the root the builder and the Platform State Report read.',
+  workspaces,
+  dependencies: sorted(aliases),
+  assemble: { omit: JSON.parse(omitted?.list ?? '[]') }
+}, null, 2) + '\n')
+const lock = { name: 'cpi-sources-code', lockfileVersion: 3, requires: true, packages: { '': { name: 'cpi-sources-code', workspaces } } }
+for (const [name, { entry }] of [...third].sort(([a], [b]) => a < b ? -1 : 1)) {
+  const { version, resolved, integrity, license } = entry
+  lock.packages[`node_modules/${name}`] = { version, resolved, integrity, license }
+}
+writeFileSync(`${code}/package-lock.json`, JSON.stringify(lock, null, 2) + '\n')
+// node_modules: each third-party module from the package it was first read
+// from, our modules' links as the packages carry them (../pear-full-square/<m>)
+run('rm', ['-rf', `${code}/node_modules`])
+run('mkdir', ['-p', `${code}/node_modules`])
+for (const pkg of active) {
+  const nm = `${code}/${pkg}/modules/node_modules`
+  run('sh', ['-c', `cd "${nm}" && for e in * @*/*; do [ -e "$e" ] || [ -L "$e" ] || continue; case "$e" in @*/*) ;; @*) continue;; esac; t="${code}/node_modules/$e"; [ -e "$t" ] || [ -L "$t" ] || { mkdir -p "$(dirname "$t")"; cp -a "$e" "$t"; }; done`])
+}
+run('rm', ['-rf', `${code}/node_modules/.bin`])
+
+const manifest = `${sources}/release/haiccing/manifest.json`
+const release = existsSync(manifest) ? Object.keys(readJson(manifest).packages).length : 0
+console.log(JSON.stringify({
+  code: { repositories: listed.length, cloned: cloned.length, fetched: fetched.sort(), unlisted, active },
+  root: { workspaces: workspaces.length, third: third.size, aliases: Object.keys(aliases).length, omit: JSON.parse(omitted?.list ?? '[]') },
+  release: { packages: release },
+  bare: Bare.version
+}))
