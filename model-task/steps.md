@@ -12,7 +12,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 7. Module update: its moved-on modules updated. —
 - [ ] 8. Baseline test: cloud. —
 - [ ] 9. Implementation: `plan.md`. —
-- [ ] 10. Package testing: cloud, `test.js`. —
+- [ ] 10. Package testing: cloud, `test.js`, the pre-release; what it writes into the package pushed with it. —
 - [ ] 11. Implementation review and signoff. —
 - [ ] 12. Push: local. —
 - [ ] 13. Integration tests: local, `integrate.js`, `--dry-run` first, then the run. —

@@ -27,6 +27,6 @@ a task's start (`scripts/sources.sh`):
   at `<org>/<repo>`, never committed from cloud; the root the builder
   and the Platform State Report read (`--root=sources/code`).
 - `release/`: the latest published release, as `haicc` downloads it
-  (`haicc/`, its own folder; `bin/haicc`).
+  (`haicc/`, its own folder; `bin/haicc`); never written by a task.
 - `build/`: a build from `code/`, compared with the release
   (`scripts/diff.js`).

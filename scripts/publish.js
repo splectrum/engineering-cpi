@@ -6,12 +6,15 @@
 // half that is missing:
 //   1. the package's own release, r-<commit, 7> on its repository, its
 //      assets <package>.bundle and <package>-addons.tar (addons/<sha256>):
-//      what haicc downloads
+//      what haicc downloads; not marked latest (haicc reads the
+//      organisation's manifest from base-docs-haicc's latest)
 //   2. base-docs-haicc's next release, tag <org>/<package>-r-<commit, 7> on
 //      its main, marked latest: the latest release's other assets carried
 //      over, its manifest.json with only this package's entry replaced or
 //      added, the entry's commit the package's own
-// --dry-run first: what it would create and change, nothing created.
+// --dry-run first: what it would create and change, nothing created (sources/
+// brought up to date first). haiccing's packages only. A half whose upload
+// failed partway is taken as done by a re-run (scripts/README.md, notes).
 //   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]
 import process from 'bare-process'
 import { writeFileSync, readdirSync } from 'bare-fs'
@@ -21,7 +24,7 @@ import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]'); process.exit(2) }
+if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]'); process.exit(2) }
 inLayer()
 const fail = why => { console.error(`${name}: ${why}`); process.exit(1) }
 const [org, pkg] = name.split('/')
@@ -62,7 +65,7 @@ if (!own) {
   run('mkdir', ['-p', `${tmp}/x/addons`])
   for (const a of entry.addons) run('cp', [`${build}/addons/${a}`, `${tmp}/x/addons/${a}`])
   run('tar', ['-cf', `${tmp}/${pkg}-addons.tar`, '-C', `${tmp}/x`, 'addons'])
-  gh('release', 'create', tag, '-R', name, '--target', commit, '--title', tag, '--notes', `${name} at ${commit}`, `${tmp}/${pkg}.bundle`, `${tmp}/${pkg}-addons.tar`)
+  gh('release', 'create', tag, '-R', name, '--target', commit, '--latest=false', '--title', tag, '--notes', `${name} at ${commit}`, `${tmp}/${pkg}.bundle`, `${tmp}/${pkg}-addons.tar`)
 }
 if (!docs) {
   run('mkdir', ['-p', `${tmp}/docs`])

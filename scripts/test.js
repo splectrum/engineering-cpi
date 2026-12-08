@@ -1,15 +1,26 @@
-// Package testing: the workspace's package's full test set, run with the Bare
-// running this script; its totals. Run from the layer's root.
+// Package testing (the model task's step 10), cloud: the workspace package's
+// pre-release (lib/prerelease.js: workspace/build/ seeded from
+// sources/release/ with its list's packages, then base-package-builder's
+// package-test.js, --root sources/code/), its full set run from the bundle;
+// what the builder writes into the package (its module copies,
+// modules/README.md, third-party.json, test-reports/) is pushed with it, so
+// local's integrate.js finds the workspace as its main. Its totals, from the
+// report (test-reports/full.json). Run from the layer's root, on haicc's Bare
+// (sources/haicc/bare/bin/bare), after sources.sh (step 3).
 //   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
-import { spawnSync } from 'bare-subprocess'
+import { inLayer } from './lib/run.js'
+import { sources, readJson } from './lib/sources.js'
+import { seedBuild, preRelease } from './lib/prerelease.js'
 
 const name = process.argv[2]
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
-const r = spawnSync(process.execPath, ['test/run.js', 'full'], { cwd: `workspace/${name}`, stdio: ['ignore', 'pipe', 'inherit'] })
-const last = String(r.stdout).trim().split('\n').at(-1)
-let res
-try { res = JSON.parse(last) } catch { console.error(String(r.stdout)); process.exit(1) }
+if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
+inLayer()
+const work = `${process.cwd()}/workspace`
+const { listOf } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)
+seedBuild(`${work}/build`, name.split('/')[0], listOf(`${sources}/code`, name).filter(p => p !== name))
+const pre = preRelease(work, name)
+const res = readJson(`${work}/${name}/test-reports/full.json`)
 const sum = k => res.units.reduce((n, u) => n + u[k].passed, 0) + '/' + res.units.reduce((n, u) => n + u[k].total, 0)
-console.log(JSON.stringify({ package: name, ok: res.ok, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit) }))
-process.exit(res.ok ? 0 : 1)
+console.log(JSON.stringify({ package: name, ok: pre.ok && res.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit) }))
+process.exit(pre.ok && res.ok ? 0 : 1)

@@ -6,7 +6,8 @@
 //           a clone there fetched to its main; a clone with local changes
 //           stops it, named (never reset); a clone not listed said, kept.
 //   root    code/package.json: workspaces, the pear-full-square clones with a
-//           package.json; dependencies, the npm: aliases the active packages
+//           package.json, but those the active packages carry as third-party
+//           code; dependencies, the npm: aliases the active packages
 //           carry; assemble.omit, what they omitted. code/node_modules/, the
 //           active packages' own modules/node_modules/ merged;
 //           code/package-lock.json, from their third-party.json. A version,
@@ -25,6 +26,8 @@ const listed = readJson(`${cpi}/scripts/sources.json`).code
 const SPARSE = ['/*', '!/modules/node_modules/']
 const git = (dir, ...args) => run('git', ['-C', dir, ...args])
 const fail = (why) => { console.error(why); process.exit(1) }
+// Its own, not base-engineering-platform's: the platform's clone and
+// code/node_modules/, which its import needs, come later in this run.
 const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
 
 // A command, asynchronously: its exit status and its stderr.
@@ -71,8 +74,6 @@ const unlisted = ['haiccing', 'pear-full-square'].flatMap(o => existsSync(`${cod
 
 // The root, from the active packages' own copies.
 const active = listed.filter(r => r.startsWith('haiccing/') && isActive(`${code}/${r}`)).sort()
-const workspaces = readdirSync(`${code}/pear-full-square`).sort().map(m => `pear-full-square/${m}`)
-  .filter(m => listed.includes(m) && existsSync(`${code}/${m}/package.json`))
 const third = new Map() // name -> { entry, from }
 const aliases = {}
 let omitted = null
@@ -94,6 +95,11 @@ for (const pkg of active) {
     }
   }
 }
+// our modules: the pear-full-square clones with a package.json, but those the
+// active packages carry as third-party code (p2p-git: from npm, not built
+// from its clone)
+const workspaces = readdirSync(`${code}/pear-full-square`).sort().map(m => `pear-full-square/${m}`)
+  .filter(m => listed.includes(m) && existsSync(`${code}/${m}/package.json`) && !third.has(readJson(`${code}/${m}/package.json`).name))
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1))
 writeFileSync(`${code}/package.json`, JSON.stringify({
   name: 'cpi-sources-code',

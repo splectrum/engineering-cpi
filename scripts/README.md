@@ -1,24 +1,27 @@
 # scripts/
 
-The local scripts for a task's steps, run with Bare from the layer's root: `bare <cpi>/scripts/<script>.js`; the Bare, haicc's in `sources/` (`sources/haicc/bare/bin/bare`, pinned).
+The local scripts for a task's steps, run with Bare from the layer's root unless its line says otherwise: `bare <cpi>/scripts/<script>.js`; the Bare, haicc's in `sources/` (`sources/haicc/bare/bin/bare`, pinned).
 
 - `sources.sh`: CPI's `sources/` brought up to date, from anywhere, plain `sh` (step 3): `base-linux-haicc`'s `haicc` installed from its clone, the pinned Bare and the latest published release downloaded by it; then `sources.js` on that Bare.
-- `sources.js`: `sources/code/` cloned or fetched from `sources.json`, an active package whole, the rest without `modules/node_modules/`; the root written over it (`package.json`, `node_modules/`, `package-lock.json`) from the active packages' own copies.
+- `sources.js`: from anywhere; `sources/code/` cloned or fetched from `sources.json`, an active package whole, the rest without `modules/node_modules/`; the root written over it (`package.json`, `node_modules/`, `package-lock.json`) from the active packages' own copies; its workspaces the module clones, but those the active packages carry as third-party code.
 - `sources.json`: the repositories `sources/code/` is cloned from, written by `sources-list.js`.
-- `sources-list.js`: `sources.json` from `gh`, committed and pushed on `main` when it changed; local.
-- `diff.js <org>/<package>`: its build in `sources/build/` against `sources/release/`: same, differs (the files), new, not built.
+- `sources-list.js`: `sources.json` from `gh`, committed and pushed on `main` when it changed; from CPI's `main` checkout; local.
+- `diff.js <org>/<package>`: from anywhere; its build in `sources/build/` against `sources/release/`: same, differs (the files), new, not built.
 - `open.js <label>`: the layer `task/<label>` from `main`'s `model-task/` (step 2).
 - `setup.js <org>/<package>`: the package into `workspace/`, the base; run again, its `node_modules` restored (step 6).
 - `update.js <org>/<package>`: the moved-on module copies replaced (step 7).
-- `test.js <org>/<package>`: the package's full test set, its totals (steps 8, 10).
+- `test.js <org>/<package>`: the package's pre-release into `workspace/build/` (`lib/prerelease.js`), its full set run from the bundle, its totals; what the builder writes into the package (module copies, `modules/README.md`, `third-party.json`, `test-reports/`) pushed with it (steps 8, 10).
 - `push.js <org>/<package> <signed-off commit> [--dry-run]`: the change applied to the modules' and the package's repositories, then `signoff.package`; local (step 12).
-- `integrate.js <org>/<package> [--dry-run]`: the pre-release into `workspace/build/`, the packages whose minimal install includes it deployed from there and their `deployed` sets run, then `signoff.integration`; the dry run first; local (step 13).
-- `publish.js <org>/<package> [--dry-run]`: the build tested in `workspace/build/` released, the package's release and `base-docs-haicc`'s; the dry run first; local (step 14).
+- `integrate.js <org>/<package> [--dry-run]`: the pre-release into `workspace/build/` (`lib/prerelease.js`), the workspace then compared with its main (a difference stops it), the packages whose minimal install includes it deployed from there and their `deployed` sets run, then `signoff.integration`, each set's last line in its result; the dry run first (`sources/` brought up to date, nothing else written); local (step 13).
+- `publish.js <org>/<package> [--dry-run]`: the build tested in `workspace/build/` released, the package's release (not marked latest) and `base-docs-haicc`'s (latest); the dry run first (as `integrate.js`'s); local (step 14).
 - `close.js <label>`: the layer deleted, once its `wip/` line is gone; local (step 16).
-- `lib/`: what two scripts share: commands run (`run.js`), `sources/` and its manifests and bundles (`sources.js`), a package's `signoff` (`signoff.js`).
+- `lib/`: what two scripts share: commands run (`run.js`), `sources/` and its manifests and bundles (`sources.js`), a package's `signoff` (`signoff.js`), a workspace package's pre-release (`prerelease.js`).
 
 ## Notes
 
 - Install, once: `npm install --ignore-scripts` in `scripts/`.
 - Bare: 1.36 (`bare-type` pinned for it), haicc's pin.
+- `test.js`, `integrate.js`, `publish.js`: `haiccing`'s packages only (its release, `base-docs-haicc`).
+- `integrate.js`, `test.js`: `listOf` and `packagesHere` from `base-engineering-platform`'s clone; `sources.js` keeps its own `isActive` (the clone and the root come later in its run).
+- `publish.js`: an asset upload failing partway leaves a release a re-run takes as done, the manifest then naming it; a known issue: delete the release by hand (`gh release delete`) and run again.
 - The root's third-party code, the active packages' own copies: not checked against npm's `integrity` (a tarball's, the copies unpacked and stripped), a known gap; the clones trusted as GitHub's.
