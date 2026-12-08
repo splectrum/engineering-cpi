@@ -1,0 +1,22 @@
+{
+ "topic": "/measure",
+ "key": "dev-tooling/12",
+ "offset": 1796900000002,
+ "timestamp": "2026-12-08T12:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD1G2YCvMemBT4eJtSB/9"
+  ],
+  "correctionsRepeated": 14,
+  "contextLost": 0,
+  "relays": 0,
+  "questionsDocumented": 7,
+  "stepsUnassisted": null,
+  "slips": 5,
+  "findings": 53,
+  "summary": "Segment 9 from the digest of dev-tooling/11 on, the first stretch at medium effort: the CPI package's protocols discussed (cpi-plan and cpi-task in one package, the rule reworded to one concern per package), base-engineering-platform named, then the tools' transfer decided tool by tool with the human and built in two steps, base-engineering-platform and base-package-builder, each reviewed, built by an agent from cold and closed. The corrections fall in three patterns. Proposing without checking what is there: a duplicate of the release's Bare scripts, the checks each package already runs, a repository already created asked for twice, the testing rules not reread before weighing the rig ('please check them to refresh your memory'). Elaboration and new code before the transfer: new code first without a reason, the outside checks moved into the builder, sh kept against Bare only. Communication: four decisions announced and presented unnumbered and reordered ('what you do makes you very unreliable'), a clear fix put as a question ('why ask, amend as needed'), a known duplicate not told ('you should have told me that'). Most questions were the item-by-item discussion the human asked for; seven were go-aheads or matters the documentation settled. The slips: re-reviews kept on the Fable opening reviewer against CLAUDE.md's Opus, two steps closed and merged before their closing points were gone through with the human, a confirmation asked before its edit landed. No context lost, no relay. Found by both: 13, every correction Claude saw. The fresh agent alone: 39, most of the questions, the human's own decisions recorded as corrections, the Fable re-reviews and the closes run past the human. Claude alone: 1, the confirmation sent before its failed edit. The rules most concerned: base-docs-hdlc 'Single concern' (one concern one place, what is there is used as it is), 'Autonomy first', 'Check before asking', 'Validation', 'Self-contained units'."
+ }
+}
