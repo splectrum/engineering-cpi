@@ -14,7 +14,11 @@
 // there), each the package carries with the package's copy on top (the
 // task's change kept, what the copy lacks from the repository); the
 // third-party code and the lockfile sources/code/'s, linked. Our modules
-// are pear-full-square's: another organisation's stops it. A file a task deletes from a module copy
+// are pear-full-square's: another organisation's stops it.
+// A module's file deleted by a tombstone: an empty file at
+// workspace/tombstones/<org>/<module>/<path>, committed in the layer; removed
+// after the copy, so the assembly drops it from the package's copy (the
+// clone's would come back on top otherwise), each run. A file a task deletes from a module copy
 // comes back from its clone: delete it in both.
 //   seedBuild(build, org, packages)
 //   workspaceRoot(work, name) -> the root, work
@@ -59,6 +63,8 @@ export function workspaceRoot (work, name) {
     run('mkdir', ['-p', `${work}/${m}`])
     run('cp', ['-a', `${pkg}/modules/${m}/.`, `${work}/${m}/`])
   }
+  const graves = run('sh', ['-c', `[ -d "${work}/tombstones" ] && cd "${work}/tombstones" && find . -type f | sed 's|^\\./||' || true`]).split('\n').filter(Boolean)
+  for (const g of graves) run('rm', ['-rf', `${work}/${g}`])
   const workspaces = [...new Set([...top.workspaces, ...carried])].sort()
   writeFileSync(`${work}/package.json`, JSON.stringify({ ...top, name: 'cpi-workspace-root', description: 'Written by engineering-cpi\'s scripts/lib/prerelease.js: the root step 10\'s pre-release builds from.', workspaces }, null, 2) + '\n')
   run('ln', ['-sfn', `${code}/node_modules`, `${work}/node_modules`])
