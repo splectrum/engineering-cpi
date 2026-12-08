@@ -5,9 +5,10 @@
 // not the base. Run from the layer's root; --dry-run: everything but the push.
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 import process from 'bare-process'
-import { readFileSync, writeFileSync } from 'bare-fs'
+import { writeFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer } from './lib/run.js'
+import { writeSignoff } from './lib/signoff.js'
 
 const [name, signed] = process.argv.slice(2).filter(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -58,12 +59,7 @@ for (const m of modules) {
 const { at: pkgAt } = applyTo(name, dir, dir.split('/').length + 1)
 const P = run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
 // signoff.package's line only, the file's layout kept.
-const f = `${pkgAt}/package.json`
-const text = readFileSync(f, 'utf8')
-const line = `"package": { "date": "${date}", "commit": "${P}" }`
-if (!/"signoff":\s*\{\s*"package":\s*(\{[^}]*\}|null)/.test(text)) { console.error(`${name}: no signoff.package in package.json`); process.exit(1) }
-writeFileSync(f, text.replace(/("signoff":\s*\{\s*)"package":\s*(\{[^}]*\}|null)/, `$1${line}`))
-JSON.parse(readFileSync(f, 'utf8'))
+try { writeSignoff(`${pkgAt}/package.json`, 'package', { date, commit: P }) } catch (e) { console.error(`${name}: ${e.message}`); process.exit(1) }
 run('git', ['-C', pkgAt, 'commit', '-q', '-am', `${label}: signoff.package, ${P}`])
 if (!dry) run('git', ['-C', pkgAt, 'push', '-q', 'origin', 'HEAD:main'])
 out.pushed = { commit: P, signoff: run('git', ['-C', pkgAt, 'rev-parse', 'HEAD']) }
