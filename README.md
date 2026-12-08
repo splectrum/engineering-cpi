@@ -4,9 +4,8 @@ Continuous platform improvement: where the platform's engineering is planned and
 
 ## Layers
 
-- `main`: the permanent state: where the work stands
-  (`where-it-stands.md`), the backlog (`backlog/`), the model task
-  (`model-task/`), the record of the work.
+- `main`: the permanent state: the backlog (`backlog/`), the model
+  task (`model-task/`), the record of the work.
 - `task/<label>`: a work in progress, transient: a fresh branch holding
   a copy of `model-task/` and the task's work.
 - `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the

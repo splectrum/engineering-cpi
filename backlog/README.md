@@ -2,6 +2,7 @@
 
 The tasks that have come up and need doing, a line each, the first the next.
 
+- `identical-copies`: a package's module copies identical to the module, state included (`package-assemble.js`, `platform-state.js`).
 - `engineering-cpi-package`: `haiccing/base-engineering-cpi` (its module `pear-full-square/base-engineering-cpi`), CPI's functionality as a package, invoked through its entries; its first entry `/next` (on `main`: the tasks in progress and their next action, else the backlog's first; on a task layer: the step in hand and its next action), run at each transition; developed, signed off, released. The lifecycle tools (the Platform State Report, the testing flow, the task layers, release) join it as they move.
 - `engineering-platform`: `haiccing/base-engineering-platform` (its module `pear-full-square/base-engineering-platform`), the SPLectrum engineering platform as data: every organisation, package and module and its state, loaded into an mrepo and selected with XPath; the Platform State Report a selection over it; the builder and CPI ask it rather than carrying `tools/lib/orgs.js` and `ours.js`.
 - `environment-setup`: the environment's setup script building the tool packages at their release commits, so every session starts with them.
@@ -9,7 +10,6 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `working-setup-rules`: `base-docs-hdlc` given the working setup (CPI, its layers); its pages naming the old setup brought to it.
 - `package-builder`: `haiccing/base-package-builder`, the one-package tools (a new package from its criteria, the template kept, modules assembled, the dispatcher, the bundle, the generic checks); `pkgm-base-manager`'s used part moved in.
 - `testing-tools`: the testing flow (development within the principal package, integration over the packages whose minimal install includes it, regression), reading the Platform State Report; `ring-test.js` replaced; "Branches" rewritten.
-- `tools-into-packages`: every tool of `splectrum-dev-env-3-mycelium`'s `tools/` moved into its package; that repository archived after.
 - `roadmap-into-cpi`: `base-docs-roadmap`'s plan, tasks and backlog moved here; the roadmap package keeps the aim, the phases, the product.
 - `decentralising`: the research's `pending` entries written into their packages; `known-issues` moved into them; the documentation packages' work state removed (`splectrum-dev-env-3-mycelium`, `steps/2-rebuild/research-*.md`).
 - `template-facets`: the template listing every facet a package can have and the tools for each; the how-tos of one package moved to it.
