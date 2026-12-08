@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "bf01ac3b-dcc9-438d-9fd5-439f0d1e005d/correction/1",
+ "offset": 1797100000014,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "bf01ac3b-dcc9-438d-9fd5-439f0d1e005d",
+  "timestamp": "2026-12-08T12:55:04.452Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude committed on the session's side branch, as the session's instructions said, where CPI is worked on `main`; the human: \"can't you work from main?\""
+ }
+}

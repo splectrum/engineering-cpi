@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d341d29b-3ea2-4a06-ba4e-f1df62988e4a/question/1",
+ "offset": 1797100000047,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "d341d29b-3ea2-4a06-ba4e-f1df62988e4a",
+  "timestamp": "2026-12-08T17:27:47.678Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude had filed its \"Proposed\" section as left to it, unagreed; the review caught it (point 42): \"Do you agree to the plan's 'Proposed' section?\" The human: \"can you explain point 42?\", then \"agreed\"."
+ }
+}

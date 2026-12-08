@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fccab94c-381d-4afb-8dd7-0c16407a646a/question/1",
+ "offset": 1797100000049,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "fccab94c-381d-4afb-8dd7-0c16407a646a",
+  "timestamp": "2026-12-08T17:35:25.595Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should `publish.js` get the same dry run before its run?\" The human: \"yes\"."
+ }
+}

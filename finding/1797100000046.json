@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d638f5b5-2d07-49b0-97e0-e9a77568e3b4/correction/1",
+ "offset": 1797100000046,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "d638f5b5-2d07-49b0-97e0-e9a77568e3b4",
+  "timestamp": "2026-12-08T17:21:26.628Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed checking one real `deployed` set in this task; the human: \"we don't do integration testing here, doesn't apply\"."
+ }
+}

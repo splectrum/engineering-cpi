@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3849ff69-e8ce-4c9f-bc7c-10e01f53a347/correction/1",
+ "offset": 1797100000051,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "3849ff69-e8ce-4c9f-bc7c-10e01f53a347",
+  "timestamp": "2026-12-08T18:11:37.645Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "The closing review's point 2: Claude offered two workarounds; the human went to the cause: \"why clean the repos so they are ready for it?\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "088cf940-8601-4851-ae2d-92c192b49fbe/correction/1",
+ "offset": 1797100000038,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "088cf940-8601-4851-ae2d-92c192b49fbe",
+  "timestamp": "2026-12-08T16:55:37.268Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Make sure the sources check at the start of a task covers release\"."
+ }
+}

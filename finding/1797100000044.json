@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1e9dcdb6-4c3d-4a25-9ecd-fa9cd2c459d7/question/1",
+ "offset": 1797100000044,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1e9dcdb6-4c3d-4a25-9ecd-fa9cd2c459d7",
+  "timestamp": "2026-12-08T17:04:29.339Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should `sources.js` get the release and Bare through the `haicc` installer?\" The human: \"I think that is a great idea, go ahead\"."
+ }
+}

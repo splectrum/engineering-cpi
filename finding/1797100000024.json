@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "31100549-4aba-44de-a442-fd521cb436d7/correction/1",
+ "offset": 1797100000024,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "31100549-4aba-44de-a442-fd521cb436d7",
+  "timestamp": "2026-12-08T16:08:58.304Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Are you taking note of all the info around sources? Shouldn't we do subfolders in sources: package, release, build?\" The design was only in the conversation, and the layout the human's."
+ }
+}

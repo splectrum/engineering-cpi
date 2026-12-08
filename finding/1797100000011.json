@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1d0c2d43-34c9-47c2-93f0-470b2b5aa965/question/1",
+ "offset": 1797100000011,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1d0c2d43-34c9-47c2-93f0-470b2b5aa965",
+  "timestamp": "2026-12-08T12:52:22.530Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I make those two changes (remove the `wip/` line, add the closure to `local.md`) and push them to `claude/beautiful-heisenberg-ikkape`?\" The human: \"write a note to local to do it\"."
+ }
+}

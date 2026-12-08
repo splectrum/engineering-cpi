@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fb134bdd-c1d3-4329-be0b-c86c31f66f0d/question/1",
+ "offset": 1797100000045,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "fb134bdd-c1d3-4329-be0b-c86c31f66f0d",
+  "timestamp": "2026-12-08T17:17:21.262Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "\"The work is committed on `main` ... Shall I write that into the plan?\" The human: \"yes\"."
+ }
+}

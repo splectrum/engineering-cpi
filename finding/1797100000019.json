@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7eda04ed-14b9-4501-9c4d-9e08e5d110fc/correction/1",
+ "offset": 1797100000019,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "7eda04ed-14b9-4501-9c4d-9e08e5d110fc",
+  "timestamp": "2026-12-08T15:56:23.641Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude read dev-env-3 to plan the task; the human: \"why do you want to read dev env 3?\", then \"please do from repositories alone, self-containment is very important\"."
+ }
+}

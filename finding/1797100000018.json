@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c3e46c26-8795-4698-b4c4-b8d74e7b2d8c/question/1",
+ "offset": 1797100000018,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "c3e46c26-8795-4698-b4c4-b8d74e7b2d8c",
+  "timestamp": "2026-12-08T15:47:06.893Z",
+  "task": "tools-into-packages",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Step 0 (clear) explained as the human's to do (\"you'd run `/clear` here, or start a new session\"); the human, without clearing: \"start the next task\"."
+ }
+}

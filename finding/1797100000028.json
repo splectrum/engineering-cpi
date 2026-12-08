@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "060096c0-6d12-491b-a058-5d164b403e34/correction/1",
+ "offset": 1797100000028,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "060096c0-6d12-491b-a058-5d164b403e34",
+  "timestamp": "2026-12-08T16:12:55.187Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude named the list `scripts/repos.json`; the human: \"why not a sources.json file?\""
+ }
+}

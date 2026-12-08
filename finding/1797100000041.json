@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "33d3b9ec-de58-44ac-b2e6-5859b638f4c6/correction/1",
+ "offset": 1797100000041,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "33d3b9ec-de58-44ac-b2e6-5859b638f4c6",
+  "timestamp": "2026-12-08T17:00:22.937Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "After Claude's rounds on where the pre-release is tested: \"ok, avoid the confusion. Change the integration testing: put a build folder in the workspace and add the additional package releases and deploy from there\"."
+ }
+}

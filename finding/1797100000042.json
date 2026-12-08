@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "72df25b9-9e38-4bce-b27c-837fc1bcf517/correction/1",
+ "offset": 1797100000042,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "72df25b9-9e38-4bce-b27c-837fc1bcf517",
+  "timestamp": "2026-12-08T17:02:34.165Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed dropping `sources/build/`; the human: \"you can leave a build folder there, it could come handy to check build from repo against release\"."
+ }
+}

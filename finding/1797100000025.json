@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fc2b6be2-1fc7-4c57-aceb-943f312bbcc7/question/1",
+ "offset": 1797100000025,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "fc2b6be2-1fc7-4c57-aceb-943f312bbcc7",
+  "timestamp": "2026-12-08T16:09:41.672Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should it stay `package/`, or become `repos/`?\" The human: \"we can do package and module or go for a single code folder\"."
+ }
+}

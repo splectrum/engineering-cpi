@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3dc8fc80-6f01-4a5b-af3d-7a95106867f3/question/1",
+ "offset": 1797100000010,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "3dc8fc80-6f01-4a5b-af3d-7a95106867f3",
+  "timestamp": "2026-12-08T12:39:33.700Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "After reading the handover: \"Should step 2 open a fresh `task/tools-into-packages` layer from `model-task/`, or reuse the existing one?\" The human asked how many task branches there were, then: \"delete tools-into-packages, we will start from scratch\"."
+ }
+}

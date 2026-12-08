@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9b8bf9cb-554a-4d6c-8769-6a764f7f8be9/correction/1",
+ "offset": 1797100000037,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "9b8bf9cb-554a-4d6c-8769-6a764f7f8be9",
+  "timestamp": "2026-12-08T16:54:02.176Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Note that this step is done by local, not cloud (separate copies) ... Being in release does not mean signed off\"."
+ }
+}

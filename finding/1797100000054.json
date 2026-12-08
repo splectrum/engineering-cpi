@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "e3e54e68-4f93-4072-a75e-b338d3f4512b/correction/1",
+ "offset": 1797100000054,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "e3e54e68-4f93-4072-a75e-b338d3f4512b",
+  "timestamp": "2026-12-08T18:28:55.241Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"step 10 issue is a non-issue. The package for development has to be 'updated' first with the most recent module code\". Claude showed, by a run, that the task's own change was erased; the point stood."
+ }
+}

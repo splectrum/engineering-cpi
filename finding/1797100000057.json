@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ac509908-9180-42cb-8f9e-420357981b87/question/1",
+ "offset": 1797100000057,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "ac509908-9180-42cb-8f9e-420357981b87",
+  "timestamp": "2026-12-08T19:03:54.391Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Shall I make the closing commit on main and remove the task's `wip/` line?\" The human: \"go ahead\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4831bff1-ee56-4e50-954a-8b96b70849dc/question/1",
+ "offset": 1797100000027,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "4831bff1-ee56-4e50-954a-8b96b70849dc",
+  "timestamp": "2026-12-08T16:10:38.450Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Does that order work, with the repository list kept in a committed file?\" The human: \"can local do the list?\""
+ }
+}

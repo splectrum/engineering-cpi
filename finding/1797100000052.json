@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "59293665-bb68-43ff-a311-bb398a8f1650/question/1",
+ "offset": 1797100000052,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "59293665-bb68-43ff-a311-bb398a8f1650",
+  "timestamp": "2026-12-08T18:11:51.463Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I put `identical-copies` first in the backlog and add the pre-release to step 10?\" The human: \"yes\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a8d42abc-cc62-4201-845d-1d8ed27ab4df/question/1",
+ "offset": 1797100000017,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "a8d42abc-cc62-4201-845d-1d8ed27ab4df",
+  "timestamp": "2026-12-08T12:57:04.424Z",
+  "task": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I check whether `task/digests-layer` is really finished, and if so write a note to the local agent to delete it ...?\" The human: \"I'll get the branches removed\"."
+ }
+}

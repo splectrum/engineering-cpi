@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b024632d-6b36-466c-9717-fe5acc20b8fd/slip/1",
+ "offset": 1797100000053,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "b024632d-6b36-466c-9717-fe5acc20b8fd",
+  "timestamp": "2026-12-08T18:22:53.228Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/A test has its surface defined",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude reported step 10's pre-release \"checked\" at 312/312 on a package with no module change, the very case the change was for; the re-review found the change erased (point 19). No one reacted to the check itself."
+ }
+}

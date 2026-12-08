@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1e3458b6-c11c-4889-a5c6-6ae4252f1700/correction/1",
+ "offset": 1797100000039,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1e3458b6-c11c-4889-a5c6-6ae4252f1700",
+  "timestamp": "2026-12-08T16:57:31.008Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed dropping `build/`; the human: \"no, build is for local build ... These are folders to help the work done, not 'state' folders\"."
+ }
+}

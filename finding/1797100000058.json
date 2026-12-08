@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "35af9507-2f7d-46b6-a7bf-325797dc9735/question/1",
+ "offset": 1797100000058,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "35af9507-2f7d-46b6-a7bf-325797dc9735",
+  "timestamp": "2026-12-08T19:06:36.682Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a digest and a compaction",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I write the digest for this session into `digest-2026-12` now?\" The human: \"yes please\"."
+ }
+}

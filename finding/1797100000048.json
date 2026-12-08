@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a41ae198-4ca0-4c7f-8976-add22e040551/correction/1",
+ "offset": 1797100000048,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "a41ae198-4ca0-4c7f-8976-add22e040551",
+  "timestamp": "2026-12-08T17:35:14.001Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude asked whether an empty integration set signs off; the human: \"it is not by accident replace it with dryrun - tells how many will run, and then the run\"."
+ }
+}

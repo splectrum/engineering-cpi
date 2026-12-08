@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1ae84368-a311-4366-8889-8f488e8ff9ca/correction/1",
+ "offset": 1797100000030,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1ae84368-a311-4366-8889-8f488e8ff9ca",
+  "timestamp": "2026-12-08T16:21:23.543Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Release",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The human set the frame: \"11, 12, 13 and 14 are run locally ... All test run from the internal package test ... Release is a single package build-test-release cycle ... this is not a package and not build. Only committed and pushed.\""
+ }
+}

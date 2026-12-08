@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f805ebcf-701f-427a-8f6d-18c1cefbcef6/question/1",
+ "offset": 1797100000026,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "f805ebcf-701f-427a-8f6d-18c1cefbcef6",
+  "timestamp": "2026-12-08T16:10:18.091Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Single `code/` folder?\" The human: \"yes\"."
+ }
+}

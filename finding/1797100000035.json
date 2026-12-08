@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2f86df57-dae5-4f36-9efc-b371fa6861d1/question/1",
+ "offset": 1797100000035,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "2f86df57-dae5-4f36-9efc-b371fa6861d1",
+  "timestamp": "2026-12-08T16:42:38.959Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Roles",
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Shall I add the reviewer profile and then use it for step 4?\" The human: \"ok reviewer now But I prefer to add a designer later on\"."
+ }
+}

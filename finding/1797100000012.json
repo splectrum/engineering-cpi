@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0605856d-9626-49d7-a891-5877e9057103/correction/1",
+ "offset": 1797100000012,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "0605856d-9626-49d7-a891-5877e9057103",
+  "timestamp": "2026-12-08T12:54:05.527Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The task dropped from `wip/` was not put back in the backlog; the human: \"have you moved the tools-in packages back to backlog?\""
+ }
+}

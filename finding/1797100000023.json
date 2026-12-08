@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "628b3854-cca7-4eb9-8596-654bf29816c6/correction/1",
+ "offset": 1797100000023,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "628b3854-cca7-4eb9-8596-654bf29816c6",
+  "timestamp": "2026-12-08T16:07:43.803Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed a `bundles/` folder built over the release; the human: \"The bundles you build can easily be different from the latest release. When we develop we want the latest release bundles for the packages in the list.\""
+ }
+}

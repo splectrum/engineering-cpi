@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f4988eb4-48c7-4e5b-9045-4a4ec908cf00/relay/1",
+ "offset": 1797100000016,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "f4988eb4-48c7-4e5b-9045-4a4ec908cf00",
+  "timestamp": "2026-12-08T12:56:57.552Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The human carried the local agent's result: \"local finished\"; later \"branches removed\"."
+ }
+}

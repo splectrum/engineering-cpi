@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "83e55cd7-0790-425e-bd4d-778082ad9baa/correction/1",
+ "offset": 1797100000020,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "83e55cd7-0790-425e-bd4d-778082ad9baa",
+  "timestamp": "2026-12-08T15:55:29.733Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude described dev-env-3 as archived where it stood; the human: \"if you don't have a local copy, it has already been moved so you won't find it on github.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1357b310-acd5-463d-bfd5-f8def63bfeda/correction/1",
+ "offset": 1797100000040,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1357b310-acd5-463d-bfd5-f8def63bfeda",
+  "timestamp": "2026-12-08T16:59:14.890Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"the modified package gets build from the task workspace.\""
+ }
+}

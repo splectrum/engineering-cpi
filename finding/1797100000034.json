@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ed2930ec-fd2f-4c78-9e79-36472ae303c0/correction/1",
+ "offset": 1797100000034,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "ed2930ec-fd2f-4c78-9e79-36472ae303c0",
+  "timestamp": "2026-12-08T16:41:35.724Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude left open where the scripts are written; the human: \"the scripts are written for the scripts folder in main ... This task concerns the cpi repo only. Note that sources code is never committed from cloud.\""
+ }
+}

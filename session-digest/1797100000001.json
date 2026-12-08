@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/1",
+ "offset": 1797100000001,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "start": "2026-12-08T12:38:50.894Z",
+  "end": "2026-12-08T17:59:18.630Z",
+  "tasks": [
+   "tools-into-packages"
+  ],
+  "lastEvent": "f18640da-fc43-42d0-9d5b-e2554130130c",
+  "summary": "The session opens on CPI's handover. The human had the old `tools-into-packages` layer dropped to start from scratch, Claude writing the closure for local and, asked, putting the line back in the backlog; Claude moved from its side branch to `main` at the human's word, local deleting the branches. Starting the task without a clear, Claude planned from dev-env-3 until the human stopped it: the repositories alone. The human proposed cloning every repository read-only into an ignored `sources/`, and through a long run of corrections shaped it: archived repositories left out, the latest release's bundles beside local builds, three folders `code/`, `release/`, `build/` that help the work rather than hold state, a `sources.json` list kept by local. Claude had scoped the task without the model's release steps; the human set them: steps run locally, all tests a package's own, a release one package's cycle, integration the packages whose list includes the changed one, their runtime tests the release sign-off, and this task building CPI's environment only, its scripts in `main`'s `scripts/`, all of them in this task. Where the pre-release is tested went round several times until the human put a build folder in the task's workspace, seeded from the release. The `haicc` installer, Claude's idea, gives the release and the pinned Bare. A reviewer profile was added, a designer left for later. The plan went through cold reviews; the unagreed \"Proposed\" section was agreed once explained, and the empty integration set became a dry run first, for `publish.js` too. The segment ends as building starts."
+ }
+}

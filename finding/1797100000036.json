@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "1b5b84fb-9da9-452b-a87b-79ac8a02197e/question/1",
+ "offset": 1797100000036,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "1b5b84fb-9da9-452b-a87b-79ac8a02197e",
+  "timestamp": "2026-12-08T16:50:34.420Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Shall I write those three into the plan?\" (step 10 in its non-package form, the digest kept, the package steps marked) The human: \"yes\"."
+ }
+}

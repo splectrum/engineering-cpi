@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "71678a65-17f6-4b64-871b-09618a977a30/correction/1",
+ "offset": 1797100000022,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "71678a65-17f6-4b64-871b-09618a977a30",
+  "timestamp": "2026-12-08T16:00:47.121Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude started cloning every repository of both organisations, the archived ones too; the human interrupted: \"don't include archived\"."
+ }
+}

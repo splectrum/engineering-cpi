@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "01bafd4b-e0aa-43a4-93d4-34963a6f8f1a/question/1",
+ "offset": 1797100000056,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "01bafd4b-e0aa-43a4-93d4-34963a6f8f1a",
+  "timestamp": "2026-12-08T18:51:21.794Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I remove, after the overlay, the files the task deleted since the setup commit (option A)?\" The human chose another: \"delete files with thombstones, and remove after copy\"."
+ }
+}

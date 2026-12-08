@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0b61f4cc-085c-4e1f-a6b4-04e3adb001af/correction/1",
+ "offset": 1797100000055,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "0b61f4cc-085c-4e1f-a6b4-04e3adb001af",
+  "timestamp": "2026-12-08T18:40:36.357Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed a scratch root; after \"why scratch root?\" and \"where do we keep the code in the task workspace?\", the human gave the design: \"why don't you start with copying the sources module repos into the workspace and the copy the package internal module code on top of it?\""
+ }
+}

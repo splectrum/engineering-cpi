@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "53fca5cb-fd83-4e3d-bf72-cd2faeb911a8/question/1",
+ "offset": 1797100000021,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "53fca5cb-fd83-4e3d-bf72-cd2faeb911a8",
+  "timestamp": "2026-12-08T15:57:33.801Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should the root get another name, such as `dev/`, with `<root>/sources/` left as the bundles?\" The human answered with a design: clone all the packages read-only in `cpi/sources`."
+ }
+}

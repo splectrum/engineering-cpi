@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ca19eb6a-8f82-4d40-9668-00d584b1d904/correction/1",
+ "offset": 1797100000032,
+ "timestamp": "2026-12-08T19:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 1,
+  "event": "ca19eb6a-8f82-4d40-9668-00d584b1d904",
+  "timestamp": "2026-12-08T16:30:18.780Z",
+  "task": "tools-into-packages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Integration",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "\"12. these are packages that have the modified package in their include list - it is not the modified package itself that is deployed\"."
+ }
+}
