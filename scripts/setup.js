@@ -20,7 +20,7 @@ if (exists) {
   run('cp', ['-a', `${tmp}/p/modules/node_modules`, `${dir}/modules/`])
 } else {
   run('rm', ['-rf', `${tmp}/p/.git`])
-  run('mkdir', ['-p', 'workspace'])
+  run('mkdir', ['-p', dir.slice(0, dir.lastIndexOf('/'))])
   run('cp', ['-a', `${tmp}/p`, dir])
   run('sh', ['-c', `grep -qxF '${IGNORE}' .gitignore 2>/dev/null || echo '${IGNORE}' >> .gitignore`])
   git('add', '.gitignore', dir)
