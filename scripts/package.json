@@ -1,0 +1,12 @@
+{
+  "name": "engineering-cpi-scripts",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "bare-process": "4.5.1",
+    "bare-subprocess": "6.2.2"
+  },
+  "overrides": {
+    "bare-type": "1.4.0"
+  }
+}
