@@ -141,7 +141,8 @@ function place (entries, { nm, npm, addons, tmp, sources, fail }) {
       if (!have) { run('git', ['-C', repo, 'fetch', '-q', '--depth', '1', `https://github.com/${gh[1]}`, gh[2]]); out.fetched++ } else out.cached++
       const at = `${tmp}/gh-${out.github.length}`
       mkdirSync(at, { recursive: true })
-      run('sh', ['-c', `git -C "${repo}" archive ${gh[2]} | tar -x -C "${at}"`])
+      run('git', ['-C', repo, 'archive', '-o', `${at}.tar`, gh[2]])
+      run('tar', ['-xf', `${at}.tar`, '-C', at])
       files = packFiles(at)
       renameSync(at, to)
       out.github.push(`${e.name}@${gh[2].slice(0, 7)}`)

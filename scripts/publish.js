@@ -1,7 +1,7 @@
 // Release (the model task's step 14), local, after integrate.js, on haicc's
-// Bare, with gh; haiccing's only. An organisation's packages are released
-// together: the latest release of its documentation package
-// (haiccing/base-docs-haicc), which `haicc sources download` reads, carries
+// Bare, with gh. An organisation's packages are released together: the
+// latest release of its documentation package (base-docs-<platform>;
+// haiccing's base-docs-haicc), which `haicc sources download` reads, carries
 // its manifest.json, every package's bundle (<package>.bundle) and the
 // addons (addons.tar, every one the manifest names): manifest and bundles
 // change in one release, and a download takes all of them from it.
@@ -19,9 +19,12 @@
 //     haicc-install.sh at the signed-off commit, latest (the install
 //     fetches it from there); the organisation's release untouched.
 //   bare <cpi>/scripts/publish.js <org> [--dry-run]
-//     from anywhere: the organisation's release made again from
-//     sources/release/ as it is, nothing changed: <org>-<the manifest's
-//     sha256, 7>; to carry every package where an earlier release did not.
+//     from anywhere, any organisation (splectral too): the organisation's
+//     release made again as released, nothing changed: <org>-<the
+//     manifest's sha256, 7>; to carry every package where an earlier
+//     release did not. Its packages downloaded first into sources/release/
+//     (haicc sources download <org>, checked as downloaded).
+// A package: haiccing's only (its builds are workspace/build/'s).
 // --dry-run first: what it would create, nothing created (sources/ brought
 // up to date first). Run again, a release there is not made again. An upload
 // failing partway leaves a release a re-run takes as done (scripts/README.md,
@@ -34,12 +37,12 @@ import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
 
 const arg = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
-if (!arg || !/^haiccing(\/[a-z0-9-]+)?$/.test(arg)) { console.error('bare <cpi>/scripts/publish.js <org>[/<package>] [--dry-run]'); process.exit(2) }
+if (!arg || !/^(haiccing\/[a-z0-9-]+|[a-z0-9-]+)$/.test(arg)) { console.error('bare <cpi>/scripts/publish.js <org> | haiccing/<package> [--dry-run]'); process.exit(2) }
 const [org, pkg] = arg.split('/')
 const name = pkg ? arg : null
 if (name) inLayer()
 const fail = why => { console.error(`${arg}: ${why}`); process.exit(1) }
-const DOCS = `${org}/base-docs-haicc`
+const DOCS = `${org}/${org === 'haiccing' ? 'base-docs-haicc' : `base-docs-${org}`}`
 const release = `${sources}/release`
 const gh = (...args) => run('gh', args)
 const has = (...args) => spawnSync('gh', args, { stdio: ['ignore', 'ignore', 'ignore'] }).status === 0
@@ -75,6 +78,7 @@ const sorted = packages => Object.fromEntries(Object.entries(packages).sort(([a]
 
 // The organisation's release again, nothing changed.
 if (!name) {
+  if (org !== 'haiccing') run(`${sources}/bin/haicc`, ['sources', 'download', org])
   const manifest = readJson(`${release}/${org}/manifest.json`)
   const tag = `${org}-${sha256(`${release}/${org}/manifest.json`).slice(0, 7)}`
   const there = has('release', 'view', tag, '-R', DOCS)

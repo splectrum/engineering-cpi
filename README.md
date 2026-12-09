@@ -35,5 +35,6 @@ a task's start (`scripts/sources.sh`):
   (`haicc/`, its own folder; `bin/haicc`); never written by a task.
 - `build/`: a build from `code/`, compared with the release
   (`scripts/diff.js`).
-- `npm/`: the third-party tarballs the root is built from, cached,
-  each checked against its integrity whenever used (`scripts/sources.js`).
+- `npm/`: the third-party code the root is built from, cached: npm's
+  tarballs, each checked against its integrity whenever used; GitHub
+  entries in `github/<org>/<repo>`, by commit (`scripts/sources.js`).
