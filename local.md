@@ -2,6 +2,8 @@
 
 The next run for the local agent; replaced by the next one.
 
+**On hold, do not run** (2026-12-09): the entries below commit to the components' repositories outside a task; how they are to be written is being decided.
+
 - `pear-full-square/p2p-git`: a known issue added to its `package.json`'s `pending` (`haiccing/base-docs-package`, "package.json"; it has none yet), committed on its `main` and pushed:
   - "Still the upstream project around the engine: its website (`website/`), CI (`.github/`, `azure-pipelines.yml`), release and dependency tooling (`semantic-release`, `renovate.json`, `package-scripts.cjs`, the `package-lock.json` files), its build and test set-up for Node and browsers (webpack, rollup, jest, `tsconfig`): not this module's, to be removed."
   - With jq, nothing else changed: `jq --indent 2 '.pending = ["<the text>"]' package.json`; the diff checked (one key added) before the commit.
