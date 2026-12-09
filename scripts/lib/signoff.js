@@ -1,8 +1,10 @@
 // A package's sign-off: one key of its package.json's signoff written (package,
 // integration, regression), the file's layout kept, the JSON still parsing;
-// and the same into a package's repository, committed and pushed.
+// and the same into a package's repository, in local's copy, committed and
+// pushed.
 import { readFileSync, writeFileSync } from 'bare-fs'
 import { run } from './run.js'
+import { copyOf, pushCopy, resetCopy } from './repos.js'
 
 export function writeSignoff (file, key, value) {
   const text = readFileSync(file, 'utf8')
@@ -17,16 +19,15 @@ export function writeSignoff (file, key, value) {
   JSON.parse(readFileSync(file, 'utf8'))
 }
 
-// Cloned into a scratch folder, written, committed; pushed unless dry. The
+// In local's own copy (lib/repos.js: synced with GitHub), written,
+// committed; pushed unless dry (then the copy back to origin/main). The
 // commit it made, or null when the value was there already.
 export function pushSignoff ({ repo, key, value, message, dry }) {
-  const tmp = run('mktemp', ['-d'])
-  run('git', ['clone', '-q', '--depth', '1', `https://github.com/${repo}`, tmp])
-  writeSignoff(`${tmp}/package.json`, key, value)
-  if (!run('git', ['-C', tmp, 'status', '--porcelain'])) { run('rm', ['-rf', tmp]); return null }
-  run('git', ['-C', tmp, 'commit', '-q', '-am', message])
-  if (!dry) run('git', ['-C', tmp, 'push', '-q', 'origin', 'HEAD:main'])
-  const commit = run('git', ['-C', tmp, 'rev-parse', 'HEAD'])
-  run('rm', ['-rf', tmp])
+  const at = copyOf(repo)
+  writeSignoff(`${at}/package.json`, key, value)
+  if (!run('git', ['-C', at, 'status', '--porcelain'])) return null
+  run('git', ['-C', at, 'commit', '-q', '-am', message])
+  const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
+  if (dry) resetCopy(at); else pushCopy(at)
   return commit
 }

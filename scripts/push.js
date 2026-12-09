@@ -16,7 +16,10 @@
 // signoff.package naming its pushed commit; each additional repository's
 // change applied as a diff (its changed files only: its
 // modules/node_modules/ is not in the copy), committed, pushed.
-// Run from the layer's root; --dry-run: everything but the push.
+// Each repository written in local's own copy (lib/repos.js: synced with
+// GitHub, the change applied, committed, pushed), never a scratch clone nor
+// sources/. Run from the layer's root; --dry-run: everything but the push,
+// each copy then back to origin/main.
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 import process from 'bare-process'
 import { readFileSync, writeFileSync } from 'bare-fs'
@@ -26,6 +29,7 @@ import { sources } from './lib/sources.js'
 import { writeSignoff } from './lib/signoff.js'
 import { bases, stepCommit } from './lib/layer.js'
 import { codeBetween, codeOf } from './lib/info.js'
+import { copyOf, pushCopy, resetCopy } from './lib/repos.js'
 
 const [name, signed] = process.argv.slice(2).filter(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -64,7 +68,7 @@ function same (a, b) {
 // A repository's change, the layer's diff between the workspace as set up
 // and the signed-off commit: whether already there (a rerun); applied.
 function patchOf (at, sub) {
-  const patch = `${at}.patch`
+  const patch = `${tmp}/${at.split('/').slice(-2).join('-')}.patch`
   const d = spawnSync('git', ['diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', baseCommit, signedFull, '--', sub], { stdio: ['ignore', 'pipe', 'inherit'] })
   writeFileSync(patch, d.stdout)
   return { patch, depth: sub.split('/').length + 1 }
@@ -80,14 +84,15 @@ function applyDiff (at, sub) {
   run('git', ['-C', at, 'apply', `-p${depth}`, patch])
   return false
 }
-const clone = r => { const at = `${tmp}/${slug(r)}`; run('git', ['clone', '-q', '--depth', '1', `https://github.com/${r}`, at]); return at }
-// A repository at a commit, its files only.
-function cloneAt (r, commit) {
-  const at = `${tmp}/at/${slug(r)}`
-  run('git', ['init', '-q', at])
-  run('git', ['-C', at, 'fetch', '-q', '--depth', '1', `https://github.com/${r}`, commit])
-  run('git', ['-C', at, 'checkout', '-q', 'FETCH_HEAD'])
-  return at
+const touched = []
+const clone = r => { const at = copyOf(r); touched.push(at); return at }
+// A repository at a commit, its files only, from local's copy.
+function cloneAt (r, at, commit) {
+  const to = `${tmp}/at/${slug(r)}`
+  run('mkdir', ['-p', to])
+  if (spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{commit}`]).status !== 0) run('git', ['-C', at, 'fetch', '-q', 'origin', commit])
+  run('sh', ['-c', `git -C "${at}" archive ${commit} | tar -x -C "${to}"`])
+  return to
 }
 // Two folders' differences that are code (lib/info.js's codeOf), as is.
 function codeOfFolders (a, b) {
@@ -119,7 +124,7 @@ for (const m of carried) {
   const at = clone(m)
   if (same(copy, at)) continue
   if (!base[m]) fail(`${m}: changed, no base in workspace/bases.json (update.js)`)
-  const was = cloneAt(m, base[m])
+  const was = cloneAt(m, at, base[m])
   if (same(copy, was)) continue
   const code = principal.includes(m) ? [] : codeOfFolders(was, copy)
   if (code.length) fail(`${m}: code changed in a module not the package's principal (info only): ${code.join(', ')}`)
@@ -157,7 +162,7 @@ for (const { module, copy, at } of modules) {
   run('sh', ['-c', `cd "${copy}" && tar cf - . | (cd "${at}" && tar xf -)`])
   run('git', ['-C', at, 'add', '-A'])
   run('git', ['-C', at, 'commit', '-q', '-m', msg])
-  if (!dry) run('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'])
+  if (!dry) pushCopy(at)
   const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   console.error(`${module}: ${dry ? 'would push' : 'pushed'} ${commit}`)
   out.modules.push({ module, commit })
@@ -166,7 +171,7 @@ for (const { repo, at } of alsoAt) {
   if (applyDiff(at, `workspace/also/${repo}`)) { out.also.push({ repo, already: true }); continue }
   run('git', ['-C', at, 'add', '-A'])
   run('git', ['-C', at, 'commit', '-q', '-m', `${label}: info, from engineering-cpi task/${label} at ${signedFull}`])
-  if (!dry) run('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'])
+  if (!dry) pushCopy(at)
   const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   console.error(`${repo}: ${dry ? 'would push' : 'pushed'} ${commit}`)
   out.also.push({ repo, commit, already: false })
@@ -181,9 +186,11 @@ else {
   // signoff.package's line only, the file's layout kept.
   try { writeSignoff(`${pkgAt}/package.json`, 'package', { date, commit: P }) } catch (e) { fail(`${name}: ${e.message}`) }
   run('git', ['-C', pkgAt, 'commit', '-q', '-am', `${label}: signoff.package, ${P}`])
-  if (!dry) run('git', ['-C', pkgAt, 'push', '-q', 'origin', 'HEAD:main'])
+  if (!dry) pushCopy(pkgAt)
   out.pushed = { commit: P, signoff: run('git', ['-C', pkgAt, 'rev-parse', 'HEAD']) }
   out.diff = run('git', ['-C', pkgAt, 'diff', '--stat', pkgBase, 'HEAD'])
 }
+// A dry run: each copy back to origin/main, nothing left of it.
+if (dry) for (const at of touched) resetCopy(at)
 run('rm', ['-rf', tmp])
 console.log(JSON.stringify(out))

@@ -13,7 +13,9 @@ Continuous platform improvement: where the platform's engineering is planned and
   CPI itself (`scripts/`, `model-task/`, its pages) is committed on
   `main`, the layer recording it. Local's run (steps 12-16) ends in one
   commit on `main`: the `wip/` line removed and its report in
-  `local.md`; then the layer deleted.
+  `local.md`; then the layer deleted. Local writes a repository only in
+  its own copy, outside CPI: one tree, `<root>/<org>/<name>`, CPI at
+  `<root>/splectrum/engineering-cpi`.
 - `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the
   `digests` README).
 
