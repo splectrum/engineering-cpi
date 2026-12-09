@@ -1,36 +1,40 @@
 // Sources, after sources.sh: sources/code/ brought to sources.json's
 // repositories, the root written over them, and what it all is, one line of
 // JSON. Run by sources.sh on haicc's Bare; again, nothing new is fetched.
-//   code/   each repository cloned shallow, without modules/node_modules/;
-//           an active package (its package.json's status) widened to whole;
-//           a clone there fetched to its main; a clone with local changes
-//           stops it, named (never reset); a clone not listed said, kept.
-//   root    code/package.json: workspaces, the pear-full-square clones with a
-//           package.json, but those the active packages carry as third-party
-//           code; dependencies, the npm: aliases the active packages
-//           carry; assemble.omit, what they omitted. code/node_modules/, the
-//           active packages' own modules/node_modules/ merged;
-//           code/package-lock.json, from their third-party.json. A version,
-//           an alias or an omission differing between two stops it, naming
-//           them. The copies are not checked: npm's integrity is a tarball's.
+//   code/   each repository cloned shallow, whole (a clone left sparse by
+//           an earlier run widened); a clone there fetched to its main; a
+//           clone with local changes stops it, named (never reset); a clone
+//           not listed said, kept.
+//   root    from the active haiccing packages that carry a
+//           modules/third-party.json, merged: a version, an alias or an
+//           omission differing between two stops it, naming them.
+//           code/package.json: workspaces, the pear-full-square clones with
+//           a package.json, but those carried as third-party code;
+//           dependencies, the npm: aliases; assemble.omit, what they omitted.
+//           code/node_modules/: the third-party code from npm and GitHub, the
+//           .bare builds from the release's addons (lib/third-party.js); our
+//           modules linked by name (node_modules/<name> ->
+//           ../pear-full-square/<m>). code/package-lock.json, from the
+//           third-party.json.
 //   release sources/release/, written by haicc (sources.sh): counted here.
 //   bare <cpi>/scripts/sources.js [--fetched=<org>/<repo>...]
 //     --fetched  fetched already, by sources.sh (base-linux-haicc), counted
 //                with those fetched here; cloned by it, not counted
 import process from 'bare-process'
-import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
+import { writeFileSync, existsSync, readdirSync, mkdirSync, symlinkSync } from 'bare-fs'
 import { spawn, spawnSync } from 'bare-subprocess'
 import { run } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
+import { thirdParty } from './lib/third-party.js'
 
 const code = `${sources}/code`
 const listed = readJson(`${cpi}/scripts/sources.json`).code
-const SPARSE = ['/*', '!/modules/node_modules/']
 const git = (dir, ...args) => run('git', ['-C', dir, ...args])
 const fail = (why) => { console.error(why); process.exit(1) }
 // Its own, not base-engineering-platform's: the platform's clone and
 // code/node_modules/, which its import needs, come later in this run.
 const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
+const carries = dir => existsSync(`${dir}/modules/third-party.json`)
 
 // A command, asynchronously: its exit status and its stderr.
 const exec = (cmd, args) => new Promise(resolve => {
@@ -54,10 +58,8 @@ async function one (repo) {
   const dir = `${code}/${repo}`
   const url = `https://github.com/${repo}`
   if (!existsSync(`${dir}/.git`)) {
-    const r = await exec('git', ['clone', '-q', '--depth', '1', '--filter=blob:none', '--no-checkout', url, dir])
+    const r = await exec('git', ['clone', '-q', '--depth', '1', url, dir])
     if (r.status !== 0) fail(`${repo}: clone: ${r.err}`)
-    git(dir, 'sparse-checkout', 'set', '--no-cone', ...SPARSE)
-    git(dir, 'checkout', '-q')
     cloned.push(repo)
   } else {
     const before = git(dir, 'rev-parse', 'HEAD')
@@ -65,9 +67,9 @@ async function one (repo) {
     if (r.status !== 0) fail(`${repo}: fetch: ${r.err}`)
     if (git(dir, 'rev-parse', 'FETCH_HEAD') !== before) { git(dir, 'checkout', '-q', '-B', 'main', 'FETCH_HEAD'); fetched.push(repo) }
   }
-  // active: whole; else sparse (a package no longer active left whole)
+  // whole: a clone left sparse by an earlier run widened
   const sparse = String(spawnSync('git', ['-C', dir, 'config', 'core.sparseCheckout'], { stdio: ['ignore', 'pipe', 'ignore'] }).stdout).trim() === 'true'
-  if (sparse && isActive(dir)) git(dir, 'sparse-checkout', 'disable')
+  if (sparse) git(dir, 'sparse-checkout', 'disable')
 }
 const queue = [...listed]
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()) }))
@@ -75,8 +77,8 @@ await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) a
 const unlisted = ['haiccing', 'pear-full-square'].flatMap(o => existsSync(`${code}/${o}`) ? readdirSync(`${code}/${o}`).map(r => `${o}/${r}`) : [])
   .filter(r => existsSync(`${code}/${r}/.git`) && !listed.includes(r))
 
-// The root, from the active packages' own copies.
-const active = listed.filter(r => r.startsWith('haiccing/') && isActive(`${code}/${r}`)).sort()
+// The root, from the active packages' third-party.json.
+const active = listed.filter(r => r.startsWith('haiccing/') && isActive(`${code}/${r}`) && carries(`${code}/${r}`)).sort()
 const third = new Map() // name -> { entry, from }
 const aliases = {}
 let omitted = null
@@ -118,21 +120,26 @@ for (const [name, { entry }] of [...third].sort(([a], [b]) => a < b ? -1 : 1)) {
   lock.packages[`node_modules/${name}`] = { version, resolved, integrity, license }
 }
 writeFileSync(`${code}/package-lock.json`, JSON.stringify(lock, null, 2) + '\n')
-// node_modules: each third-party module from the package it was first read
-// from, our modules' links as the packages carry them (../pear-full-square/<m>)
+// node_modules: the third-party code (lib/third-party.js), then our modules
+// linked by name
 run('rm', ['-rf', `${code}/node_modules`])
-run('mkdir', ['-p', `${code}/node_modules`])
-for (const pkg of active) {
-  const nm = `${code}/${pkg}/modules/node_modules`
-  run('sh', ['-c', `cd "${nm}" && for e in * @*/*; do [ -e "$e" ] || [ -L "$e" ] || continue; case "$e" in @*/*) ;; @*) continue;; esac; t="${code}/node_modules/$e"; [ -e "$t" ] || [ -L "$t" ] || { mkdir -p "$(dirname "$t")"; cp -a "$e" "$t"; }; done`])
+mkdirSync(`${code}/node_modules`, { recursive: true })
+let got
+try {
+  got = thirdParty([...third.values()].map(({ entry }) => entry).sort((a, b) => a.name < b.name ? -1 : 1), { code, sources })
+} catch (e) { fail(e.message) }
+for (const m of workspaces) {
+  const name = readJson(`${code}/${m}/package.json`).name
+  const link = `${code}/node_modules/${name}`
+  mkdirSync(link.slice(0, link.lastIndexOf('/')), { recursive: true })
+  symlinkSync(`${name.includes('/') ? '../' : ''}../${m}`, link)
 }
-run('rm', ['-rf', `${code}/node_modules/.bin`])
 
 const manifest = `${sources}/release/haiccing/manifest.json`
 const release = existsSync(manifest) ? Object.keys(readJson(manifest).packages).length : 0
 console.log(JSON.stringify({
   code: { repositories: listed.length, cloned: cloned.length, fetched: fetched.sort(), unlisted, active },
-  root: { workspaces: workspaces.length, third: third.size, aliases: Object.keys(aliases).length, omit: JSON.parse(omitted?.list ?? '[]') },
+  root: { workspaces: workspaces.length, third: third.size, fetched: got.fetched, cached: got.cached, github: got.github, addons: got.addons, aliases: Object.keys(aliases).length, omit: JSON.parse(omitted?.list ?? '[]') },
   release: { packages: release },
   bare: Bare.version
 }))
