@@ -19,4 +19,4 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `packages-and-modules`: the principal of a module carried ahead of its package; 28 modules without one (the Platform State Report over `sources/code/`, 2026-12-08).
 - `uri-deploy`: its remaining steps: `base-docs-uri` deployed with the runtime, `base-request-read-only`, `base-protocol-info`.
 - `processing-core`: `base-docs-vision`'s processing core: the interfaces the constant layer, request engines their implementations.
-- `designer`: an agent profile in `agents/` that takes a task's initial requirements and comes up with a plan for discussion; its role in `base-docs-hdlc`'s "Roles".
+- `roles`: two agent profiles in `agents/`, each its role in `base-docs-hdlc`'s "Roles" and its place in `model-task/`: the designer, a task's initial requirements into a plan for discussion (step 4); the implementer, a settled plan carried out (step 9) from the plan and the rules alone, a conflict back to design, not worked around.
