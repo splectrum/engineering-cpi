@@ -1,17 +1,22 @@
 // The root's third-party code (sources/code/node_modules/), from the
 // packages' modules/third-party.json, never from a package's copy (the
 // repositories carry none):
-//   an npm entry   its tarball, cached in sources/npm/<path of its resolved
-//                  URL> (an alias by its real tarball), checked against its
-//                  integrity (sha512) whenever used; fetched only when not
-//                  there or not holding
+//   an npm entry   its tarball, cached in sources/npm/<name>/<file> (the
+//                  registry's path without /-/; an alias by its real
+//                  tarball), checked against its integrity (sha512)
+//                  whenever used; fetched only when not there or not holding
 //   a GitHub entry (git+ssh://git@github.com/<org>/<repo>.git#<commit>)
-//                  fetched over https at its commit, the commit its check;
-//                  then its package.json's files applied, as npm packs
-//   every entry    what upstream carries beside the code left out: prebuilds/
-//                  whole; test/, tests/, __tests__/, .bin anywhere; docs,
-//                  website, benchmarks, CI, lockfiles at its top; .node
-//                  builds anywhere
+//                  its commit, the id it is checked by, fetched over https
+//                  into a cache repository, sources/npm/github/<org>/<repo>
+//                  (fetched only when not there), archived from it; then
+//                  what npm would pack: its package.json's files, else the
+//                  folders of its main and types; package.json, README,
+//                  LICENSE, NOTICE always
+//   every entry    what upstream carries beside the code left out, but what
+//                  its files names: prebuilds/ whole; test/, tests/,
+//                  __tests__/, .bin anywhere; docs, website, benchmarks,
+//                  CI, lockfiles and dotfiles at its top; .node builds
+//                  anywhere
 //   the .bare      each module whose tarball had linux prebuilds: its
 //                  builds from CPI's haicc install (sources/release/addons/
 //                  <sha256>), which hash is which read from the release
@@ -23,13 +28,14 @@
 //     entries: [{ name, version, resolved, integrity }]
 import { existsSync, readdirSync, readFileSync, mkdirSync, rmSync, renameSync, copyFileSync, statSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
+import { spawnSync } from 'bare-subprocess'
 import { run } from './run.js'
 
 const ARCHS = ['x64', 'arm64']
 const TOP = ['docs', 'doc', 'website', 'benchmark', 'benchmarks', 'bench', 'example', 'examples', '.github', '.circleci', 'coverage',
   'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'npm-shrinkwrap.json', 'azure-pipelines.yml', '.travis.yml', 'appveyor.yml', '.gitlab-ci.yml']
 const ANY = ['test', 'tests', '__tests__', '.bin']
-const ALWAYS = /^(package\.json|readme(\..*)?|licen[cs]e(\..*)?|notice(\..*)?|changelog(\..*)?)$/i
+const ALWAYS = /^(package\.json|readme(\..*)?|licen[cs]e(\..*)?|notice(\..*)?)$/i
 
 const hashOf = (algo, file) => run(`${algo}sum`, [file]).split(' ')[0]
 const integrityOf = file => 'sha512-' + Buffer.from(hashOf('sha512', file), 'hex').toString('base64')
@@ -50,7 +56,7 @@ function walkAll (dir) {
 
 // What was cleaned left out of a module's folder; its linux prebuilds' file
 // names returned ({ x64, arm64 }) before prebuilds/ goes.
-function strip (dir) {
+function strip (dir, files = []) {
   const linux = {}
   for (const a of ARCHS) {
     const p = `${dir}/prebuilds/linux-${a}`
@@ -58,27 +64,30 @@ function strip (dir) {
     if (bare.length) linux[a] = bare[0]
   }
   rmSync(`${dir}/prebuilds`, { recursive: true, force: true })
-  for (const t of TOP) rmSync(`${dir}/${t}`, { recursive: true, force: true })
+  const named = r => files.some(f => f === r || r.startsWith(`${f}/`))
+  for (const t of [...TOP, ...readdirSync(dir).filter(n => n.startsWith('.'))]) if (!named(t)) rmSync(`${dir}/${t}`, { recursive: true, force: true })
   for (const r of walkAll(dir).sort((x, y) => y.length - x.length)) {
     const base = r.split('/').at(-1)
-    if (!existsSync(`${dir}/${r}`)) continue
+    if (!existsSync(`${dir}/${r}`) || named(r)) continue
     if (ANY.includes(base) || base.endsWith('.node')) rmSync(`${dir}/${r}`, { recursive: true, force: true })
   }
   return linux
 }
 
-// A GitHub clone's files as npm packs them: its files, package.json, its
-// main, README, LICENSE, NOTICE, CHANGELOG; nothing else.
+// A GitHub entry's files as npm would pack them: its files, else the
+// folders of its main and types; package.json, README, LICENSE, NOTICE
+// always. -> the names kept.
 function packFiles (dir) {
   const pj = JSON.parse(readFileSync(`${dir}/package.json`, 'utf8'))
-  rmSync(`${dir}/.git`, { recursive: true, force: true })
-  if (!Array.isArray(pj.files)) return
-  const keep = [...pj.files, pj.main].filter(Boolean).map(f => f.replace(/^\.\//, '').replace(/\/$/, ''))
+  const top = f => f.replace(/^\.\//, '').replace(/\/$/, '').split('/')[0]
+  const keep = Array.isArray(pj.files)
+    ? [...pj.files, pj.main].filter(Boolean).map(f => f.replace(/^\.\//, '').replace(/\/$/, ''))
+    : [pj.main || 'index.js', pj.types || pj.typings].filter(Boolean).map(top)
   for (const n of readdirSync(dir)) {
-    if (ALWAYS.test(n)) continue
-    if (keep.some(k => k === n || k.startsWith(`${n}/`))) continue
+    if (ALWAYS.test(n) || keep.some(k => k === n || k.startsWith(`${n}/`))) continue
     rmSync(`${dir}/${n}`, { recursive: true, force: true })
   }
+  return keep
 }
 
 // Which addon hash is which module's, per arch, from the release bundles:
@@ -110,19 +119,30 @@ export function thirdParty (entries, { code, sources }) {
   const nm = `${code}/node_modules`
   const npm = `${sources}/npm`
   const addons = `${sources}/release/addons`
-  const tmp = run('mktemp', ['-d'])
+  // inside sources/: a rename into node_modules/ stays on one filesystem
+  const tmp = `${sources}/.third-party.tmp`
+  rmSync(tmp, { recursive: true, force: true })
+  mkdirSync(tmp, { recursive: true })
+  try { return place(entries, { nm, npm, addons, tmp, sources, fail }) } finally { rmSync(tmp, { recursive: true, force: true }) }
+}
+
+function place (entries, { nm, npm, addons, tmp, sources, fail }) {
   const out = { fetched: 0, cached: 0, github: [], addons: 0 }
   const bare = new Map() // name -> { version, linux }
   for (const e of entries) {
     const to = `${nm}/${e.name}`
     mkdirSync(to.slice(0, to.lastIndexOf('/')), { recursive: true })
     const gh = /^git\+(?:ssh:\/\/git@|https:\/\/)github\.com[/:](.+?)(?:\.git)?#([0-9a-f]{40})$/.exec(e.resolved || '')
+    let files = []
     if (gh) {
+      const repo = `${npm}/github/${gh[1]}`
+      if (!existsSync(repo)) run('git', ['init', '-q', '--bare', repo])
+      const have = spawnSync('git', ['-C', repo, 'cat-file', '-e', `${gh[2]}^{commit}`]).status === 0
+      if (!have) { run('git', ['-C', repo, 'fetch', '-q', '--depth', '1', `https://github.com/${gh[1]}`, gh[2]]); out.fetched++ } else out.cached++
       const at = `${tmp}/gh-${out.github.length}`
-      run('git', ['init', '-q', at])
-      run('git', ['-C', at, 'fetch', '-q', '--depth', '1', `https://github.com/${gh[1]}`, gh[2]])
-      run('git', ['-C', at, 'checkout', '-q', 'FETCH_HEAD'])
-      packFiles(at)
+      mkdirSync(at, { recursive: true })
+      run('sh', ['-c', `git -C "${repo}" archive ${gh[2]} | tar -x -C "${at}"`])
+      files = packFiles(at)
       renameSync(at, to)
       out.github.push(`${e.name}@${gh[2].slice(0, 7)}`)
     } else {
@@ -140,7 +160,7 @@ export function thirdParty (entries, { code, sources }) {
       mkdirSync(to, { recursive: true })
       run('tar', ['-xzf', tgz, '-C', to, '--strip-components=1', '--no-same-owner'])
     }
-    const linux = strip(to)
+    const linux = strip(to, files)
     if (Object.keys(linux).length) bare.set(e.name, { version: e.version, linux })
   }
   if (bare.size) {
@@ -158,6 +178,5 @@ export function thirdParty (entries, { code, sources }) {
       }
     }
   }
-  rmSync(tmp, { recursive: true, force: true })
   return out
 }

@@ -21,9 +21,9 @@ import { sources, entriesOf, bundleOf, builder } from './lib/sources.js'
 import { compare } from './lib/compare.js'
 
 const file = process.argv[2]
-if (!file || !file.endsWith('.bundle') || !existsSync(file)) { console.error('bare <cpi>/scripts/validate.js <bundle file>'); process.exit(2) }
-const parts = file.replace(/\.bundle$/, '').split('/')
-const name = `${parts.at(-2)}/${parts.at(-1)}`
+const at = /(?:^|\/)(haiccing|splectral)\/([a-z0-9-]+)\.bundle$/.exec(file || '')
+if (!at || !existsSync(file)) { console.error('bare <cpi>/scripts/validate.js <folder>/<org>/<package>.bundle'); process.exit(2) }
+const name = `${at[1]}/${at[2]}`
 const code = `${sources}/code`
 const b = Bundle.from(readFileSync(file))
 const { isReport } = await import(`${builder}/package-bundle.js`)

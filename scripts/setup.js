@@ -2,7 +2,8 @@
 // workspace/<org>/<package>, as is but its .git; its commit recorded in
 // workspace/bases.json (lib/layer.js), its base; nothing committed (step 6's
 // commit, commit.js). Run again: its modules/node_modules/ restored from its
-// base, the rest as it is. Run from the layer's root.
+// base, the rest as it is (retired: no repository carries it now; a run
+// again stops there). Run from the layer's root.
 // --also: an additional repository (info only: model-task/steps.md, "Code
 // and info"), copied as is but its .git and modules/node_modules/ into
 // workspace/also/<org>/<name>, its commit recorded; run again, nothing done.

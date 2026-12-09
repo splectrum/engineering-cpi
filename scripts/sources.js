@@ -101,8 +101,8 @@ for (const pkg of active) {
   }
 }
 // our modules: the pear-full-square clones with a package.json, but those the
-// active packages carry as third-party code (p2p-git: from npm, not built
-// from its clone)
+// active packages carry as third-party code (p2p-git: at its commit, as
+// third-party.json names it, not built from its clone)
 const workspaces = readdirSync(`${code}/pear-full-square`).sort().map(m => `pear-full-square/${m}`)
   .filter(m => listed.includes(m) && existsSync(`${code}/${m}/package.json`) && !third.has(readJson(`${code}/${m}/package.json`).name))
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1))
