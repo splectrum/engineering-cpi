@@ -11,7 +11,8 @@
 //   each additional repository: its change info only (lib/info.js), its
 //     main its base, or the change there already (a rerun)
 // Then: each changed module, its copy written over its repository as is
-// (every file but .git replaced, a file the copy no longer holds deleted),
+// (its tracked files replaced, a file the copy no longer holds deleted;
+// what local's copy ignores left),
 // committed, pushed; the package's change applied as a diff, then its
 // signoff.package naming its pushed commit; each additional repository's
 // change applied as a diff (its changed files only: its
@@ -86,9 +87,10 @@ function applyDiff (at, sub) {
 }
 const touched = []
 const clone = r => { const at = copyOf(r); touched.push(at); return at }
-// A repository at a commit, its files only, from local's copy.
+// A repository at a commit, its files only, from local's copy (its
+// working tree never read: what it ignores is local's, not the repository's).
 function cloneAt (r, at, commit) {
-  const to = `${tmp}/at/${slug(r)}`
+  const to = `${tmp}/at/${slug(r)}-${commit}`
   run('mkdir', ['-p', to])
   if (spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{commit}`]).status !== 0) run('git', ['-C', at, 'fetch', '-q', 'origin', commit])
   run('sh', ['-c', `git -C "${at}" archive ${commit} | tar -x -C "${to}"`])
@@ -122,7 +124,7 @@ const modules = []
 for (const m of carried) {
   const copy = extract(`${dir}/modules/${m}`, `${tmp}/copy/${m}`)
   const at = clone(m)
-  if (same(copy, at)) continue
+  if (same(copy, cloneAt(m, at, 'HEAD'))) continue
   if (!base[m]) fail(`${m}: changed, no base in workspace/bases.json (update.js)`)
   const was = cloneAt(m, at, base[m])
   if (same(copy, was)) continue
@@ -158,7 +160,9 @@ if (pkgMain !== pkgBase && !pkgDone) fail(`${name}: main ${pkgMain} is not the b
 // (its signoff.package the end of the push).
 const out = { package: name, signed: signedFull, dry, modules: [], also: [] }
 for (const { module, copy, at } of modules) {
-  run('sh', ['-c', `cd "${at}" && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +`])
+  // Its tracked files replaced by the copy's; what the copy ignores
+  // (local's node_modules/, a build's output) left as it is.
+  run('git', ['-C', at, 'rm', '-rqf', '--ignore-unmatch', '.'])
   run('sh', ['-c', `cd "${copy}" && tar cf - . | (cd "${at}" && tar xf -)`])
   run('git', ['-C', at, 'add', '-A'])
   run('git', ['-C', at, 'commit', '-q', '-m', msg])

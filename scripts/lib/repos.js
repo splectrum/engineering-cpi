@@ -9,6 +9,7 @@
 //   pushCopy(at): pushed to main; a refused push fetched and merged, then
 //     pushed again, never forced
 //   resetCopy(at): back to origin/main (after a dry run)
+// A run that stops leaves each copy it was handed back at origin/main.
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
@@ -26,6 +27,15 @@ export function root () {
 
 const g = (at, ...args) => run('git', ['-C', at, ...args])
 
+// The copies handed out: a run that stops (any exit but 0) leaves none of
+// its writes in them, each back to origin/main (copyOf took them clean and
+// synced, so what is there is the run's own).
+const handed = new Set()
+process.on('exit', code => {
+  if (code === 0) return
+  for (const at of handed) spawnSync('git', ['-C', at, 'reset', '-q', '--hard', 'origin/main'])
+})
+
 export function copyOf (repo) {
   const at = `${root()}/${repo}`
   if (!existsSync(at)) {
@@ -38,6 +48,7 @@ export function copyOf (repo) {
   g(at, 'fetch', '-q', 'origin', 'main')
   if (g(at, 'rev-list', '--count', 'origin/main..HEAD') !== '0') stop('commits not on GitHub; not touched')
   g(at, 'merge', '-q', '--ff-only', 'origin/main')
+  handed.add(at)
   return at
 }
 

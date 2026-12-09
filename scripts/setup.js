@@ -13,7 +13,7 @@
 import process from 'bare-process'
 import { existsSync, readdirSync, statSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
-import { bases, setBase, ALSO } from './lib/layer.js'
+import { bases, setBase, ALSO, lastPoint } from './lib/layer.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const also = process.argv.includes('--also')
@@ -29,6 +29,7 @@ if (also) {
     .flatMap(o => readdirSync(`workspace/${o}`).map(p => `${o}/${p}`)).filter(p => existsSync(`workspace/${p}/package.json`)) : []
   if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: the package or a module it carries, updated within the package, not --also`); process.exit(2) }
 }
+if (also && !bases()[name] && ![5, 6].includes(lastPoint())) { console.error(`${name}: an additional repository is set up at step 6 (the last commit point ${lastPoint()}), not later`); process.exit(2) }
 const base = bases()[name]
 if (existsSync(dir) && !base) { console.error(`${dir}: there, but no base in workspace/bases.json`); process.exit(1) }
 if (also && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
