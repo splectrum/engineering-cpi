@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4e1ee4d1-0634-4844-8b6e-f42001d42675/question/1",
+ "offset": 1797300000055,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "4e1ee4d1-0634-4844-8b6e-f42001d42675",
+  "timestamp": "2026-12-09T07:56:27.504Z",
+  "task": "identical-copies",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Local's run read back: \"Shall I start the digest?\" (step 17). The human: \"please do\"."
+ }
+}

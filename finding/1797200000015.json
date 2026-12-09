@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude's plan regenerated the other four active packages in the task, recommended three times: \"The plan is wrong on regenerating all active packages, we always seem to fall in that trap again and again.\""
  }

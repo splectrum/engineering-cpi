@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "68be94f4-5464-4551-9a95-4805c98ed8ba/correction/1",
+ "offset": 1797300000015,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "68be94f4-5464-4551-9a95-4805c98ed8ba",
+  "timestamp": "2026-12-09T05:07:23.818Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-package/README.md#package.json",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude offered `p2p-git`'s and `p2p-docker-dev`'s leftovers \"as a separate backlog item\"; the human: \"If there are modules that have an issue, the add it to their known issues.\""
+ }
+}

@@ -16,7 +16,8 @@
   "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The closing review's point 1 (a carried module's info, code or info) put to the human though the plan's decision settled it, as Claude itself said: \"Your decision was 'info in any of them', so I'd fix the rule to…\"."
  }

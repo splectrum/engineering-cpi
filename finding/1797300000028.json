@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6e44e429-b213-4234-aae5-69efd1d767b3/question/1",
+ "offset": 1797300000028,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "6e44e429-b213-4234-aae5-69efd1d767b3",
+  "timestamp": "2026-12-09T05:48:30.251Z",
+  "task": "identical-copies",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I start step 5, the cold review of the plan as a whole?\" The human added the failure case and asked about an implementer role."
+ }
+}

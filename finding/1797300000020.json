@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0b2e1ed5-84f2-4cba-ab49-1fdf2b4a0a36/correction/1",
+ "offset": 1797300000020,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "0b2e1ed5-84f2-4cba-ab49-1fdf2b4a0a36",
+  "timestamp": "2026-12-09T05:26:49.774Z",
+  "task": "identical-copies",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan put `update.js`'s change at step 9, past the model's module update and baseline test: \"The prerequisite module update and testing is to deal with these issues first before starting the task implementation.\" CPI's part moved ahead of step 6."
+ }
+}

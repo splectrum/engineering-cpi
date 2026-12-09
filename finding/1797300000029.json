@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "88749298-32e1-4497-b0cb-8e549d73e019/correction/1",
+ "offset": 1797300000029,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "88749298-32e1-4497-b0cb-8e549d73e019",
+  "timestamp": "2026-12-09T05:50:42.495Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had written that a failure in local's run sends the task back to steps 9-11; the human: \"if local fails it reports back and we would have to return to the appropriate task step - not discussed yet. We will deal with that when it happens and set rules.\""
+ }
+}

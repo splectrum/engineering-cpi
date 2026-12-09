@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a03892c1-2aab-46c5-9416-3be116c143b0/question/1",
+ "offset": 1797300000039,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "a03892c1-2aab-46c5-9416-3be116c143b0",
+  "timestamp": "2026-12-09T06:24:10.941Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"next is a re-review against the opening review's points. Shall I run it?\" The human: \"yes please\"."
+ }
+}

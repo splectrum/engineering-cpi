@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The human's \"And where it state package: one (preferred) or more\" taken as an instruction and built into the plan at once (a task's packages one or more); the human: \"you identify a gap in procedure in the multiple package scenario - set it back to one only. We are not ready to consider it yet.\""
  }

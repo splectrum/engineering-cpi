@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The same go-ahead a third time, after moving the roles item: \"Shall I start step 5, the cold review of the plan?\""
  }

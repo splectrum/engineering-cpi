@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d6503858-9b4a-4d52-9d10-7c80eed010f9/slip/1",
+ "offset": 1797300000037,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "d6503858-9b4a-4d52-9d10-7c80eed010f9",
+  "timestamp": "2026-12-09T06:18:44.206Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reading of the human's decisions said back, then \"Three questions before I rewrite the plan\" asked at once (the 16 without a `package.json`, what counts as info, the 47 repositories in this task). No one reacted."
+ }
+}

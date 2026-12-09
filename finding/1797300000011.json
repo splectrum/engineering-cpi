@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "cffafa37-985f-43f5-85e4-72ba9fb3c3fb/relay/1",
+ "offset": 1797300000011,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "cffafa37-985f-43f5-85e4-72ba9fb3c3fb",
+  "timestamp": "2026-12-08T19:26:55.439Z",
+  "task": "tools-into-packages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried the local agent's result: \"local done\"; Claude read its record on `main` (`10513e7`)."
+ }
+}

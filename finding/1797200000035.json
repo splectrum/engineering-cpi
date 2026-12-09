@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Code and info",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude raised documentation packages never being released as a contradiction, offering to make their pages code: \"info changes never trigger a new release, that is why we can update them the way we do.\""
  }

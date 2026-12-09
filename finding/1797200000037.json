@@ -16,7 +16,8 @@
   "concerns": null,
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "\"Should I add that to the backlog item?\" (info tests for repositories outside the package)."
  }

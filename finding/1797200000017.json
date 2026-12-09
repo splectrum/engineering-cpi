@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Only a request changes a repository",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude handed `pending` entries for p2p-git, base-docs-hdlc and base-docs-package to local through local.md, to commit straight to their main outside any task; the human: \"but that would mean we have to commit from sources?\", then \"Sources is 'read only'\", the change only within a task, from its workspace."
  }

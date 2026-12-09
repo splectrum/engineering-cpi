@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f924601c-398f-4bfa-bfbf-477114967013/relay/1",
+ "offset": 1797300000054,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "f924601c-398f-4bfa-bfbf-477114967013",
+  "timestamp": "2026-12-09T07:56:15.975Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried the local agent's result: \"local done\" (steps 12-16, its two stops settled with the human outside the session); Claude read local's report on `main` (`827ff12`)."
+ }
+}

@@ -16,7 +16,8 @@
   "concerns": null,
   "written": null,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Asked which step copies in the package, Claude answered with the module update and the pre-release (7, 10); the human: \"I mean the initial copy in of the package to be updated\" (step 6)."
  }

@@ -16,7 +16,8 @@
   "concerns": "splectrum/engineering-cpi/scripts/push.js",
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "push.js built to write into throwaway clones in a scratch folder: \"about push.js: this is done by local: So local must update its local copy (outside cpi) and diff onto that copy and commit and push.\""
  }

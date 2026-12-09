@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b71a1148-c5e8-4dfc-908f-8fd9e8774763/question/1",
+ "offset": 1797300000016,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "b71a1148-c5e8-4dfc-908f-8fd9e8774763",
+  "timestamp": "2026-12-09T05:07:57.864Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The ripple of the other four packages and the `prerelease.js` fix put to the human a third time, together (\"unless you object to: ...\"). Not answered; the human asked which step copies the package in, and later corrected the ripple."
+ }
+}

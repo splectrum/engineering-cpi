@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Validation/The release is the authoritative build, the package the authority on its information",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude's narrowing (pages a package's content, a change to them calling for tests, sign-off and release; non-code only `pending` and `status`) undone: \"adding to pending, or changes to documentation don't change the release state, it changes the info state\"."
  }

@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "A go-ahead on the plan's next step: \"Shall I start building it?\""
  }

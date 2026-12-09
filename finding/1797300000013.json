@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "47d8de7e-60e6-44c6-8ae5-ecf28c9636e0/slip/1",
+ "offset": 1797300000013,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "47d8de7e-60e6-44c6-8ae5-ecf28c9636e0",
+  "timestamp": "2026-12-09T05:00:15.962Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The draft plan's report, a long one, ended in two decisions at once (\"Should the ripple for the other four packages be part of this task ...?\" and \"Is the fix in step 1 ... the right way around the trap?\"), against \"one question at a time\". No one reacted."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "acff9c5d-a38c-4331-a2b3-944802bb4949/correction/1",
+ "offset": 1797300000023,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "acff9c5d-a38c-4331-a2b3-944802bb4949",
+  "timestamp": "2026-12-09T05:36:32.302Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude recommended keeping the decisions in the backlog until a task works on each component; the human: \"no, it needs to be done as part of a task and only from repos in the task workspace being worked on. Sources is 'read only'. ... A task can only implement in one package, but can carry additional repos in its workspace (packages and modules) for non-code updates.\""
+ }
+}

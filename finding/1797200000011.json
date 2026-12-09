@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "After \"what is next?\", the backlog's first item named and a go-ahead asked: \"Should I start `identical-copies` on its layer…?\""
  }

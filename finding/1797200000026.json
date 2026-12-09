@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Re-review 2's five points brought into the plan by Claude (23 \"settled… with your earlier rule\"), re-review 3 sent \"straight on… so we save a round\", its last two taken in and step 5 ticked, reported, not gone through together. No one reacted."
  }

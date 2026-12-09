@@ -16,7 +16,8 @@
   "concerns": "splectrum/engineering-cpi/local.md",
   "written": false,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude said the session was ready to clear while local's run (its sources/ and close.js deleting the layer) still waited, only mentioned, never directed; the human had to ask about the branch's delete, then: \"so you should have directed me\"."
  }

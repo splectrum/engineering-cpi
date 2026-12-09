@@ -16,7 +16,8 @@
   "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "The plan still weighed the LICENSE and state in module copies: \"Point 1: why still messing with license and stuff, we settled that: module repos within a package are identical to the module repos outside the package.\""
  }

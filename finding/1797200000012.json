@@ -16,7 +16,8 @@
   "concerns": "splectrum/engineering-cpi/wip/README.md",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "Claude kept skipOurs' exceptions and asked to reword them as \"what a working folder holds beyond the module's own files\"; the human: \"we include all documentation… copying in the repo as is, then that is what you do. That was my request.\""
  }

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "660d5d27-b49a-4a0b-b1a7-dea8dd691e0c/context-lost/1",
+ "offset": 1797300000040,
+ "timestamp": "2026-12-09T08:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "660d5d27-b49a-4a0b-b1a7-dea8dd691e0c",
+  "timestamp": "2026-12-09T06:39:16.063Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After the clear, the review's point 17 put with step 13 rebuilding from `sources/code/` and three options; the human: \"we set the rule earlier: no rebuild from sources for this purpose. Only from repos in the task branch.\" Settled before the clear (`tools-into-packages`), written as a rule only now (`4467be5`, then `model-task/steps.md`)."
+ }
+}

@@ -16,7 +16,8 @@
   "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
   "written": true,
   "by": [
-   "claude"
+   "claude",
+   "fresh-agent"
   ],
   "what": "A go-ahead on the review cycle the rules set: \"Shall I run re-review 2?\""
  }
