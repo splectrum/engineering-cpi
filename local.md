@@ -13,5 +13,5 @@ The next run for the local agent, and the last run's report; each replaced by th
 
 ## Notes
 
-- Codeberg, separate from the tasks (the human): `haiccing`'s Codeberg organisation over its storage quota; `haiccing/base-docs-hdlc` there at `9b2e162`, behind GitHub; `haiccing/base-docs-package` not checked. The Codeberg push URL taken off local's copies of those two, to be put back when settled (`codeberg-sync.sh` sets it).
+- Codeberg, separate from the tasks (the human): the push refused with "Forgejo: Quota exceeded"; checked with Codeberg's quota API (2026-12-09): the `haiccing` organisation's repositories 795.9 MB (762.1 public, 33.8 private) over its `size:repos:all` limit of 786.4 MB (750 MiB) by about 9.5 MB, LFS, packages and attachments 0; the user `julestenbos` 430.9 MB, under the same limit; `haiccing/base-docs-hdlc` there at `9b2e162`, behind GitHub; `haiccing/base-docs-package` not checked. The Codeberg push URL taken off local's copies of those two, to be put back when settled (`codeberg-sync.sh` sets it).
 - At the next push, integrate and publish, `--dry-run` first each time: done in this run, kept as the rule (`model-task/steps.md`, 12-14).
