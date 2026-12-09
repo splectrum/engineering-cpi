@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "460a8fb8-3a59-4e8a-8414-457adf6c33c9/correction/1",
+ "offset": 1797500000023,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "460a8fb8-3a59-4e8a-8414-457adf6c33c9",
+  "timestamp": "2026-12-09T16:16:40.198Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-package/README.md#Modules",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed a `.gitignore` in each active package (\"nothing would stop a build's `node_modules` from being committed again\") and asked which points belonged in the task; the human: \"do we need the node_modules folder in the repos? I thought we only need it in the bundles?\"; Claude: \"Right ... That changes my point 3\", the fix moved to the builder. `base-docs-package` \"Modules\" puts `modules/node_modules/` in a package, the builder's comment says it is not committed, and before the clear the human had said it can be cleaned up: null."
+ }
+}

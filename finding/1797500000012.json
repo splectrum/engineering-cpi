@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2d2962be-543e-8f5f-8b4d-f769670c7ba3/correction/1",
+ "offset": 1797500000012,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 5,
+  "event": "2d2962be-543e-8f5f-8b4d-f769670c7ba3",
+  "timestamp": "2026-12-09T15:52:43.873Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude had agreed to the human's \"2 and 3\" (\"Yes, both work together: keep the fork, clean it, and make it `mycelium-git`'s compatibility engine\"), recommended keeping upstream's history (\"I recommend option 1. We keep the forks precisely to follow upstream\") and merging upstream into both forks; the human: \"Is it worth keeping the upstream, really needed?\"; Claude: \"Not really ... I'd also take back my agreement to \\\"2 and 3\\\": we don't need the full fork at all\". The better way was said only once the human asked."
+ }
+}

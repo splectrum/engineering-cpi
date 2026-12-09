@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "48e6d803-465f-448d-b7f1-8892b65e22f2/question/1",
+ "offset": 1797500000009,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 5,
+  "event": "48e6d803-465f-448d-b7f1-8892b65e22f2",
+  "timestamp": "2026-12-09T13:08:25.711Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"How should I handle the fork, `bare-for-pear/isomorphic-git`?\" (archive it, keep and clean it, or make it `mycelium-git`'s engine), asked again at 8d95f9c4 (\"That still leaves my question about the fork\"); the human: \"can it be 2 and 3?\"."
+ }
+}

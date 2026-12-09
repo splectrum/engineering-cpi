@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "eff21352-ea78-4c2a-abeb-3cc9577a7052/slip/1",
+ "offset": 1797500000037,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "eff21352-ea78-4c2a-abeb-3cc9577a7052",
+  "timestamp": "2026-12-09T16:31:07.473Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "A finding from a stale release (base-runtime-minimal built before identical-copies) written into the plan and the backlog line as fact; caught by the review."
+ }
+}

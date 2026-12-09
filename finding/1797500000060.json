@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a137fea1-8504-4e36-9044-1c63572ec88a/slip/1",
+ "offset": 1797500000060,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "a137fea1-8504-4e36-9044-1c63572ec88a",
+  "timestamp": "2026-12-09T17:35:01.508Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"I've done it in this task: every package now comes from the organisation's release\", `publish.js` rewritten and `haicc-sources` changed, while the pages that own the fact (`base-docs-hdlc` \"Everything done with a package, done on its own\": \"there is no release of everything at once\"; `base-docs-haicc` \"Sourcing\") were left unchanged, only listed as ripples after the re-review; a decision is \"written into the documentation as it is taken, the page that owns it with it\". No one reacted."
+ }
+}

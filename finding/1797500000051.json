@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "03ee8108-8eba-47c9-8a9d-f412a3b9f68e/correction/1",
+ "offset": 1797500000051,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "03ee8108-8eba-47c9-8a9d-f412a3b9f68e",
+  "timestamp": "2026-12-09T17:01:58.288Z",
+  "task": "third-party-housekeeping",
+  "concerns": "engineering-cpi/scripts/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "On the review's first point Claude recommended \"item 2 leaves the guards in place ... The guards go with the builder's task\"; the human: \"why leave the guards when the scripts are on the way out and won't be used any more?\". That the old scripts are retired was written nowhere (the human: \"you probably should have stated in plan\")."
+ }
+}

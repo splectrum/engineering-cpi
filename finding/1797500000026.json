@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "513ff599-a810-4af2-9378-dbe57ddfe6a4/question/1",
+ "offset": 1797500000026,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "513ff599-a810-4af2-9378-dbe57ddfe6a4",
+  "timestamp": "2026-12-09T16:19:02.406Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Shall I write the builder's backlog line that way: the bundle packed from the root's `node_modules/`, with no copy into the package folder?\"; the human answered with a new question: \"do we need to add license information for the node_modules stuff?\"."
+ }
+}

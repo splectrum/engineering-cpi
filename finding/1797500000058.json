@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "93904ed4-cd6b-4d99-b298-d2a925ac02ad/question/1",
+ "offset": 1797500000058,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "93904ed4-cd6b-4d99-b298-d2a925ac02ad",
+  "timestamp": "2026-12-09T17:25:55.316Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The human's proposal said back with its cost: \"Is that what you mean, the organisation's release carrying all the packages?\"; the human: \"yes, do it in this task\"."
+ }
+}

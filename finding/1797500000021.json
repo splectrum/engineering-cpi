@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "74f9b0f5-b47e-420e-85ca-009df29253c7/correction/1",
+ "offset": 1797500000021,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "74f9b0f5-b47e-420e-85ca-009df29253c7",
+  "timestamp": "2026-12-09T16:15:15.801Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude listed the task as CPI scripts only; the human asked after the repositories (\"no git repo stuff?\"), Claude then listing the scripts that read them, the stale hashes and a .gitignore guard."
+ }
+}

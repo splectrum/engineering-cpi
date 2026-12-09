@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4da6f044-f0b5-4694-b0ce-a810e5730078/question/1",
+ "offset": 1797500000015,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "4da6f044-f0b5-4694-b0ce-a810e5730078",
+  "timestamp": "2026-12-09T16:05:18.720Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The .bare builds from npm (a) or the install (b), asked before reading the install."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4ea58962-5c3f-4752-8443-1c8b18a0402a/correction/1",
+ "offset": 1797500000025,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "4ea58962-5c3f-4752-8443-1c8b18a0402a",
+  "timestamp": "2026-12-09T16:18:54.745Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "The human saw the assembly copies third-party code whole while the bundle takes only what is reached: the intermediate copy needless; Claude had not."
+ }
+}

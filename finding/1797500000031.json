@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cdee1186-07c2-4191-9c92-df53a2396e96/question/1",
+ "offset": 1797500000031,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "cdee1186-07c2-4191-9c92-df53a2396e96",
+  "timestamp": "2026-12-09T16:25:08.880Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The plan drafted with two proposals: \"I'd keep the filters ... until then ... Keep them for now?\"; the human answered otherwise: \"don't use todays builder until it has been modified. Also create a script to validate the repos in workspace for correct content.\""
+ }
+}

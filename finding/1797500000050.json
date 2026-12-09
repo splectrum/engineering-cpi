@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b7a897de-f7c0-479a-8d61-e4e5b86049d2/slip/1",
+ "offset": 1797500000050,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "b7a897de-f7c0-479a-8d61-e4e5b86049d2",
+  "timestamp": "2026-12-09T16:39:55.285Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The plan claimed installs take base-linux-haicc's main, unchecked; the opening review found the install fetches haicc-install.sh from its latest release."
+ }
+}

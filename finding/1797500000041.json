@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3f7e6b32-8eb3-4686-816b-ff0b1fef12f7/correction/1",
+ "offset": 1797500000041,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "3f7e6b32-8eb3-4686-816b-ff0b1fef12f7",
+  "timestamp": "2026-12-09T16:34:03.199Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Ids, not versions",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude carried the commit-named releases as given; the human questioned it: \"Is it really necessary to tag with commits? I don't see the point in it.\""
+ }
+}

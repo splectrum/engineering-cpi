@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a43491da-f418-43a1-8023-3af9f5eafbe8/correction/1",
+ "offset": 1797500000057,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "a43491da-f418-43a1-8023-3af9f5eafbe8",
+  "timestamp": "2026-12-09T17:25:36.775Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Products/Everything done with a package, done on its own",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "For the closing review's bug Claude recommended a special case (\"for `base-docs-haicc` there is one release, not two\") and recording the download window as a known issue; the human: \"can't we pull the packages from the orgs?\"; Claude: \"Yes, I think that's the better design\", fixing both points: a new decision, an organisation's packages released together."
+ }
+}

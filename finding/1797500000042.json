@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "835ecbc5-d590-4c7a-850c-fdeec3ea67ee/question/1",
+ "offset": 1797500000042,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "835ecbc5-d590-4c7a-850c-fdeec3ea67ee",
+  "timestamp": "2026-12-09T16:34:12.450Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Go-ahead on a backlog line for releases."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cd6c3773-8fce-4b1d-a7ea-8b655cb604e7/context-lost/1",
+ "offset": 1797500000022,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "cd6c3773-8fce-4b1d-a7ea-8b655cb604e7",
+  "timestamp": "2026-12-09T16:15:32.994Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"I couldn't confirm these on GitHub from here: this session's GitHub access covers only `splectrum/engineering-cpi`\", the limit the human had corrected before the clear (\"Can't you access them read only? You were doing that before.\"), written nowhere; no one reacted, and Claude later checked the builder's history by cloning it."
+ }
+}

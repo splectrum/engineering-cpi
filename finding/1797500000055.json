@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "78f5f39f-74cb-4cdd-8e9b-a8dd0a9039c5/slip/1",
+ "offset": 1797500000055,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "78f5f39f-74cb-4cdd-8e9b-a8dd0a9039c5",
+  "timestamp": "2026-12-09T17:15:40.102Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Step 10's annotation said push/integrate/publish were checked by local's dry runs, which had not run; caught by the closing review, not the human."
+ }
+}

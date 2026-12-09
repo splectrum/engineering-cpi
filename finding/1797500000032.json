@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "371372ff-e1d4-4d77-be88-be2dda6fe2ca/question/1",
+ "offset": 1797500000032,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "371372ff-e1d4-4d77-be88-be2dda6fe2ca",
+  "timestamp": "2026-12-09T16:27:14.844Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "What validate.js checks."
+ }
+}

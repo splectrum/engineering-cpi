@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "02f7fb9c-9254-466f-8d37-efd058190fa8/correction/1",
+ "offset": 1797500000049,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "02f7fb9c-9254-466f-8d37-efd058190fa8",
+  "timestamp": "2026-12-09T16:39:43.479Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "base-linux-haicc's status dormant taken as fact and its consequences (the rules for a package not active) argued; the human: it is in use for every install, so was never dormant."
+ }
+}

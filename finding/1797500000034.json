@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2f4bf854-b7d1-4cbb-9506-6038a8353a82/question/1",
+ "offset": 1797500000034,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "2f4bf854-b7d1-4cbb-9506-6038a8353a82",
+  "timestamp": "2026-12-09T16:28:10.316Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Is that what correct content means here, or did you have something else in mind?\" (no `node_modules/`, no build output, each copy identical to its base); the human: \"For test we are going to build an existing package into a bundle and check the result: correct mrepos, correct bundle.\""
+ }
+}

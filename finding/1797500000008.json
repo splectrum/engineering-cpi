@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "aa0d5611-c7b5-4f12-883f-38099ef278ba/slip/1",
+ "offset": 1797500000008,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 5,
+  "event": "aa0d5611-c7b5-4f12-883f-38099ef278ba",
+  "timestamp": "2026-12-09T13:05:40.069Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "A table, a proposed backlog line and \"Three answers would settle the plan\" (the history of `p2p-git`, the fork cleaned or archived, opening the task) in one message, as at 31c72ef6 (\"I need three answers\"); the rule: \"one question at a time; no walls of text\". The human answered none of them, asking \"is isomorphic not used any more?\"."
+ }
+}

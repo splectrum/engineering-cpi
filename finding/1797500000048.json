@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "de39d135-7472-439e-8a45-7f988393c7b0/question/1",
+ "offset": 1797500000048,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "de39d135-7472-439e-8a45-7f988393c7b0",
+  "timestamp": "2026-12-09T16:39:15.173Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Schema migration/A package not active is not built or tested",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "`base-linux-haicc` found `dormant`, and a change to it bringing it over: \"Make `base-linux-haicc` active in this task, with that test?\"; the human: \"make it active, it is actually in use for install. So was not dormant\"."
+ }
+}

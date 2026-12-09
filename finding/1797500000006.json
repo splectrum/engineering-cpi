@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0ee1da73-e5a3-471f-abe5-440a97a768ba/correction/1",
+ "offset": 1797500000006,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 5,
+  "event": "0ee1da73-e5a3-471f-abe5-440a97a768ba",
+  "timestamp": "2026-12-09T13:04:01.555Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude: \"I can't reach either repository on GitHub from this session: its access is limited to `splectrum/engineering-cpi`. So the cleaning itself would be done by local, or by you\", with three questions; the human: \"Can't you access them read only? You were doing that before.\" Claude: \"Yes, you're right. Public repositories clone read-only over git\"."
+ }
+}

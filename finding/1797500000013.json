@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c9a72b4c-ce73-4e36-ac9d-5ce1848028df/slip/1",
+ "offset": 1797500000013,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "c9a72b4c-ce73-4e36-ac9d-5ce1848028df",
+  "timestamp": "2026-12-09T16:02:58.725Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The layer checked out at a path Claude chose (/home/user/task/<label>) after failing to find the fixed path CPI's README names; not asked, not recorded."
+ }
+}

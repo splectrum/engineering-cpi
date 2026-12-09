@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2c13e24b-8607-49ab-a82b-ef2ba2991caf/question/1",
+ "offset": 1797500000020,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "2c13e24b-8607-49ab-a82b-ef2ba2991caf",
+  "timestamp": "2026-12-09T16:12:12.713Z",
+  "task": "third-party-housekeeping",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The task's work all CPI scripts on `main`, so no package: \"Do steps 6–10 and 12–14 not apply, with local's proof run instead?\"; the human: \"yes, steps that not apply you mark N/A\" (the steps say nothing of a task with no package)."
+ }
+}

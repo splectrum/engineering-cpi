@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "65b92978-1635-4d1b-aea2-737f2dd0da87/correction/1",
+ "offset": 1797500000033,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "65b92978-1635-4d1b-aea2-737f2dd0da87",
+  "timestamp": "2026-12-09T16:27:56.826Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Every part has one concern",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude reworked the plan around the builder (no `test.js`, local's integration and release waiting for the builder's task, that task next, `validate.js` run inside `setup.js`, `test.js` and `push.js`); the human: \"we are building scripts here, so why are these issues. We are building script that don't go to packages\"; Claude: \"You're right. I mixed in the builder's concerns.\""
+ }
+}

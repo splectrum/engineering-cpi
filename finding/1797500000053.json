@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e3ce261c-c21f-44b3-a4a2-3106c27d625a/correction/1",
+ "offset": 1797500000053,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "e3ce261c-c21f-44b3-a4a2-3106c27d625a",
+  "timestamp": "2026-12-09T17:05:34.206Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/An exception path never holds the work up",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed leaving `setup.js`'s broken restore and asked \"which scripts are on the way out\"; the human: \"you probably should have stated in plan: old scripts already retired. THe task can run any script it likes as long as it is updated. Look, you were supposed to fixed the scripts you are using as part of this task, where is the problem? I can't understand why so many imagined difficulties are brought up.\""
+ }
+}

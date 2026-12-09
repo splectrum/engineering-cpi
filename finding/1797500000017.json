@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "45375aa1-3b91-4380-9368-0d3872a3b482/question/1",
+ "offset": 1797500000017,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "45375aa1-3b91-4380-9368-0d3872a3b482",
+  "timestamp": "2026-12-09T16:05:51.806Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"I propose taking the `.bare` builds from the install, as written ... Agreed?\", then after the human's question on the linux package, \"Is that the reading you meant?\" (37c5bc7d); the human answered with questions (\"ok, so we have node_modules in the bundle but not in the repo?\")."
+ }
+}

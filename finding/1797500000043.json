@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8b99b8db-f0a6-49ad-a4be-45421a8de09b/correction/1",
+ "offset": 1797500000043,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "8b99b8db-f0a6-49ad-a4be-45421a8de09b",
+  "timestamp": "2026-12-09T16:36:02.300Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Knowledge stays with its concern",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude recommended naming releases by the bundle's content hash, \"a principle change and outside this task\"; the human: \"why should the haicc sources download need to worry about the commit of the release. The release is valid for use, that is all.\"; Claude: \"You're right, it shouldn't ... That's knowledge it doesn't need.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fcd52036-2538-4021-a926-07f6ad9b6b13/question/1",
+ "offset": 1797500000011,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 5,
+  "event": "fcd52036-2538-4021-a926-07f6ad9b6b13",
+  "timestamp": "2026-12-09T14:21:51.716Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I write the two lines into `backlog/README.md` with option 1 ... and commit them on `main`?\", asked again with each revision at 74db07d1 and 71350a94 (\"Should I write this line and the scripts line into `backlog/README.md` and commit them on `main`?\"); the human answered the third: \"Yes\"."
+ }
+}

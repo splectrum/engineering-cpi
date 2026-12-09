@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "3325dbcc-9e8c-47d7-a971-666528845ebc/question/1",
+ "offset": 1797500000035,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "3325dbcc-9e8c-47d7-a971-666528845ebc",
+  "timestamp": "2026-12-09T16:30:36.868Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Whether the test uses today's builder, asked twice (then corrected)."
+ }
+}

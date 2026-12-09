@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9428fba7-bb71-46fc-ae0e-9b2d32836483/correction/1",
+ "offset": 1797500000036,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "9428fba7-bb71-46fc-ae0e-9b2d32836483",
+  "timestamp": "2026-12-09T16:30:58.460Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After \"don't use todays builder until it has been modified\", Claude asked twice whether the test should run today's builder or wait (d7f4e259, with a second question on \"correct mrepos\", and 3325dbcc); the human: \"and of course you update the scripts first, what is so difficult to understand?\". The order was said only in the conversation."
+ }
+}

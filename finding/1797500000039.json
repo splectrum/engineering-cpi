@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b49522e6-93a9-4a1a-8f62-7e58d55f0289/slip/1",
+ "offset": 1797500000039,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "b49522e6-93a9-4a1a-8f62-7e58d55f0289",
+  "timestamp": "2026-12-09T16:32:36.866Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "sources/code's base-package-builder clone deepened (--unshallow) to check a hash: a write to a clone the README says is read-only, unmentioned."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1e309949-f8dc-48d5-a179-3d52656b84b5/question/1",
+ "offset": 1797500000024,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "1e309949-f8dc-48d5-a179-3d52656b84b5",
+  "timestamp": "2026-12-09T16:16:47.073Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The task's scope said back (`sources.js`, the scripts cleaned, backlog lines for the builder and the hashes), \"Is that the scope?\"; the human asked back: \"but then it is a blanket copy, not a bundle specific copy?\"."
+ }
+}

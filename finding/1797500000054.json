@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cf63103a-e295-41f0-9c37-b387f524e7de/question/1",
+ "offset": 1797500000054,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "cf63103a-e295-41f0-9c37-b387f524e7de",
+  "timestamp": "2026-12-09T17:07:55.036Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Long stretches of planning, then a batch built",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The plan signed off by the reviewer: \"Shall I go ahead and build it, starting with step 6?\"; the human: \"yes please\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "51689f6b-758a-415f-bee0-6ce98d92b951/correction/1",
+ "offset": 1797500000018,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "51689f6b-758a-415f-bee0-6ce98d92b951",
+  "timestamp": "2026-12-09T16:06:54.479Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The human sent Claude to base-linux-haicc to see how an install resolves addons, which Claude had not read before proposing."
+ }
+}

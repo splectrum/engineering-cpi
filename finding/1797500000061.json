@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8f1cf957-cbf8-404d-b5f8-91129f4e604d/relay/1",
+ "offset": 1797500000061,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "8f1cf957-cbf8-404d-b5f8-91129f4e604d",
+  "timestamp": "2026-12-09T18:27:35.944Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried the handover to local (\"ok, I'll run local\") and brought back its outcome: \"local is done, do the digest\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "31921ea0-27cc-4793-a6f9-aabea6d28b83/slip/1",
+ "offset": 1797500000059,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "31921ea0-27cc-4793-a6f9-aabea6d28b83",
+  "timestamp": "2026-12-09T17:34:36.289Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Fixed commit points",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "During step 11: \"re-running step 10's commit point with a corrected annotation\", a second step-10 commit in the layer (`f90f740`) after the closing review, and step 11 then committed twice (`de5c04c`, `f8b5e61`); the layer commits only at the end of its fixed steps. No one reacted."
+ }
+}

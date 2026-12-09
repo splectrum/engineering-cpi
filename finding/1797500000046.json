@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "333578ce-eae1-479b-a685-b5dbab5dd7f7/correction/1",
+ "offset": 1797500000046,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "333578ce-eae1-479b-a685-b5dbab5dd7f7",
+  "timestamp": "2026-12-09T16:37:55.848Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "To \"can we change that to latest release?\" Claude answered with what it costs (older manifests no longer installable, \"against 'Execution is repeatable exactly'\") and asked \"Do we need older releases to stay installable, or is latest enough?\"; the human: \"I just want to download the latest, and not be tied to tagged releases. Why are you so reluctant to do it?\"."
+ }
+}

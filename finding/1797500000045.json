@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "24662683-2d85-42a2-aa48-2b1dbdfb4e5a/question/1",
+ "offset": 1797500000045,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "24662683-2d85-42a2-aa48-2b1dbdfb4e5a",
+  "timestamp": "2026-12-09T16:36:52.031Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Older releases installable; answered with a correction."
+ }
+}

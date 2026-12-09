@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "744470c4-465a-4a65-a165-55d69ac45387/question/1",
+ "offset": 1797500000056,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "744470c4-465a-4a65-a165-55d69ac45387",
+  "timestamp": "2026-12-09T17:21:16.456Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "The base-docs-haicc case and the window between releases."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "58875725-1d50-4aa7-a3c9-f69803ab265b/question/1",
+ "offset": 1797500000052,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 7,
+  "event": "58875725-1d50-4aa7-a3c9-f69803ab265b",
+  "timestamp": "2026-12-09T17:02:05.922Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Which scripts are retired, answered with a correction."
+ }
+}

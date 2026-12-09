@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a91d3022-3c3d-4d8b-91a7-006c9f6bee3a/correction/1",
+ "offset": 1797500000014,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "a91d3022-3c3d-4d8b-91a7-006c9f6bee3a",
+  "timestamp": "2026-12-09T16:05:11.177Z",
+  "task": "third-party-housekeeping",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After steps 1 to 3 Claude went on into step 4 alone (\"Step 4: the plan. Reading the scripts the task names\", checking npm's prebuilds against the addons, the GitHub entries) until the human interrupted: \"you are running and not discussing\"; Claude: \"You're right. I'll stop here and discuss.\" Step 4 is \"`plan.md`, made together\"."
+ }
+}

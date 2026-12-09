@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "83a388c1-5b2f-427c-a9a8-a7beb60b8741/slip/1",
+ "offset": 1797500000030,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 6,
+  "event": "83a388c1-5b2f-427c-a9a8-a7beb60b8741",
+  "timestamp": "2026-12-09T16:24:28.860Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Tailored agents, the AI orchestrating",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "To \"would it be better to have an agent on high or are you happy to do it yourself on medium?\": \"I'll do it myself. The discussion and the evidence are in my context\", and Claude wrote `plan.md` itself; the rule gives a task's work to an agent tailored to it, the AI orchestrating \"rather than doing the work itself\". No one reacted."
+ }
+}
