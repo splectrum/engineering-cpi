@@ -1,0 +1,23 @@
+{
+ "topic": "/measure",
+ "key": "identical-copies",
+ "offset": 1797200000001,
+ "timestamp": "2026-12-09T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/2",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/3"
+  ],
+  "correctionsRepeated": 10,
+  "contextLost": 1,
+  "relays": 2,
+  "questionsDocumented": 13,
+  "stepsUnassisted": null,
+  "slips": 9,
+  "findings": 53,
+  "summary": "Segment 2 from the digest of tools-into-packages on, and segment 3: the end of tools-into-packages, then identical-copies from its plan to local's closure. The corrections fall in three patterns. Building before the discussion was finished: a question (\"one (preferred) or more\") built into the plan as an instruction, the ripple regenerating every active package recommended three times (\"that trap again and again\"), decisions left in the plan instead of carried to their components (\"half work is bad work\"), changes routed through local straight to repositories' main, around the task (\"Sources is 'read only'\"), push.js on throwaway clones. Settled matters reopened: the modules' LICENSE and state weighed again after \"as is\", the rebuild from sources left at step 13, a closing review's point put to the human twice when the plan's decision settled it, and the documentation packages' release raised against the human's own rule. Many of the fresh agent's corrections are the human shaping the procedure itself (commit points, local's run, the roles item, the batch task), new decisions rather than mistakes. Most questions were go-aheads on the model's next step, \"Shall I start step 5?\" four times; few were needed. The slips: review points fixed by Claude and only reported, in plan step 1's closing review, re-review 3 and step 11, as in tools-into-packages; two decisions bundled at a report's end; the principals read from the wrong field (the reviewer caught it); a guard built beyond the plan; plan step 1 pushed before its sign-off. One context lost, the rule against rebuilding from sources asked for again after the clear; two relays, local's runs. Found by both: 22. The fresh agent alone: 24, most of the human's design decisions as corrections, the relays, bundled questions. Claude alone: 7, two of the step-5 go-aheads, the principals, the guard, the early push, a repeated question, step 11's nits. The rules most concerned: base-docs-hdlc 'Autonomy first', 'Two modes, design and implementation', 'Every task step: a cold review, then a collaborative review', 'Point by point, briefly', and CPI's model-task steps."
+ }
+}
