@@ -17,13 +17,14 @@
 //   (.git/, modules/node_modules/, test-reports/, package.json's signoff left
 //   out): a difference stops it, the files named; step 10 pushed what the
 //   pre-release writes, so none is expected
-//   movedOn: each carried module whose repository moved on since its
-//   commit in workspace/bases.json (step 7), said, not built in
+//   movedOn: each carried module whose repository's main in code/ differs
+//   from the package's copy, as is (moved on since the push: said, not
+//   built in; a module this task pushed is its copy)
 //   each deployed set's last line kept in the result
 // haiccing's packages only: the release is haiccing's (base-docs-haicc).
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
-import { existsSync } from 'bare-fs'
+import { existsSync, readFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, inLayer } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
@@ -77,9 +78,17 @@ const plain = f => { const j = readJson(f); delete j.signoff; return JSON.string
 if (plain(`${code}/${name}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
 if (diffs.length) fail(`the workspace differs from its main: ${diffs.join('; ')}`)
 
-// The carried modules moved on since step 7: said, not built in
-const movedOn = Object.entries(bases()).filter(([m]) => existsSync(`${work}/${name}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
-  .map(([m, c]) => ({ module: m, base: c, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) })).filter(x => x.main !== x.base)
+// The carried modules moved on since: said, not built in
+const { walk, skipOurs } = await import(`${code}/pear-full-square/base-engineering-platform/index.js`)
+const same = (a, b) => {
+  const x = walk(a, { skip: skipOurs })
+  const y = walk(b, { skip: skipOurs })
+  return x.length === y.length && x.every((f, i) => f.path === y[i].path && f.link === y[i].link && f.exec === y[i].exec &&
+    (f.link !== undefined || readFileSync(`${a}/${f.path}`).equals(readFileSync(`${b}/${f.path}`))))
+}
+const movedOn = Object.keys(bases()).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
+  .filter(m => !same(`${ws}/modules/${m}`, `${code}/${m}`))
+  .map(m => ({ module: m, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) }))
 
 // Each deployed set, from workspace/build/
 const results = []

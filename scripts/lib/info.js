@@ -45,10 +45,12 @@ export const codeIn = (from, sub) => changesIn(from, sub).filter(c => codeOf(c.p
 
 // Each additional repository's changes that are code, against the layer's
 // commit from (the last Step 6 commit, the workspace as set up): [{ repo,
-// code }], only those with any; [] before step 6's commit.
+// code }], only those with any; [] before step 6's commit. A repository not
+// in from is newly set up, its own base: nothing to check.
+const inCommit = (from, p) => spawnSync('git', ['cat-file', '-e', `${from}:${p}`]).status === 0
 export function additionalCode (from, repos) {
   if (!from) return []
-  return repos.map(r => ({ repo: r, code: codeIn(from, `workspace/also/${r}`) })).filter(x => x.code.length)
+  return repos.filter(r => inCommit(from, `workspace/also/${r}`)).map(r => ({ repo: r, code: codeIn(from, `workspace/also/${r}`) })).filter(x => x.code.length)
 }
 
 export function codeBetween (from, to, sub) {

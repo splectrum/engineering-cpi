@@ -14,8 +14,8 @@
 // no line, the script stopped.
 // The root, the workspace (workspaceRoot): every module of sources/code/'s
 // root copied to workspace/pear-full-square/ (a module the package comes to need found
-// there), each the package carries with the package's copy on top (the
-// task's change kept, what the copy lacks from the repository); the
+// there), each the package carries the package's copy alone (the task's
+// change kept; the copy is the module's repository as is); the
 // third-party code and the lockfile sources/code/'s, linked. Our modules
 // are pear-full-square's: another organisation's stops it.
 // A module's file deleted by a tombstone: an empty file at
@@ -64,7 +64,10 @@ export function workspaceRoot (work, name) {
     run('mkdir', ['-p', `${work}/${m}`])
     run('sh', ['-c', `cp -a "${code}/${m}/." "${work}/${m}/" && rm -rf "${work}/${m}/.git"`])
   }
+  // A carried module the package's copy alone, not on top of its clone:
+  // the copy is the module's repository as is.
   for (const m of carried) {
+    run('rm', ['-rf', `${work}/${m}`])
     run('mkdir', ['-p', `${work}/${m}`])
     run('cp', ['-a', `${pkg}/modules/${m}/.`, `${work}/${m}/`])
   }

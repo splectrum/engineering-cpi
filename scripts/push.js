@@ -25,7 +25,7 @@ import { run, git, inLayer } from './lib/run.js'
 import { sources } from './lib/sources.js'
 import { writeSignoff } from './lib/signoff.js'
 import { bases, stepCommit } from './lib/layer.js'
-import { codeBetween } from './lib/info.js'
+import { codeBetween, codeOf } from './lib/info.js'
 
 const [name, signed] = process.argv.slice(2).filter(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -47,7 +47,6 @@ const date = git('log', '-1', '--format=%cs', signedFull)
 const msg = `${label}: from engineering-cpi task/${label} at ${signedFull}`
 const tmp = run('mktemp', ['-d'])
 const slug = r => r.replace('/', '-')
-const mainOf = r => run('git', ['ls-remote', `https://github.com/${r}`, 'refs/heads/main']).split(/\s/)[0]
 
 // A folder of the layer at the signed-off commit, extracted.
 function extract (path, to) {
@@ -82,9 +81,35 @@ function applyDiff (at, sub) {
   return false
 }
 const clone = r => { const at = `${tmp}/${slug(r)}`; run('git', ['clone', '-q', '--depth', '1', `https://github.com/${r}`, at]); return at }
+// A repository at a commit, its files only.
+function cloneAt (r, commit) {
+  const at = `${tmp}/at/${slug(r)}`
+  run('git', ['init', '-q', at])
+  run('git', ['-C', at, 'fetch', '-q', '--depth', '1', `https://github.com/${r}`, commit])
+  run('git', ['-C', at, 'checkout', '-q', 'FETCH_HEAD'])
+  return at
+}
+// Two folders' differences that are code (lib/info.js's codeOf), as is.
+function codeOfFolders (a, b) {
+  const files = d => new Map(walk(d, { skip: skipOurs }).map(f => [f.path, f]))
+  const x = files(a)
+  const y = files(b)
+  const text = (d, p, f) => f && f.link === undefined ? readFileSync(`${d}/${p}`, 'utf8') : null
+  return [...new Set([...x.keys(), ...y.keys()])].sort().filter(p => {
+    const f = x.get(p)
+    const g = y.get(p)
+    if (f && g && f.link === g.link && f.exec === g.exec && (f.link !== undefined || readFileSync(`${a}/${p}`).equals(readFileSync(`${b}/${p}`)))) return false
+    return codeOf(p, text(a, p, f), text(b, p, g))
+  })
+}
 const changedIn = sub => git('diff', '--name-only', baseCommit, signedFull, '--', sub).split('\n').filter(Boolean).length > 0
 
 // The checks, before anything is pushed.
+// Each module the package carries: already its repository's main (a rerun,
+// or not changed), or unchanged from its base (its repository moved on
+// since step 7: integrate.js says so), skipped; else changed: code only in
+// the package's principal modules, info in any; its main its base.
+const principal = JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || []
 const carried = git('ls-tree', '-d', '--name-only', `${signedFull}:${dir}/modules`).split('\n')
   .filter(o => o && o !== 'node_modules')
   .flatMap(o => git('ls-tree', '-d', '--name-only', `${signedFull}:${dir}/modules/${o}`).split('\n').filter(Boolean).map(m => `${o}/${m}`))
@@ -93,12 +118,17 @@ for (const m of carried) {
   const copy = extract(`${dir}/modules/${m}`, `${tmp}/copy/${m}`)
   const at = clone(m)
   if (same(copy, at)) continue
-  const main = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   if (!base[m]) fail(`${m}: changed, no base in workspace/bases.json (update.js)`)
+  const was = cloneAt(m, base[m])
+  if (same(copy, was)) continue
+  const code = principal.includes(m) ? [] : codeOfFolders(was, copy)
+  if (code.length) fail(`${m}: code changed in a module not the package's principal (info only): ${code.join(', ')}`)
+  const main = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   if (main !== base[m]) fail(`${m}: its main ${main} moved on from its base ${base[m]}`)
   modules.push({ module: m, copy, at })
 }
-if (mainOf(name) !== pkgBase) fail(`${name}: main is not the base ${pkgBase}`)
+// Each additional repository: info only; its main its base, or the change
+// there already (a rerun).
 const also = git('ls-tree', '-d', '--name-only', `${signedFull}:workspace/also`).split('\n').filter(Boolean)
   .flatMap(o => git('ls-tree', '-d', '--name-only', `${signedFull}:workspace/also/${o}`).split('\n').filter(Boolean).map(n => `${o}/${n}`))
   .filter(r => changedIn(`workspace/also/${r}`))
@@ -112,8 +142,15 @@ for (const { repo, at } of alsoAt) {
   const main = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   if (main !== base[repo] && !already(at, `workspace/also/${repo}`)) fail(`${repo}: its main ${main} moved on from its base ${base[repo]}`)
 }
+// The package: its main its base, or this task's signoff.package there
+// already (a rerun: the package done).
+const pkgAt = clone(name)
+const pkgMain = run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
+const pkgDone = pkgMain !== pkgBase && run('git', ['-C', pkgAt, 'log', '-1', '--format=%s']).startsWith(`${label}: signoff.package, `)
+if (pkgMain !== pkgBase && !pkgDone) fail(`${name}: main ${pkgMain} is not the base ${pkgBase}`)
 
-// The pushes.
+// The pushes: the modules, the additional repositories, the package last
+// (its signoff.package the end of the push).
 const out = { package: name, signed: signedFull, dry, modules: [], also: [] }
 for (const { module, copy, at } of modules) {
   run('sh', ['-c', `cd "${at}" && find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +`])
@@ -125,18 +162,6 @@ for (const { module, copy, at } of modules) {
   console.error(`${module}: ${dry ? 'would push' : 'pushed'} ${commit}`)
   out.modules.push({ module, commit })
 }
-const pkgAt = clone(name)
-if (!applyDiff(pkgAt, dir)) {
-  run('git', ['-C', pkgAt, 'add', '-A'])
-  run('git', ['-C', pkgAt, 'commit', '-q', '-m', msg])
-}
-const P = run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
-// signoff.package's line only, the file's layout kept.
-try { writeSignoff(`${pkgAt}/package.json`, 'package', { date, commit: P }) } catch (e) { fail(`${name}: ${e.message}`) }
-run('git', ['-C', pkgAt, 'commit', '-q', '-am', `${label}: signoff.package, ${P}`])
-if (!dry) run('git', ['-C', pkgAt, 'push', '-q', 'origin', 'HEAD:main'])
-out.pushed = { commit: P, signoff: run('git', ['-C', pkgAt, 'rev-parse', 'HEAD']) }
-out.diff = run('git', ['-C', pkgAt, 'diff', '--stat', pkgBase, 'HEAD'])
 for (const { repo, at } of alsoAt) {
   if (applyDiff(at, `workspace/also/${repo}`)) { out.also.push({ repo, already: true }); continue }
   run('git', ['-C', at, 'add', '-A'])
@@ -145,6 +170,20 @@ for (const { repo, at } of alsoAt) {
   const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   console.error(`${repo}: ${dry ? 'would push' : 'pushed'} ${commit}`)
   out.also.push({ repo, commit, already: false })
+}
+if (pkgDone) out.pushed = { already: true, signoff: pkgMain }
+else {
+  if (!applyDiff(pkgAt, dir)) {
+    run('git', ['-C', pkgAt, 'add', '-A'])
+    run('git', ['-C', pkgAt, 'commit', '-q', '-m', msg])
+  }
+  const P = run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
+  // signoff.package's line only, the file's layout kept.
+  try { writeSignoff(`${pkgAt}/package.json`, 'package', { date, commit: P }) } catch (e) { fail(`${name}: ${e.message}`) }
+  run('git', ['-C', pkgAt, 'commit', '-q', '-am', `${label}: signoff.package, ${P}`])
+  if (!dry) run('git', ['-C', pkgAt, 'push', '-q', 'origin', 'HEAD:main'])
+  out.pushed = { commit: P, signoff: run('git', ['-C', pkgAt, 'rev-parse', 'HEAD']) }
+  out.diff = run('git', ['-C', pkgAt, 'diff', '--stat', pkgBase, 'HEAD'])
 }
 run('rm', ['-rf', tmp])
 console.log(JSON.stringify(out))

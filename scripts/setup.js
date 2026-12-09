@@ -6,9 +6,12 @@
 // --also: an additional repository (info only: model-task/steps.md, "Code
 // and info"), copied as is but its .git and modules/node_modules/ into
 // workspace/also/<org>/<name>, its commit recorded; run again, nothing done.
+// Not the package, nor a module it carries (updated within the package).
+// Set up while step 6 is the last commit point, before anything is edited
+// (commit.js).
 //   bare <cpi>/scripts/setup.js <org>/<name> [--also]
 import process from 'bare-process'
-import { existsSync } from 'bare-fs'
+import { existsSync, readdirSync, statSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
 import { bases, setBase, ALSO } from './lib/layer.js'
 
@@ -19,6 +22,13 @@ inLayer()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
 
+// An additional repository is neither the package nor a module it carries
+// (those are updated within the package).
+if (also) {
+  const pkgs = existsSync('workspace') ? readdirSync('workspace').filter(o => !['also', 'pear-full-square', 'build', 'tombstones', 'node_modules'].includes(o) && !o.includes('.') && existsSync(`workspace/${o}`) && statSync(`workspace/${o}`).isDirectory())
+    .flatMap(o => readdirSync(`workspace/${o}`).map(p => `${o}/${p}`)).filter(p => existsSync(`workspace/${p}/package.json`)) : []
+  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: the package or a module it carries, updated within the package, not --also`); process.exit(2) }
+}
 const base = bases()[name]
 if (existsSync(dir) && !base) { console.error(`${dir}: there, but no base in workspace/bases.json`); process.exit(1) }
 if (also && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
