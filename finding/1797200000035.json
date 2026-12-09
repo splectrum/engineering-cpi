@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "05642fd2-eeb7-4f5c-80e5-42836fc34ef3/correction/1",
+ "offset": 1797200000035,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "05642fd2-eeb7-4f5c-80e5-42836fc34ef3",
+  "timestamp": "2026-12-09T07:17:57.444Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Code and info",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude raised documentation packages never being released as a contradiction, offering to make their pages code: \"info changes never trigger a new release, that is why we can update them the way we do.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "499ad170-f02f-45bb-a372-7357e44718a9/correction/1",
+ "offset": 1797200000022,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "499ad170-f02f-45bb-a372-7357e44718a9",
+  "timestamp": "2026-12-09T06:18:10.162Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The plan still weighed the LICENSE and state in module copies: \"Point 1: why still messing with license and stuff, we settled that: module repos within a package are identical to the module repos outside the package.\""
+ }
+}

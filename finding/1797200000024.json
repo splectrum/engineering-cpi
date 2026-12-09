@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "660d5d27-b49a-4a0b-b1a7-dea8dd691e0c/correction/1",
+ "offset": 1797200000024,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "660d5d27-b49a-4a0b-b1a7-dea8dd691e0c",
+  "timestamp": "2026-12-09T06:39:16.063Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Step 13's integrate.js left rebuilding from sources/code/: \"we set the rule earlier: no rebuild from sources for this purpose. Only from repos in the task branch.\" Claude: \"I'd missed it at step 13\"."
+ }
+}

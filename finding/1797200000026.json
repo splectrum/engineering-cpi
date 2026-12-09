@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "15776d3e-8d15-4bd3-8013-d69bb766e9b8/slip/1",
+ "offset": 1797200000026,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "15776d3e-8d15-4bd3-8013-d69bb766e9b8",
+  "timestamp": "2026-12-09T06:42:06.237Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Re-review 2's five points brought into the plan by Claude (23 \"settled… with your earlier rule\"), re-review 3 sent \"straight on… so we save a round\", its last two taken in and step 5 ticked, reported, not gone through together. No one reacted."
+ }
+}

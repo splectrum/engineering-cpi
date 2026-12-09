@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a96c3990-bc16-4826-8155-c7823d5ba717/question/1",
+ "offset": 1797200000033,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "a96c3990-bc16-4826-8155-c7823d5ba717",
+  "timestamp": "2026-12-09T07:03:39.591Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "A go-ahead on the model's next step, its plan settled: \"Shall I go ahead with step 9?\""
+ }
+}

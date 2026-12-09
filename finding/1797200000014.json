@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "f98f31f2-5fde-4c65-9a54-0bcd00fd7775/correction/1",
+ "offset": 1797200000014,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "f98f31f2-5fde-4c65-9a54-0bcd00fd7775",
+  "timestamp": "2026-12-09T05:21:04.884Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The human's \"And where it state package: one (preferred) or more\" taken as an instruction and built into the plan at once (a task's packages one or more); the human: \"you identify a gap in procedure in the multiple package scenario - set it back to one only. We are not ready to consider it yet.\""
+ }
+}

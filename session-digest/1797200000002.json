@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/3",
+ "offset": 1797200000002,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "start": "2026-12-09T07:06:22.637Z",
+  "end": "2026-12-09T07:56:27.504Z",
+  "tasks": [
+   "identical-copies"
+  ],
+  "lastEvent": "4e1ee4d1-0634-4844-8b6e-f42001d42675",
+  "summary": "The segment opens after the compaction in step 9: the decisions written into `base-docs-hdlc` and `base-docs-package`, two of them beyond what was agreed (\"Products\" pushed at the end of each task, one digest a task), which the human later confirmed. Step 10's test passed and was committed; the closing review raised two contradictions. Claude put both to the human, the first already settled by the plan's own decision; the human answered the second with the rule that info changes never trigger a release, asked how the tests are distributed and which step ran them, and had a backlog item added to restructure tests into info and implementation. Claude settled the first itself after asking twice, the re-review signed off after two reflows, step 11 was committed with its nits fixed and only reported, and the handover written in `local.md`. Local's run pushed, integrated and released the package after two stops settled with the human, closed the task, and the segment ends with the digest asked for."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "350b3f10-d87d-4c1f-9551-12efad70ae23/correction/1",
+ "offset": 1797200000012,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "350b3f10-d87d-4c1f-9551-12efad70ae23",
+  "timestamp": "2026-12-09T05:04:50.233Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/wip/README.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude kept skipOurs' exceptions and asked to reword them as \"what a working folder holds beyond the module's own files\"; the human: \"we include all documentation… copying in the repo as is, then that is what you do. That was my request.\""
+ }
+}

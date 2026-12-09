@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "2a9eff9d-f5d1-4d94-aab7-c2662010a9b5/slip/1",
+ "offset": 1797200000029,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "2a9eff9d-f5d1-4d94-aab7-c2662010a9b5",
+  "timestamp": "2026-12-09T06:49:56.143Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/plan.md#Steps (task/identical-copies)",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Plan step 1 pushed to CPI's main before its closing review signed off (\"pushed on main… after all\"), the plan saying closed by its own review, then pushed; put down to the stop hook. No one reacted."
+ }
+}

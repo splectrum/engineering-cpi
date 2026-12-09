@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "df605f64-42cf-4c7f-91de-6c32178b1419/slip/1",
+ "offset": 1797200000021,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "df605f64-42cf-4c7f-91de-6c32178b1419",
+  "timestamp": "2026-12-09T06:00:39.793Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-package/README.md#package.json",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The plan said the modules had no principal, read from the modules' own package.json, though `principal` is the package's field; caught by the reviewer's opening review, not the human: \"I got the principals wrong\"."
+ }
+}

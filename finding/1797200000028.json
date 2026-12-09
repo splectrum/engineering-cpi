@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6cc9e284-952b-4296-94b3-92618404c4c5/slip/1",
+ "offset": 1797200000028,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "6cc9e284-952b-4296-94b3-92618404c4c5",
+  "timestamp": "2026-12-09T06:49:46.077Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Two modes, design and implementation",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "In implementing plan step 1, \"One addition beyond the plan\" (commit.js refusing a step-6 rerun after edits) built and reported, not taken back to design; the human asked to have it explained, no one corrected it."
+ }
+}

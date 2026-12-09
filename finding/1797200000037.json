@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6072bfb7-8b47-4e30-a2ca-4dc8a4947834/question/1",
+ "offset": 1797200000037,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "6072bfb7-8b47-4e30-a2ca-4dc8a4947834",
+  "timestamp": "2026-12-09T07:19:32.782Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I add that to the backlog item?\" (info tests for repositories outside the package)."
+ }
+}

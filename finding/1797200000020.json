@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "64a00587-cf91-4529-b511-62d5c1ca198d/question/1",
+ "offset": 1797200000020,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "64a00587-cf91-4529-b511-62d5c1ca198d",
+  "timestamp": "2026-12-09T05:54:23.499Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The same go-ahead a third time, after moving the roles item: \"Shall I start step 5, the cold review of the plan?\""
+ }
+}

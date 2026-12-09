@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "668fa39b-381f-4763-a6f3-8fb20ec56f68/slip/1",
+ "offset": 1797200000038,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "668fa39b-381f-4763-a6f3-8fb20ec56f68",
+  "timestamp": "2026-12-09T07:21:17.529Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Step 11 committed and handed over on the reviewer's sign-off, the closing review's nits fixed by Claude and only reported, not gone through together. No one reacted."
+ }
+}

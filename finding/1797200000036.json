@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "693ed5aa-7e05-44b5-9251-38c35f284eef/question/1",
+ "offset": 1797200000036,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "693ed5aa-7e05-44b5-9251-38c35f284eef",
+  "timestamp": "2026-12-09T07:18:21.927Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Point 1 asked a second time, unanswered, then settled by Claude on the plan's decision without an answer: \"One decision from the review is still open…\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7bb6d4ad-32ba-4607-a3a1-4e910f96ded1/question/1",
+ "offset": 1797200000034,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "7bb6d4ad-32ba-4607-a3a1-4e910f96ded1",
+  "timestamp": "2026-12-09T07:12:02.246Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/plan.md#Decisions (task/identical-copies)",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The closing review's point 1 (a carried module's info, code or info) put to the human though the plan's decision settled it, as Claude itself said: \"Your decision was 'info in any of them', so I'd fix the rule to…\"."
+ }
+}

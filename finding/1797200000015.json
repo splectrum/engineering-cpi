@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "5af56c47-beeb-4633-8776-64d7743e357b/correction/1",
+ "offset": 1797200000015,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "5af56c47-beeb-4633-8776-64d7743e357b",
+  "timestamp": "2026-12-09T05:23:43.854Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude's plan regenerated the other four active packages in the task, recommended three times: \"The plan is wrong on regenerating all active packages, we always seem to fall in that trap again and again.\""
+ }
+}

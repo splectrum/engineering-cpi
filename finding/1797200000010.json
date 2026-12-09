@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "db3e30ba-dd5c-4e56-996b-c391e801ed3d/correction/1",
+ "offset": 1797200000010,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "db3e30ba-dd5c-4e56-996b-c391e801ed3d",
+  "timestamp": "2026-12-08T19:21:31.203Z",
+  "task": "tools-into-packages",
+  "concerns": "splectrum/engineering-cpi/local.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude said the session was ready to clear while local's run (its sources/ and close.js deleting the layer) still waited, only mentioned, never directed; the human had to ask about the branch's delete, then: \"so you should have directed me\"."
+ }
+}

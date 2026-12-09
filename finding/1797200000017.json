@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "53f659ee-78b0-45fd-8f79-c9dc9ccc2aa3/correction/1",
+ "offset": 1797200000017,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "53f659ee-78b0-45fd-8f79-c9dc9ccc2aa3",
+  "timestamp": "2026-12-09T05:33:16.335Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Only a request changes a repository",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude handed `pending` entries for p2p-git, base-docs-hdlc and base-docs-package to local through local.md, to commit straight to their main outside any task; the human: \"but that would mean we have to commit from sources?\", then \"Sources is 'read only'\", the change only within a task, from its workspace."
+ }
+}

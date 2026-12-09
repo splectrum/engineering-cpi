@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7d1f699a-2e57-42da-a311-ffd93dd44e5d/correction/1",
+ "offset": 1797200000013,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "7d1f699a-2e57-42da-a311-ffd93dd44e5d",
+  "timestamp": "2026-12-09T05:11:08.922Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "Asked which step copies in the package, Claude answered with the module update and the pre-release (7, 10); the human: \"I mean the initial copy in of the package to be updated\" (step 6)."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "499ad170-f02f-45bb-a372-7357e44718a9/correction/2",
+ "offset": 1797200000023,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "499ad170-f02f-45bb-a372-7357e44718a9",
+  "timestamp": "2026-12-09T06:18:10.162Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/The release is the authoritative build, the package the authority on its information",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude's narrowing (pages a package's content, a change to them calling for tests, sign-off and release; non-code only `pending` and `status`) undone: \"adding to pending, or changes to documentation don't change the release state, it changes the info state\"."
+ }
+}

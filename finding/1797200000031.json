@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6faf733f-3b1d-4bd6-9b8c-99e1fedcab6b/question/1",
+ "offset": 1797200000031,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "6faf733f-3b1d-4bd6-9b8c-99e1fedcab6b",
+  "timestamp": "2026-12-09T06:55:27.700Z",
+  "task": "identical-copies",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Still waiting on your answer: where do local's own copies of the repositories live?\""
+ }
+}

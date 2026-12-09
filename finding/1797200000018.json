@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c829f0f9-69a2-4ed9-8945-8838185a4a52/question/1",
+ "offset": 1797200000018,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "c829f0f9-69a2-4ed9-8945-8838185a4a52",
+  "timestamp": "2026-12-09T05:24:07.024Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "A go-ahead on the model's next step: \"Shall I start step 5, the cold review of the plan?\" (the first of three)."
+ }
+}

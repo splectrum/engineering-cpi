@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "440f551a-3976-40a7-a4cc-946915cb1226/correction/1",
+ "offset": 1797200000030,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "440f551a-3976-40a7-a4cc-946915cb1226",
+  "timestamp": "2026-12-09T06:54:53.422Z",
+  "task": "identical-copies",
+  "concerns": "splectrum/engineering-cpi/scripts/push.js",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "push.js built to write into throwaway clones in a scratch folder: \"about push.js: this is done by local: So local must update its local copy (outside cpi) and diff onto that copy and commit and push.\""
+ }
+}

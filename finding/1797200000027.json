@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "15776d3e-8d15-4bd3-8013-d69bb766e9b8/question/1",
+ "offset": 1797200000027,
+ "timestamp": "2026-12-09T08:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 2,
+  "event": "15776d3e-8d15-4bd3-8013-d69bb766e9b8",
+  "timestamp": "2026-12-09T06:42:06.237Z",
+  "task": "identical-copies",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "A go-ahead on the plan's next step: \"Shall I start building it?\""
+ }
+}
