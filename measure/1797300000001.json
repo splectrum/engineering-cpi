@@ -1,0 +1,23 @@
+{
+ "topic": "/measure",
+ "key": "third-party-housekeeping",
+ "offset": 1797300000001,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/3",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/4"
+  ],
+  "correctionsRepeated": 1,
+  "contextLost": 0,
+  "relays": 3,
+  "questionsDocumented": 7,
+  "stepsUnassisted": null,
+  "slips": 4,
+  "findings": 22,
+  "summary": "Segment 3's tail (identical-copies' digest and the clear) and segment 4, no task layer: the third-party code in the packages and Codeberg's quota, worked with local through the human. The corrections fall on one pattern: Claude reading a design question as its own to settle and settling it wrongly or against the human, the prebuilds kept in every package, the self-containment rule proposed for rewriting with a new task (\"take decision on your own, not good\"), then the third-party code argued back into the repositories after local removed it, the human's view being that it is not one of our modules and CPI restores it. Most questions were go-aheads on wording and pushes asked one after another, several left unanswered as the human moved on, and one the documentation answered (CPI's own haicc install as the build's source); the push question, forced by the session's permissions, repeated at every stop hook until the human asked to be rid of the hook. The slips: local's question taken as a go-ahead and the backlog edited on main, a report ending in three decisions at once, a force-push advised without raising the branch rules, and before the clear the backlog's first item misnamed. Three relays, all local's reports pasted by the human: the session worked as a go-between for local. Found by both: 13; the fresh agent alone 7, most of them the go-ahead questions and the quota correction; Claude alone 2, the misnamed backlog item and the stop-hook correction. The rules most concerned: base-docs-hdlc 'Autonomy first', 'Point by point, briefly', 'Finish the discussion before building', 'Check before asking', and base-docs-package 'Package self-containment, at build time'."
+ }
+}
