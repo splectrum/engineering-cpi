@@ -14,6 +14,7 @@
 //   bare <cpi>/scripts/diff.js <org>/<package>
 import process from 'bare-process'
 import { sources, entriesOf, bundleOf, builder } from './lib/sources.js'
+import { compare } from './lib/compare.js'
 
 const name = process.argv[2]
 if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/diff.js <org>/<package>'); process.exit(2) }
@@ -27,15 +28,8 @@ if (!built) out.state = 'not built'
 else if (!released) out.state = 'new'
 else if (built.content === released.content) out.state = 'same'
 else {
-  const a = bundleOf(`${sources}/release`, released)
-  const b = bundleOf(`${sources}/build`, built)
-  const keys = x => Object.keys(x.files).filter(k => !isReport(k))
-  const ka = new Set(keys(a))
-  const kb = new Set(keys(b))
-  out.added = [...kb].filter(k => !ka.has(k)).sort()
-  out.removed = [...ka].filter(k => !kb.has(k)).sort()
-  out.changed = [...kb].filter(k => ka.has(k) && Buffer.compare(a.read(k), b.read(k)) !== 0).sort()
-  out.resolutions = JSON.stringify(a.resolutions) !== JSON.stringify(b.resolutions)
+  const c = compare(bundleOf(`${sources}/release`, released), bundleOf(`${sources}/build`, built), { skip: isReport })
+  Object.assign(out, c)
   out.addons = JSON.stringify([...released.addons].sort()) !== JSON.stringify([...built.addons].sort())
   out.state = 'differs'
 }
