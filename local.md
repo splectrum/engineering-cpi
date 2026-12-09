@@ -9,7 +9,7 @@ The next run for the local agent, and the last run's report; each replaced by th
   - 14. Release: the dry run, then the run: `haiccing/base-package-builder`'s release `r-ad3d4e7` (its bundle and addons, not marked latest); `haiccing/base-docs-haicc`'s release `haiccing/base-package-builder-r-ad3d4e7`, from `r-e8b9c8f`, the latest, its manifest naming the new release.
   - 15. Ripple: `pear-full-square/base-engineering-platform` is carried by `haiccing/base-engineering-platform` too, its copy there now behind; it comes with the next task done on that package. `pear-full-square/base-package-builder` is carried only by `haiccing/base-package-builder`, regenerated in this task. The info ripples stay listed in the layer's `plan.md`, item 4 (for `working-setup-rules` but the last two).
   - 16. Closure: the `wip/` line removed and this report, one commit on `main`; then `close.js identical-copies`, the layer deleted.
-  - Next: 17, the digest, cloud, from the transcript; ticked here when done.
+  - 17. Digest: done, cloud, 2026-12-09: 53 findings (22 by both, 24 the fresh agent's only, 7 Claude's only) on `digest-2026-12` (`309d9d8`); the measure `identical-copies` on `digests` (`7e36c1e`).
 
 ## Notes
 
