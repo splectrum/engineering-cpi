@@ -10,7 +10,7 @@ The next run for the local agent, and the last run's report; each replaced by th
   - 14. Release: `publish.js haiccing/base-linux-haicc`: its own release `r-7b1b05f`, latest, its one asset `haicc-install.sh`, the same bytes as at the signed-off commit; the organisation's release untouched (`base-docs-haicc`'s latest still `haiccing-5944c6d`).
   - 15. Ripple: no module carried, no package to note. The info ripples stay listed in the layer's `plan.md`, item 7: `base-docs-hdlc` "Principles", "Products" and "Schema migration"; `base-docs-haicc` "Sourcing" and "Platforms"; `known-issues`' entry on its `test/`; the template pin and `test-reports/` an active package has (`base-docs-package`).
   - 16. Closure: the `wip/` line removed and this report, one commit on `main`; then `close.js third-party-housekeeping`, the layer deleted.
-  - Next: 17, the digest, cloud, from the transcript; ticked here when done.
+  - 17. Digest: done, cloud, 2026-12-09: segments 5-7, 57 findings (22 by both, 18 Claude's only, 17 the fresh agent's only) on `digest-2026-12` (`dfb63b2`); the measure `third-party-housekeeping/2` on `digests` (`b2933ae`).
 - Before it, 2026-12-09: task `identical-copies`, steps 12-16 done; 17, the digest, done (`digest-2026-12` `309d9d8`, `digests` `7e36c1e`).
 ## Notes
 
