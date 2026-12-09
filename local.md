@@ -2,10 +2,10 @@
 
 The next run for the local agent; replaced by the next one.
 
-- None. Last run done, 2026-12-08:
-  - `npm install --ignore-scripts` in `scripts/`; `sh scripts/sources.sh`: `sources/` filled, 128 repositories (127 cloned), 5 active, the root 66 workspaces, 185 third-party, the release 33 packages, Bare v1.36.0.
-  - `sources-list.js`: `{"repositories":128,"added":[],"removed":[],"commit":null}`; `sources.json` unchanged, `sources.sh` not run again.
-  - `close.js tools-into-packages`: `task/tools-into-packages` deleted at `dc63b96`.
+- `pear-full-square/p2p-git`: a known issue added to its `package.json`'s `pending` (`haiccing/base-docs-package`, "package.json"; it has none yet), committed on its `main` and pushed:
+  - "Still the upstream project around the engine: its website (`website/`), CI (`.github/`, `azure-pipelines.yml`), release and dependency tooling (`semantic-release`, `renovate.json`, `package-scripts.cjs`, the `package-lock.json` files), its build and test set-up for Node and browsers (webpack, rollup, jest, `tsconfig`): not this module's, to be removed."
+  - With jq, nothing else changed: `jq --indent 2 '.pending = ["<the text>"]' package.json`; the diff checked (one key added) before the commit.
+- Last run done, 2026-12-08: `sources/` set up; `sources.json` unchanged; `task/tools-into-packages` deleted at `dc63b96`.
 
 ## Notes
 
