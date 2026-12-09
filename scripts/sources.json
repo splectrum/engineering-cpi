@@ -43,7 +43,6 @@
     "haiccing/base-package-service",
     "haiccing/base-package-splectral",
     "haiccing/base-package-swarm",
-    "haiccing/base-package-third-party",
     "haiccing/base-package-warm-boot",
     "haiccing/base-protocol-info",
     "haiccing/base-request-read-only",
