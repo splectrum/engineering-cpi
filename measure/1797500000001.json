@@ -1,0 +1,24 @@
+{
+ "topic": "/measure",
+ "key": "third-party-housekeeping/2",
+ "offset": 1797500000001,
+ "timestamp": "2026-12-09T18:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/5",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/6",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/7"
+  ],
+  "correctionsRepeated": 11,
+  "contextLost": 2,
+  "relays": 1,
+  "questionsDocumented": 9,
+  "stepsUnassisted": null,
+  "slips": 9,
+  "findings": 57,
+  "summary": "Segments 5 to 7: segment 5, between two clears with no task layer, the backlog restated after local's cleaning and git-engines written; segments 6 and 7, third-party-housekeeping from its opening to local's run. The corrections fall in two patterns. Imagined difficulties: Claude carried constraints the task did not have (the builder's filters and guards in a task building CPI scripts, retired scripts kept guarded, the commit-named releases and older installs argued as costs), the human cutting through each (\"we are building scripts here, so why are these issues\", \"I can't understand why so many imagined difficulties are brought up\", \"Why are you so reluctant to do it?\"). And the simpler design came from the human: licences added after the pack, no copy into the package folder, download the latest, then every package pulled from the organisation's release; Claude's proposals were sound but more complex each time. Running and not checking: the plan opened with minutes of reading and no word to the human, and choices put before the code was read (the haicc install, how an install resolves addons). Most questions were go-aheads, asked point by point as the rules want, several repeated as the plan changed; a third of them the documentation answered. The slips were caught mostly by the reviewers, not the human: claims written as fact unchecked (installs take main, no LICENSE in bundles, dry runs said done), a commit point run again; and nobody caught the layer's path chosen without asking, a read-only clone deepened, the plan written by Claude when the human offered an agent. Context lost twice, each across a clear: the isomorphic-git fork and the read-only access to public repositories. The reviews earned their place: the opening one found the root's missing links and the installer's real source, the closing one the base-docs-haicc release bug that led to the organisation release. Found by both: 22; Claude alone 18, most of them its own go-ahead questions and the slips no one reacted to; the fresh agent alone 17, all of segment 5 (Claude's context of it lost at the clear) and the commit-point and agent slips. The rules most concerned: base-docs-hdlc 'Autonomy first', 'Check before asking', 'Point by point, briefly', 'A reading is put back in its own words', 'Every part has one concern'."
+ }
+}
