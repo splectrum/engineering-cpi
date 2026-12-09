@@ -6,18 +6,25 @@
 // half that is missing:
 //   1. the package's own release, r-<commit, 7> on its repository, its
 //      assets <package>.bundle and <package>-addons.tar (addons/<sha256>):
-//      what haicc downloads; not marked latest (haicc reads the
-//      organisation's manifest from base-docs-haicc's latest)
+//      what haicc downloads, from the package's latest release; created
+//      not latest
 //   2. base-docs-haicc's next release, tag <org>/<package>-r-<commit, 7> on
 //      its main, marked latest: the latest release's other assets carried
 //      over, its manifest.json with only this package's entry replaced or
 //      added, the entry's commit the package's own
+//   3. the package's own release marked latest, now that the manifest
+//      names it (a download before it gets the release before, as the
+//      manifest before it says)
+// A package with no bundle (no modules/), an installer (base-linux-haicc):
+// its own release alone, its asset haicc-install.sh, marked latest (the
+// install fetches it from there); the manifest untouched; refused only
+// without signoff.integration.
 // --dry-run first: what it would create and change, nothing created (sources/
 // brought up to date first). haiccing's packages only. A half whose upload
 // failed partway is taken as done by a re-run (scripts/README.md, notes).
 //   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]
 import process from 'bare-process'
-import { writeFileSync, readdirSync } from 'bare-fs'
+import { writeFileSync, readdirSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, inLayer } from './lib/run.js'
 import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
@@ -41,15 +48,26 @@ const pj = readJson(`${sources}/code/${name}/package.json`)
 const commit = pj.signoff?.package?.commit
 if (!commit) fail('no signoff.package on its main')
 if (pj.signoff?.integration?.commit !== commit) fail(`no signoff.integration for ${commit} (integrate.js)`)
+const tag = `r-${commit.slice(0, 7)}`
+const own = has('release', 'view', tag, '-R', name)
+
+// An installer: its own release alone, marked latest.
+if (!existsSync(`${ws}/modules`)) {
+  if (!existsSync(`${ws}/haicc-install.sh`)) fail('no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer')
+  const plan = { package: name, commit, dry, installer: true, own: { repo: name, tag, assets: ['haicc-install.sh'], there: own, latest: true } }
+  if (!dry && !own) gh('release', 'create', tag, '-R', name, '--target', commit, '--latest', '--title', tag, '--notes', `${name} at ${commit}`, `${ws}/haicc-install.sh`)
+  if (!dry && own) gh('release', 'edit', tag, '-R', name, '--latest')
+  console.log(JSON.stringify({ ...plan, done: !dry }))
+  process.exit(0)
+}
+
 const entry = entriesOf(build, org)[name]
 if (!entry) fail('not in workspace/build/ (integrate.js)')
 const { statusOf } = await import(`${builder}/lib/report.js`)
 const report = statusOf(ws, entry.content)
 if (report !== 'current') fail(`its report is ${report}, not current and passed`)
 
-const tag = `r-${commit.slice(0, 7)}`
 const docsTag = `${name}-${tag}`
-const own = has('release', 'view', tag, '-R', name)
 const docs = has('release', 'view', docsTag, '-R', DOCS)
 const latest = JSON.parse(gh('release', 'view', '-R', DOCS, '--json', 'tagName,assets'))
 const plan = {
@@ -57,7 +75,7 @@ const plan = {
   own: { repo: name, tag, assets: [`${pkg}.bundle`, `${pkg}-addons.tar`], there: own },
   docs: { repo: DOCS, tag: docsTag, from: latest.tagName, carried: latest.assets.map(a => a.name).filter(n => n !== 'manifest.json'), manifest: 'manifest.json', there: docs }
 }
-if (dry || (own && docs)) { console.log(JSON.stringify({ ...plan, done: own && docs })); process.exit(0) }
+if (dry) { console.log(JSON.stringify({ ...plan, done: own && docs })); process.exit(0) }
 
 const tmp = run('mktemp', ['-d'])
 if (!own) {
@@ -77,5 +95,7 @@ if (!docs) {
   const files = readdirSync(`${tmp}/docs`).map(f => `${tmp}/docs/${f}`)
   gh('release', 'create', docsTag, '-R', DOCS, '--target', 'main', '--latest', '--title', docsTag, '--notes', `${name} released at ${commit}`, ...files)
 }
+// the manifest names it: the package's own release now its latest
+gh('release', 'edit', tag, '-R', name, '--latest')
 run('rm', ['-rf', tmp])
 console.log(JSON.stringify({ ...plan, done: true }))

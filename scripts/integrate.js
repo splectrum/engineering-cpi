@@ -21,6 +21,8 @@
 //   from the package's copy, as is (moved on since the push: said, not
 //   built in; a module this task pushed is its copy)
 //   each deployed set's last line kept in the result
+// A package with no bundle (no modules/: base-linux-haicc, an installer):
+// no pre-release; its workspace compared with its main as is.
 // haiccing's packages only: the release is haiccing's (base-docs-haicc).
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
@@ -64,9 +66,13 @@ const willRun = affected.filter(a => a.deployed).length
 if (dry) { console.log(JSON.stringify({ package: name, commit, dry: true, affected, willRun })); process.exit(0) }
 
 // workspace/build/ seeded from the release, then the pre-release into it
-seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
-const pre = preRelease(work, name, workspaceRoot(work, name))
-if (!pre.ok) fail(`the pre-release failed: ${JSON.stringify(pre)}`)
+const bundled = existsSync(`${work}/${name}/modules`)
+let pre = null
+if (bundled) {
+  seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
+  pre = preRelease(work, name, workspaceRoot(work, name))
+  if (!pre.ok) fail(`the pre-release failed: ${JSON.stringify(pre)}`)
+}
 
 // The workspace package, as pre-released, against its main
 const ws = `${work}/${name}`

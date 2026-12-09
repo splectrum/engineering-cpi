@@ -109,6 +109,11 @@ function codeOfFolders (a, b) {
     return codeOf(p, text(a, p, f), text(b, p, g))
   })
 }
+// A folder's subfolders at the signed-off commit; none when it is not there
+// (a package with no modules/, a task with no additional repository).
+const dirsAt = path => spawnSync('git', ['cat-file', '-e', `${signedFull}:${path}`]).status === 0
+  ? git('ls-tree', '-d', '--name-only', `${signedFull}:${path}`).split('\n').filter(Boolean)
+  : []
 const changedIn = sub => git('diff', '--name-only', baseCommit, signedFull, '--', sub).split('\n').filter(Boolean).length > 0
 
 // The checks, before anything is pushed.
@@ -117,9 +122,8 @@ const changedIn = sub => git('diff', '--name-only', baseCommit, signedFull, '--'
 // since step 7: integrate.js says so), skipped; else changed: code only in
 // the package's principal modules, info in any; its main its base.
 const principal = JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || []
-const carried = git('ls-tree', '-d', '--name-only', `${signedFull}:${dir}/modules`).split('\n')
-  .filter(o => o && o !== 'node_modules')
-  .flatMap(o => git('ls-tree', '-d', '--name-only', `${signedFull}:${dir}/modules/${o}`).split('\n').filter(Boolean).map(m => `${o}/${m}`))
+const carried = dirsAt(`${dir}/modules`).filter(o => o !== 'node_modules')
+  .flatMap(o => dirsAt(`${dir}/modules/${o}`).map(m => `${o}/${m}`))
 const modules = []
 for (const m of carried) {
   const copy = extract(`${dir}/modules/${m}`, `${tmp}/copy/${m}`)
@@ -136,8 +140,7 @@ for (const m of carried) {
 }
 // Each additional repository: info only; its main its base, or the change
 // there already (a rerun).
-const also = git('ls-tree', '-d', '--name-only', `${signedFull}:workspace/also`).split('\n').filter(Boolean)
-  .flatMap(o => git('ls-tree', '-d', '--name-only', `${signedFull}:workspace/also/${o}`).split('\n').filter(Boolean).map(n => `${o}/${n}`))
+const also = dirsAt('workspace/also').flatMap(o => dirsAt(`workspace/also/${o}`).map(n => `${o}/${n}`))
   .filter(r => changedIn(`workspace/also/${r}`))
 for (const r of also) {
   const code = codeBetween(baseCommit, signedFull, `workspace/also/${r}`)
