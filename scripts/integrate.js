@@ -11,11 +11,14 @@
 //   workspace/build/ seeded from sources/release/ with the bundles, entries
 //                    and addons of every package in the lists of those it
 //                    deploys and of the changed one; then the pre-release
-//                    (lib/prerelease.js, as step 10 ran it)
+//                    (lib/prerelease.js, the workspace its root, as step 10
+//                    ran it: a build only from the layer's repositories)
 //   the workspace package, pre-released, compared with its main in code/
 //   (.git/, modules/node_modules/, test-reports/, package.json's signoff left
 //   out): a difference stops it, the files named; step 10 pushed what the
 //   pre-release writes, so none is expected
+//   movedOn: each carried module whose repository moved on since its
+//   commit in workspace/bases.json (step 7), said, not built in
 //   each deployed set's last line kept in the result
 // haiccing's packages only: the release is haiccing's (base-docs-haicc).
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
@@ -25,7 +28,8 @@ import { spawnSync } from 'bare-subprocess'
 import { run, inLayer } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
-import { seedBuild, preRelease } from './lib/prerelease.js'
+import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
+import { bases } from './lib/layer.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -60,7 +64,7 @@ if (dry) { console.log(JSON.stringify({ package: name, commit, dry: true, affect
 
 // workspace/build/ seeded from the release, then the pre-release into it
 seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
-const pre = preRelease(work, name)
+const pre = preRelease(work, name, workspaceRoot(work, name))
 if (!pre.ok) fail(`the pre-release failed: ${JSON.stringify(pre)}`)
 
 // The workspace package, as pre-released, against its main
@@ -72,6 +76,10 @@ const diffs = run('sh', ['-c', `diff -rq -x .git -x test-reports "${code}/${name
 const plain = f => { const j = readJson(f); delete j.signoff; return JSON.stringify(j) }
 if (plain(`${code}/${name}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
 if (diffs.length) fail(`the workspace differs from its main: ${diffs.join('; ')}`)
+
+// The carried modules moved on since step 7: said, not built in
+const movedOn = Object.entries(bases()).filter(([m]) => existsSync(`${work}/${name}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
+  .map(([m, c]) => ({ module: m, base: c, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) })).filter(x => x.main !== x.base)
 
 // Each deployed set, from workspace/build/
 const results = []
@@ -89,4 +97,4 @@ if (failed.length) { console.log(JSON.stringify({ package: name, commit, results
 const label = run('git', ['symbolic-ref', '--short', 'HEAD']).slice('task/'.length)
 const date = new Date().toISOString().slice(0, 10)
 const signoff = pushSignoff({ repo: name, key: 'integration', value: { date, commit }, message: `${label}: signoff.integration, ${commit}${affected.length ? '' : ' (no package\'s minimal install includes it)'}` })
-console.log(JSON.stringify({ package: name, commit, pre, results, none, empty: affected.length === 0, ok: true, signoff }))
+console.log(JSON.stringify({ package: name, commit, pre, results, none, movedOn, empty: affected.length === 0, ok: true, signoff }))

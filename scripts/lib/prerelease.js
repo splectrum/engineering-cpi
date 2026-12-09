@@ -3,14 +3,17 @@
 // (integrate.js, step 13): build/ seeded from sources/release/ with the
 // bundles, entries and addons of the packages given (base-boot-boot's
 // added: a test set boots with it), then base-package-builder's
-// package-test.js over the workspace package, --root sources/code/. It
+// package-test.js over the workspace package, the workspace its root and
+// the builder the root's (a package's copy on top of its clone: a task's
+// change to the builder the one run; its imports by name sources/code/'s,
+// through the root's node_modules). A build is only ever from the layer's
+// repositories, never from sources/code/ alone (steps 8, 10, 13). It
 // writes into the package what the builder generates (its module copies,
 // modules/README.md, third-party.json, test-reports/), so what is pushed is
 // what is released. Its line returned, parsed (ok false: a unit failed);
 // no line, the script stopped.
-// The root: sources/code/ (step 13, the change pushed), or the workspace
-// (step 10, workspaceRoot): every module of sources/code/'s root copied to
-// workspace/pear-full-square/ (a module the package comes to need found
+// The root, the workspace (workspaceRoot): every module of sources/code/'s
+// root copied to workspace/pear-full-square/ (a module the package comes to need found
 // there), each the package carries with the package's copy on top (the
 // task's change kept, what the copy lacks from the repository); the
 // third-party code and the lockfile sources/code/'s, linked. Our modules
@@ -24,11 +27,12 @@
 //   seedBuild(build, org, packages)
 //   workspaceRoot(work, name) -> the root, work
 //   preRelease(work, name, root) -> { package, report, ok, content }
+//     root: workspaceRoot's
 import process from 'bare-process'
 import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run } from './run.js'
-import { sources, readJson, entriesOf, builder } from './sources.js'
+import { sources, readJson, entriesOf } from './sources.js'
 
 const release = `${sources}/release`
 
@@ -78,8 +82,8 @@ export function workspaceRoot (work, name) {
   return work
 }
 
-export function preRelease (work, name, root = `${sources}/code`) {
-  const pre = spawnSync(process.execPath, [`${builder}/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stdio: ['ignore', 'pipe', 'inherit'] })
+export function preRelease (work, name, root) {
+  const pre = spawnSync(process.execPath, [`${root}/pear-full-square/base-package-builder/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stdio: ['ignore', 'pipe', 'inherit'] })
   const line = String(pre.stdout).trim().split('\n').at(-1)
   try { return JSON.parse(line) } catch { console.error(`${name}: the pre-release failed: ${line}`); process.exit(1) }
 }
