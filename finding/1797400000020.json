@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5d5bf167-0c92-4c94-9036-a83a605cc055/relay/1",
+ "offset": 1797400000020,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "5d5bf167-0c92-4c94-9036-a83a605cc055",
+  "timestamp": "2026-12-09T12:42:23.212Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"do we have these two already on the backlog (I thought so)\" with another agent's table pasted (bare-for-pear/isomorphic-git \"99.1 MB\" on Codeberg, pear-full-square/p2p-git), sizes the cloud could not read (Codeberg refused by its proxy)."
+ }
+}

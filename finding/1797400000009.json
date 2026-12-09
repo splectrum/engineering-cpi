@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9f9c8071-e631-409f-97b5-965ad59181ce/question/1",
+ "offset": 1797400000009,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "9f9c8071-e631-409f-97b5-965ad59181ce",
+  "timestamp": "2026-12-09T08:22:56.932Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should the third-party-housekeeping line say this ...? It would also need one more decision: where a build takes the prebuilds from\" (\"that's your design call\"), asked again at 41793ef5 and 9982fe7c; the human answered: \"the cpi repo does a haicc install in the sources folder, so it can bring in all the required stuff\", which CPI's README (`sources/release/`, as haicc downloads it) and `scripts/sources.sh` already said, and Claude had just read `sources/release/addons/`."
+ }
+}

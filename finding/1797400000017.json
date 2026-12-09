@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "7a3bf488-9674-4a92-bc54-97c5be3e3682/question/1",
+ "offset": 1797400000017,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "7a3bf488-9674-4a92-bc54-97c5be3e3682",
+  "timestamp": "2026-12-09T09:14:45.194Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I change it to the whole of modules/node_modules/ out of every package, ignored, and restored by CPI ...?\", asked again at 689d19fd, e8baa179 (\"and push that?\") and ea464a5d (\"My question about updating the backlog line is still open\"), never answered, though the human had asked to \"update the backlog task\"; the line was left saying only the listed folders."
+ }
+}

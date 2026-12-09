@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "a8c994cd-0077-40d4-b03d-45549d244450/slip/1",
+ "offset": 1797400000001,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "event": "a8c994cd-0077-40d4-b03d-45549d244450",
+  "timestamp": "2026-12-09T08:08:36.776Z",
+  "task": "identical-copies",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Asked \"can I clear?\", Claude answered \"The backlog's first item is `repos-in-line`\", though local had put `third-party-housekeeping` first on `main` minutes before (bc82f1d, c1a0ab2) and Claude's own fetch had it; no one reacted."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c9b4340c-24c9-4ce8-b5af-300ec7398d5c/correction/1",
+ "offset": 1797400000016,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "c9b4340c-24c9-4ce8-b5af-300ec7398d5c",
+  "timestamp": "2026-12-09T09:14:13.611Z",
+  "task": "third-party-housekeeping",
+  "concerns": "pear-full-square/base-package-builder/package-assemble.js",
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude held the third-party code belongs in the repositories (\"Then node_modules/ belongs back in these three ... Local restores it\", \"That's the self-containment you said was decided\"); after \"but is node_modules needed? Isn't that third party code?\" and \"ok, some of it needs to remain then?\", the human (queued): \"But it isn't a repo included module, so I thought it can be cleaned up\", \"We'll restore here if needed\". The builder's header said node_modules is \"not committed\", base-docs-package that a package carries its own copy of every module, and the human's earlier word pointed the other way: null."
+ }
+}

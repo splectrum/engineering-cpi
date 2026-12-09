@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "60d32f15-6c27-46f7-ac9a-77baee34c0d3/relay/1",
+ "offset": 1797400000015,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "60d32f15-6c27-46f7-ac9a-77baee34c0d3",
+  "timestamp": "2026-12-09T09:10:57.931Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"can you check if these three repos have been cleaned correctly?\" with local's own check pasted (\"GitHub still holds the old history ... base-docs-avro 27.2 MB ...\")."
+ }
+}

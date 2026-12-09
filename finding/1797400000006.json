@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f5c59d92-f32a-46dc-9bc1-d972534cec74/correction/1",
+ "offset": 1797400000006,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "f5c59d92-f32a-46dc-9bc1-d972534cec74",
+  "timestamp": "2026-12-09T08:19:48.501Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude listed \"Keep: The .bare prebuilds: 34 MB. Both architectures stay\" in every package; the human: \"why have the bare prebuilds everywhere, it wasn' the case before. It does not make sense. To have one repo / release carrying it is sufficient\". The release carrying the addons once was built and documented (release.js, the bundles' addons), but no rule said the packages should not carry them: null."
+ }
+}

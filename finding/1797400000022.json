@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b9f0695e-a08d-423d-bb0d-144370a93b36/question/1",
+ "offset": 1797400000022,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "b9f0695e-a08d-423d-bb0d-144370a93b36",
+  "timestamp": "2026-12-09T12:43:00.703Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Last message: \"Should I do these two things and push them to main in one commit?\" (sources.json's line removed; isomorphic-git and p2p-git's scaffolding added to the backlog line); left open. The backlog update was the human's earlier ask, the push to main needs the harness's permission: null."
+ }
+}

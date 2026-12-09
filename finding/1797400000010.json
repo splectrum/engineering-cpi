@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9982fe7c-9842-4608-b903-fcf0dad21229/question/1",
+ "offset": 1797400000010,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "9982fe7c-9842-4608-b903-fcf0dad21229",
+  "timestamp": "2026-12-09T08:24:18.162Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the human asked how the Linux install deals with the addons: \"Shall I look at that next?\" (the release tool), repeated at 3c85db73 (\"I'm waiting for you on two things\"); the human answered with CPI's haicc install instead."
+ }
+}

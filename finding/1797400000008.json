@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "376a88a5-b82a-4a19-8e09-a7ce21ebda3e/correction/1",
+ "offset": 1797400000008,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "376a88a5-b82a-4a19-8e09-a7ce21ebda3e",
+  "timestamp": "2026-12-09T08:22:30.356Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-package/README.md#The rules/Package self-containment, at build time",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed changing base-docs-package's package self-containment (a package \"names its third-party code\" while one carrier holds it) and a new task `third-party-once`; the human: \"don't do the be stupid with rules thing. Your start misinterpreting and take decision on your own, not good. Self-containment sits about third parties, this was decided long ago.\""
+ }
+}

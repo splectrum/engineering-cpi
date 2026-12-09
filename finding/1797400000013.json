@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "01e13511-3c37-4e00-8688-cb38e2cb38d3/correction/1",
+ "offset": 1797400000013,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "01e13511-3c37-4e00-8688-cb38e2cb38d3",
+  "timestamp": "2026-12-09T08:28:31.615Z",
+  "task": "third-party-housekeeping",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's proposed line kept \"The packages' history keeps them: Codeberg's quota a separate matter (the human)\" (as the backlog and local.md then said); the human: \"We ran out of quota and codeberg update is stuck, has to be fixed\", the line then made urgent and the history included, for the quota: a new decision."
+ }
+}

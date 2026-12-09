@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8ecba832-52f3-434b-8bab-53f60b86cfd5/correction/1",
+ "offset": 1797400000012,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "8ecba832-52f3-434b-8bab-53f60b86cfd5",
+  "timestamp": "2026-12-09T08:26:49.401Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": null,
+  "by": [
+   "claude"
+  ],
+  "what": "At each stop hook Claude answered with the same push question again, five times; the human: \"can you get rid of that stop hook, it annoys me\"."
+ }
+}

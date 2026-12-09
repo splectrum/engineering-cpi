@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/3",
+ "offset": 1797300000001,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 3,
+  "start": "2026-12-09T07:06:22.637Z",
+  "end": "2026-12-09T08:08:36.776Z",
+  "tasks": [
+   "identical-copies"
+  ],
+  "lastEvent": "a8c994cd-0077-40d4-b03d-45549d244450",
+  "summary": "The segment opens after the compaction in step 9: the decisions written into the layer's copies of `base-docs-hdlc` and `base-docs-package`, the builder copying as is with a new test, and step 10 passing, committed. Claude reported two rule changes beyond the discussion (\"Products\" pushed by local at a task's end, one digest per task), which the human approved. The closing review found two contradictions; on the second the human answered that info changes never trigger a release, and asked for the tests to be split into info and code (`tests-info-code` in the backlog); the first, asked repeatedly, Claude settled alone. The re-review signed off, step 11 was committed and the handover written in `local.md`. Local ran steps 12 to 16, stopping on matters settled with the human outside the session (an old history in a module's copy, Codeberg's quota), released the builder and closed the task; the human relayed it, and Claude read the report on `main`. On the human's \"please do\" Claude made step 17's digest: its own records first, then a fresh agent's apart, the two compared and committed on `digest-2026-12` with the measure on `digests`, step 17 ticked in local's report on `main`, and the patterns reported to the human. To \"can I clear?\" Claude answered that everything was pushed, nothing waited on local and no task was in progress, the backlog's next item `repos-in-line`."
+ }
+}

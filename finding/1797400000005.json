@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "4810b01a-195f-40fd-be90-0da92b05ea31/question/1",
+ "offset": 1797400000005,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "4810b01a-195f-40fd-be90-0da92b05ea31",
+  "timestamp": "2026-12-09T08:18:26.594Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the breakdown of the 84 MB: \"The backlog line is out of date again ... Shall I update it to say about 34 MB?\" Not answered; the human questioned the content instead."
+ }
+}

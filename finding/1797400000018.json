@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "07b80d51-80a9-4b2b-80f9-0cabfed3a883/question/1",
+ "offset": 1797400000018,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "07b80d51-80a9-4b2b-80f9-0cabfed3a883",
+  "timestamp": "2026-12-09T12:31:58.884Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "To \"is/was this package used anywhere?\" after a long pause: \"Which package do you mean?\" with three candidates; the human: \"haiccing/base-package-third-party\", which had not come up in the session."
+ }
+}

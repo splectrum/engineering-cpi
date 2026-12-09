@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1583060f-8a6b-45ab-9ca0-0b4c8cd0411c/slip/1",
+ "offset": 1797400000007,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "1583060f-8a6b-45ab-9ca0-0b4c8cd0411c",
+  "timestamp": "2026-12-09T08:20:41.676Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "A long report (what happened, two collisions, cleaning up, a proposed task) ending in three questions at once: \"Two decisions are yours: The carrier ... The history ...\" and \"Should I replace it with the new line instead of pushing it?\""
+ }
+}

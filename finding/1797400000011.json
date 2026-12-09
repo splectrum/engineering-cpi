@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b18adba2-3af5-4fbe-b3bd-04aa033135a1/question/1",
+ "offset": 1797400000011,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "b18adba2-3af5-4fbe-b3bd-04aa033135a1",
+  "timestamp": "2026-12-09T08:26:20.945Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "A wording for the backlog line drafted, then: \"Should I put that wording into commit 6cfbaa2 in place of what it says now?\"; the human: \"update the backlog task, do a commit and push\"."
+ }
+}

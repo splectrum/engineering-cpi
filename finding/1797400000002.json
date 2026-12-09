@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6cddc468-44ad-46f8-a986-c2b1c7e3b62a/relay/1",
+ "offset": 1797400000002,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "6cddc468-44ad-46f8-a986-c2b1c7e3b62a",
+  "timestamp": "2026-12-09T08:09:26.381Z",
+  "task": "third-party-housekeeping",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "First message after the clear: the human pastes local's report on the five active packages' third-party code (84.4 MB each, \".node prebuilds\", p2p-git's tests), ending in local's question \"Shall I update the third-party-housekeeping line on main with these figures\"; the finding was written nowhere Claude could read."
+ }
+}

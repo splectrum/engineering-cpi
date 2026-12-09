@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "07379f57-bf3d-4368-94be-1edab948e773/slip/1",
+ "offset": 1797400000014,
+ "timestamp": "2026-12-09T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 4,
+  "event": "07379f57-bf3d-4368-94be-1edab948e773",
+  "timestamp": "2026-12-09T08:31:07.154Z",
+  "task": "third-party-housekeeping",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/Plain merges",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude told local's way to free the quota as history rewritten with `git filter-repo` and \"Each rewritten repository then needs a force-push to both GitHub and Codeberg\", without raising that the rules say \"No force-push on any branch\" (a conflict to be raised, Two modes)."
+ }
+}
