@@ -38,13 +38,10 @@ What you do:
 - **What of the logs persists**: the logs themselves go with the layer
   (`docs/execution/layers.md`, "The logs"); what you extract from them
   persists: a finding's step, a segment's steps, the steps gone back to
-  (run again, a rerun or a plan reset). Tool failures and step times
+  (`session-digest.steps`, `stepsAgain`). Tool failures and step times
   not now (the backlog's `measure-tool-runs`). Where the records go:
   `docs/execution/digest.md`, "What persists".
 - **Who found it** (`finding.by`).
-
-Changing: `step-log` item 7 (kinds `approval`, `decision`; `question`
-its asking only; `by` `task-leader`).
 
 Your report: the segments' digests and the findings, as records of the
 `digests` types, each finding pointing to its evidence; then whatever

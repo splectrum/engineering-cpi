@@ -24,5 +24,11 @@ self-contained.
 
 The findings and the session-digests on `digest-<yyyy-mm>`, the measure
 on `digests`: their records, branches and types the `digests` README's.
-Changing: `step-log` items 7 and 8 (a finding's step and what else of
-the logs persists).
+What of the logs persists, in them: a finding's step
+(`finding.step`); a segment's steps and the steps gone back to
+(`session-digest.steps`, `stepsAgain`); the measure by step
+(`measure.byStep`, `stepsUnassisted`) and the defaults it proposes
+promoted or demoted (`measure.proposals`); each field's doc its
+definition.
+Changing: `step-log` item 8 (the records committed at 16, before the
+closure).
