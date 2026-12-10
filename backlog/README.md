@@ -30,3 +30,4 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `uri-deploy`: its remaining steps: `base-docs-uri` deployed with the runtime, `base-request-read-only`, `base-protocol-info`.
 - `processing-core`: `base-docs-vision`'s processing core: the interfaces the constant layer, request engines their implementations.
 - `measure-tool-runs`: the measure given the tool runs of a task's `log.jsonl`, per step: the failures and the time spent, the digest extracting them while the layer is there (`step-log`); once there is a question they answer.
+- `planning-docs`: CPI's planning documentation, `docs/planning/`: the backlog's grooming (agile's), before a task: what comes into the backlog, its lines written and ordered, the next chosen; `step-log` leaves its README saying what belongs there.
