@@ -89,10 +89,10 @@ Changing: `step-log` item 4 (the layer the handover).
 
 ## The logs
 
-The layer's, gone with it: `log.jsonl`, the tool runs' entries
-(`action.js`). What of them persists, the digest extracts
-(`digest.md`).
-Changing: `step-log` item 3 (the step log, `steps.jsonl`).
+The layer's, gone with it, neither kept: `log.jsonl`, the tool runs'
+entries (`action.js`); beside it the step log, `steps.jsonl`, what was
+done (`steps.md`, "The log"). What of them persists, the digest
+extracts (`digest.md`).
 
 ## `sources/`
 

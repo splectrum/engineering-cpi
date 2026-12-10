@@ -20,9 +20,7 @@ title the item's, its content in `plan.md`; no bare `9` line. Reviewed
 at 5 with the plan. From 5 on, nothing at or above the position is
 changed: a plan reset, the task leader's, puts its lines directly after
 it, the steps not yet run after them; execution goes only on down the
-list.
-Changing: `step-log` item 3 (the step log: what was done, the position
-its last line, the next step the list's line after it).
+list. What was done is the log's ("The log").
 
 ## The directives
 
@@ -59,6 +57,42 @@ Changing: `step-log` items 4, 5 and 8 (the layer the handover, through
 the dispatcher; `local.md` removed, the log the report; the digest
 before the closure, as the template has it).
 
+## The log
+
+`steps.jsonl` in the layer, apart from the list: what was done, a JSON
+line an event, append only, a line never rewritten
+(`scripts/lib/steps.js`): `{ time, event, step, by, note }`, `time` an
+ISO time, `step` the list's, a string (`3`, `9.2`), `by` the actor
+(`task-leader`, `implementer`, `reviewer`, `digester`; the side the
+list's), `event` one of:
+
+- **`done`**: the step done;
+- **`skipped`**: an `N/A` step, and only it;
+- **`signed-off`**: the reviewer's sign-off ("An item done"), ending a
+  `9.n` after its `done`, and 5 and 11;
+- **`failed`**: the step failed, its note what failed ("A failure").
+
+Appended by whoever did the step: the implementer a `9.n`'s `done`, the
+reviewer each `signed-off`, the digester the digest's (16), the task
+leader the rest (the steps it runs, the scripts' and the
+collaborator's, an `N/A` skipped). One writer at a time: the
+dispatcher's alternation. A line's commit: "Commit points". 0 is logged
+as any step; the log ends at 17's line, the closure's, appended before
+`close.js` deletes the layer; 18, the clear, is not logged. Where it
+goes: `layers.md`, "The logs".
+
+Read with the list, the two walked together: each event the list's
+next line, matching it, in order; a sign-off step (5, 11, a `9.n`)
+ends on its `signed-off`, a `9.n` after its `done` (done again
+meanwhile, a review's points applied), or on its `failed`; after a
+`failed`, its step again (a rerun) or a plan reset's `9.n` ("A
+failure"), any other step refused; after a failed `9.k` the walk cannot
+tell a reset's `9.n` from the plan's next item: the task leader keeps
+them apart, the dispatcher from item 4. The position: the last line so reached; the next step: the
+list's line after it, or a sign-off step's own until it is signed off.
+Changing: `step-log` item 4 (opened empty by `open.js`; `commit.js` and
+the dispatcher, `next.js`, appending).
+
 ## Module update and baseline first
 
 7 and 8 deal with what has moved on before the implementation: the
@@ -70,37 +104,47 @@ carrying a changed module, nothing more.
 
 ## Commit points
 
-The layer's only commits but `open.js`'s, each by `commit.js`: the end
-of 3, 4, 5, 6, 8, 10 and 11; 0-2, 7 and 9 in the next one's. A point
-committed (today's `commit.js`, which ticks; item 4): the steps up to
-it ticked, it annotated, `Step <n>:
-<annotation>`, pushed; the next point, or the last again (a rerun, its
-annotation replaced). Step 6's: the workspace as set up (`layers.md`,
-"Bases").
-Changing: `step-log` items 3 and 4 (4, 5, each `9.n`, each side
-change, a failure looping back; a log line its commit).
+The layer's only commits but `open.js`'s, each by `commit.js`, pushed:
+at the end of 3, 4, 5, 6, 8, 10 and 11, 0-2, 7 and 9 in the next
+one's; the steps up to it ticked in `steps.md`, it annotated, its
+message `Step <n>: <annotation>`; the next point, or the last again (a
+rerun, its annotation replaced). A log line's commit is the one that
+added it, its first appearance in `git log -- steps.jsonl`. Step 6's:
+the workspace as set up (`layers.md`, "Bases").
+Changing: `step-log` item 4 (4, 5, each `9.n`, each side change, a
+failure looping back; a point's commit the one adding its log line,
+the lines since the last point with it, its message `Step <n>:
+<note>`, `<n>` the step it closes (`5`, `9.2`, the step before a side
+change), `<note>` that line's).
 
 ## An item done
 
 A plan item is done only on its reviewer's sign-off (`base-docs-hdlc`,
-"Work", "Signed off by the reviewer").
-Changing: `step-log` item 3 (`signed-off` logged by the reviewer).
+"Work", "Signed off by the reviewer"): its `signed-off` line ("The
+log").
 
 ## Plan resets
 
-A loop-back is a plan reset, the task leader's: its item added to
-`plan.md`, the next number; its lines put directly after the step it is
-reset at: its `9.n`, then every step from 10 to the one reset at again
-(at 11: `9.n`, 10, 11; at 13: `9.n`, 10, 11, 12, 13; at 10: `9.n`, 10;
-at a `9.k`: `9.n` alone), each its directive and side as at 4; the steps
-not yet run follow as before. 11 back to 9 is one: a change the closing
-review finds in the task's own package, an item of its own, implemented,
-reviewed and signed off as its `9.n`, then 10 and 11 again. Changing:
-`step-log` item 3 (`failed`; a reset decided with the collaborator).
+A loop-back is a plan reset, the task leader's, decided with the
+collaborator (a failure, or what the closing review finds): its item
+added to `plan.md`, the next number; its lines put directly after the
+step it is reset at: its `9.n`, then every step from 10 to the one reset
+at again (at 11: `9.n`, 10, 11; at 13: `9.n`, 10, 11, 12, 13; at 10:
+`9.n`, 10; at a `9.k`: `9.n` alone), each its directive and side as at
+4, so a failure at 12-15, local, comes back to cloud; the steps not yet
+run follow as before. The step reset at keeps its line, passed by the
+log (its `failed`, or its end); the walk goes on into the reset's
+lines. 11 back to 9 is one: a change the closing review finds in the
+task's own package, an item of its own, implemented, reviewed and
+signed off as its `9.n`, then 10 and 11 again.
 
 ## A failure
 
-Local's run stopped at a failure: the layer and the `wip/` line kept,
-the failure reported back in `local.md`; the step the task returns to
-is settled when it first happens, then made a rule.
-Changing: `step-log` items 3 and 4 (`failed`, a plan reset).
+A step failing: its `failed` line, its note what failed, appended by
+whoever ran it; the run stops there, the layer and the `wip/` line
+kept. Where the task returns, the task leader decides with the
+collaborator: a plan reset ("Plan resets"), or a rerun alone, a
+transient failure: the failed step's line put again directly after it,
+no item; nothing goes on before it.
+Changing: `step-log` items 4 and 5 (the dispatcher stopping; local's
+report in `local.md` until it is removed).
