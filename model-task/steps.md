@@ -13,7 +13,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 8. Baseline test: cloud, `test.js`. —
 - [ ] 9. Implementation: `plan.md`; each item tested by its unit tests alone, run directly; reviewed cold, its findings and how each closed recorded in `plan.md`, and signed off by a reviewer before it is ticked; no `test.js`, the pre-release is 10's. —
 - [ ] 10. Package testing: cloud, `test.js`, the pre-release; what it writes into the package pushed with it. —
-- [ ] 11. Implementation review and signoff (the closing review: what is still open, the change as a whole across items, the documentation, 10's results; not the items again); the handover to local in `local.md`. —
+- [ ] 11. Implementation review and signoff (the closing review: what is still open, the change as a whole across items, the documentation, 10's results; not the items again; a change it finds in the task's own package back to 9, a plan item of its own, implemented, reviewed and signed off, then 10 and 11 again: the backlog only for what is outside the task); the handover to local in `local.md`. —
 - [ ] 12. Push: local, `push.js`, `--dry-run` first, then the run. —
 - [ ] 13. Integration tests: local, `integrate.js`, `--dry-run` first, then the run. —
 - [ ] 14. Release: local, `publish.js`, `--dry-run` first, then the run. —
@@ -27,6 +27,7 @@ A task's steps, each ticked and annotated in its layer.
 - One package: a task implements code in one package, in the module repositories it carries (its principal ones; a module with no clear principal discussed); info in any module it carries; each pushed to the module's repository at 12, as is. Every other repository, package or module, is updated outside the package, info only, in the same task: an additional repository (`setup.js --also`). A code change to another package goes to the backlog.
 - A module's repository in a package is identical to the module's repository: its code, pages, `LICENSE` and state, as is; left out only what is not the repository's (its git store, an installed `node_modules/`, what a run leaves).
 - A build is only ever from the repositories in the layer (8, 10, 13): the workspace the pre-release's root, each carried module the package's copy alone; never rebuilt from `sources/`.
+- 11 back to 9: 11 unticked, the item added to `plan.md` and done as 9's, 10 run again (its commit point rerun, its annotation replaced), then 11 and its commit point.
 - 7-8: the module update and the baseline test deal with what has moved on before the implementation; what fails there is a task of its own, done first; this one waits.
 - A task regenerates its own package only; another package's copies come to their modules when a task is next done on it (its 7); the ripple (15) notes the packages carrying a changed module, nothing more.
 - An issue found in a module during the task goes into its `pending`, a known issue: in the package's copy if the package carries it, else an additional repository.
