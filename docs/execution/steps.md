@@ -30,12 +30,8 @@ list. What was done is the log's ("The log").
 - **`A`, autonomous**: run, stopped on a failure.
 - **`N/A`**, the task's copy only: skipped, said so.
 
-The template's directives are defaults, kept under review: a task's
-marking is that task's decision only, never a change to the template; a
-default changes on the template alone, the measure proposing it, the
-collaborator deciding.
-Changing: `step-log` item 9 (the measure by step, a default proposed
-promoted or demoted).
+The template's directives are defaults, a task's marking its own: how
+a default is set and changed, "Autonomy by step".
 
 ## The sides
 
@@ -227,3 +223,38 @@ and the `wip/` line kept. Where the task returns, the task leader
 decides with the collaborator: a plan reset ("Plan resets"), or a rerun
 alone, a transient failure: the failed step's line put again directly
 after it, no item; nothing goes on before it.
+
+## Autonomy by step
+
+The template's directives are its defaults, each step's on its line
+(`model-task/steps.md`), kept under review. A task's marking, at 4, is
+that task's decision only, never a change to the template; a default
+changes on the template alone, the measure proposing it, the
+collaborator deciding.
+
+The measure by step is the digest's (`digest.md`, "What persists"): a
+task's `measure` record, its `byStep` entries, each step's findings
+counted by kind and whether it ran (`ran`: logged `done` or
+`signed-off`); a task's `9.n` read together as the template's 9. The
+count reads the `measure` records on `digests` (`measure/`, the
+`digests` README) in their order, this task's last, a step's `byStep`
+entry in each:
+
+- **Promotion**, `C` to `A`, proposed after 3 consecutive tasks in
+  which that step ran with no correction (`corrections` 0), only
+  documented go-aheads (`approvalsUndocumented` 0; a `C` step's own
+  checkpoint documented, its directive calling for it:
+  `finding.written`) and no slip left uncaught (`slips` 0). An entry with
+  any of the three failing resets the count, whatever its `ran` (a step
+  logged only `failed` included); an entry with `ran` false and none of
+  them neither counts nor breaks it. The 3 itself a default, kept under
+  review.
+- **Demotion**, `A` to `C`, proposed on a correction there again
+  (`corrections` above 0).
+
+The proposals are made by the task leader at 16, reading this task's
+measure with the measures before it on `digests`; each recorded in
+`measure.proposals`, its step, its direction (`promote`, `demote`) and
+why; the collaborator decides. An accepted proposal lands through a
+task, as any change to `main`: a backlog line (`layers.md`, "`main`",
+"Task-based changes only").

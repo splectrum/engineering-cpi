@@ -19,6 +19,7 @@ agent with no context digests the same, apart, neither shown the
 other's; both from the digester's brief, `agents/digester.md`. The two
 compared by the task leader, each finding saying who found it; the
 findings kept, not confirmed finding by finding. The task leader then
+makes the measure's proposals (`steps.md`, "Autonomy by step"),
 commits the records ("What persists") and appends 16's `done`, `by`
 `digester` (`steps.md`, "The log"); the digester appends no line.
 Sessions in parallel each digest their own. Once the cycle is proven, it
@@ -32,6 +33,7 @@ What of the logs persists, in them: a finding's step
 (`finding.step`); a segment's steps and the steps gone back to
 (`session-digest.steps`, `stepsAgain`); the measure by step
 (`measure.byStep`, `stepsUnassisted`) and the defaults it proposes
-promoted or demoted (`measure.proposals`); each field's doc its
+promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
+step"); each field's doc its
 definition. Both committed at 16, before the closure, by the task
 leader ("The two digests").

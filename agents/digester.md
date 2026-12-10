@@ -31,7 +31,10 @@ What you do:
   a finding at 0-2 its step from the transcript, their lines logged late
   (`docs/execution/steps.md`, "The log").
 - **A human's intervention told apart**: an approval, a decision or a
-  correction (`finding.kind`).
+  correction (`finding.kind`), an approval documented or not
+  (`finding.written`; a `C` step's own checkpoint documented, `written`
+  true, its directive calling for it): what the measure by step reads
+  (`docs/execution/steps.md`, "Autonomy by step").
 - **The slips no one caught, named as such** (`finding.kind`).
 - **Each finding in its segment**: the segment its evidence falls in, by
   that segment's first and last events (`start`, `end`); evidence

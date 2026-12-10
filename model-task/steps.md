@@ -26,7 +26,7 @@ A task's step list, a line a step: in the template each line's directive and sid
 
 The rules these steps follow: `engineering-cpi`'s `docs/execution/`.
 
-- The list, its directives and sides, the task's copy: `docs/execution/steps.md`, "The template and the task's copy", "The directives", "The sides".
+- The list, its directives and sides, the task's copy: `docs/execution/steps.md`, "The template and the task's copy", "The directives", "The sides"; the defaults and how they change: "Autonomy by step".
 - A build only from the layer's repositories (8, 10, 13); an issue found in a module; the reviews from 6 reading the layer's copy; local's own copies: `docs/execution/layers.md`, "The workspace", "Cloud and local".
 - 7-8, the module update and the baseline first; the ripple (15): `docs/execution/steps.md`, "Module update and baseline first".
 - Commit points: `docs/execution/steps.md`, "Commit points".

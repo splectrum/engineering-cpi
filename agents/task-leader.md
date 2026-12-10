@@ -30,7 +30,9 @@ What you do, each where its rule is:
 - **Hand over between the sides**, cloud and local
   (`docs/execution/steps.md`, "The sides").
 - **Stop at the `C` steps** for the collaborator
-  (`docs/execution/steps.md`, "The directives").
+  (`docs/execution/steps.md`, "The directives"; the template's
+  defaults and how they change, "Autonomy by step").
 - **Digest your own task**, with your context, from the digester's
   brief, `agents/digester.md` (`docs/execution/digest.md`, "The two
-  digests").
+  digests"); the measure's proposals yours, at 16
+  (`docs/execution/steps.md`, "Autonomy by step").
