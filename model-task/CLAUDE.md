@@ -2,7 +2,11 @@
 
 Follow the rules. This layer is one task's. Where to look:
 
-- The task: `steps.md`; its plan: `plan.md`.
+- The task: its step list, `steps.md` (what is to be done), its step
+  log, `steps.jsonl` (what was done), and its plan, `plan.md`; run by
+  its task leader (`engineering-cpi`'s `agents/README.md`), the next
+  step through the dispatcher, `next.js` (`engineering-cpi`'s
+  `docs/execution/steps.md`, "The dispatcher").
 - Its package and additional repositories: `workspace/`; what it
   changes is made there only, never in `sources/` (`engineering-cpi`'s
   `docs/execution/layers.md`, "The workspace").
@@ -13,8 +17,8 @@ Follow the rules. This layer is one task's. Where to look:
   its copy in `workspace/also/` from step 6 (`engineering-cpi`'s
   `docs/execution/layers.md`, "The workspace").
 - How a task runs, its rules: `engineering-cpi`'s `docs/execution/`.
-- Its commits: `commit.js`, at the commit points (`engineering-cpi`'s
-  `docs/execution/steps.md`, "Commit points").
+- Its commits: `commit.js`, at the commit points the log makes
+  (`engineering-cpi`'s `docs/execution/steps.md`, "Commit points").
 - Every package and module, read-only, and the latest release:
   `engineering-cpi`'s `sources/` (`scripts/sources.sh`, step 3).
 - The backlog, the record of the work and this model: `engineering-cpi`'s `main`.

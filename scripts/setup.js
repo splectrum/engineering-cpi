@@ -4,8 +4,8 @@
 // next commit point, commit.js). Run again: its modules/node_modules/
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
-// --also: an additional repository (info only: model-task/steps.md, "Code
-// and info"; splectrum/engineering-cpi, CPI, its code too), copied as is
+// --also: an additional repository (info only: base-docs-hdlc, "Validation",
+// "Code and info"; splectrum/engineering-cpi, CPI, its code too), copied as is
 // but its .git and modules/node_modules/ (CPI also its sources/, never
 // copied) into workspace/also/<org>/<name>, its commit recorded; run
 // again, nothing done.

@@ -5,8 +5,8 @@ A task's digest, how it is done; why, and what a digest holds:
 
 ## When
 
-Cloud, after the closure, the layer gone, from the session's
-transcript; done, ticked in local's report on `main` (`local.md`).
+Cloud, from the session's transcript; done, its `done` line in the
+step log, the digester's (`steps.md`, "The log").
 Changing: `step-log` item 8 (16, before the closure, from the transcript
 and the logs while the layer is there).
 

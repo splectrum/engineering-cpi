@@ -56,13 +56,14 @@ layer diverged from its remote, or a push refused, stops a run, nothing
 merged, never forced. Both through the dispatcher ("The dispatcher").
 
 - **Local's run, the push to the ripple**: each step a dry run first
-  where it has one; its report in `local.md`, each step's outcome in
-  words, not only hashes, then the next (the digest, cloud).
-- **The closure**: one commit on `main`, the `wip/` line removed and
-  local's report in `local.md`; then `close.js` deletes the layer.
+  where it has one; its report the log, each step's line its outcome in
+  words, not only hashes, and its commits; the layer pushed, it and the
+  `wip/` line kept, handed over.
+- **The closure**: one commit on `main`, the `wip/` line removed, its
+  message the task's summary; then `close.js` deletes the layer.
 
-Changing: `step-log` items 5 and 8 (`local.md` removed, the log the
-report; the digest before the closure, as the template has it).
+Changing: `step-log` item 8 (the digest before the closure, as the
+template has it).
 
 ## The log
 
@@ -83,7 +84,12 @@ Appended by whoever did the step: the implementer a `9.n`'s `done`, the
 reviewer each `signed-off`, the digester the digest's (16), the task
 leader the rest (the steps it runs, the scripts' and the
 collaborator's; an `N/A` skipped, through the dispatcher; a point's
-line, through `commit.js`); on the side in hand ("The sides"). Opened
+line, through `commit.js`); on the side in hand ("The sides"). A line
+appended by hand, from the layer's root, on haicc's Bare
+(`sources/haicc/bare/bin/bare`):
+`bare -e "import('<cpi>/scripts/lib/steps.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`,
+the event checked first (a bad one refused, nothing appended, a
+non-zero exit). Opened
 empty with the layer (`open.js`, at 2): 0-2, run by the task leader
 before the layer exists, are logged first, in order, once it is there,
 committed with the next point. A line's commit: "Commit points". The
@@ -202,5 +208,3 @@ and the `wip/` line kept. Where the task returns, the task leader
 decides with the collaborator: a plan reset ("Plan resets"), or a rerun
 alone, a transient failure: the failed step's line put again directly
 after it, no item; nothing goes on before it.
-Changing: `step-log` item 5 (local's report in `local.md` until it is
-removed).

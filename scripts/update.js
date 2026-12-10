@@ -5,7 +5,8 @@
 // .git; each module's commit recorded in workspace/bases.json
 // (lib/layer.js), the one its copy now is; the package's movedOn removed.
 // A moved-on module with other dependencies or test files stops the
-// update: a new task first. Nothing committed (step 8's commit, commit.js).
+// update: a new task first. Nothing committed (the next commit point,
+// commit.js).
 // Run from the layer's root.
 //   bare <cpi>/scripts/update.js <org>/<package>
 import process from 'bare-process'

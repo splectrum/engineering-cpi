@@ -26,9 +26,6 @@ A task's step list, a line a step: in the template each line's directive and sid
 
 The rules these steps follow: `engineering-cpi`'s `docs/execution/`.
 
-- Code and info: `base-docs-hdlc`, "Validation", "Code and info".
-- One package: `base-docs-hdlc`, "Validation", "Development, in one package".
-- A module's copy, its repository as is: `base-docs-hdlc`, "Single concern".
 - The list, its directives and sides, the task's copy: `docs/execution/steps.md`, "The template and the task's copy", "The directives", "The sides".
 - A build only from the layer's repositories (8, 10, 13); an issue found in a module; the reviews from 6 reading the layer's copy; local's own copies: `docs/execution/layers.md`, "The workspace", "Cloud and local".
 - 7-8, the module update and the baseline first; the ripple (15): `docs/execution/steps.md`, "Module update and baseline first".

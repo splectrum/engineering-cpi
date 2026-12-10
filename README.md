@@ -15,8 +15,6 @@ there too. CPI's own documentation: [docs/](docs/).
   profiles.
 - [scripts/](scripts/): the scripts a task's steps run.
 - [docs/](docs/): how CPI plans and executes its tasks.
-- `local.md`: local's next run and the last run's report. Changing:
-  `step-log` item 5.
 - `sources/`, ignored: working folders (`docs/execution/layers.md`).
 - The branches `main`, `task/<label>`: `docs/execution/layers.md`;
   `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the

@@ -15,3 +15,8 @@ From a task's step 6, a documentation package the task changes is read
 from the layer's copy (`workspace/also/<org>/<name>`), not from
 `sources/`, until it reaches its `main` at step 12
 (`docs/execution/layers.md`, "The workspace").
+
+Your sign-off, every point closed, for 5, 11 and each `9.n`: its line
+appended to the layer's step log, `steps.jsonl`, as
+`docs/execution/steps.md`, "The log", says: event `signed-off`, the
+step, by `reviewer`, the note.
