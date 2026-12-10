@@ -112,7 +112,7 @@ const most = Math.max(LEVELS.indexOf(own.level), 1)
 const kept = lvl => LEVELS.indexOf(lvl) <= most
 function write (lvl, event, line, ms = null) {
   if (!kept(lvl)) return
-  const ev = `${protocol}.${action}.${event}`
+  const ev = [protocol, action, event].filter(Boolean).join('.')
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${ev}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
   if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: Number(own.step), level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
