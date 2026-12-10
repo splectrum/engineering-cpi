@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3e7deace-5edb-48c1-885e-c2f415b941aa/correction/1",
+ "offset": 1797600000047,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "3e7deace-5edb-48c1-885e-c2f415b941aa",
+  "timestamp": "2026-12-10T06:56:49.904Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-package/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude kept a `CONTEXT` variable with a runtime value; the human: \"abscence of BUILD would be sufficient (but that breaks backward compatibility) For documentation, be careful to split specification and implementation\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "011b1f87-d7fb-4030-a16e-ebde4ac20109/question/1",
+ "offset": 1797600000004,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "011b1f87-d7fb-4030-a16e-ebde4ac20109",
+  "timestamp": "2026-12-09T18:43:33.861Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "After the clear, to \"what is the next task?\": \"Should I start it by opening its task layer, `task/builder-from-root`?\", asked again at 506661ed; the human answered neither: \"what is the task about?\", then \"this task sounds like nonsense\"."
+ }
+}

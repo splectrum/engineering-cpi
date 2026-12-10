@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b30c8034-d6a9-4af9-909c-35f843b67e6e/question/1",
+ "offset": 1797600000065,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "b30c8034-d6a9-4af9-909c-35f843b67e6e",
+  "timestamp": "2026-12-10T07:56:31.899Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I make the two documentation edits and start the implementer on items 1 and 2?\"; the human: \"go ahead with step 9\"."
+ }
+}

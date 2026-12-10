@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8e3b7fc6-254d-4989-b3a6-0dc07996d5fb/question/1",
+ "offset": 1797600000070,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "8e3b7fc6-254d-4989-b3a6-0dc07996d5fb",
+  "timestamp": "2026-12-10T08:53:37.910Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I add that to step 9 of the model's `steps.md` and push it to `main`?\"; the human: \"you need to update the task steps so we don't have stray pre-release testing again.\""
+ }
+}

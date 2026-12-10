@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ea12bd5e-9f2c-4a76-a205-cbee50ea4e19/question/1",
+ "offset": 1797600000020,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "ea12bd5e-9f2c-4a76-a205-cbee50ea4e19",
+  "timestamp": "2026-12-10T04:38:38.824Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Few pushes",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I push `886d126` (with `91ec500` under it) to `main`?\"; the human: \"yes please\"."
+ }
+}

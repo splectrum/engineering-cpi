@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "01511b62-9e81-4b32-8fc2-156dc60ec5d1/slip/1",
+ "offset": 1797600000092,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "01511b62-9e81-4b32-8fc2-156dc60ec5d1",
+  "timestamp": "2026-12-10T12:24:06.199Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude edited `base-docs-package`'s `test-reports/README.md`, the template's copy every package carries and so code, in an additional repository that takes info only; `test.js` refused it at step 10 and Claude reverted it."
+ }
+}

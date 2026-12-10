@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8c35cb19-1809-4396-ba56-08d132b78a32/correction/2",
+ "offset": 1797600000026,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "8c35cb19-1809-4396-ba56-08d132b78a32",
+  "timestamp": "2026-12-10T05:33:08.990Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan's seven items drafted with four questions at once (\"Do you agree with these, or should any go the other way?\"); the human: \"let's go through the 7 items one by one\"."
+ }
+}

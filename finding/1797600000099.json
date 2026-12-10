@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "6e4c7354-5356-4b8f-8ca9-75ccef19737f/relay/1",
+ "offset": 1797600000099,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 10,
+  "event": "6e4c7354-5356-4b8f-8ca9-75ccef19737f",
+  "timestamp": "2026-12-10T12:57:04.651Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried local's state into the session: \"local is busy\"."
+ }
+}

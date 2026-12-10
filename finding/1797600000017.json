@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "76f79764-287a-41d4-abaf-7eec23a468e5/correction/1",
+ "offset": 1797600000017,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "76f79764-287a-41d4-abaf-7eec23a468e5",
+  "timestamp": "2026-12-10T04:20:44.344Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/What is there is used as it is",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude proposed declared `/bundle/validate` entries in `package.json` and defended the leading slash; the human: \"how do we currently map protocol actions into the bundle?\"; Claude: \"That's already the form of a protocol action ... nothing new is needed in the dispatcher\"."
+ }
+}

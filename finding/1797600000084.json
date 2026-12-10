@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf/correction/1",
+ "offset": 1797600000084,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf",
+  "timestamp": "2026-12-10T12:02:50.182Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-package/howto/protocol-package/README.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The docs kept a protocol's single concern, after the human had settled \"protocols having an 'overall single concern'\" (61d3c18b); the human: \"It is protocols - plural - for cpi we have cpi-plan and cpi-task for instance\"."
+ }
+}

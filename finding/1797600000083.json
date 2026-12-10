@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "b1510d37-9130-4cc6-a3f4-8b9ca6b6bb24/question/1",
+ "offset": 1797600000083,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "b1510d37-9130-4cc6-a3f4-8b9ca6b6bb24",
+  "timestamp": "2026-12-10T11:58:09.153Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"B, and the imported default removed?\" on the callers relying on the fallback; the human: \"B and be backward compatible\"."
+ }
+}

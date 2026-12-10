@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "fcb8d2d6-e318-4891-8e24-4b3a7a201808/question/1",
+ "offset": 1797600000054,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "fcb8d2d6-e318-4891-8e24-4b3a7a201808",
+  "timestamp": "2026-12-10T07:20:26.249Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Do you agree with keeping the two kinds of output apart (point 6)? Then I'd run a short review cycle 3\"; the human chose the opposite and asked about reviewing the implementer's work."
+ }
+}

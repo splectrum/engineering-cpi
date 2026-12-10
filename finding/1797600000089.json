@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "876d28b3-7b9b-4852-9f64-fa7d8bd12265/question/1",
+ "offset": 1797600000089,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "876d28b3-7b9b-4852-9f64-fa7d8bd12265",
+  "timestamp": "2026-12-10T12:11:00.393Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Go ahead with step 10?\"; the human: \"go ahead with step 10\"."
+ }
+}

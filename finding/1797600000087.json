@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf/correction/4",
+ "offset": 1797600000087,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf",
+  "timestamp": "2026-12-10T12:02:50.182Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The how-to and pages brought to \"a protocol of one overall concern\"; the human: \"It is protocols - plural - for cpi we have cpi-plan and cpi-task for instance\" (said at 07:19, \"protocols having an 'overall single concern'\")."
+ }
+}

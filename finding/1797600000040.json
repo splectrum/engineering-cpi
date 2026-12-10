@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "be091520-4d41-4838-a786-09084695b7a7/correction/1",
+ "offset": 1797600000040,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "be091520-4d41-4838-a786-09084695b7a7",
+  "timestamp": "2026-12-10T06:20:38.046Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude restated the task in its `wip/` line on `main` at step 4, as the last task had; the human: \"(for the future) the WIP entry can remain the same, the update task can be explicitly stated in the task notes (original at the top, updated at step 4?\"."
+ }
+}

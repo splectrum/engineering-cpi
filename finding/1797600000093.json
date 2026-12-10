@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0f78b321-3c70-4e7b-b6c6-2b6f12d249aa/question/1",
+ "offset": 1797600000093,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "0f78b321-3c70-4e7b-b6c6-2b6f12d249aa",
+  "timestamp": "2026-12-10T12:33:56.668Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Make the four edits now and rerun step 10, or leave them on the backlog?\" (the package's own edits put on the backlog at step 11); the human: \"you can applyt the info changes to the package - local is going to do all the testing anyway\"."
+ }
+}

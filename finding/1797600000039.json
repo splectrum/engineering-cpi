@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "df93f44a-1658-458e-9996-47772c6e2a94/question/1",
+ "offset": 1797600000039,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "df93f44a-1658-458e-9996-47772c6e2a94",
+  "timestamp": "2026-12-10T06:16:45.196Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Do you agree with the three proposals as written? Then the plan is settled and I'll commit step 4.\", the human first asking \"what is 7?\" after Claude's \"Next is item 7\" three times unexplained; the human: \"yes, agree with all three, commit step 4\"."
+ }
+}

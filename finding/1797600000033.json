@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "21a03e87-be8f-4cd7-af02-7d7b3ee75873/correction/1",
+ "offset": 1797600000033,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "21a03e87-be8f-4cd7-af02-7d7b3ee75873",
+  "timestamp": "2026-12-10T06:05:18.435Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-package/README.md#The rules/Deployable on its own, tested where it runs",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's knock-on proposed keying the `bundle` protocol by package in the runtime's mapping; the human: \"these test are on the top level package only (not the list packages)\"; Claude: \"simpler than keying the `bundle` protocol by package. It matches the spec\"."
+ }
+}

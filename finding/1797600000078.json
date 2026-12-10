@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d45f1834-88f7-4a4e-8fa9-a78e1ac4d8b3/correction/1",
+ "offset": 1797600000078,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "d45f1834-88f7-4a4e-8fa9-a78e1ac4d8b3",
+  "timestamp": "2026-12-10T11:33:56.159Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "With items reviewed one by one, the closing review was still briefed for the whole change; the human: \"with the per plan step review: do you have to amend your instructions to the closing review agent?\"; Claude then proposed recording findings, a sign-off pass and the closing review's new scope."
+ }
+}

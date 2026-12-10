@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "aaed0f62-a8c6-41ed-91f7-7263e2c08186/question/1",
+ "offset": 1797600000072,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "aaed0f62-a8c6-41ed-91f7-7263e2c08186",
+  "timestamp": "2026-12-10T09:46:50.008Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Start item 4?\"; the human: \"go ahead with item 4\"."
+ }
+}

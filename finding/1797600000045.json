@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "60e921e9-15f3-4976-9063-2cc671b8b4ce/correction/2",
+ "offset": 1797600000045,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "60e921e9-15f3-4976-9063-2cc671b8b4ce",
+  "timestamp": "2026-12-10T06:46:43.552Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On point C Claude proposed the vision record the record's design \"as decided\"; the human: \"shouldn't it be moved from vision to specification and implementation\" (what is built leaves the vision)."
+ }
+}

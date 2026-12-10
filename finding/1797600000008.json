@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "9d1d30da-a389-475f-a419-d39127a80523/correction/1",
+ "offset": 1797600000008,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "9d1d30da-a389-475f-a419-d39127a80523",
+  "timestamp": "2026-12-09T19:03:44.509Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude placed sourcing in `scripts-into-packages` without a home; the human: \"we have a base-engineering-cpi package?\" then \"That is where the sources script has to move to\" (its line, `engineering-cpi-package`, already on the backlog)."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "322f7e3c-a65d-49c8-b0ac-cc499e5135e6/correction/1",
+ "offset": 1797600000009,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "322f7e3c-a65d-49c8-b0ac-cc499e5135e6",
+  "timestamp": "2026-12-09T19:05:05.313Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Every action is idempotent",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Sourcing clears and rebuilds `node_modules/` on every run; the human: \"why is it cleared, why not updated where needed?\" (an action repeated does again only what is new)."
+ }
+}

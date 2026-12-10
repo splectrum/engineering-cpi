@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "d02758b7-5765-4a8f-a2d6-24eceb1d3918/correction/1",
+ "offset": 1797600000076,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "d02758b7-5765-4a8f-a2d6-24eceb1d3918",
+  "timestamp": "2026-12-10T11:30:36.540Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude recommended an imported `run()` refuse a target naming no protocol while \"the command line's fallback stays\"; the human: \"no automatic fallback - / is the trigger for compatibility\" (the `/` forms the compatibility switch, settled at step 4)."
+ }
+}

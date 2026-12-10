@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1ecea93b-1e08-4162-b071-292052a6907a/correction/1",
+ "offset": 1797600000005,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "1ecea93b-1e08-4162-b071-292052a6907a",
+  "timestamp": "2026-12-09T18:47:50.528Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude explained and twice offered to start `builder-from-root` as its own line from the last segment had it (the bundle packed from the root, CPI's sourcing named in it); the human: \"this task sounds like nonsense\", then \"the sourcing of node_modules and how that operates will always be external to this package\"."
+ }
+}

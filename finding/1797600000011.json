@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "55bdd595-9aec-4439-b516-01740e44d56c/question/1",
+ "offset": 1797600000011,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "55bdd595-9aec-4439-b516-01740e44d56c",
+  "timestamp": "2026-12-09T19:06:42.796Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I put this in the `scripts-into-packages` line ...? I'd rewrite `builder-from-root` in the same commit.\" (asked at 892b7011 and 7a974840 before in other words); the human: \"yes, rewrite both backlog lines, and a refresh is run for every task\"."
+ }
+}

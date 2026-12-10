@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "23d926c0-ce6b-4a45-acb6-87baa5b18328/correction/1",
+ "offset": 1797600000068,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "23d926c0-ce6b-4a45-acb6-87baa5b18328",
+  "timestamp": "2026-12-10T08:50:14.087Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/agents/implementer.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "After the implementer had run the full pre-release for item 2, Claude started `test.js` again for small edits; the human interrupted it: \"shouldn't we run it at the end of the implementation?\", \"but you were running the same tests again ...\"; Claude: \"Restarting it mid-step was my mistake\"."
+ }
+}

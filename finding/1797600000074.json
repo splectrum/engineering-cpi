@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "958c498c-b549-4f7f-8591-49cb037c83e9/slip/1",
+ "offset": 1797600000074,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "958c498c-b549-4f7f-8591-49cb037c83e9",
+  "timestamp": "2026-12-10T11:26:35.700Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Fixed commit points",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Mid-step 9 Claude committed `scripts/action.js` on the working branch (\"item 4, in progress\", again at 7242cf3b), answering the stop hook; the plan had the wrapper's commit at step 10. No one reacted."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8bde89c1-af3f-4c14-acf6-a57793a9abea/question/1",
+ "offset": 1797600000021,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "8bde89c1-af3f-4c14-acf6-a57793a9abea",
+  "timestamp": "2026-12-10T04:52:57.145Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I add it, with a label like `spec-and-builder`?\", then for each idea of the human's the same: a2dd6cf3 \"Should I add `spec-and-builder` to the backlog\", 4f110690 \"Should I add it, second after `builder-from-root`?\", a786a9a3 \"The label could be `builder-shell`\", 9d3c32b3 \"should I add both lines?\"; none answered."
+ }
+}

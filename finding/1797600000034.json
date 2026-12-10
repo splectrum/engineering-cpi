@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "88d06c49-a8c5-4250-9991-33de0ad76236/question/1",
+ "offset": 1797600000034,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "88d06c49-a8c5-4250-9991-33de0ad76236",
+  "timestamp": "2026-12-10T06:05:45.915Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I write that into item 3 and draft the backlog line, so we can move on to item 4?\"; the human: \"that is fine ... Do you agree?\""
+ }
+}

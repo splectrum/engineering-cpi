@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "dbdbff15-84df-46bb-9133-46ffe473acee/question/1",
+ "offset": 1797600000049,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "dbdbff15-84df-46bb-9133-46ffe473acee",
+  "timestamp": "2026-12-10T07:08:28.481Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Review cycle 2: \"What do you decide on 1 to 6?\"; the human answered each, point 5: \"that is an internal detail that is your reponsibility\"."
+ }
+}

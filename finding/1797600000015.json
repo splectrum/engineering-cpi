@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b4057e1d-b7c2-43cc-84d7-669698a15de5/slip/1",
+ "offset": 1797600000015,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "b4057e1d-b7c2-43cc-84d7-669698a15de5",
+  "timestamp": "2026-12-09T19:10:50.335Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "The backlog line `91ec500` (the builder's third-party copy and `skipThird` gone) was committed on Claude's reading without the code read; asked \"is there anything left in the original task\", Claude read `package-assemble.js` and found it wrong: \"I agreed too quickly earlier that the copy should go, and the line I committed in `91ec500` carries that mistake.\" No one had reacted to the claim."
+ }
+}

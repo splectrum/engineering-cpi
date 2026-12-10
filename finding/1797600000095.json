@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5c3c3ad0-0ac0-4315-9ef1-bf5a00ffad43/correction/1",
+ "offset": 1797600000095,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "5c3c3ad0-0ac0-4315-9ef1-bf5a00ffad43",
+  "timestamp": "2026-12-10T12:37:10.942Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude kept two code changes in the task's own package on the backlog; the human: \"please apply the other changes as well - I give permission We should amend the task step instructions to return to an additional plan step, implement and retest instead of putting it on the backlog\"."
+ }
+}

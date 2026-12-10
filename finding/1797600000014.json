@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b4057e1d-b7c2-43cc-84d7-669698a15de5/question/1",
+ "offset": 1797600000014,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "b4057e1d-b7c2-43cc-84d7-669698a15de5",
+  "timestamp": "2026-12-09T19:10:50.335Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I rewrite the `builder-from-root` line to that, replacing `91ec500`'s wording ...? A label like `bundle-licences` would fit better.\", with \"Should I push `91ec500` to `main`?\" (37d62556) still open; the human widened it instead: \"Can we also move the scripts into the package builder package?\"."
+ }
+}

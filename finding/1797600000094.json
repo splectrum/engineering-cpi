@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f810beab-568b-4d0f-bc27-0120b8f3dba3/correction/1",
+ "offset": 1797600000094,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "f810beab-568b-4d0f-bc27-0120b8f3dba3",
+  "timestamp": "2026-12-10T12:34:56.383Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude kept the package's own info edits off it after step 10 because the report would be stale; the human: \"you can applyt the info changes to the package - local is going to do all the testing anyway\"."
+ }
+}

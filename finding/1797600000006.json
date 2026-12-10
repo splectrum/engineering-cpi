@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "0b3ae4d5-d9d3-443a-82c8-adaddffcc704/question/1",
+ "offset": 1797600000006,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "0b3ae4d5-d9d3-443a-82c8-adaddffcc704",
+  "timestamp": "2026-12-09T18:48:04.310Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude defended the line, then asked \"Which part sounds wrong to you: the whole idea, or how it's written?\"; answered with the builder/sourcing split."
+ }
+}

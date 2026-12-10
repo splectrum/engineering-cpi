@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "094c0a1f-51d8-4977-91a7-09017a836e46/question/1",
+ "offset": 1797600000103,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 10,
+  "event": "094c0a1f-51d8-4977-91a7-09017a836e46",
+  "timestamp": "2026-12-10T13:01:25.484Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Shall I replace `step-log` and `tests-info-code` on the backlog with this combined task, put it first ...?\"; the human: \"we will do test reorganisation, but at a later date.\""
+ }
+}

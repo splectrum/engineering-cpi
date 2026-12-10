@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "49331cd3-819e-479c-9ca9-91d5fd2e967a/correction/1",
+ "offset": 1797600000037,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "49331cd3-819e-479c-9ca9-91d5fd2e967a",
+  "timestamp": "2026-12-10T06:14:23.665Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 6, the sanity check, planned as Claude had written it into the backlog, \"what mixes them named, not changed\"; the human: \"6. we ensure separation and evaluate overlap.\""
+ }
+}

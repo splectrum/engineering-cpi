@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "8d15b238-d760-4e45-8fdb-d3e1a423a44f/slip/1",
+ "offset": 1797600000105,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 10,
+  "event": "8d15b238-d760-4e45-8fdb-d3e1a423a44f",
+  "timestamp": "2026-12-10T13:03:26.489Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/Plain merges",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "To push the backlog change after local's run had moved `main`, Claude ran `git rebase -q origin/main` on `main` before pushing; no one reacted."
+ }
+}

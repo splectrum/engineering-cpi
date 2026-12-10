@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "99e0b8e5-2891-42e0-a85f-a220e0fc2d67/slip/1",
+ "offset": 1797600000077,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "99e0b8e5-2891-42e0-a85f-a220e0fc2d67",
+  "timestamp": "2026-12-10T11:30:54.839Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"`haicc` already starts apps with an explicit `/run`, so dropping the fallback doesn't break it\", checked on `haicc` alone; item 5's reviewer found the runtime's `start`, `base-package-unpack`, the app's boot and a how-to relying on the fallback. Caught by the reviewer, not the human."
+ }
+}

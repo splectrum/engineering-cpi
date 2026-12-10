@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c20653d4-ad1a-490d-8e5a-398d3e3e2f6a/correction/1",
+ "offset": 1797600000100,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 10,
+  "event": "c20653d4-ad1a-490d-8e5a-398d3e3e2f6a",
+  "timestamp": "2026-12-10T13:01:10.744Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude named a gap: info changes after step 10 leave its report's hash stale; the human: \"the hash you have after 10 is without value since the release is build here - the package final report is done by local prior to doing the release\"."
+ }
+}

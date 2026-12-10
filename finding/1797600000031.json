@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "15ac91e7-2119-45d4-934c-7cd77ef1e08d/correction/1",
+ "offset": 1797600000031,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "15ac91e7-2119-45d4-934c-7cd77ef1e08d",
+  "timestamp": "2026-12-10T05:59:25.301Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A reading is put back in its own words",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude read the two flags as two doors, \"executed\" and \"exported\", and proposed no context at invocation; the human: \"I was thinking to also use the flags to indicate what can be run at build or runtime (hence 2 flags) ... Environment variables looks attractive\"."
+ }
+}

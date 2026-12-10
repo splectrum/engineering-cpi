@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "61b12d66-df69-4385-bf02-c540eda193dc/question/1",
+ "offset": 1797600000043,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "61b12d66-df69-4385-bf02-c540eda193dc",
+  "timestamp": "2026-12-10T06:30:15.124Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "Review cycle 1's open points: \"What do you decide on A to D?\"; the human decided each (A the flags' meaning, C moved from vision to spec and implementation)."
+ }
+}

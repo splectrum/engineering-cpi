@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e5f4ecf2-c3cc-4f7b-a720-9f0f8845b5f3/correction/1",
+ "offset": 1797600000030,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "e5f4ecf2-c3cc-4f7b-a720-9f0f8845b5f3",
+  "timestamp": "2026-12-10T05:49:30.865Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "To the human's \"a rule to exclude the bundle protocol\" Claude agreed and refined an implicit exclusion by name; the human: \"instead of having an implicit rule for aggregation, make it an explicit rule: we add build and runtime flags?\"."
+ }
+}

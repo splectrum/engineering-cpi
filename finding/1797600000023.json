@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d3c7a110-001e-4379-b46b-3367adead339/question/1",
+ "offset": 1797600000023,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "d3c7a110-001e-4379-b46b-3367adead339",
+  "timestamp": "2026-12-10T05:24:23.515Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Few pushes",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I push `a9180e6` to `main`?\", asked again at 2791ca73 with two more: step 0's clear and the permission to push the layer; the human: \"yes, push to main\"."
+ }
+}

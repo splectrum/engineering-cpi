@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d94ae398-18af-40ad-8a54-de1a856223c0/question/1",
+ "offset": 1797600000069,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "d94ae398-18af-40ad-8a54-de1a856223c0",
+  "timestamp": "2026-12-10T08:51:20.671Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Start the implementer on item 3, the handler mapping?\"; the human: \"go ahead with item 3\"."
+ }
+}

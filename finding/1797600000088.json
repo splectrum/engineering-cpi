@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf/correction/5",
+ "offset": 1797600000088,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf",
+  "timestamp": "2026-12-10T12:02:50.182Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude wrote \"Built: the handler mapping\" and the build side as agreed and built into the vision; the human: \"Remove from vision what is now 'reality'\" (decided at C: moved from the vision to the specification and the implementation)."
+ }
+}

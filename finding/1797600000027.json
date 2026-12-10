@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0c2e4ea0-602d-4025-8bbc-fc906b35ff74/correction/1",
+ "offset": 1797600000027,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "0c2e4ea0-602d-4025-8bbc-fc906b35ff74",
+  "timestamp": "2026-12-10T05:39:59.139Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude's item 2 design: a `handlers/` record of URI to function, a `protocol.js` action naming its mapping, the wrapper resolving it; the human: \"no, it needs to be (protocol, action, handler, input variant, output type, description) And the dispatcher should run from the mapping internally ... The mapping is resolved internally, no external concern.\""
+ }
+}

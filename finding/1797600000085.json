@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf/correction/2",
+ "offset": 1797600000085,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf",
+  "timestamp": "2026-12-10T12:02:50.182Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Item 5 left what is built in the vision marked as built, though C settled it moved to spec and implementation (60e921e9); the human: \"Remove from vision what is now 'reality'\"."
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "dbdbff15-84df-46bb-9133-46ffe473acee/slip/1",
+ "offset": 1797600000050,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "dbdbff15-84df-46bb-9133-46ffe473acee",
+  "timestamp": "2026-12-10T07:08:28.481Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the human's \"let's go through the 7 items one by one\", the review cycles came back as batches of decisions: A to D at 61b12d66, then \"What do you decide on 1 to 6?\" here; the human answered each batch whole, no one reacted to the form."
+ }
+}

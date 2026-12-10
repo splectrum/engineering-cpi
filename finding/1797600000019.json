@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e6e4d7b2-a397-4ce4-a7fb-0dcaf483a9b0/question/1",
+ "offset": 1797600000019,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "e6e4d7b2-a397-4ce4-a7fb-0dcaf483a9b0",
+  "timestamp": "2026-12-10T04:33:28.218Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Should I write this into the backlog?\" (the rewrite, `scripts-into-packages`, a combined `exec.log`/`exec.step` line), after \"Should I add that line too?\" at ab72cc76; the human: \"write it up ... leave the combination of exec.log and exec.step out of the backlog for the moment\"."
+ }
+}

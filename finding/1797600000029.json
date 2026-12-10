@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "ad54498e-122e-499c-8d2a-0614e1c7818f/question/1",
+ "offset": 1797600000029,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "ad54498e-122e-499c-8d2a-0614e1c7818f",
+  "timestamp": "2026-12-10T05:44:04.187Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Does item 3 stand like this? Then item 4, the wrapper.\"; answered with the human's proposal: everything in the handler mapping, the bundle protocol excluded from the runtime's aggregation."
+ }
+}

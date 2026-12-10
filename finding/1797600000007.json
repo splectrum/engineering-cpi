@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "05b639f2-6818-455b-af53-e3f6957009d1/correction/1",
+ "offset": 1797600000007,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "05b639f2-6818-455b-af53-e3f6957009d1",
+  "timestamp": "2026-12-09T18:59:51.707Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Every part has one concern",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The builder's task carried sourcing (\"CPI's `sources/code/`, built from npm\"; the builder's `pending` on npm); the human: \"base-package-builder contains all the functionality to build package bundles ... the sourcing of node_modules ... will always be external to this package\"."
+ }
+}

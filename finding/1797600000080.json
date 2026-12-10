@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c629a72b-646a-4259-9c28-769811fe3603/question/1",
+ "offset": 1797600000080,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "c629a72b-646a-4259-9c28-769811fe3603",
+  "timestamp": "2026-12-10T11:43:57.229Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"I'd start by showing you what the spec section in `base-docs-package` would say, before writing it. Shall I?\"; the human: \"Please continue\"."
+ }
+}

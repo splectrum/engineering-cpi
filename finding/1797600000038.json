@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c2adeae0-2626-464f-ba23-a5952e4b8033/correction/1",
+ "offset": 1797600000038,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "c2adeae0-2626-464f-ba23-a5952e4b8033",
+  "timestamp": "2026-12-10T06:16:12.525Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step's scope, taken from the vision",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude rewrote item 6 to enforce \"The builder writes only its own files and reads the package's only as input\" and fix what breaks it; the human: \"it is too early to constrain already in an implementation. That is beyond the scope of this task.\""
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "07a38a4b-fee7-4464-8df6-99593a178a56/correction/1",
+ "offset": 1797600000058,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "07a38a4b-fee7-4464-8df6-99593a178a56",
+  "timestamp": "2026-12-10T07:37:31.505Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "Claude kept the wrapper's exception for `bundle/run` and the \"Tooling\" rule's one JSON line; the human: \"I don't care too much about the tooling rule, it propose to remove. The output should be consistent across the board, the output format is a concern of the caller\"."
+ }
+}

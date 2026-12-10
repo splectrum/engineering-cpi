@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "760458ea-5b46-49b7-b40a-bdf77fed2580/question/1",
+ "offset": 1797600000067,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "760458ea-5b46-49b7-b40a-bdf77fed2580",
+  "timestamp": "2026-12-10T08:49:07.350Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/agents/implementer.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Change the implementer profile that way and push it to `main`, then start the implementer on item 3?\", asked again at 02aa258a; the human: \"update the implementer directive: only unit tests, pre-release is after implementation\"."
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/9",
+ "offset": 1797600000002,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "start": "2026-12-10T08:38:54.490Z",
+  "end": "2026-12-10T12:43:37.561Z",
+  "tasks": [
+   "builder-from-root"
+  ],
+  "lastEvent": "02631f59-09d8-42b9-b19c-af7d3a13bc60",
+  "summary": "After the compaction Claude answered the human on the early compaction and the machine's restart, deleting the scratchpad's leftovers of earlier tasks. Items 1 and 2 (licences in the bundle, the three handlers) came back from the implementer and its reviewer; Claude re-ran the full pre-release mid-step and the human stopped it: unit tests only at step 9, the pre-release at 10, written into the implementer's profile and the model's step 9. Item 3 (the handler mapping in the dispatcher) and item 4 (CPI's wrapper, `scripts/action.js`) were implemented and reviewed, their open points decided by the human, no automatic fallback among them. On the human's question about the closing review, Claude found it had ticked items with no sign-off: each item's findings and closures recorded in the plan, items 1-4 signed off by a reviewer, the model's steps 9 and 11 rewritten. Item 5, the documentation, was written in headline form once the human said it relies on Claude's judgment as main user; its review found callers relying on the fallback, which the human restored for backward compatibility, with protocols plural and the built facts taken out of the vision. Item 6 was evaluated and signed off, step 10 passed after a code edit in an additional repository was reverted, and step 11 wrote the backlog lines and the handover. The human had the closing review's info changes, then its code changes, made in the task as a plan item back at 9 rather than the backlog, the model amended for it, and asked for the step log to stay linear; `commit.js` and the layer's log were changed so."
+ }
+}

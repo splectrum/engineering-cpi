@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "178fb9b6-b573-43d7-a385-dc31caa5789b/correction/1",
+ "offset": 1797600000062,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "178fb9b6-b573-43d7-a385-dc31caa5789b",
+  "timestamp": "2026-12-10T07:51:58.319Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Say what is being done",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude reported step 6 with its commits and a re-run commit point (\"committed as `e08c551`, on top of `4af746c`\"); the human: \"stop mentioning commits, we work latest, the commits don't serve a purpose\"."
+ }
+}

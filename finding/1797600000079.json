@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "01d03d6b-5598-447f-85da-c84fa27de2a4/question/1",
+ "offset": 1797600000079,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "01d03d6b-5598-447f-85da-c84fa27de2a4",
+  "timestamp": "2026-12-10T11:36:22.793Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Go ahead with all four, and fix the `bundle..answered` event?\"; the human: \"yes, go ahead with all four\"."
+ }
+}

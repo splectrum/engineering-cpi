@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "37d62556-8afe-43a7-a542-77b1de56e110/slip/1",
+ "offset": 1797600000013,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "37d62556-8afe-43a7-a542-77b1de56e110",
+  "timestamp": "2026-12-09T19:09:27.566Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": true,
+  "by": [
+   "claude"
+  ],
+  "what": "The backlog rewrite was committed on local `main` before the human's go-ahead to push it; a check flagged the unpushed commit and Claude moved it to its own branch and reset `main` (\"Local `main`: reset to match `origin/main`\")."
+ }
+}

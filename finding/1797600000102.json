@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "c20653d4-ad1a-490d-8e5a-398d3e3e2f6a/correction/3",
+ "offset": 1797600000102,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 10,
+  "event": "c20653d4-ad1a-490d-8e5a-398d3e3e2f6a",
+  "timestamp": "2026-12-10T13:01:10.744Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/The release is the authoritative build, the package the authority on its information",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's impression held step 10's report technically stale after the info changes; the human: \"the hash you have after 10 is without value since the release is build here - the package final report is done by local prior to doing the release\"."
+ }
+}

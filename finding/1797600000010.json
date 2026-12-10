@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c5c6cc0b-85fc-46d5-a084-fe162252df1f/correction/1",
+ "offset": 1797600000010,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "c5c6cc0b-85fc-46d5-a084-fe162252df1f",
+  "timestamp": "2026-12-09T19:06:32.994Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Ids, not versions",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "To \"why is it cleared, why not updated where needed?\" Claude proposed a module-by-module update or a build-beside-and-swap; the human: \"why don't you use the same hash for the node_modules folder?\"; Claude: \"No change, no work ... A failed run fixes itself\"."
+ }
+}

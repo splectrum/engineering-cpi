@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "99ea1f90-0671-42de-b8b2-a2e91b9c81f4/question/1",
+ "offset": 1797600000032,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "99ea1f90-0671-42de-b8b2-a2e91b9c81f4",
+  "timestamp": "2026-12-10T05:59:45.179Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Are the name `CONTEXT` and \\\"unset means build\\\" right? Then I'll write it into item 3.\"; the human raised the top package's records instead."
+ }
+}

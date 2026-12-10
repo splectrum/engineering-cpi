@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ac1e7f16-fc5c-47da-8263-fdd329cea6e5/correction/1",
+ "offset": 1797600000055,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "ac1e7f16-fc5c-47da-8263-fdd329cea6e5",
+  "timestamp": "2026-12-10T07:23:23.466Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude recommended keeping two kinds of output, tool-readable for the generated records, the request contract for handlers; the human: \"6. I prefer the same output structure, the wrapper can deal with the 'friendly output' requirements\"."
+ }
+}

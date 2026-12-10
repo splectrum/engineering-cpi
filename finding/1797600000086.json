@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf/correction/3",
+ "offset": 1797600000086,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 9,
+  "event": "262bc6c3-1cad-4aae-8f5d-af5f2cc856cf",
+  "timestamp": "2026-12-10T12:02:50.182Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "No argument was refused after the human's \"no automatic fallback\", against the old-runtime compatibility settled at e9d153aa; the human: \"For no arg invocation, do whatever the main dispatcher is doing now - obvious since we are working in compatibility mode B and be backward compatible\"."
+ }
+}

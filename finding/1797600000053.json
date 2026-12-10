@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "61d3c18b-4851-446b-b118-b066c0d748d1/correction/2",
+ "offset": 1797600000053,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "61d3c18b-4851-446b-b118-b066c0d748d1",
+  "timestamp": "2026-12-10T07:19:07.465Z",
+  "task": "builder-from-root",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed the in-situ tests and `bundle/protocol` as `build: false, runtime: true` and `bundle/…` keyed by package; the human: \"we are dealing with the protocol/action format of invocation, the current runtime code would not use that ... those not be in the handlers. The new runtime code would not use the protocol script\"."
+ }
+}

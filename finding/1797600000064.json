@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f20262ba-ff19-4778-ad82-61354d99dbe2/question/1",
+ "offset": 1797600000064,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "f20262ba-ff19-4778-ad82-61354d99dbe2",
+  "timestamp": "2026-12-10T07:55:24.959Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "\"Next is step 8, the baseline test ... Should I run it?\"; the human: \"go ahead with step 8\"."
+ }
+}

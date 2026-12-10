@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6db2ed4e-3917-41cb-a626-bc40a67ca3b4/correction/1",
+ "offset": 1797600000028,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "6db2ed4e-3917-41cb-a626-bc40a67ca3b4",
+  "timestamp": "2026-12-10T05:43:45.289Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/task/builder-from-root/plan.md",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude mapped `/run` to `bundle/run` as told but would \"leave them as they are in this task\" for `/protocol`, `/deploy`, `/test/…`; the human: \"also for the other functions, i.e. leading / is replaced by bundle/\"."
+ }
+}

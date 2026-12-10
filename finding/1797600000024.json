@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1f714fe9-cdef-4c07-acd0-813522756a41/correction/1",
+ "offset": 1797600000024,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "1f714fe9-cdef-4c07-acd0-813522756a41",
+  "timestamp": "2026-12-10T05:27:34.479Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for step 0: \"This conversation is long, so run `/clear` and then ask me to start the task\", though the segment began with the human's `/clear`; the human: \"we started with a clear context already\"."
+ }
+}

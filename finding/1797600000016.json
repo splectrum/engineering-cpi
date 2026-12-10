@@ -1,0 +1,23 @@
+{
+ "topic": "/finding",
+ "key": "54632225-43fa-4973-b825-5a483a91c94f/question/1",
+ "offset": 1797600000016,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "54632225-43fa-4973-b825-5a483a91c94f",
+  "timestamp": "2026-12-10T04:17:16.918Z",
+  "task": "builder-from-root",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "claude"
+  ],
+  "what": "\"Should I go ahead with the backlog rewrite as listed in my last message?\", the third asking in a row (5bda8c5e \"Should I write this into the rewrite of `builder-from-root`?\", d3cf81e1); the human asked on the protocol actions instead."
+ }
+}

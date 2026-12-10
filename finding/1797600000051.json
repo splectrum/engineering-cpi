@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "61d3c18b-4851-446b-b118-b066c0d748d1/context-lost/1",
+ "offset": 1797600000051,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 8,
+  "event": "61d3c18b-4851-446b-b118-b066c0d748d1",
+  "timestamp": "2026-12-10T07:19:07.465Z",
+  "task": "builder-from-root",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system",
+  "written": false,
+  "by": [
+   "claude",
+   "fresh-agent"
+  ],
+  "what": "Cycle 2 raised a protocol's single concern against the vision; the human: \"3. we relaxed this a while ago, you must have forgotten to update the vision. It's about protocols having an 'overall single concern'.\", settled in an earlier conversation and written nowhere."
+ }
+}
