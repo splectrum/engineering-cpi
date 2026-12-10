@@ -8,29 +8,34 @@ The permanent state: the backlog (`backlog/`), the template
 (`model-task/`), the tasks in progress (`wip/`), the record of the work.
 
 **Task-based changes only** (from the task after `step-log`; the rule:
-`base-docs-hdlc`, "CPI's interface"), CPI's detail: CPI is an additional repository of the task that changes it (`setup.js
-splectrum/engineering-cpi --also`), copied in as is but its `.git`, its
-base in `workspace/bases.json`, pushed at 12 with its `main` at its
-base, like any other; its code may change, the one additional
-repository that may carry code (CPI has no build, no release). A
-backlog line found mid-task goes into the task's copy, landing with it.
-Outside a task, on `main`: step 1's `wip/` line, and the backlog's
-grooming between tasks (`docs/planning/`); a task open meanwhile finds
-its base moved at 12 and is brought up to date first, as for any
-repository; a patch onto a moved `main` never.
-Changing: `step-log` item 4 (the scripts brought to it).
+`base-docs-hdlc`, "CPI's interface"), CPI's detail: CPI is an
+additional repository of the task that changes it (`setup.js
+splectrum/engineering-cpi --also`), copied in as is but its `.git` and
+its `sources/`, never copied, its base in `workspace/bases.json`,
+pushed at 12 like any other, its `main` at its base (`push.js`, with
+`--also-only` when the task has no package); its code may change, the
+one additional repository that may carry code (CPI has no build, no
+release): the info checks pass it ("Bases"). A backlog line found
+mid-task goes into the task's copy, landing with it. Outside a task, on
+`main`: step 1's `wip/` line, and the backlog's grooming between tasks
+(`docs/planning/`); a task open meanwhile finds its base moved at 12
+and is brought up to date first, as for any repository
+(`update-base.js`, "Bases"); a patch onto a moved `main` never.
 
 ## `task/<label>`
 
-A task's layer: a fresh branch made from `main`'s `model-task/` and
-pushed (`open.js`, step 2), the task's work in it, checked out at a
-fixed path, not a scratchpad; transient, deleted at the closure
-(`close.js`). Its own `CLAUDE.md` says where to look in it.
+A task's layer: a fresh branch made from `main`'s `model-task/`, its
+step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
+task's work in it, checked out at a fixed path, not a scratchpad;
+transient, deleted at the closure (`close.js`), once its `wip/` line is
+gone and its log on the remote has the digest's (16) `done`. Its own
+`CLAUDE.md` says where to look in it.
 
 ## The workspace
 
 `workspace/`: the package the task works on, copied in as is at
-`<org>/<name>` (`setup.js`); the additional repositories, info only, at
+`<org>/<name>` (`setup.js`); the additional repositories, info only
+(CPI its code too, "`main`"), at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
 a module's copy is its repository as is (`base-docs-hdlc`, "Single
 concern").
@@ -62,19 +67,34 @@ concern").
 
 `workspace/bases.json`: each repository's commit its copy was taken
 from, committed: the package and the additional repositories
-(`setup.js`), each module the package carries (`update.js`); what
-`push.js` checks each repository's `main` against. Step 6's commit is
-the workspace as set up, the base `push.js` diffs from: nothing in
-`workspace/` is edited before it; an additional repository is set up
-while 6 is the last commit point, not later; 6 again only adds a
-repository newly set up.
-Changing: `step-log` item 4 (`--also` before 11, the patches from
-each repository's base, a base moved on brought up).
+(`setup.js`), each module the package carries (`update.js`). An
+additional repository is set up at any time before 11 (`setup.js
+--also`, refused once the log has a line of 11), its base recorded.
+
+- **A copy's change**: the copy against its repository at its base
+  (`scripts/lib/info.js`), the repository read where it is (cloud, its
+  clone in `sources/code/`, CPI its own checkout; local, its own copy),
+  the base fetched there when missing. The additional repositories'
+  changes info only, checked by `commit.js` at each point, `test.js`
+  and `push.js`; CPI's code allowed.
+- **The push** (12, `push.js`): each repository's change, from its base
+  to the copy at the signed-off commit, applied in local's own copy;
+  each `main` at its base first, or the change there already (a rerun).
+- **A base moved on**: a repository's `main` moved from its base,
+  `push.js` stops, naming it; `update-base.js` brings the copy up to
+  date in the layer: `main`'s diff from the base applied to the copy (a
+  conflict, the patch not applying, stops it, nothing written), its
+  base in `workspace/bases.json` then its `main`, the info check run
+  again; committed at the next point. Found at 12, a failure, the
+  collaborator deciding (`steps.md`, "A failure"): an additional
+  repository's change, info, a rerun of 12 after `update-base.js`; the
+  package's, a plan reset, back through 10 and 11. A module the package
+  carries: `update.js` (7).
 
 ## Cloud and local
 
-A task runs on two sides, cloud and local; which steps each runs:
-`steps.md`, "The sides". What each can do:
+A task runs on two sides, cloud and local; which steps each runs, and
+the handover between them: `steps.md`, "The sides". What each can do:
 
 - **Cloud**: its git proxy refuses a branch deletion (the closure is
   local's); its `gh` lists no organisation (`sources-list.js` is
@@ -84,8 +104,6 @@ A task runs on two sides, cloud and local; which steps each runs:
   synced with GitHub, the change applied, committed, pushed
   (`scripts/lib/repos.js`); a copy with local changes stops it, never
   reset; never in `sources/`.
-
-Changing: `step-log` item 4 (the layer the handover).
 
 ## The logs
 

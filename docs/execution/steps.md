@@ -45,17 +45,24 @@ directive is, at 4. Local works as cloud: the same list, the same log,
 the same rules; an `N/A` step skipped, wherever it is. What each side
 can do: `layers.md`, "Cloud and local".
 
-- **The handover at 11**: `local.md`, a commit on CPI's `main`, outside
-  the layer.
+**The handover, the layer itself** (its list, its log, its commits): the
+next step to run on the other side, the side in hand commits and pushes
+the layer, a commit point, and stops; the other starts by fetching it
+and runs on until the next step is back on the first side, then the
+same. **One writer at a time**: the layer the side's in hand alone,
+the side that ran its last line, or the one it was handed to (its next
+line its own, not `N/A`); the other writes nothing, hands over, and a
+layer diverged from its remote, or a push refused, stops a run, nothing
+merged, never forced. Both through the dispatcher ("The dispatcher").
+
 - **Local's run, the push to the ripple**: each step a dry run first
   where it has one; its report in `local.md`, each step's outcome in
   words, not only hashes, then the next (the digest, cloud).
 - **The closure**: one commit on `main`, the `wip/` line removed and
   local's report in `local.md`; then `close.js` deletes the layer.
 
-Changing: `step-log` items 4, 5 and 8 (the layer the handover, through
-the dispatcher; `local.md` removed, the log the report; the digest
-before the closure, as the template has it).
+Changing: `step-log` items 5 and 8 (`local.md` removed, the log the
+report; the digest before the closure, as the template has it).
 
 ## The log
 
@@ -75,11 +82,14 @@ list's), `event` one of:
 Appended by whoever did the step: the implementer a `9.n`'s `done`, the
 reviewer each `signed-off`, the digester the digest's (16), the task
 leader the rest (the steps it runs, the scripts' and the
-collaborator's, an `N/A` skipped). One writer at a time: the
-dispatcher's alternation. A line's commit: "Commit points". 0 is logged
-as any step; the log ends at 17's line, the closure's, appended before
-`close.js` deletes the layer; 18, the clear, is not logged. Where it
-goes: `layers.md`, "The logs".
+collaborator's; an `N/A` skipped, through the dispatcher; a point's
+line, through `commit.js`); on the side in hand ("The sides"). Opened
+empty with the layer (`open.js`, at 2): 0-2, run by the task leader
+before the layer exists, are logged first, in order, once it is there,
+committed with the next point. A line's commit: "Commit points". The
+log ends at 17's line, the closure's, appended before `close.js`
+deletes the layer; 18, the clear, is not logged. Where it goes:
+`layers.md`, "The logs".
 
 Read with the list, the two walked together: each event the list's
 next line, matching it, in order; a sign-off step (5, 11, a `9.n`)
@@ -88,10 +98,47 @@ meanwhile, a review's points applied), or on its `failed`; after a
 `failed`, its step again (a rerun) or a plan reset's `9.n` ("A
 failure"), any other step refused; after a failed `9.k` the walk cannot
 tell a reset's `9.n` from the plan's next item: the task leader keeps
-them apart, the dispatcher from item 4. The position: the last line so reached; the next step: the
-list's line after it, or a sign-off step's own until it is signed off.
-Changing: `step-log` item 4 (opened empty by `open.js`; `commit.js` and
-the dispatcher, `next.js`, appending).
+them apart, the dispatcher's `--decided` taking either. The position:
+the last line so reached; the next step: the list's line after it, or a
+sign-off step's own until it is signed off.
+
+## The dispatcher
+
+`scripts/next.js --side=cloud|local [--decided]`, run by the task
+leader from the layer's root, its first run after 2 (0-2 logged first:
+"The log"): the layer fetched first and brought to its remote, a
+fast-forward (diverged, it stops: "The sides"); then the list and the
+log walked ("The log"), the next step dispatched:
+
+- **0-2 not logged**: said, logged first (0, the clear: done now only
+  when substantial planning came before, else done already, the last
+  task's 18, its note saying so);
+- **a failure** the log's last line: stopped; a rerun or a plan reset,
+  the collaborator's decision ("A failure"); once decided and its lines
+  in the list, run again with `--decided`, it goes on to the rerun's
+  line or the reset's `9.n`. Its line on the other side: handed over,
+  that side running with `--decided` until the line is logged.
+  `--decided` with no failure refused;
+- **the layer not this side's** ("The sides"): handed over, nothing
+  written, before any skip;
+- **`N/A`**: logged `skipped` by the task leader, wherever its side, and
+  on;
+- **the next step on the other side**: the handover ("The sides"), its
+  commit by `commit.js` ("Commit points"), the other side named;
+- **a sign-off step done** (5, 11, a `9.n`): stopped, the reviewer's
+  sign-off awaited;
+- **`C`**: stopped, what the collaborator is needed for said; at 18,
+  the context cleared now;
+- **`A`**: its action said; a script's with its full command, a dry run
+  first where the step has one (12, 13, 14), its arguments from the
+  layer (the package the one in `workspace/`, the label the branch's,
+  `push.js`'s signed-off commit the last point's), a placeholder where
+  they cannot be worked out. The dispatcher says, the task leader runs:
+  it runs the command, checks it, and logs `done` or `failed`; the
+  dispatcher runs no step's script, only `commit.js` at a side change.
+
+Its output a line of JSON (the step, its directive, its side, what to
+do, an `A` step's `command`, a list), then a sentence.
 
 ## Module update and baseline first
 
@@ -104,18 +151,27 @@ carrying a changed module, nothing more.
 
 ## Commit points
 
-The layer's only commits but `open.js`'s, each by `commit.js`, pushed:
-at the end of 3, 4, 5, 6, 8, 10 and 11, 0-2, 7 and 9 in the next
-one's; the steps up to it ticked in `steps.md`, it annotated, its
-message `Step <n>: <annotation>`; the next point, or the last again (a
-rerun, its annotation replaced). A log line's commit is the one that
-added it, its first appearance in `git log -- steps.jsonl`. Step 6's:
-the workspace as set up (`layers.md`, "Bases").
-Changing: `step-log` item 4 (4, 5, each `9.n`, each side change, a
-failure looping back; a point's commit the one adding its log line,
-the lines since the last point with it, its message `Step <n>:
-<note>`, `<n>` the step it closes (`5`, `9.2`, the step before a side
-change), `<note>` that line's).
+The layer's only commits but `open.js`'s, each by `commit.js`, pushed
+(a refused push stops it, a second writer: "The sides"; CPI's detail of
+`base-docs-hdlc`'s "a push refused is merged", which a layer does not
+take), at the points the log makes, nothing marked in the template:
+
+- **4** done, the plan, after the collaborator's approval;
+- **5 and each `9.n`** signed off;
+- **each side change**: the step before it, the last run on the side in
+  hand (not one skipped), committed by that side ("The sides");
+- **a failure** (`failed`), the state before a plan reset kept.
+
+An `N/A` step never a point; what lies between goes in the next one's
+commit. A point's commit adds its log line, appended by `commit.js` if
+not yet there (the task leader's, its note given), with the lines since
+the last point; its message `Step <n>: <note>`, `<n>` the step it closes
+(`4`, `5`, `9.2`, the step before a side change), `<note>` that line's.
+Run again at the same point (a rerun), nothing is appended, what is new
+committed and pushed. The log committed must be the working log's
+start, byte for byte (a line before never rewritten), else it stops. A
+log line's commit is the one that added it, its first appearance in
+`git log -- steps.jsonl`.
 
 ## An item done
 
@@ -141,10 +197,10 @@ signed off as its `9.n`, then 10 and 11 again.
 ## A failure
 
 A step failing: its `failed` line, its note what failed, appended by
-whoever ran it; the run stops there, the layer and the `wip/` line
-kept. Where the task returns, the task leader decides with the
-collaborator: a plan reset ("Plan resets"), or a rerun alone, a
-transient failure: the failed step's line put again directly after it,
-no item; nothing goes on before it.
-Changing: `step-log` items 4 and 5 (the dispatcher stopping; local's
-report in `local.md` until it is removed).
+whoever ran it; a commit point; the dispatcher stops there, the layer
+and the `wip/` line kept. Where the task returns, the task leader
+decides with the collaborator: a plan reset ("Plan resets"), or a rerun
+alone, a transient failure: the failed step's line put again directly
+after it, no item; nothing goes on before it.
+Changing: `step-log` item 5 (local's report in `local.md` until it is
+removed).

@@ -2,6 +2,8 @@
 // <root>/<org>/<name>, CPI one of them (<root>/splectrum/engineering-cpi);
 // what local writes to a repository is written there: synced with GitHub,
 // the change applied, committed, pushed. Not sources/ (read-only, step 3).
+//   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
+//     tree (a cloud session's checkout is not)
 //   root(): the tree's root, from CPI's place
 //   copyOf(repo) -> its copy, cloned if not there; clean, on main, synced
 //     with origin/main (fetched, fast-forwarded); a copy with local changes
@@ -16,13 +18,17 @@ import { spawnSync } from 'bare-subprocess'
 import { run } from './run.js'
 import { cpi } from './sources.js'
 
-export function root () {
+export function isLocal () {
   const r = realpathSync(`${cpi}/../..`)
-  if (!existsSync(`${r}/splectrum/engineering-cpi`) || realpathSync(`${r}/splectrum/engineering-cpi`) !== realpathSync(cpi)) {
+  return existsSync(`${r}/splectrum/engineering-cpi`) && realpathSync(`${r}/splectrum/engineering-cpi`) === realpathSync(cpi)
+}
+
+export function root () {
+  if (!isLocal()) {
     console.error(`${cpi}: not at <root>/splectrum/engineering-cpi, local's tree of copies; local only`)
     process.exit(2)
   }
-  return r
+  return realpathSync(`${cpi}/../..`)
 }
 
 const g = (at, ...args) => run('git', ['-C', at, ...args])

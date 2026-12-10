@@ -9,21 +9,22 @@
 // local's integrate.js finds the workspace as its main. Its totals, from the
 // report (test-reports/full.json). Run from the layer's root, on haicc's Bare
 // (sources/haicc/bare/bin/bare), after sources.sh (step 3). Before it, each
-// additional repository info only against the workspace as set up
-// (lib/info.js, as commit.js checks it); code there stops it. Also run at
-// step 8, the baseline.
+// additional repository info only, its copy against its base (lib/info.js,
+// as commit.js checks it; CPI's code allowed); code there stops it. Also
+// run at step 8, the baseline.
 //   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
 import { inLayer } from './lib/run.js'
 import { additionalCode } from './lib/info.js'
-import { additional, stepCommit } from './lib/layer.js'
+import { additional, bases } from './lib/layer.js'
 import { sources, readJson } from './lib/sources.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
 
 const name = process.argv[2]
 if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
 inLayer()
-const code = additionalCode(stepCommit(6), additional())
+let code
+try { code = additionalCode(additional(), bases()) } catch (err) { console.error(err.message); process.exit(1) }
 if (code.length) { console.error(`code in an additional repository (info only): ${JSON.stringify(code)}`); process.exit(1) }
 const work = `${process.cwd()}/workspace`
 const { listOf } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)

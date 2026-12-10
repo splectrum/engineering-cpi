@@ -9,7 +9,9 @@
 //   parseList(text) -> [{ id, directive, where, title, what, action }, ...]
 //   readList(file) -> parseList of the file
 //   check(event) -> the event, as it is; throws unless of the log's shape
-//   readLog(file) -> [event, ...], each checked; [] when there is no file
+//   parseLog(text, name = 'steps.jsonl') -> [event, ...], each checked;
+//     [] for an empty text (a log at a commit: close.js)
+//   readLog(file) -> parseLog of the file; [] when there is no file
 //   append(file, event) -> the line appended; the event checked first,
 //     `time` now when not given; nothing before it rewritten
 //   walk(list, events) -> { position, index, open, failed, last, next }:
@@ -19,9 +21,19 @@
 //     failed the last event a failure (the next event its step again, a
 //     rerun, or a 9.n, a plan reset; any other step refused; after a
 //     failed 9.k a reset's 9.n not told from the plan's next item: kept
-//     apart by the task leader, the dispatcher from step-log item 4),
+//     apart by the task leader, next.js --decided taking either),
 //     last the last event, next the list's line to run next (null past
 //     the end); 18, the clear, never logged
+//   inHand(list, w) -> the last line run of the walk w, not skipped (its
+//     side the side in hand), null before any
+//   ahead(list, w) -> the next line to run, past the N/A lines (skipped
+//     wherever they are): the walk's next, null past the end
+//   point(list, events) -> the commit point the log's last line makes,
+//     { step, why, event }, or null (docs/execution/steps.md, "Commit
+//     points"): why among 'plan' (4 done), 'sign-off' (5 or a 9.n signed
+//     off), 'failure' (failed), 'side change' (the next line to run on
+//     the other side than the last run); step and event the line it
+//     closes, the last run, not skipped: an N/A never a point
 // check() holds every event to the shape; of the actors it checks only
 // the sign-off's, the reviewer's: the others by convention.
 import { readFileSync, existsSync, appendFileSync } from 'bare-fs'
@@ -70,15 +82,15 @@ export function check (e) {
   return e
 }
 
-export function readLog (file) {
-  if (!existsSync(file)) return []
-  const text = readFileSync(file, 'utf8')
+export function parseLog (text, name = 'steps.jsonl') {
   if (!text) return []
-  if (!text.endsWith('\n')) throw new Error(`${file}: its last line unended`)
+  if (!text.endsWith('\n')) throw new Error(`${name}: its last line unended`)
   return text.slice(0, -1).split('\n').map((l, k) => {
-    try { return check(JSON.parse(l)) } catch (err) { throw new Error(`${file}:${k + 1}: ${err.message}`) }
+    try { return check(JSON.parse(l)) } catch (err) { throw new Error(`${name}:${k + 1}: ${err.message}`) }
   })
 }
+
+export const readLog = file => existsSync(file) ? parseLog(readFileSync(file, 'utf8'), file) : []
 
 export function append (file, event) {
   const e = check({ time: new Date().toISOString(), ...event })
@@ -126,4 +138,33 @@ export function walk (list, events) {
     last,
     next: open ? list[index] : list[index + 1] ?? null
   }
+}
+
+export function inHand (list, w) {
+  for (let k = w.index; k >= 0; k--) if (list[k].directive !== 'N/A') return list[k]
+  return null
+}
+
+export function ahead (list, w) {
+  if (w.open) return w.next
+  for (let k = w.index + 1; k < list.length; k++) if (list[k].directive !== 'N/A') return list[k]
+  return null
+}
+
+export function point (list, events) {
+  const w = walk(list, events)
+  const last = w.last
+  if (!last) return null
+  if (last.event === 'failed') return { step: last.step, why: ['failure'], event: last }
+  const why = []
+  if (last.event === 'done' && last.step === '4') why.push('plan')
+  if (last.event === 'signed-off' && last.step !== '11') why.push('sign-off')
+  const hand = inHand(list, w)
+  const next = ahead(list, w)
+  if (hand && next && next.where !== hand.where) why.push('side change')
+  if (!why.length) return null
+  // The line closed: the last one run, not skipped (a skip after it only
+  // with a side change).
+  const event = events.findLast(e => e.event !== 'skipped')
+  return { step: event.step, why, event }
 }
