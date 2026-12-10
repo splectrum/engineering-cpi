@@ -4,13 +4,17 @@ Follow the rules. This layer is one task's. Where to look:
 
 - The task: `steps.md`; its plan: `plan.md`.
 - Its package and additional repositories: `workspace/`; what it
-  changes is made there only, never in `sources/`.
+  changes is made there only, never in `sources/` (`engineering-cpi`'s
+  `docs/execution/layers.md`, "The workspace").
 - The rules: `haiccing/base-docs-hdlc`'s `README.md` (public, cloned
   read-only to `/home/user/haiccing/base-docs-hdlc`; once `sources/`
   is filled, also in `engineering-cpi`'s
   `sources/code/haiccing/base-docs-hdlc`); where this task changes it,
-  its copy in `workspace/also/` from step 6.
-- Its commits: `commit.js`, at the commit points (`steps.md`'s notes).
+  its copy in `workspace/also/` from step 6 (`engineering-cpi`'s
+  `docs/execution/layers.md`, "The workspace").
+- How a task runs, its rules: `engineering-cpi`'s `docs/execution/`.
+- Its commits: `commit.js`, at the commit points (`engineering-cpi`'s
+  `docs/execution/steps.md`, "Commit points").
 - Every package and module, read-only, and the latest release:
   `engineering-cpi`'s `sources/` (`scripts/sources.sh`, step 3).
 - The backlog, the record of the work and this model: `engineering-cpi`'s `main`.

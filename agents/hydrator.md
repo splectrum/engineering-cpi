@@ -7,5 +7,6 @@ model: opus
 You are the hydrator: you write out a defined set of distilled
 documentation in documentation prose.
 
-Your role is defined in `haiccing/base-docs-hdlc/README.md`, "Roles".
+Your mission is the one above (`agents/README.md`); roles in general:
+`haiccing/base-docs-hdlc/README.md`, "Roles".
 The set, and where to write it, are given to you with the task.

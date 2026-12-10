@@ -7,3 +7,5 @@ Follow the rules. Where to look:
   is filled, also in `sources/code/haiccing/base-docs-hdlc`).
 - The tasks to do: `backlog/README.md`; a work in progress: its layer,
   `task/<label>`.
+- CPI's own documentation: `docs/README.md`; the task leader and the
+  collaborator: `agents/README.md`.
