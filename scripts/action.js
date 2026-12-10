@@ -14,9 +14,11 @@
 //           it is run from) also a JSON line appended to its log.jsonl,
 //           { time, task_step, level, event, line }, a step's also ms;
 //           outside one, standard error only
-//   the boundary  one info entry a run, written here once the bundle is
-//           called, <protocol>.<action>.answered: the target, its
-//           arguments, the outcome and the exit code
+//   the boundary  one info entry a run, its own refusals among them,
+//           <protocol>.<action>.answered (what of it reads): the target,
+//           its arguments, the outcome and the exit code; a refusal's
+//           entry its level info and its step none when those were what
+//           it refused
 //   --step=<n>  the task step its entries carry; refused in a layer
 //           without it
 //   --log=<level>  the level kept, for the file and standard error alike:
@@ -71,6 +73,9 @@ const answer = (ok, message, attachments = []) => ({ target: target ?? null, ok,
 const refusal = message => ({ target: target ?? null, ok: false, refused: true, message, attachments: [] })
 const codeOf = a => a.refused ? 2 : a.ok ? 0 : 1
 function done (a) {
+  // the boundary: one info entry a run, what was asked and how it was answered
+  const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
+  log('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`)
   console.log(own.json ? JSON.stringify(a) : rendered(a).join('\n'))
   process.exit(codeOf(a))
 }
@@ -92,30 +97,22 @@ function rendered (a) {
 const counted = c => c ? `${c.passed}/${c.total}` : 'none'
 const unitLine = u => `${u.unit}: ${u.ok ? 'passed' : 'failed'}, tests ${counted(u.tests)}, asserts ${counted(u.asserts)}`
 
-// The wrapper's own refusals, before the bundle is called.
 const layer = existsSync('steps.md')
-if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
-if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>, --log=<level>; the usage, ${USAGE}.`))
-if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
-if (own.step !== null && !/^\d+$/.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step's number.`))
-if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
-if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
-// catch: a file that does not read as a bundle: refused, said
-try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bundle: ${file}.`)) }
-if (layer && own.step === null) done(refusal('Refused: --step=<n> missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
 
 // The exec: log and step only, each entry on standard error and, in a
 // layer, appended to its log.jsonl; kept to the level given.
-const protocol = target.slice(0, target.indexOf('/'))
-const action = target.slice(target.indexOf('/') + 1)
-const most = Math.max(LEVELS.indexOf(own.level), 1)
+// A target's protocol and action, as far as it reads; a level or a step
+// not given right: info, none, for the refusal's own entry.
+const protocol = target?.includes('/') ? target.slice(0, target.indexOf('/')) : null
+const action = target?.includes('/') ? target.slice(target.indexOf('/') + 1) : null
+const most = Math.max(LEVELS.includes(own.level) ? LEVELS.indexOf(own.level) : LEVELS.indexOf('info'), 1)
 const kept = lvl => LEVELS.indexOf(lvl) <= most
 function write (lvl, event, line, ms = null) {
   if (!kept(lvl)) return
   const ev = [protocol, action, event].filter(Boolean).join('.')
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${ev}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
-  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: Number(own.step), level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
+  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: /^\d+$/.test(own.step ?? '') ? Number(own.step) : null, level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
 }
 const log = (lvl, event, line) => write(lvl, event, line)
 const step = async (event, line, fn, lvl = 'verbose') => {
@@ -135,6 +132,17 @@ const exec = new Proxy({ log, step }, {
   }
 })
 
+// The wrapper's own refusals, before the bundle is called.
+if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
+if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>, --log=<level>; the usage, ${USAGE}.`))
+if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
+if (own.step !== null && !/^\d+$/.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step's number.`))
+if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
+if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
+// catch: a file that does not read as a bundle: refused, said
+try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bundle: ${file}.`)) }
+if (layer && own.step === null) done(refusal('Refused: --step=<n> missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
+
 // A standalone run: HAICC_BUILD set before the bundle is imported.
 process.env.HAICC_BUILD = '1'
 const at = new URL('file:///')
@@ -148,7 +156,4 @@ try {
   // catch: run() throwing (a bundle built before the handler mapping): said, not ok, exit 1
   a = answer(false, err?.message ?? String(err))
 }
-// The boundary: one info entry, what was asked and how it was answered.
-const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
-log('info', 'answered', `${[target, ...given].join(' ')}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`)
 done(a)
