@@ -1,0 +1,24 @@
+{
+ "topic": "/measure",
+ "key": "builder-from-root",
+ "offset": 1797600000001,
+ "timestamp": "2026-12-10T13:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/8",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/9",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/10"
+  ],
+  "correctionsRepeated": 27,
+  "contextLost": 4,
+  "relays": 1,
+  "questionsDocumented": 19,
+  "stepsUnassisted": null,
+  "slips": 10,
+  "findings": 102,
+  "summary": "Segments 8 to 10: builder-from-root from the clear to step 17. The corrections fall in two patterns. The design came from the human, point by point: the builder doing no sourcing, the node_modules hash, the protocol-action pattern and a simple CPI wrapper instead of a dispatcher change, the handler mapping's record and its two flags, an environment variable for a standalone run, the `/` form as the compatibility switch, one output structure, and the old runtime kept working; Claude's proposals were workable but heavier each time, and twice broke the compatibility already agreed (unset meaning build, no argument refused). And the process was tuned by the human as it ran: the task restated in the plan, not wip; commits not mentioned; unit tests only at step 9, the pre-release at 10; per-item findings recorded and signed off; the closing review's scope; the task's own fixes back to 9, not the backlog; the step log linear, then append-only; the documentation left to Claude's judgment as its main user; the scattered rules Claude's to report and fix. Claude kept turning the human's ideas into backlog offers (\"this is the idea only\"), asked for a clear already done, and batched questions until told \"one by one\". Most questions were go-aheads on the steps, about half answered by the documentation. Context lost: a protocol's overall single concern, settled before and never written; push permission asked again after the clear; commits named again after each compaction. The slips: claims and lines written before the code was read (the per-package copy, the fallback checked on haicc alone), items ticked and step 5 committed without sign-off, a code file edited in an info-only repository, a rebase on main, a mid-step commit, files deleted unasked; the reviewers and the tools caught some, no one the rest. The per-item reviews earned their place: the fallback's callers and the wrapper's gaps were found before step 10. Found by both: 57; Claude alone 19, mostly its own go-aheads and design corrections; the fresh agent alone 26, the slips no one reacted to, the context lost across compactions and further design corrections. The rules most concerned: base-docs-hdlc 'Autonomy first', 'Check before asking', 'Point by point, briefly', 'One concern, one place', 'From vision to work'; model-task's steps."
+ }
+}
