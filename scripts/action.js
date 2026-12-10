@@ -9,27 +9,37 @@
 //           <protocol>.<action>.<event>; each entry a line on standard
 //           error, <level> <event>: <line>, a step's (<ms> ms) after it, its
 //           line said once its result is there (a function of it), a step
-//           that throws logged, then thrown on; in a task layer (steps.md in
-//           the folder it is run from) also a JSON line appended to its
-//           log.jsonl, { time, task_step, level, event, line }, a step's
-//           also ms; outside one, standard error only
-//   --step  the task step its entries carry; refused in a layer without it
-//   --log   the level kept, for the file and standard error alike: info by
-//           default; error and warn always
-//   --json  the structure as is, one line; without it, rendered for a person:
-//           its message, then each attachment named and its value (a test's
-//           report a unit a line)
+//           that throws logged (its line's last period off, then ": failed,
+//           <why>"), then thrown on; in a task layer (steps.md in the folder
+//           it is run from) also a JSON line appended to its log.jsonl,
+//           { time, task_step, level, event, line }, a step's also ms;
+//           outside one, standard error only
+//   the boundary  one info entry a run, written here once the bundle is
+//           called, <protocol>.<action>.answered: the target, its
+//           arguments, the outcome and the exit code
+//   --step=<n>  the task step its entries carry; refused in a layer
+//           without it
+//   --log=<level>  the level kept, for the file and standard error alike:
+//           info by default; error and warn always
+//   --json  the structure as is, one line; without it, rendered for a person
+//           as mrepo-base-request's printed.js has it: its message, then each
+//           attachment, Attached: <name> (<type>), its value below (a text as
+//           it is, a test's report a unit a line, anything else its JSON)
 //   --dry-run  run()'s dryRun; --x=y a flag { x: 'y' }, --x { x: true }, the
 //           rest the action's args
-// Its exit code the answer's: 0 ok, 1 not, 2 refused. Its own refusals, the
-// structure with refused true: its usage (an unknown --log level, a --step
-// not a step's number among it), no such bundle, --step missing in a layer,
-// bundle/run (a program, run from the command line, not through this). A
-// throw (the bundle not imported, a target no protocol of it has): its
-// message, exit 1.
+// Its exit code the answer's: 0 ok, 1 not, 2 refused (the dispatcher's
+// refusals among them). Its own refusals, the structure with refused true,
+// before the bundle is called: its usage (--step or --log without =<value>,
+// an unknown --log level, a --step not a step's number among it), no such
+// bundle, not a bundle, --step missing in a layer, bundle/run (a program,
+// run from the command line, not through this). A failure's rendering its
+// message, nothing more. A throw (run() throwing: a bundle built before the
+// handler mapping, its dispatcher throwing for a target it has not):
+// its message, exit 1.
 //   bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>] [--log=<level>] [--json] [--dry-run]
 import process from 'bare-process'
-import { existsSync, statSync, appendFileSync } from 'bare-fs'
+import { existsSync, statSync, readFileSync, appendFileSync } from 'bare-fs'
+import Bundle from 'bare-bundle'
 
 const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>] [--log=<level>] [--json] [--dry-run]'
 // The levels, the most kept first: error and warn always.
@@ -38,54 +48,60 @@ const LEVELS = ['error', 'warn', 'info', 'verbose', 'debug']
 // The command line: the bundle, the target, then its own flags (--step,
 // --log, --json, --dry-run) taken off, the rest the action's.
 const [file, target] = process.argv.slice(2)
-const own = { step: null, level: 'info', json: false, dryRun: false }
+const own = { step: null, level: 'info', json: false, dryRun: false, bare: [] }
+const given = []
 const args = []
 const flags = {}
 for (const a of process.argv.slice(4)) {
   if (a === '--json') own.json = true
-  else if (a === '--dry-run') own.dryRun = true
+  else if (a === '--step' || a === '--log') own.bare.push(a)
   else if (a.startsWith('--step=')) own.step = a.slice('--step='.length)
   else if (a.startsWith('--log=')) own.level = a.slice('--log='.length)
-  else if (a.startsWith('--') && a.includes('=')) flags[a.slice(2, a.indexOf('='))] = a.slice(a.indexOf('=') + 1)
-  else if (a.startsWith('--')) flags[a.slice(2)] = true
-  else args.push(a)
+  else {
+    given.push(a)
+    if (a === '--dry-run') own.dryRun = true
+    else if (a.startsWith('--') && a.includes('=')) flags[a.slice(2, a.indexOf('='))] = a.slice(a.indexOf('=') + 1)
+    else if (a.startsWith('--')) flags[a.slice(2)] = true
+    else args.push(a)
+  }
 }
 
 // The answer printed (rendered, or as is with --json), its exit code.
 const answer = (ok, message, attachments = []) => ({ target: target ?? null, ok, message, attachments })
 const refusal = message => ({ target: target ?? null, ok: false, refused: true, message, attachments: [] })
+const codeOf = a => a.refused ? 2 : a.ok ? 0 : 1
 function done (a) {
-  console.log(own.json ? JSON.stringify(a) : rendered(a))
-  process.exit(a.refused ? 2 : a.ok ? 0 : 1)
+  console.log(own.json ? JSON.stringify(a) : rendered(a).join('\n'))
+  process.exit(codeOf(a))
 }
 
-// For a person: its message; each attachment named, its value under it (a
-// test's report a unit a line; a text its lines; a list an item a line;
-// anything else its JSON).
+// For a person, as printed.js: its message; each attachment a line,
+// Attached: <name> (<type>), its value below it, not indented: a text as it
+// is (its last newline off), a test's report a unit a line, anything else
+// its JSON.
 function rendered (a) {
-  const lines = [a.message]
+  const out = [a.message]
   for (const at of a.attachments ?? []) {
-    lines.push(`Attached: ${at.name}${at.type && at.type !== at.name ? ` (${at.type})` : ''}`)
-    lines.push(...valueLines(at).map(l => `  ${l}`))
+    out.push(`Attached: ${at.name} (${at.type})`)
+    if (!Object.keys(at).includes('value')) continue
+    if (at.type === 'report' && Array.isArray(at.value?.units)) out.push(...at.value.units.map(unitLine))
+    else out.push(typeof at.value === 'string' ? at.value.replace(/\n$/, '') : JSON.stringify(at.value))
   }
-  return lines.join('\n')
-}
-function valueLines ({ type, value }) {
-  if (type === 'report' && Array.isArray(value?.units)) return value.units.map(unitLine)
-  if (typeof value === 'string') return value.split('\n')
-  if (Array.isArray(value)) return value.map(v => typeof v === 'string' ? v : JSON.stringify(v))
-  return [JSON.stringify(value)]
+  return out
 }
 const counted = c => c ? `${c.passed}/${c.total}` : 'none'
 const unitLine = u => `${u.unit}: ${u.ok ? 'passed' : 'failed'}, tests ${counted(u.tests)}, asserts ${counted(u.asserts)}`
 
-// The wrapper's own refusals, before anything is imported.
+// The wrapper's own refusals, before the bundle is called.
 const layer = existsSync('steps.md')
 if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
+if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>, --log=<level>; the usage, ${USAGE}.`))
 if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
 if (own.step !== null && !/^\d+$/.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step's number.`))
 if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
 if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
+// catch: a file that does not read as a bundle: refused, said
+try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bundle: ${file}.`)) }
 if (layer && own.step === null) done(refusal('Refused: --step=<n> missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
 
 // The exec: log and step only, each entry on standard error and, in a
@@ -106,7 +122,7 @@ const step = async (event, line, fn, lvl = 'verbose') => {
   const began = Date.now()
   let r
   try { r = await fn() } catch (err) {
-    write(lvl, event, `${typeof line === 'function' ? event : line}: failed, ${err.message}`, Date.now() - began)
+    write(lvl, event, `${(typeof line === 'function' ? event : line).replace(/\.$/, '')}: failed, ${err.message}`, Date.now() - began)
     throw err
   }
   write(lvl, event, typeof line === 'function' ? line(r) : line, Date.now() - began)
@@ -123,12 +139,16 @@ const exec = new Proxy({ log, step }, {
 process.env.HAICC_BUILD = '1'
 const at = new URL('file:///')
 at.pathname = file.startsWith('/') ? file : `${process.cwd()}/${file}`
+const { run } = await import(at.href)
+if (typeof run !== 'function') done(refusal(`Refused: not a bundle: ${file}, its main has no run().`))
 let a
 try {
-  const { run } = await import(at.href)
   a = await run(target, { args, flags, exec, dryRun: own.dryRun })
 } catch (err) {
-  // catch: the bundle not imported, or run() throwing (a target no protocol of the bundle has): said, exit 1
+  // catch: run() throwing (a bundle built before the handler mapping): said, not ok, exit 1
   a = answer(false, err?.message ?? String(err))
 }
+// The boundary: one info entry, what was asked and how it was answered.
+const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
+log('info', 'answered', `${[target, ...given].join(' ')}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`)
 done(a)
