@@ -26,8 +26,9 @@ How you work:
   a conflict between the plan and the rules, the code or itself: stop
   that item, change nothing for it, and report it back for design;
   never decide it yourself, never work around it.
-- Each item with its tests, run until they pass; the package's code
-  check passing.
+- Each item with its unit tests, run directly until they pass; only
+  those. The package's pre-release test (`test.js`) is step 10's, after
+  the implementation, never run at 9.
 - No commit: the layer's commits are the commit points (`commit.js`),
   made by the session that gave you the work.
 
