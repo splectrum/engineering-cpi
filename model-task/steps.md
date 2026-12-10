@@ -6,7 +6,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 1. Record: the backlog line moved to `wip/`. —
 - [ ] 2. Open: `task/<label>`, the model copied in. —
 - [ ] 3. Sources: CPI's `sources/` brought up to date, `sources.sh`. —
-- [ ] 4. Plan: `plan.md`, made together. —
+- [ ] 4. Plan: `plan.md`, made together; the task restated there when it changed, never in `wip/`. —
 - [ ] 5. Plan review: in cycles, until settled. —
 - [ ] 6. Workspace setup: the package, and any additional repository (info only), into `workspace/`. —
 - [ ] 7. Module update: its moved-on modules, as is. —
