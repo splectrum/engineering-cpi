@@ -18,15 +18,23 @@
 //   the other side's hand  the last line run the other side's (none:
 //           the list's first line's side), the next line not handed to
 //           this one (its own, not N/A): handed over, nothing written
+//   18 on 17's side, or N/A  never logged, whatever its directive:
+//           close.js's full command to run now, no commit here (no side
+//           change); then the context cleared (the collaborator's,
+//           stopped), but for an N/A 18
 //   N/A     logged skipped, by the task leader, wherever its side; and on
+//           (but 18, above)
 //   the other side's  the next step to run on the other side than this:
 //           where this side ran the last step, the layer committed and
 //           pushed (commit.js, that step's point); stopped, the other side
-//           named; it starts by running this, fetching the layer
+//           named; it starts by running this, fetching the layer; but
+//           18, the clear: said by this handover alone, close.js's full
+//           command to run now, deleting the layer, then the other side
+//           to clear its context, no fetch to come, no dispatcher run at
+//           18
 //   a sign-off awaited  a sign-off step done (5, 11, a 9.n): stopped, the
 //           reviewer's sign-off awaited
-//   C       stopped, what the collaborator is needed for said; 18: the
-//           context cleared now
+//   C       stopped, what the collaborator is needed for said
 //   A       its action said (a script, an agent, the task leader); a
 //           script's full command (command, an array, a dry run first
 //           where the step's line has one), its arguments from the layer:
@@ -109,6 +117,9 @@ function commandOf (s) {
   return s.what.includes('--dry-run') ? [`${base} --dry-run`, base] : [base]
 }
 
+// 18's close.js, its full command: the layer deleted after 17.
+const closeCommand = () => commandOf({ action: '`close.js`', what: '' })[0]
+
 const skipped = []
 let first = true
 for (;;) {
@@ -151,6 +162,19 @@ for (;;) {
     said({ ...out, do: 'hand over' }, `The layer is ${holder}'s: nothing written here; ${holder} goes on with next.js --side=${holder}${redone ? ' --decided' : ''}.`)
   }
 
+  // 18, never logged, whatever its directive: on 17's side, or N/A,
+  // close.js said now, no commit here (no side change); its clear the
+  // collaborator's unless N/A.
+  if (s.id === '18' && (s.directive === 'N/A' || s.where === side)) {
+    const close = closeCommand()
+    if (s.directive === 'N/A') {
+      said({ ...out, do: 'run', action: '`close.js`', command: [close] },
+        `Next: ${named(s)} is N/A, not logged: ${close} now, no commit here.`)
+    }
+    said({ ...out, do: 'collaborator', for: `${close} now, then clear the context`, command: [close] },
+      `Stopped at ${named(s)}: ${close} now, then clear the context; no commit here (18 on 17's side, no side change).`)
+  }
+
   // N/A: skipped, wherever it is, and on.
   if (s.directive === 'N/A' && !w.open) {
     try { append(LOG, { event: 'skipped', step: s.id, by: 'task-leader', note: `N/A: ${s.title}` }) } catch (err) { fail(err.message) }
@@ -166,6 +190,13 @@ for (;;) {
       if (r.status !== 0) fail(`commit.js ${hand.id}: ${String(r.stderr).trim()}`)
       out.commit = JSON.parse(String(r.stdout).trim().split('\n').at(-1))
     }
+    // 18, the clear, said here alone: close.js deletes the layer after
+    // this handover, so the other side has nothing to fetch and runs no
+    // dispatcher.
+    if (s.id === '18') {
+      said({ ...out, do: 'hand over', for: 'clear the context now', command: [closeCommand()] },
+        `The next step, ${named(s)}, is ${s.where}'s: ${out.commit ? `the layer committed and pushed (Step ${hand.id}), ` : ''}stopped here; now the layer deleted, ${closeCommand()}; then ${s.where} clears its context, no fetch to come, no next.js there.`)
+    }
     said({ ...out, do: 'hand over' },
       `The next step, ${named(s)}, is ${s.where}'s: ${out.commit ? `the layer committed and pushed (Step ${hand.id}), ` : ''}stopped here; ${s.where} starts with ${resume}, fetching the layer.`)
   }
@@ -173,7 +204,7 @@ for (;;) {
   if (w.open) said({ ...out, do: 'sign-off' }, `Stopped: ${named(s)} done, its sign-off awaited (the reviewer).`)
 
   if (s.directive === 'C') {
-    const why = s.id === '18' ? 'clear the context now' : `the collaborator is needed for: ${s.what} (${s.action})`
+    const why = `the collaborator is needed for: ${s.what} (${s.action})`
     said({ ...out, do: 'collaborator', for: why }, `Stopped at ${named(s)}: ${why}.`)
   }
 

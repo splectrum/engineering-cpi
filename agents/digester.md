@@ -27,7 +27,8 @@ What you do:
   first and last events its `start` and `end`; each digested on its own.
 - **Each finding's step, from `steps.jsonl`**: the next step after the
   position at its evidence's time, the list and the log walked together
-  to that time; a sign-off step the step itself until it is signed off
+  to that time; a sign-off step the step itself until it is signed off;
+  a finding at 0-2 its step from the transcript, their lines logged late
   (`docs/execution/steps.md`, "The log").
 - **A human's intervention told apart**: an approval, a decision or a
   correction (`finding.kind`).

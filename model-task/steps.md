@@ -18,9 +18,9 @@ A task's step list, a line a step: in the template each line's directive and sid
 - 13. [A local] Integration tests: `--dry-run` first, then the run (`integrate.js`)
 - 14. [A local] Release: `--dry-run` first, then the run (`publish.js`)
 - 15. [A local] Ripple: the packages carrying a changed module noted (the task leader)
-- 16. [C cloud] Digest: from the transcript and the logs, while the layer is there (the task leader and a fresh agent, `digester.md`)
-- 17. [A local] Closure: the `wip/` line removed on `main`, its commit's message the task's summary; the layer deleted (`close.js`)
-- 18. [C cloud] Clear: the session's context cleared once the task is closed, the next task starting clean (the collaborator)
+- 16. [C cloud] Digest: from the transcript and the logs, while the layer is there, before the closure; the two digests compared and their records committed by the task leader, then 16's `done` appended, `by` `digester` (the task leader and a fresh digester, `digester.md`)
+- 17. [A local] Closure: the `wip/` line removed on `main`, its commit's message the task's summary; then 17's `done`; then the handover, which says `close.js <label>`, the layer deleted (the task leader)
+- 18. [C cloud] Clear: the session's context cleared once the task is closed, the next task starting clean; said by 17's handover alone, the layer gone, no dispatcher run and not logged (the collaborator)
 
 ## Notes
 

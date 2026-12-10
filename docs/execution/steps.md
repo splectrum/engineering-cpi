@@ -55,15 +55,21 @@ line its own, not `N/A`); the other writes nothing, hands over, and a
 layer diverged from its remote, or a push refused, stops a run, nothing
 merged, never forced. Both through the dispatcher ("The dispatcher").
 
-- **Local's run, the push to the ripple**: each step a dry run first
-  where it has one; its report the log, each step's line its outcome in
-  words, not only hashes, and its commits; the layer pushed, it and the
-  `wip/` line kept, handed over.
-- **The closure**: one commit on `main`, the `wip/` line removed, its
-  message the task's summary; then `close.js` deletes the layer.
-
-Changing: `step-log` item 8 (the digest before the closure, as the
-template has it).
+- **Local's run, the push to the ripple (12-15)**: each step a dry run
+  first where it has one; its report the log, each step's line its
+  outcome in words, not only hashes, and its commits; the layer pushed,
+  it and the `wip/` line kept, handed over to cloud.
+- **The digest (16)**, cloud, before the closure, while the layer is
+  there (`digest.md`); its `done` handed over to local.
+- **The closure (17)**, local, the task leader's: one commit on `main`,
+  the `wip/` line removed, its message the task's summary; then 17's
+  `done` ("The log"); then the handover to cloud, which says `close.js
+  <label>`; run then, it deletes the layer (`layers.md`,
+  "`task/<label>`").
+- **The clear (18)**, cloud, after the closure, the layer gone ("The
+  log"): said by 17's handover alone, cloud to clear its context;
+  `close.js` runs after that handover, so cloud has no layer to fetch
+  and runs no dispatcher at 18 ("The dispatcher").
 
 ## The log
 
@@ -81,21 +87,25 @@ list's), `event` one of:
 - **`failed`**: the step failed, its note what failed ("A failure").
 
 Appended by whoever did the step: the implementer a `9.n`'s `done`, the
-reviewer each `signed-off`, the digester the digest's (16), the task
-leader the rest (the steps it runs, the scripts' and the
-collaborator's; an `N/A` skipped, through the dispatcher; a point's
-line, through `commit.js`); on the side in hand ("The sides"). A line
-appended by hand, from the layer's root, on haicc's Bare
+reviewer each `signed-off`, the task leader the rest (the steps it runs,
+the scripts' and the collaborator's; an `N/A` skipped, through the
+dispatcher; a point's line, through `commit.js`); 16's `done`, `by`
+`digester`, the task leader's too, once it has compared the two digests
+and committed their records (`digest.md`, "The two digests"); on the
+side in hand ("The sides"). A line appended by hand, from the layer's
+root, on haicc's Bare
 (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/scripts/lib/steps.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`,
 the event checked first (a bad one refused, nothing appended, a
 non-zero exit). Opened
 empty with the layer (`open.js`, at 2): 0-2, run by the task leader
-before the layer exists, are logged first, in order, once it is there,
-committed with the next point. A line's commit: "Commit points". The
-log ends at 17's line, the closure's, appended before `close.js`
-deletes the layer; 18, the clear, is not logged. Where it goes:
-`layers.md`, "The logs".
+before the layer exists, are logged late, first, in order, once it is
+there, committed with the next point; a finding at 0-2 so takes its step
+from the transcript, not from the log's times. A line's commit: "Commit
+points". The log ends at 17's line, the closure's, appended before
+`close.js` deletes the layer; 18, the clear, follows the closure, the
+layer gone: it is not logged, whatever its directive (an `N/A` 18 not
+`skipped`). Where it goes: `layers.md`, "The logs".
 
 Read with the list, the two walked together: each event the list's
 next line, matching it, in order; a sign-off step (5, 11, a `9.n`)
@@ -127,21 +137,30 @@ log walked ("The log"), the next step dispatched:
   `--decided` with no failure refused;
 - **the layer not this side's** ("The sides"): handed over, nothing
   written, before any skip;
+- **18, never logged**, whatever its directive: on 17's side, `C`,
+  stopped, "`close.js <label>` now, then clear the context", its full
+  command; `N/A`, not `skipped`, the same `close.js <label>` said, no
+  clear; either way no commit there (no side change), said so;
 - **`N/A`**: logged `skipped` by the task leader, wherever its side, and
   on;
 - **the next step on the other side**: the handover ("The sides"), its
-  commit by `commit.js` ("Commit points"), the other side named;
+  commit by `commit.js` ("Commit points"), the other side named; 18
+  next, the clear: `close.js <label>` said with its full command, to run
+  now, deleting the layer, then the other side told to clear its
+  context, no fetch to come, no dispatcher run at 18;
 - **a sign-off step done** (5, 11, a `9.n`): stopped, the reviewer's
   sign-off awaited;
-- **`C`**: stopped, what the collaborator is needed for said; at 18,
-  the context cleared now;
+- **`C`**: stopped, what the collaborator is needed for said;
 - **`A`**: its action said; a script's with its full command, a dry run
   first where the step has one (12, 13, 14), its arguments from the
   layer (the package the one in `workspace/`, the label the branch's,
   `push.js`'s signed-off commit the last point's), a placeholder where
-  they cannot be worked out. The dispatcher says, the task leader runs:
-  it runs the command, checks it, and logs `done` or `failed`; the
+  they cannot be worked out; an action not a script (17, the task
+  leader's) said with no command. The dispatcher says, the task leader
+  runs: it runs the command, checks it, and logs `done` or `failed`; the
   dispatcher runs no step's script, only `commit.js` at a side change.
+  `close.js` is no step's command: 18 says it (above), run after 17's
+  `done`.
 
 Its output a line of JSON (the step, its directive, its side, what to
 do, an `A` step's `command`, a list), then a sentence.

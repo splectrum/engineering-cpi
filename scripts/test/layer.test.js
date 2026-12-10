@@ -3,7 +3,10 @@
 // (steps.md) and its log (steps.jsonl), a second clone the other side.
 // next.js: an N/A skipped, an A said with its command (a dry run first,
 // the package from workspace/ or a placeholder, push.js's signed-off
-// commit, the label), a C stopping (0, a plan step, 18),
+// commit, the label), a C stopping (0, a plan step), 17 the task
+// leader's, no command; 18 never logged: said by 17's handover alone
+// (close.js <label>, its full command, then the context cleared), on 17's
+// side a C stopping with close.js and no commit, an N/A 18 not skipped,
 // a sign-off awaited, a side change committing, pushing and stopping, the
 // other side fetching, a failure stopping; --decided going on once the
 // rerun's line is in, refused before and with no failure, stopping still
@@ -14,7 +17,10 @@
 // committed line rewritten, and stops at a refused push, nothing merged. commit.js: the points 4, 5, a
 // 9.n, a side change, a failure; a rerun of the same point; a step not a
 // point, a note other than its line's, refused. close.js: refused while in
-// wip/, then without the digest's (16) done, going on with it. open.js: a
+// wip/, then without the digest's (16) done (the wip/ line put back);
+// the wip/ line removed at 17, before its done; close.js going on after
+// 17's handover; next.js after the deletion failing, no layer to fetch.
+// open.js: a
 // layer opened from main's model-task/ with an empty steps.jsonl.
 // setup.js: --also refused once 11 is logged. action.js: --step=9.2
 // taken, its log.jsonl entries' task_step "9.2"; --step=9.x refused.
@@ -71,7 +77,7 @@ A fixture task's list.
 - 14. [N/A local] Release: \`--dry-run\` first, then the run (\`publish.js\`)
 - 15. [N/A local] Ripple: the packages carrying a changed module noted (the task leader)
 - 16. [C cloud] Digest: from the transcript and the logs (the task leader and a fresh agent, \`digester.md\`)
-- 17. [A local] Closure: the layer deleted (\`close.js\`)
+- 17. [A local] Closure: the \`wip/\` line removed, 17's done, the handover (the task leader)
 - 18. [C cloud] Clear: the context, once the task is closed (the collaborator)
 
 ## Notes
@@ -300,6 +306,10 @@ try {
   git(main, 'commit', '-q', '-am', 'x closed')
   git(main, 'push', '-q', 'origin', 'main')
   refused('close.js without 16 done', bare(cloud, 'close.js', 'x'), 1, 'the digest (16) not done')
+  // The wip/ line put back: removed at 17.
+  writeFileSync(`${main}/wip/README.md`, '# wip/\n\n- `x`: the task in progress.\n')
+  git(main, 'commit', '-q', '-am', 'x back in wip/')
+  git(main, 'push', '-q', 'origin', 'main')
 
   // A rerun of 16 (the collaborator's decision): its line put again, done,
   // then 17 local's: committed and pushed; close.js goes on.
@@ -313,17 +323,35 @@ try {
   r = ok('next.js after 16', bare(cloud, 'next.js', '--side=cloud'))
   eq('17 local\'s', [r.json.step, r.json.do, r.json.commit?.step], ['17', 'hand over', '16'])
   eq('16 pushed', remote(), 'Step 16: the digest done')
-  // 17, local's: said; done, 18 cloud's: committed and pushed; 18, C.
+  // 17, local's, the task leader's: said, no command; the wip/ line
+  // removed, then its done. 18 never logged: on 17's side, C, close.js
+  // said, no commit; N/A, not skipped, close.js said, no commit. Then 18
+  // cloud's: said by 17's handover alone (close.js, then clear the
+  // context); close.js run; next.js after the deletion fails.
+  const close = `${process.execPath} ${script('close.js')} x`
   r = ok('next.js on local at 17', bare(local, 'next.js', '--side=local'))
-  eq('17, its line', [r.json.step, r.json.do, r.json.action, r.json.command], ['17', 'run', '`close.js`', [`${process.execPath} ${script('close.js')} x`]])
+  eq('17, its line', [r.json.step, r.json.do, r.json.action, r.json.command], ['17', 'run', 'the task leader', []])
+  writeFileSync(`${main}/wip/README.md`, '# wip/\n')
+  git(main, 'commit', '-q', '-am', 'x closed')
+  git(main, 'push', '-q', 'origin', 'main')
   append(`${local}/steps.jsonl`, { event: 'done', step: '17', by: 'task-leader', note: 'the wip/ line removed' })
+  const list18 = readFileSync(`${local}/steps.md`, 'utf8')
+  writeFileSync(`${local}/steps.md`, list18.replace('- 18. [C cloud]', '- 18. [C local]'))
+  r = ok('next.js on local, 18 on 17\'s side', bare(local, 'next.js', '--side=local'))
+  eq('18 on 17\'s side, C', [r.json.step, r.json.do, r.json.for, r.json.command, r.json.commit], ['18', 'collaborator', `${close} now, then clear the context`, [close], undefined])
+  has('18 on 17\'s side, its sentence', r.sentence, 'no commit here')
+  writeFileSync(`${local}/steps.md`, list18.replace('- 18. [C cloud]', '- 18. [N/A cloud]'))
+  r = ok('next.js on local, 18 N/A', bare(local, 'next.js', '--side=local'))
+  eq('18 N/A, close.js said', [r.json.step, r.json.do, r.json.command, r.json.skipped], ['18', 'run', [close], undefined])
+  eq('18 never logged, no commit', [lines(local).at(-1), remote()], ['done 17', 'Step 16: the digest done'])
+  writeFileSync(`${local}/steps.md`, list18)
   r = ok('next.js on local after 17', bare(local, 'next.js', '--side=local'))
-  eq('18 cloud\'s', [r.json.step, r.json.do, r.json.commit?.step], ['18', 'hand over', '17'])
-  r = ok('next.js on cloud at 18', bare(cloud, 'next.js', '--side=cloud'))
-  eq('18, its line', [r.json.step, r.json.directive, r.json.do], ['18', 'C', 'collaborator'])
-  has('18, its sentence', r.sentence, 'Stopped at 18, Clear: clear the context now.')
-  r = ok('close.js with 16 done', bare(cloud, 'close.js', 'x'))
+  eq('18 cloud\'s, said by the handover', [r.json.step, r.json.directive, r.json.do, r.json.for, r.json.command, r.json.commit?.step], ['18', 'C', 'hand over', 'clear the context now', [close], '17'])
+  has('17\'s handover, its sentence', r.sentence, `The next step, 18, Clear, is cloud's: the layer committed and pushed (Step 17), stopped here; now the layer deleted, ${close}; then cloud clears its context, no fetch to come, no next.js there.`)
+  eq('17 pushed', remote(), 'Step 17: the wip/ line removed')
+  r = ok('close.js with 16 done', bare(local, 'close.js', 'x'))
   eq('the layer deleted', [r.json.deleted, git(cloud, 'ls-remote', '--heads', 'origin', 'task/x')], [true, ''])
+  refused('next.js after the deletion', bare(cloud, 'next.js', '--side=cloud'), 1, 'git fetch')
 
   // action.js: --step=9.2 taken, a string in log.jsonl.
   const act = `${root}/act`
