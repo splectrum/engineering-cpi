@@ -65,6 +65,11 @@
               "doc": "the step, as the task's list numbers it (finding.step)"
             },
             {
+              "name": "ran",
+              "type": "boolean",
+              "doc": "whether the step ran in the span: logged done or signed-off there (the task's step log); false otherwise (skipped, or logged only failed): what a promotion's count of tasks reads (CPI's docs/execution/steps.md, Autonomy by step)"
+            },
+            {
               "name": "corrections",
               "type": "int",
               "doc": "its correction findings"
@@ -82,7 +87,7 @@
             {
               "name": "approvalsUndocumented",
               "type": "int",
-              "doc": "of its approvals, those with written false or null: go-aheads the documentation did not give; what a promotion's \"only documented go-aheads\" reads"
+              "doc": "of its approvals, those with written false or null: go-aheads the documentation did not give; a C step's own checkpoint not among them, its approval recorded written true (the step's directive calls for it, finding.written); what a promotion's \"only documented go-aheads\" reads"
             },
             {
               "name": "decisions",
@@ -128,7 +133,7 @@
         }
       },
       "default": [],
-      "doc": "the template's defaults proposed promoted or demoted, from the measure by step (CPI's docs/execution/steps.md, The directives); the collaborator decides; [] where none"
+      "doc": "the template's defaults proposed promoted or demoted, from the measure by step (CPI's docs/execution/steps.md, Autonomy by step); the collaborator decides; [] where none"
     },
     {
       "name": "summary",

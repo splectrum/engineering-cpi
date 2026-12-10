@@ -65,7 +65,7 @@
         "boolean"
       ],
       "default": null,
-      "doc": "whether it was documented at the time: the measures tell a repeated correction from a new decision, a question the documentation answered from one it did not; null where it cannot be told, said in what"
+      "doc": "whether it was documented at the time: the measures tell a repeated correction from a new decision, a question the documentation answered from one it did not; a C step's own checkpoint, its approval, true (the step's directive calls for it); null where it cannot be told, said in what"
     },
     {
       "name": "by",
