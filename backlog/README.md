@@ -29,3 +29,4 @@ The tasks that have come up and need doing, a line each, the first the next.
 - `roles`: the designer, an agent profile in `agents/`: a task's initial requirements into a plan for discussion (step 4), its place in `model-task/`; the implementer's profile there already (`agents/implementer.md`, from `builder-from-root`), its place in `model-task/` (step 9); both, and the reviewer, in `base-docs-hdlc`'s "Roles".
 - `uri-deploy`: its remaining steps: `base-docs-uri` deployed with the runtime, `base-request-read-only`, `base-protocol-info`.
 - `processing-core`: `base-docs-vision`'s processing core: the interfaces the constant layer, request engines their implementations.
+- `measure-tool-runs`: the measure given the tool runs of a task's `log.jsonl`, per step: the failures and the time spent, the digest extracting them while the layer is there (`step-log`); once there is a question they answer.
