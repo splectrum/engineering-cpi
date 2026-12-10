@@ -12,13 +12,13 @@ and the logs while the layer is there).
 
 ## The two digests
 
-The task leader, who worked the task, digests it; an agent with no
-context digests the same, apart, neither shown the other's. The two
+The task leader, who worked the task, digests it, with its context; an
+agent with no context digests the same, apart, neither shown the
+other's; both from the digester's brief, `agents/digester.md`. The two
 compared, each finding saying who found it; the findings kept, not
 confirmed finding by finding. Sessions in parallel each digest their
 own. Once the cycle is proven, it runs in agents, each cycle
 self-contained.
-Changing: `step-log` item 6 (both from `agents/digester.md`'s brief).
 
 ## What persists
 

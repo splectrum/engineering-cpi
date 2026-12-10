@@ -9,3 +9,4 @@ Follow the rules. Where to look:
   `task/<label>`.
 - CPI's own documentation: `docs/README.md`; the task leader and the
   collaborator: `agents/README.md`.
+- The session takes on the task leader: `agents/task-leader.md`.

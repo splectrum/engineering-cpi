@@ -4,9 +4,10 @@ Follow the rules. This layer is one task's. Where to look:
 
 - The task: its step list, `steps.md` (what is to be done), its step
   log, `steps.jsonl` (what was done), and its plan, `plan.md`; run by
-  its task leader (`engineering-cpi`'s `agents/README.md`), the next
-  step through the dispatcher, `next.js` (`engineering-cpi`'s
-  `docs/execution/steps.md`, "The dispatcher").
+  its task leader (`engineering-cpi`'s `agents/README.md`, its brief
+  `agents/task-leader.md`), the next step through the dispatcher,
+  `next.js` (`engineering-cpi`'s `docs/execution/steps.md`, "The
+  dispatcher").
 - Its package and additional repositories: `workspace/`; what it
   changes is made there only, never in `sources/` (`engineering-cpi`'s
   `docs/execution/layers.md`, "The workspace").
