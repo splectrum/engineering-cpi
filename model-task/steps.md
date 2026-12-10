@@ -2,7 +2,7 @@
 
 A task's steps, each ticked and annotated in its layer.
 
-- [ ] 0. Clear: the session's context cleared before the task starts, if required (normally done already, the last task's 18). —
+- [ ] 0. Clear: the session's context cleared before the task starts, only when substantial planning came before it (normally done already, the last task's 18). —
 - [ ] 1. Record: the backlog line moved to `wip/`. —
 - [ ] 2. Open: `task/<label>`, the model copied in. —
 - [ ] 3. Sources: CPI's `sources/` brought up to date, `sources.sh`. —
