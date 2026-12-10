@@ -2,7 +2,7 @@
 
 A task's steps, each ticked and annotated in its layer.
 
-- [ ] 0. Clear: the session's context cleared before the task starts. —
+- [ ] 0. Clear: the session's context cleared before the task starts, if required (normally done already, the last task's 18). —
 - [ ] 1. Record: the backlog line moved to `wip/`. —
 - [ ] 2. Open: `task/<label>`, the model copied in. —
 - [ ] 3. Sources: CPI's `sources/` brought up to date, `sources.sh`. —
@@ -20,6 +20,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 15. Ripple: local, the packages carrying a changed module noted. —
 - [ ] 16. Task closure: local, the `wip/` line removed and local's report on `main`, the layer deleted (`close.js`). —
 - [ ] 17. Digest: cloud, after the layer, from the transcript; ticked in local's report. —
+- [ ] 18. Clear: cloud, the session's context cleared once the digest is done, the next task starting clean. —
 
 ## Notes
 
