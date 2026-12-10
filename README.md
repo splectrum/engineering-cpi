@@ -3,8 +3,8 @@
 The digests of the Claude Code sessions' transcripts: what of the work needed the human, measured to make Claude's work more autonomous.
 
 The design: `dev-tooling` (`base-docs-roadmap`, `tasks/dev-tooling/`,
-`design/`); when a step's segment is digested: `base-docs-hdlc`,
-"Work".
+`design/`); how and when a task is digested, and what of its logs
+persists: CPI's `docs/execution/digest.md` (`splectrum/engineering-cpi`).
 
 ## Layers
 
@@ -23,9 +23,8 @@ under its 13-digit offset, in the record envelope
 (`base-package-runtime`, `types/record.avsc`), its value's type in
 `headers.valueType`, its times ISO 8601 text (`base-docs-avro`, "Data
 shapes"); the types in `types/`. A later record of the same key
-supersedes; while the types are drafts (below), a recount replaces the
-records it touches. Written by hand until the tooling writes them
-through the engine, so each cycle checks every record against its type
+supersedes. Written by hand until the tooling writes them through the
+engine, so each cycle checks every record against its type
 (`mycelium-avro`, `valid`).
 
 - `session-digest/`: a segment of a session (key `<session>/<segment>`).
@@ -39,4 +38,7 @@ through the engine, so each cycle checks every record against its type
 - `types/`: `session-digest.avsc`, `finding.avsc`, `measure.avsc`;
   their URIs `dev-env/digests/<type>`, until the dev tooling's package
   holds them. Drafts until then: changed in place, nothing else reading
-  them; a change of definition recounts the topics it touches.
+  them; a field added with its default (`null`, `[]`), so the records
+  before it stay valid as they are; a definition changed leaves the
+  earlier records as they were made, each read by the definition it
+  was made under; none recounted.

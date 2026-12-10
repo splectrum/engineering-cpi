@@ -36,7 +36,25 @@
         "items": "string"
       },
       "default": [],
-      "doc": "the roadmap labels worked on: the measures per task taken from them"
+      "doc": "the labels of the tasks worked on, aggregated per task"
+    },
+    {
+      "name": "steps",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "default": [],
+      "doc": "the steps with a line in the task's step log timed within start..end, each once, as the list numbers them (3, 9.2) (CPI's docs/execution/steps.md, The log); [] where no step log gives them (the records made before it)"
+    },
+    {
+      "name": "stepsAgain",
+      "type": {
+        "type": "array",
+        "items": "string"
+      },
+      "default": [],
+      "doc": "of steps, those gone back to: a step whose line comes again in the list after it was passed, a rerun's line or a plan reset's from 10 on; not a reset's new 9.n, nor a done again on the same line (CPI's docs/execution/steps.md, A failure, Plan resets); [] where none, or no step log gives them"
     },
     {
       "name": "lastEvent",

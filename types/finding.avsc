@@ -6,7 +6,7 @@
     {
       "name": "kind",
       "type": "string",
-      "doc": "a kind, a name, so a string (base-docs-avro, Data shapes, \"Values that are names stay strings\"): correction, the human correcting what Claude did, planned or said; context-lost, after a compaction or at a session start, a matter settled only in the conversation, not yet written anywhere, asked again, reopened or acted against (a written one is a correction or a question); relay, the human carrying information between Claude and another agent; question, Claude asking the human, a go-ahead on an agreed route among them; slip, a rule broken that no one reacted to. One observation, one finding: an act the human then corrects is the correction. Acted on: the measures aggregate on it"
+      "doc": "a kind, a name, so a string (base-docs-avro, Data shapes, \"Values that are names stay strings\"): correction, the human correcting what Claude did, planned or said; approval, the human approving what Claude did or proposed: a go-ahead on its route, an outcome passed (a checkpoint); decision, the human deciding a point left open; context-lost, after a compaction or at a session start, a matter settled only in the conversation, not yet written anywhere, asked again, reopened or acted against (a written one is a correction or a question); relay, the human carrying information between Claude and another agent; question, Claude asking the human, the asking only: the human's answer an approval, a decision or a correction of its own (in earlier records, made before approval and decision, a question holds the go-aheads too); slip, a rule broken that no one reacted to. One observation, one finding: an act the human then corrects is the correction. Acted on: the measures aggregate on it"
     },
     {
       "name": "session",
@@ -38,7 +38,16 @@
         "string"
       ],
       "default": null,
-      "doc": "the roadmap label of the work, aggregated per step"
+      "doc": "the label of the task worked on, aggregated per task"
+    },
+    {
+      "name": "step",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "the task's step it falls in, as the task's list numbers it, a string (3, 9.2), read from the task's step log (CPI's docs/execution/steps.md, The log): the measures by step aggregate on it; null where no step log gives it (a finding outside a task, the records made before the step log)"
     },
     {
       "name": "concerns",
@@ -64,7 +73,7 @@
         "type": "array",
         "items": "string"
       },
-      "doc": "who found it, names: claude (the agent that worked the segment), fresh-agent (one digesting it from the transcript), human; a finding both digests hold names both; aggregated on: how much the working agent undercounts, the findings without claude"
+      "doc": "who found it, names: task-leader (the agent that worked the segment; claude in earlier records, read the same), fresh-agent (one digesting it from the transcript), human; a finding both digests hold names both; aggregated on: how much the working agent undercounts, the findings without task-leader"
     },
     {
       "name": "what",
