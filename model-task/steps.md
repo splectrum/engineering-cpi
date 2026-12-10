@@ -11,7 +11,7 @@ A task's steps, each ticked and annotated in its layer.
 - [ ] 6. Workspace setup: the package, and any additional repository (info only), into `workspace/`. —
 - [ ] 7. Module update: its moved-on modules, as is. —
 - [ ] 8. Baseline test: cloud, `test.js`. —
-- [ ] 9. Implementation: `plan.md`. —
+- [ ] 9. Implementation: `plan.md`; each item tested by its unit tests alone, run directly, and reviewed; no `test.js`, the pre-release is 10's. —
 - [ ] 10. Package testing: cloud, `test.js`, the pre-release; what it writes into the package pushed with it. —
 - [ ] 11. Implementation review and signoff; the handover to local in `local.md`. —
 - [ ] 12. Push: local, `push.js`, `--dry-run` first, then the run. —
