@@ -17,6 +17,7 @@ The local scripts for a task's steps (`docs/execution/steps.md`), run with Bare 
 - `publish.js <org>[/<package>] [--dry-run]`: an organisation's packages released together: `base-docs-haicc`'s latest release carries the manifest, every package's bundle and `addons.tar`, what `haicc sources download` takes; a package: from the layer's root, its build tested in `workspace/build/` into the organisation's next release, the rest as released; an installer (`base-linux-haicc`, no bundle): its own release alone, `haicc-install.sh` at the signed-off commit, latest; `<org>` alone, any organisation: its release made again as released, carrying every package; the dry run first; local (step 14).
 - `close.js <label>`: the layer deleted, once its `wip/` line is gone; local (step 16).
 - `lib/`: what two scripts share: local's own copies of the repositories, outside CPI, synced, written, committed and pushed (`repos.js`); commands run (`run.js`), `sources/` and its manifests and bundles (`sources.js`), a package's `signoff` (`signoff.js`), a workspace package's pre-release and the workspace as its root (`prerelease.js`), the root's third-party code (`third-party.js`), code told from info (`info.js`), the layer's bases, additional repositories and commit points (`layer.js`).
+- `test/`: the scripts' own tests (its README).
 
 ## Notes
 

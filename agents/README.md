@@ -14,7 +14,7 @@ to this folder.
   and its review, the decisions, the collaborative reviews, what is
   always discussed (`base-docs-hdlc`, "Autonomy").
 
-Changing: `step-log` items 2, 4 and 6 (the list run through the
+Changing: `step-log` items 4 and 6 (the list run through the
 dispatcher, the `C` steps the collaborator's, `task-leader.md` and
 `digester.md`).
 

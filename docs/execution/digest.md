@@ -5,7 +5,7 @@ A task's digest, how it is done; why, and what a digest holds:
 
 ## When
 
-17, cloud, after the closure, the layer gone, from the session's
+Cloud, after the closure, the layer gone, from the session's
 transcript; done, ticked in local's report on `main` (`local.md`).
 Changing: `step-log` item 8 (16, before the closure, from the transcript
 and the logs while the layer is there).

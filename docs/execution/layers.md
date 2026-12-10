@@ -68,8 +68,8 @@ the workspace as set up, the base `push.js` diffs from: nothing in
 `workspace/` is edited before it; an additional repository is set up
 while 6 is the last commit point, not later; 6 again only adds a
 repository newly set up.
-Changing: `step-log` items 2 and 4 (`--also` before 11, the patches
-from each repository's base, a base moved on brought up).
+Changing: `step-log` item 4 (`--also` before 11, the patches from
+each repository's base, a base moved on brought up).
 
 ## Cloud and local
 
@@ -85,8 +85,7 @@ A task runs on two sides, cloud and local; which steps each runs:
   (`scripts/lib/repos.js`); a copy with local changes stops it, never
   reset; never in `sources/`.
 
-Changing: `step-log` items 2, 4 and 8 (each step its side in the list,
-local as cloud, the layer the handover).
+Changing: `step-log` item 4 (the layer the handover).
 
 ## The logs
 

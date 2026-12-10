@@ -4,8 +4,9 @@ A task's execution, from its step 0 to its end, a page a concern:
 
 - [layers.md](layers.md): where a task's work lives: `main`, its layer,
   the workspace and its bases, cloud and local, the logs, `sources/`.
-- [steps.md](steps.md): how the steps run: the template, the sides,
-  the commit points, going back, a failure.
+- [steps.md](steps.md): how the steps run: the template and the task's
+  copy, the directives, the sides, the commit points, plan resets, a
+  failure.
 - [digest.md](digest.md): a task's digest.
 
 The steps themselves: the template, `model-task/steps.md`. The task
