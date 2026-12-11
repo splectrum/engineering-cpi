@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "66900f9e-c76d-4bc9-827a-6da51c12b033/question/1",
+ "offset": 1797700000216,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "66900f9e-c76d-4bc9-827a-6da51c12b033",
+  "timestamp": "2026-12-11T05:36:04.972Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/An exception path never holds the work up",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Settled like this? If so, next is point 4\""
+ }
+}

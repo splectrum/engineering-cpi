@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "96dbc906-327e-436e-91db-992b00a33aa4/question/1",
+ "offset": 1797700000136,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "96dbc906-327e-436e-91db-992b00a33aa4",
+  "timestamp": "2026-12-10T17:33:45.960Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/local.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should `local.md` be removed, or kept as a short report on `main` at closure?\""
+ }
+}

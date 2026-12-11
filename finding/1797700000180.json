@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "94221946-cc80-4e81-bb7e-6bb7e96711f0/question/1",
+ "offset": 1797700000180,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "94221946-cc80-4e81-bb7e-6bb7e96711f0",
+  "timestamp": "2026-12-10T18:46:46.393Z",
+  "task": "step-log",
+  "step": "6",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a compaction, a task in a digest",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should the rule become \\\"a step ends in a commit, a task in a digest\\\", with context cleared only at steps 0 and 18, and step 6 go ahead now?\""
+ }
+}

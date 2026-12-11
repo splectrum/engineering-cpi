@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3c9a22a4-0d4b-4bed-a9db-9a6ebf3fbd6f/question/1",
+ "offset": 1797700000236,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "3c9a22a4-0d4b-4bed-a9db-9a6ebf3fbd6f",
+  "timestamp": "2026-12-11T05:51:43.546Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Settled? The next point is the last of the ten: Tooling.\""
+ }
+}

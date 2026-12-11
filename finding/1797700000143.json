@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bf71531d-f177-401e-b7d0-bd074a6de83f/question/1",
+ "offset": 1797700000143,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "bf71531d-f177-401e-b7d0-bd074a6de83f",
+  "timestamp": "2026-12-10T17:46:34.581Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The template's defaults (C 4, 5, 6, each 9.n, 11, 16; A the rest): \"Are these defaults right?\""
+ }
+}

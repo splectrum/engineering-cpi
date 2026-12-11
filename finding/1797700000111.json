@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "99ca7e31-5941-407c-9fae-c207a3414743/correction/1",
+ "offset": 1797700000111,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "99ca7e31-5941-407c-9fae-c207a3414743",
+  "timestamp": "2026-12-10T16:53:00.065Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Claude's \"task/log\" naming read as a separate layer; the human: \"because it said task/log, I was confused\""
+ }
+}

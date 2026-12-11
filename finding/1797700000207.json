@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e87effec-fd3d-4466-9900-decba98bf44e/question/1",
+ "offset": 1797700000207,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "e87effec-fd3d-4466-9900-decba98bf44e",
+  "timestamp": "2026-12-11T05:29:08.531Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I take both as settled and move on to meaning point 2 (\\\"Few pushes\\\")?\""
+ }
+}

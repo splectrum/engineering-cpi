@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4a8e99d5-ee62-489e-b3aa-b703c843e23f/question/1",
+ "offset": 1797700000191,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "4a8e99d5-ee62-489e-b3aa-b703c843e23f",
+  "timestamp": "2026-12-10T19:50:25.884Z",
+  "task": "step-log",
+  "step": "9.4",
+  "concerns": "engineering-cpi/scripts/next.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The implementer stopped on \"said and run\": \"Should `next.js` say each step's action with its full command, leaving me to run it and log the outcome, rather than run scripts itself?\""
+ }
+}

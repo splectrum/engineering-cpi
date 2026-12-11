@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8f9fffe0-ab57-4c04-8b1a-9fd9aafe3099/question/1",
+ "offset": 1797700000218,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "8f9fffe0-ab57-4c04-8b1a-9fd9aafe3099",
+  "timestamp": "2026-12-11T05:36:38.284Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/A concern made visible, a page of its own",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The distiller's reading kept as an enumeration: \"Settled like this?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7dc9b35a-d811-4a79-84a4-a4832a245ecf/question/1",
+ "offset": 1797700000199,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "7dc9b35a-d811-4a79-84a4-a4832a245ecf",
+  "timestamp": "2026-12-11T05:18:21.023Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-containment's kinds",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"What did \\\"in development, its focus is implementation changes\\\" mean to you: keep it reworded, or drop it?\""
+ }
+}

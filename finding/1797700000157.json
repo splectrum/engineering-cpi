@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "fb8ee4ff-77da-4608-ba6c-f3b68af1a818/question/1",
+ "offset": 1797700000157,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "fb8ee4ff-77da-4608-ba6c-f3b68af1a818",
+  "timestamp": "2026-12-10T18:07:22.383Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should commit points be marked in the template separately from the directive, with a `C` step committing after your approval?\""
+ }
+}

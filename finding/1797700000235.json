@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1e7adcbe-9b23-47ef-a026-b2e5240d4c36/correction/1",
+ "offset": 1797700000235,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "1e7adcbe-9b23-47ef-a026-b2e5240d4c36",
+  "timestamp": "2026-12-11T05:51:38.123Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/From vision to work",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"your planning section 'as is' is hdlc, cpi planning is limited to backlog.\""
+ }
+}

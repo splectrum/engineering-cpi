@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2193ed1e-a416-4f70-9a35-39327c3c4744/question/1",
+ "offset": 1797700000205,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "2193ed1e-a416-4f70-9a35-39327c3c4744",
+  "timestamp": "2026-12-11T05:28:09.972Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is that the right reading of both corrections, and should the done line go in Validation?\""
+ }
+}

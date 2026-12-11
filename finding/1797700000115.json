@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "070c9210-3f23-4688-8fc8-9da00c9630e2/question/1",
+ "offset": 1797700000115,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "070c9210-3f23-4688-8fc8-9da00c9630e2",
+  "timestamp": "2026-12-10T16:55:42.393Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should the layer's deletion move to after the digest, so that local deletes it once step 17 is ticked and neither log is kept?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c17dbf86-d1b5-43bb-82b5-dcdd539d1d5f/decision/1",
+ "offset": 1797700000134,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c17dbf86-d1b5-43bb-82b5-dcdd539d1d5f",
+  "timestamp": "2026-12-10T17:33:30.618Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"keep checkpoint as part of C\" (and \"log format - your decision\")"
+ }
+}

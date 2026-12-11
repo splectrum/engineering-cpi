@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2126096e-cf10-41ac-84be-e0cd12d85e66/decision/1",
+ "offset": 1797700000177,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "2126096e-cf10-41ac-84be-e0cd12d85e66",
+  "timestamp": "2026-12-10T18:42:47.142Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/plan.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Let's do this task in 'adhoc' way, as far as the main updates are concerned. If that is not acceptable, then split in two step\""
+ }
+}

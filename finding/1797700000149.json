@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b1e668fa-f9a7-4b76-af97-c781a1e89bd6/correction/1",
+ "offset": 1797700000149,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "b1e668fa-f9a7-4b76-af97-c781a1e89bd6",
+  "timestamp": "2026-12-10T17:54:31.952Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a compaction, a task in a digest",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"I think 'working agent' is the wrong name here. Let's call it the 'task leader'?\""
+ }
+}

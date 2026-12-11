@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "245feafa-06b0-4d1c-bb66-befc5fe645f2/slip/1",
+ "offset": 1797700000261,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "245feafa-06b0-4d1c-bb66-befc5fe645f2",
+  "timestamp": "2026-12-11T06:09:13.842Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 10 committed (cfbd069) and ticked, then step 11 started, with no cold review of the item and no reviewer's sign-off, against step 9's \"reviewed cold ... and signed off by a reviewer before it is ticked\"; step 9's annotation then reads \"each implemented, reviewed cold in cycles and signed off\"; no one reacted (the closing review read it as a whole)."
+ }
+}

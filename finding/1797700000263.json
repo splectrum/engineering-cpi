@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8d09bb89-7b24-420e-8b9c-9f81743c14f1/correction/1",
+ "offset": 1797700000263,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "8d09bb89-7b24-420e-8b9c-9f81743c14f1",
+  "timestamp": "2026-12-11T06:27:50.316Z",
+  "task": "step-log",
+  "step": "9.11",
+  "concerns": "engineering-cpi/plan.md#Item 4, settled on the way",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "next.js committed and pushed at a side change (item 4) and item 11 added a commit before a skip, against the settled \"next.js says the command, you run it\"; the human: \"I don't want automatic fire, the execution has to be under our control\""
+ }
+}

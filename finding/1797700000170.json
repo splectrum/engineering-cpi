@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "cae4dfeb-e9bc-4b0f-9a48-0ee65546f714/question/1",
+ "offset": 1797700000170,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "cae4dfeb-e9bc-4b0f-9a48-0ee65546f714",
+  "timestamp": "2026-12-10T18:27:23.968Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/scripts/setup.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should only CPI and `digests` be clones for this task, or should every repository a task changes become a clone, with the patch route retired?\""
+ }
+}

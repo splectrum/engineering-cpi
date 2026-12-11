@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0331cf27-6181-4632-9b0e-45e609916e99/correction/1",
+ "offset": 1797700000122,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "0331cf27-6181-4632-9b0e-45e609916e99",
+  "timestamp": "2026-12-10T17:11:20.823Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "dev-env/digests/types/finding.avsc",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "To the recount question: \"I don't think that part needs doing, and of course  you update the schema with the additional structure.\""
+ }
+}

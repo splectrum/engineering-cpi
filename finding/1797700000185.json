@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1a5bcde8-419c-46c1-8524-77804c00e5a7/correction/1",
+ "offset": 1797700000185,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "1a5bcde8-419c-46c1-8524-77804c00e5a7",
+  "timestamp": "2026-12-10T19:06:20.239Z",
+  "task": "step-log",
+  "step": "9.1",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Point 1 (CPI's interface, Claude: paths in CPI's README): \"I thought of it more as logical thing rather than a physical ... Doesn't need programmatic detail ... Don't be afraid to cut back in hdlc\""
+ }
+}

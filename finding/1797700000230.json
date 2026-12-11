@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9ea9bce4-4b49-4061-a9d0-31ad8a2e0cc0/question/1",
+ "offset": 1797700000230,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "9ea9bce4-4b49-4061-a9d0-31ad8a2e0cc0",
+  "timestamp": "2026-12-11T05:47:46.468Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Visible data state",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"State in layers, a concern each\": \"Does that wording carry your \\\"appropriate attention to history\\\"?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8fc5ca62-40a8-4d04-b0c9-58208b9de9c4/decision/1",
+ "offset": 1797700000118,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "8fc5ca62-40a8-4d04-b0c9-58208b9de9c4",
+  "timestamp": "2026-12-10T16:57:27.576Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Of the two orders Claude set out (its pick: the layer deleted after the digest), the human: \"swap the step - digest before closure, I think that makes sense\""
+ }
+}

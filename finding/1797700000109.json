@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "cef6e94c-1e14-4fef-ba92-0b705707b0b7/correction/1",
+ "offset": 1797700000109,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "cef6e94c-1e14-4fef-ba92-0b705707b0b7",
+  "timestamp": "2026-12-10T16:48:30.898Z",
+  "task": "step-log",
+  "step": "1",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude worded step 0 \"if required\"; the human: \"step 0 would only clear if there was substantial planning prior to the start of the task.\""
+ }
+}

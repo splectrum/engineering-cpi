@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4bd20dd0-f88e-48e7-a278-e0fb3558fbe7/question/1",
+ "offset": 1797700000168,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "4bd20dd0-f88e-48e7-a278-e0fb3558fbe7",
+  "timestamp": "2026-12-10T18:25:23.664Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/scripts/push.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should every task change CPI through a `workspace/cpi/` copy patched onto `main` at closure, with backlog lines still added directly on `main`?\""
+ }
+}

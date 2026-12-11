@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "385ef7bd-7c61-419a-b432-9a03a1d8d469/question/1",
+ "offset": 1797700000234,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "385ef7bd-7c61-419a-b432-9a03a1d8d469",
+  "timestamp": "2026-12-11T05:49:53.349Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is that the right reading, and do the three stay in HDLC?\" (planning to CPI's docs/planning)"
+ }
+}

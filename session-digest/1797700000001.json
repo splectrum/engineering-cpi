@@ -1,0 +1,24 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/11",
+ "offset": 1797700000001,
+ "timestamp": "2026-12-11T07:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 11,
+  "start": "2026-12-10T13:03:49.250Z",
+  "end": "2026-12-10T16:44:18.772Z",
+  "tasks": [
+   "builder-from-root"
+  ],
+  "steps": [
+   "17"
+  ],
+  "stepsAgain": [],
+  "lastEvent": "e42402cc-b9c0-4bc9-a354-aed1716c73a8",
+  "summary": "On \"go ahead with step 17\" Claude digested builder-from-root's segments 8-10 with a fresh agent alongside, merged the two digests into 102 findings, wrote the records and the measure, and ticked 17 in local.md, closing the task. Hours later the human said the digest's value is in showing where AI autonomy is ready and where the collaborator is still needed; Claude sorted the last task's findings by step and proposed modes per step with a measure by step, and on the human's addition of a cold digest's own brief, folded both and a step field on the finding type into the step-log backlog line, pushed it, removed its builder-from-root checkout and suggested the clear."
+ }
+}

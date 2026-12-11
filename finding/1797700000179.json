@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "75cbab6f-ab11-40a9-8156-558303101936/correction/1",
+ "offset": 1797700000179,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "75cbab6f-ab11-40a9-8156-558303101936",
+  "timestamp": "2026-12-10T18:46:32.074Z",
+  "task": "step-log",
+  "step": "6",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a compaction, a task in a digest",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude cited the written rule for compacting; the human: \"where does that come from, I never said that ... I think it should be commit?\" and \"I said (or though I was saying) commit\". written null: Claude followed the rule as written, the rule itself was what was wrong."
+ }
+}

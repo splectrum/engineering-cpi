@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5f519e2c-4ead-4a6f-8a9d-69b56b4e5d23/decision/1",
+ "offset": 1797700000116,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "5f519e2c-4ead-4a6f-8a9d-69b56b4e5d23",
+  "timestamp": "2026-12-10T16:56:35.865Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/agents",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"If we want features of both to persist then we add their extraction to the digest brief\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5e5150ae-0d18-4e50-a84d-0555caa6788b/correction/1",
+ "offset": 1797700000200,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "5e5150ae-0d18-4e50-a84d-0555caa6788b",
+  "timestamp": "2026-12-11T05:21:53.473Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-containment's kinds",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"proposed section is far too elaborate, not distilled. What about self-containment in all aspects: code and info, build and runtime, meaning and process ?\""
+ }
+}

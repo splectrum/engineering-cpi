@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0b83cf5a-06ff-44fe-89aa-3b5c079be043/question/1",
+ "offset": 1797700000117,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "0b83cf5a-06ff-44fe-89aa-3b5c079be043",
+  "timestamp": "2026-12-10T16:56:40.225Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should local delete the layer only after step 17 is ticked, for example as the first thing in its next run?\""
+ }
+}

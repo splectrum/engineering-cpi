@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e6f8e930-e978-4b10-8003-f4431be3f1b1/question/1",
+ "offset": 1797700000141,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "e6f8e930-e978-4b10-8003-f4431be3f1b1",
+  "timestamp": "2026-12-10T17:44:25.741Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is that reading right, and should the restructuring be done first in this task rather than as a separate one?\""
+ }
+}

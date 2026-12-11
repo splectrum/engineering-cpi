@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9216d41c-7b9e-4990-91a9-be78781326ff/question/1",
+ "offset": 1797700000102,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 11,
+  "event": "9216d41c-7b9e-4990-91a9-be78781326ff",
+  "timestamp": "2026-12-10T16:40:54.029Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed modes by step and the measure by step folded into step-log: \"Shall I add it to that backlog line?\""
+ }
+}

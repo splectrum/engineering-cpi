@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "05242b2a-4037-4fae-80e6-a9143724d5b1/question/1",
+ "offset": 1797700000194,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "05242b2a-4037-4fae-80e6-a9143724d5b1",
+  "timestamp": "2026-12-10T21:05:05.747Z",
+  "task": "step-log",
+  "step": "9.9",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"At every `C` step you give a checkpoint approval ... I've settled that a step's own checkpoint counts as documented ... Is that the reading you intended for \\\"only documented go-aheads\\\"?\" Never answered."
+ }
+}

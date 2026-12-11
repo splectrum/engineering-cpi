@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ce76aa57-7c5c-49aa-8b13-c028c9b758d9/decision/1",
+ "offset": 1797700000131,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "ce76aa57-7c5c-49aa-8b13-c028c9b758d9",
+  "timestamp": "2026-12-10T17:25:13.352Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"When there are loop backs then we have a plan reset ... The task step list is JIT based on the progress of the execution. And we then need a 'step dispatcher' to the right place.\""
+ }
+}

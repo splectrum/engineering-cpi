@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8a085d3e-34d8-4859-9543-e38e80b65a3c/context-lost/1",
+ "offset": 1797700000125,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "8a085d3e-34d8-4859-9543-e38e80b65a3c",
+  "timestamp": "2026-12-10T17:21:55.138Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "A directive settled in an earlier conversation was asked again after the clear; the human: \"steps 7,8,10: we had this before and the direcctive is to mark as N/A\""
+ }
+}

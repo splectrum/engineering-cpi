@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "974f8977-735e-4aac-b9bd-5e67bad5d870/question/1",
+ "offset": 1797700000243,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "974f8977-735e-4aac-b9bd-5e67bad5d870",
+  "timestamp": "2026-12-11T06:00:52.841Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Outcomes are data, on `main`",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Fold \\\"Outcomes are data\\\" into \\\"State in layers\\\", and is the rest fine for now?\""
+ }
+}

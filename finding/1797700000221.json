@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1d274c87-51e7-4be2-b76c-5e2b16b8cbe0/question/1",
+ "offset": 1797700000221,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "1d274c87-51e7-4be2-b76c-5e2b16b8cbe0",
+  "timestamp": "2026-12-11T05:41:17.160Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/A concern made visible, a page of its own",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Single-concern pages\" in its place: \"Settled?\""
+ }
+}

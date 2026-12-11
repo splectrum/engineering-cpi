@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "daaa5ad4-7d2d-4df1-934a-4ef527e9eb9a/decision/1",
+ "offset": 1797700000224,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "daaa5ad4-7d2d-4df1-934a-4ef527e9eb9a",
+  "timestamp": "2026-12-11T05:43:18.484Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Working demos",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"what about replacing 'working demos' with self-containment applied to test and howtos?\""
+ }
+}

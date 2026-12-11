@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4ba541ad-e755-406e-9004-5070f73fc0cc/decision/1",
+ "offset": 1797700000175,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "4ba541ad-e755-406e-9004-5070f73fc0cc",
+  "timestamp": "2026-12-10T18:34:59.794Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, we commit to task based changes only (hdlc rule, worked out in detail in cpi).\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "37a60f25-e607-4fff-86fc-8506fd3e214d/question/1",
+ "offset": 1797700000132,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "37a60f25-e607-4fff-86fc-8506fd3e214d",
+  "timestamp": "2026-12-10T17:25:23.082Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/scripts",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should the dispatcher be built in this task as `scripts/next.js`, with `engineering-cpi-package`'s `/next` taking it over later?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "237779ec-11a0-4e61-b166-6462c93aadd1/question/1",
+ "offset": 1797700000119,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "237779ec-11a0-4e61-b166-6462c93aadd1",
+  "timestamp": "2026-12-10T16:57:44.162Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is the extra round trip acceptable, or should the digest leave local's run uncovered and run right after step 11 instead?\""
+ }
+}

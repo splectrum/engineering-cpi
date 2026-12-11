@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "af8d6638-4b61-4365-bb9e-f97f7033eab1/question/1",
+ "offset": 1797700000227,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "af8d6638-4b61-4365-bb9e-f97f7033eab1",
+  "timestamp": "2026-12-11T05:44:15.521Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Branches kept, enumerated: \"Settled?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "80b39347-9c3a-424c-a126-23394e5355b8/question/1",
+ "offset": 1797700000124,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "80b39347-9c3a-424c-a126-23394e5355b8",
+  "timestamp": "2026-12-10T17:12:57.894Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should steps 7, 8 and 10 be skipped and marked so in the log, or does a CPI-only task need its own variant of the model?\"; the human: \"we had this before\"."
+ }
+}

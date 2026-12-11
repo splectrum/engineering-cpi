@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7b7a1539-91f7-4b97-92e4-e670a44a12f7/question/1",
+ "offset": 1797700000259,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "7b7a1539-91f7-4b97-92e4-e670a44a12f7",
+  "timestamp": "2026-12-11T06:08:04.922Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "CPI's interface and the intro: \"Settled on both?\""
+ }
+}

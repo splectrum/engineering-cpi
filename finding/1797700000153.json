@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6f2ba4e9-6501-4003-bb40-d5d79e3c771e/correction/1",
+ "offset": 1797700000153,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "6f2ba4e9-6501-4003-bb40-d5d79e3c771e",
+  "timestamp": "2026-12-10T18:03:18.470Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/agents/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude had said \"you and I in this session are the task leader\"; the human: \"And a correction: you are the task leader, I am your 'collaborator' with attention to specific points\""
+ }
+}

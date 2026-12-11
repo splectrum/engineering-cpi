@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "446a5a17-975e-41ea-9afd-20dcf9b35ae9/question/1",
+ "offset": 1797700000255,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "446a5a17-975e-41ea-9afd-20dcf9b35ae9",
+  "timestamp": "2026-12-11T06:06:56.515Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Products",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Section 9, Products: \"Settled?\""
+ }
+}

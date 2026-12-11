@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "94716d7b-e872-4ba4-8d1a-7fc7c45d8df9/question/1",
+ "offset": 1797700000197,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "94716d7b-e872-4ba4-8d1a-7fc7c45d8df9",
+  "timestamp": "2026-12-10T21:14:01.437Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Point by point, briefly",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Item 10, the distiller's 43 changes in one table, ten touching meaning: \"Shall I apply all 43 changes as recommended, add the two backlog lines (15, 21), keep \\\"Given by step\\\", and settle documentation releases ...?\""
+ }
+}

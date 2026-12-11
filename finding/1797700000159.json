@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1ef392a5-27c2-44fd-b0b0-6ed546a99aaa/question/1",
+ "offset": 1797700000159,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "1ef392a5-27c2-44fd-b0b0-6ed546a99aaa",
+  "timestamp": "2026-12-10T18:17:28.710Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/scripts/push.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is that the right reading, with the diffs taken from the base commits in `workspace/bases.json` instead of from a step-6 commit?\" (unanswered; Claude later took it \"as agreed, since you didn't raise anything against it\")"
+ }
+}

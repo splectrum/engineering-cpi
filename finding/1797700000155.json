@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ac483ba1-8b87-4f4b-9070-8e93e5bbab2d/approval/1",
+ "offset": 1797700000155,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "ac483ba1-8b87-4f4b-9070-8e93e5bbab2d",
+  "timestamp": "2026-12-10T18:04:37.371Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"yes, leave them out and add a backlog line\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e363cd71-9236-469f-9996-812acf478443/correction/1",
+ "offset": 1797700000165,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "e363cd71-9236-469f-9996-812acf478443",
+  "timestamp": "2026-12-10T18:23:17.770Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/docs",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "To Claude's planning as the how-to of plan and review: \"no, planning work is the 'backlog grooming' of agile\""
+ }
+}

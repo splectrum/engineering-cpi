@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "eb662403-54f1-455e-9a7f-9f36022fbcf0/decision/1",
+ "offset": 1797700000272,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "eb662403-54f1-455e-9a7f-9f36022fbcf0",
+  "timestamp": "2026-12-11T06:41:03.775Z",
+  "task": "step-log",
+  "step": "9.11",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"b, revert points 1 and 2 and close\""
+ }
+}

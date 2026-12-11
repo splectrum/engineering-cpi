@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "dc4c579f-883c-4f59-8e2a-71c86cfae5c6/decision/1",
+ "offset": 1797700000138,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "dc4c579f-883c-4f59-8e2a-71c86cfae5c6",
+  "timestamp": "2026-12-10T17:35:27.606Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Local should work the same as cloud. And the task step list should allow switching steps between cloud and local. Steps with N/A are skipped.\""
+ }
+}

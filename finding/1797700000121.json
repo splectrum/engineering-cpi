@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0a91b69e-a519-48f2-b80c-f875a7724531/question/1",
+ "offset": 1797700000121,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "0a91b69e-a519-48f2-b80c-f875a7724531",
+  "timestamp": "2026-12-10T17:07:34.986Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "dev-env/digests/types/finding.avsc",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should the recount of earlier findings go back to the backlog, with the `step` field staying in this task?\" (asked twice, the human first asking what it meant)"
+ }
+}

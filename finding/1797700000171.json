@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "92f962f0-97f0-49c4-8af0-6566e3130106/question/1",
+ "offset": 1797700000171,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "92f962f0-97f0-49c4-8af0-6566e3130106",
+  "timestamp": "2026-12-10T18:31:56.173Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/scripts/setup.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should CPI stay a workspace copy like the other repositories, with its diff applied by three-way merge at closure?\""
+ }
+}

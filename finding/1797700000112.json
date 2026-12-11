@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3267b95c-df8e-4dc3-b6e1-ecc95aa4ac82/question/1",
+ "offset": 1797700000112,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "3267b95c-df8e-4dc3-b6e1-ecc95aa4ac82",
+  "timestamp": "2026-12-10T16:53:12.880Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/scripts/close.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should the log stay in the layer while the task runs and move to a kept `logs` branch at closure, with its own housekeeping rule?\" (asked again after the human's confusion over the name task/step-log)"
+ }
+}

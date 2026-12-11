@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "62118bb0-1642-4444-96ce-9015e3434e6a/question/1",
+ "offset": 1797700000178,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "62118bb0-1642-4444-96ce-9015e3434e6a",
+  "timestamp": "2026-12-10T18:44:57.456Z",
+  "task": "step-log",
+  "step": "6",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a compaction, a task in a digest",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After step 5's commit, by the rule as written: \"Shall I go ahead with step 6 now, or will you compact first?\""
+ }
+}

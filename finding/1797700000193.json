@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1ba43fec-01ba-47f1-b1b7-100331389c2b/decision/1",
+ "offset": 1797700000193,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "1ba43fec-01ba-47f1-b1b7-100331389c2b",
+  "timestamp": "2026-12-10T19:57:12.620Z",
+  "task": "step-log",
+  "step": "9.4",
+  "concerns": "engineering-cpi/scripts/next.js",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human: \"yes, next.js says the command, you run it\""
+ }
+}

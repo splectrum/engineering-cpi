@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d0f9efcb-a5db-419c-b0b0-fb6a000417cb/slip/1",
+ "offset": 1797700000196,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "d0f9efcb-a5db-419c-b0b0-fb6a000417cb",
+  "timestamp": "2026-12-10T21:08:27.264Z",
+  "task": "step-log",
+  "step": "9.9",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Claude committed its own reading of a meaning point without the human's answer: \"I committed my reading of the `C` checkpoints with item 9\""
+ }
+}

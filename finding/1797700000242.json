@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2c5c7795-3f99-4428-b1d5-dec50b604163/approval/1",
+ "offset": 1797700000242,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "2c5c7795-3f99-4428-b1d5-dec50b604163",
+  "timestamp": "2026-12-11T05:54:48.456Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Item 10, C: \"yes, go ahead\""
+ }
+}

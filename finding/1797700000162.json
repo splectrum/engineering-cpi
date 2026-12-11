@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "373ff65f-ae2f-4417-800a-464310480e93/question/1",
+ "offset": 1797700000162,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "373ff65f-ae2f-4417-800a-464310480e93",
+  "timestamp": "2026-12-10T18:20:42.048Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Claude asks: \"Shall I send the plan back to the reviewer for sign-off?\""
+ }
+}

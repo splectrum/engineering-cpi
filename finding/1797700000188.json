@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8f871eaa-050c-41fb-b847-a8cb289bc420/question/1",
+ "offset": 1797700000188,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "8f871eaa-050c-41fb-b847-a8cb289bc420",
+  "timestamp": "2026-12-10T19:21:48.072Z",
+  "task": "step-log",
+  "step": "9.2",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should steps 0 and 18 be `C` steps that you carry out, with `next.js` stopping to prompt you?\""
+ }
+}

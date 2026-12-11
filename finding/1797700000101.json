@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0f3aeca3-2a02-4319-a0a3-08d67ecc8557/decision/1",
+ "offset": 1797700000101,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 11,
+  "event": "0f3aeca3-2a02-4319-a0a3-08d67ecc8557",
+  "timestamp": "2026-12-10T16:40:27.030Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Between tasks, the human set the digest's purpose for step-log: \"figuring out where we are ready for AI autonomy and where continued collaboration remains required ... where I need to come in for approval and where not.\""
+ }
+}

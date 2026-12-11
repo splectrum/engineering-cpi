@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "df221837-1499-4a48-a5e3-a3657c96eb1e/question/1",
+ "offset": 1797700000139,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "df221837-1499-4a48-a5e3-a3657c96eb1e",
+  "timestamp": "2026-12-10T17:35:37.634Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should item 9 stay in this task, done last, or go to the backlog as its own task?\" (one home per rule; asked again after the human asked for detail)"
+ }
+}

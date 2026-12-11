@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5393d9d4-9493-4c67-b858-91255c328e18/question/1",
+ "offset": 1797700000238,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "5393d9d4-9493-4c67-b858-91255c328e18",
+  "timestamp": "2026-12-11T05:51:58.467Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Tooling",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Tooling gone as CPI's scripts' concern: \"Settled?\""
+ }
+}

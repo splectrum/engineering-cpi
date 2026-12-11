@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c81bb0be-6e9a-4ba2-97d2-4d92f07bcf88/decision/1",
+ "offset": 1797700000114,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c81bb0be-6e9a-4ba2-97d2-4d92f07bcf88",
+  "timestamp": "2026-12-10T16:55:30.006Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human questions keeping the logs at all: \"Isn't it 'processed' by the digest?\""
+ }
+}

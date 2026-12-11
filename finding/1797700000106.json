@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ed8ab56b-b124-4940-b712-1091842e645d/question/1",
+ "offset": 1797700000106,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "ed8ab56b-b124-4940-b712-1091842e645d",
+  "timestamp": "2026-12-10T16:46:28.219Z",
+  "task": "step-log",
+  "step": "1",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After the clear, Claude asked the go-ahead for steps 1-2, which the list and the backlog's order already give: \"Shall I move the `step-log` line into `wip/` and then open its task layer, `task/step-log`?\""
+ }
+}

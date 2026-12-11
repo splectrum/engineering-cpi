@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c408f009-fb9e-4d75-b614-33e2214aab71/question/1",
+ "offset": 1797700000148,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c408f009-fb9e-4d75-b614-33e2214aab71",
+  "timestamp": "2026-12-10T17:52:12.173Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/A step ends in a compaction, a task in a digest",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should the working agent keep making its own digest alongside the fresh agent's?\""
+ }
+}

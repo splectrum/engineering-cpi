@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2b2bd95e-06e2-488e-828b-eb7bfbc1d7d9/question/1",
+ "offset": 1797700000176,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "2b2bd95e-06e2-488e-828b-eb7bfbc1d7d9",
+  "timestamp": "2026-12-10T18:36:49.136Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/plan.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Three blocking review points: \"Should this task run that way: 11 committed by hand, the handover in the layer, CPI's change ... landing at 12, and the layer deleted by hand at 16?\""
+ }
+}

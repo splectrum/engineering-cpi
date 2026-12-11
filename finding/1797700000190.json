@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f408a2c3-8264-4803-99b2-87f13e4c3b04/decision/1",
+ "offset": 1797700000190,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "f408a2c3-8264-4803-99b2-87f13e4c3b04",
+  "timestamp": "2026-12-10T19:24:14.007Z",
+  "task": "step-log",
+  "step": "9.2",
+  "concerns": "engineering-cpi/docs/execution/steps.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human: \"yes, make 0 and 18 C\""
+ }
+}

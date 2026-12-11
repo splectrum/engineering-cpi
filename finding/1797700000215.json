@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4a2cfbbb-1109-4b8f-a898-2f202063dbbb/correction/1",
+ "offset": 1797700000215,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "4a2cfbbb-1109-4b8f-a898-2f202063dbbb",
+  "timestamp": "2026-12-11T05:35:58.094Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/An exception path never holds the work up",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"please give package - I assume hdlc this is another block of prose ... here: happy path implementation pattern with exception path processing where appropriate\""
+ }
+}

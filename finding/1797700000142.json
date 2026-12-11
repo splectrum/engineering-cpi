@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "55054f56-84cd-4b71-87f3-25fbb1df4ef7/decision/1",
+ "offset": 1797700000142,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "55054f56-84cd-4b71-87f3-25fbb1df4ef7",
+  "timestamp": "2026-12-10T17:46:15.256Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, reading is right We also need to review the hdlc documentation, streamline it (distiller) as we balance the contents of hdlc and cpi\""
+ }
+}

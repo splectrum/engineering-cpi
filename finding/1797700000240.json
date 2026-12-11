@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "69fcf817-e4bd-4961-bd6d-1e4da4df71ff/decision/1",
+ "offset": 1797700000240,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "69fcf817-e4bd-4961-bd6d-1e4da4df71ff",
+  "timestamp": "2026-12-11T05:54:35.156Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human takes Tooling out: \"not an hdlc concern - hdlc practice will be implemented by appropriate packages\""
+ }
+}

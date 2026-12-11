@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1aa8dbe1-429c-4f55-a24b-c5ee7d479fdb/question/1",
+ "offset": 1797700000145,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "1aa8dbe1-429c-4f55-a24b-c5ee7d479fdb",
+  "timestamp": "2026-12-10T17:51:13.149Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/plan.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After the cold review's 32 points: \"Should this task run to its end on today's model, with all of CPI's changes reaching `main` in one commit at the end?\""
+ }
+}

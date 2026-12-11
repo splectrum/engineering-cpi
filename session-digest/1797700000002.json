@@ -1,0 +1,37 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/12",
+ "offset": 1797700000002,
+ "timestamp": "2026-12-11T07:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "start": "2026-12-10T16:44:32.195Z",
+  "end": "2026-12-10T20:27:27.801Z",
+  "tasks": [
+   "step-log"
+  ],
+  "steps": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "10"
+  ],
+  "stepsAgain": [],
+  "lastEvent": "8413ad6a-5da4-452d-b42b-9832d526f054",
+  "summary": "After the clear the human named step 0 the clear and had the template's 0 made conditional and a last clear step (18) added; step-log was opened and sources brought up to date. The plan was made together through a long run of Claude's questions: the logs left with the layer and what persists extracted by the digest, the digest moved before the closure, directives (C, A, N/A) and sides in the template, plan items as 9.n in a just-in-time list with plan resets, a dispatcher next.js built here, local working as cloud and local.md removed, CPI's documentation its own with base-docs-hdlc cut to the practice and CPI's interface, and a distiller pass. The plan review ran six cycles, the human settling on the way this task on today's model, the task leader and the collaborator, the commit points, planning apart from execution as backlog grooming, task-based changes only, and the ad hoc way for main's updates. At step 6 the human corrected the written rule 'a step ends in a compaction' to a commit. Items 1-4 were implemented by agents, each reviewed cold and signed off and committed on the session's branch, the human settling the inventory's points, 0 and 18 as C, and next.js saying the command for the task leader to run."
+ }
+}

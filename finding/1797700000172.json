@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7e48d24a-ffd4-4e38-bcb3-9c576d08b71e/correction/1",
+ "offset": 1797700000172,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "7e48d24a-ffd4-4e38-bcb3-9c576d08b71e",
+  "timestamp": "2026-12-10T18:33:54.136Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "To CPI as an exception merged three-way: \"but if we do all cpi main updates through tasks then there is only one place where change happens. Are you happy to have cpi main dealt with the same as the other repos?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6cf2f6bc-3277-4b91-ab32-d754c1da17d8/correction/1",
+ "offset": 1797700000169,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "6cf2f6bc-3277-4b91-ab32-d754c1da17d8",
+  "timestamp": "2026-12-10T18:27:08.070Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/scripts/push.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "To the copy-and-patch route: \"why don't you clone main branch of engineering-cpi in the workspace, apply the changes and commit them?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "52772887-25ef-4c97-a1c4-8122aff9ff51/decision/1",
+ "offset": 1797700000213,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "52772887-25ef-4c97-a1c4-8122aff9ff51",
+  "timestamp": "2026-12-11T05:32:19.850Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human: \"all that you showed can be removed, it is detail outside the concern of hdlc\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c94421d6-5be0-40dd-9fbf-0d8c1800791c/question/1",
+ "offset": 1797700000174,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c94421d6-5be0-40dd-9fbf-0d8c1800791c",
+  "timestamp": "2026-12-10T18:34:04.818Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Branches/`main` holds settled state",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should CPI be an additional repository that is allowed code changes, pushed at 12 like the others, with backlog lines that come up mid-task going into its copy?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a9576192-40c9-4cee-a0d9-a741c6f12b2f/question/1",
+ "offset": 1797700000154,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "a9576192-40c9-4cee-a0d9-a741c6f12b2f",
+  "timestamp": "2026-12-10T18:03:33.538Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "dev-env/digests/types/measure.avsc",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should tool failures and step times stay out of the measure for now, with a backlog line for later?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "fb0249ed-79b0-4158-9be7-d5a416d81ed3/question/1",
+ "offset": 1797700000151,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "fb0249ed-79b0-4158-9be7-d5a416d81ed3",
+  "timestamp": "2026-12-10T18:01:08.537Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/agents/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should `agents/task-leader.md` be added to item 8 in this task?\""
+ }
+}

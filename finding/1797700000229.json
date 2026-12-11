@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cd433958-3f21-4243-b8e5-819052bbea45/decision/1",
+ "offset": 1797700000229,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "cd433958-3f21-4243-b8e5-819052bbea45",
+  "timestamp": "2026-12-11T05:47:37.729Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human takes Branches out: \"this section doesn't belong in hdlc, its mrepo implementation\""
+ }
+}

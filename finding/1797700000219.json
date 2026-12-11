@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "787b695c-f47b-47eb-ae73-647afa82bbb2/correction/1",
+ "offset": 1797700000219,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "787b695c-f47b-47eb-ae73-647afa82bbb2",
+  "timestamp": "2026-12-11T05:41:12.465Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/A concern made visible, a page of its own",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"this is the single concern principle that requires an appropriate context structure so it can be expressed on a page\""
+ }
+}

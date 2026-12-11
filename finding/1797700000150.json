@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "436ae8ac-9601-45c1-99cb-42208e7afa75/decision/1",
+ "offset": 1797700000150,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "436ae8ac-9601-45c1-99cb-42208e7afa75",
+  "timestamp": "2026-12-10T18:01:01.307Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/agents/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"task leader in future will be a profile that will have collaborative communication rather than a terminal session. So I think there should be a task-leader profile.\""
+ }
+}

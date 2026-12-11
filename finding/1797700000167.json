@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4857d179-2a54-428b-966b-11a9c436135c/approval/1",
+ "offset": 1797700000167,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "4857d179-2a54-428b-966b-11a9c436135c",
+  "timestamp": "2026-12-10T18:23:46.385Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, send it for sign-off\""
+ }
+}

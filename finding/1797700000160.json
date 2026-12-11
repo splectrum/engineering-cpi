@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "76b8ff24-b82d-4731-9892-d299574e1885/decision/1",
+ "offset": 1797700000160,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "76b8ff24-b82d-4731-9892-d299574e1885",
+  "timestamp": "2026-12-10T18:18:41.745Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "A commit point added: \"also, failure that triggers a loop\""
+ }
+}

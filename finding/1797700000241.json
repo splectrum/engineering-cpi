@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4d04dd01-567b-490f-a397-73db50c1c6fe/question/1",
+ "offset": 1797700000241,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "4d04dd01-567b-490f-a397-73db50c1c6fe",
+  "timestamp": "2026-12-11T05:54:44.068Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "An agent to write the new README from the settled points: \"Go ahead?\""
+ }
+}

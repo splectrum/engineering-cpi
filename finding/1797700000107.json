@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "512d3369-4154-4150-8e19-e856e0e622bc/decision/1",
+ "offset": 1797700000107,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "512d3369-4154-4150-8e19-e856e0e622bc",
+  "timestamp": "2026-12-10T16:47:19.843Z",
+  "task": "step-log",
+  "step": "1",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human changed the template: \"add if requred (normally clear is already done) And can you add as last step a clear step?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6c06188c-40f5-496d-91dc-ebd06a6ba2df/decision/1",
+ "offset": 1797700000163,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "6c06188c-40f5-496d-91dc-ebd06a6ba2df",
+  "timestamp": "2026-12-10T18:21:31.212Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/docs",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"split the documentation between planning and task execution. Here we have only discussed task execution\""
+ }
+}

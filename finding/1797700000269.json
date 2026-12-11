@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7eddb34b-cff6-45dc-9c57-8c93a73bfd2e/correction/1",
+ "offset": 1797700000269,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "7eddb34b-cff6-45dc-9c57-8c93a73bfd2e",
+  "timestamp": "2026-12-11T06:37:18.791Z",
+  "task": "step-log",
+  "step": "9.11",
+  "concerns": "engineering-cpi/plan.md#Item 4, settled on the way",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "To /next returning commit points and handovers it computes: \"sounds like a bit of a mess. next is what is done next, and skip is as much a step as any. /next should not report an executed step\""
+ }
+}

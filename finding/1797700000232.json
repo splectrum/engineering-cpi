@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5fa98d9f-acc3-4aa8-9db6-06fb0c1e6002/question/1",
+ "offset": 1797700000232,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "5fa98d9f-acc3-4aa8-9db6-06fb0c1e6002",
+  "timestamp": "2026-12-11T05:48:16.717Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The review rule kept, enumerated: \"Settled?\""
+ }
+}

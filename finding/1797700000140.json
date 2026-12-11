@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8fa2dc3d-b7c2-462a-b8a3-db610708b29b/correction/1",
+ "offset": 1797700000140,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "8fa2dc3d-b7c2-462a-b8a3-db610708b29b",
+  "timestamp": "2026-12-10T17:44:12.728Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "To Claude's inventory of rules across base-docs-hdlc and CPI: \"what you describe here is all engineering cpi stuff, and I don't think the detail belongs in hdlc. Only 'its external interface' ... And then structure the documentation in engineering-cpi properly\""
+ }
+}

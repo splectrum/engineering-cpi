@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "39e3fad2-32fd-4a04-aff1-4e55fdf1ed4f/question/1",
+ "offset": 1797700000223,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "39e3fad2-32fd-4a04-aff1-4e55fdf1ed4f",
+  "timestamp": "2026-12-11T05:41:58.968Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Working demos",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Working demos kept, enumerated: \"Settled like this?\""
+ }
+}

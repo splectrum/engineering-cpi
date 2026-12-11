@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2410a1a7-8372-42dc-b732-205f1357b03e/slip/1",
+ "offset": 1797700000195,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "2410a1a7-8372-42dc-b732-205f1357b03e",
+  "timestamp": "2026-12-10T21:08:09.099Z",
+  "task": "step-log",
+  "step": "9.9",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 9 committed on both branches with the meaning question on C checkpoints unanswered (\"I committed my reading of the `C` checkpoints with item 9 ... If you see it differently, it's a small change\"); the definition, which the measure's promotions read, settled by Claude alone; no one reacted."
+ }
+}

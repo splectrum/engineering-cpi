@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "870cf6a0-a04b-4a93-9657-885ab81d5582/question/1",
+ "offset": 1797700000128,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "870cf6a0-a04b-4a93-9657-885ab81d5582",
+  "timestamp": "2026-12-10T17:22:05.188Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should checkpoint stay as a third directive, for example `CP`, or fold into `C`?\" (asked three times before the answer)"
+ }
+}

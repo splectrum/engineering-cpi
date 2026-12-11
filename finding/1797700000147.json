@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c5d611b2-5e10-4561-85ee-f934f0750072/decision/1",
+ "offset": 1797700000147,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c5d611b2-5e10-4561-85ee-f934f0750072",
+  "timestamp": "2026-12-10T17:51:45.066Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human: \"yes, run this task on today's model\""
+ }
+}

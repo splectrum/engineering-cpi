@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2eaf893a-cac1-44c1-ac53-d4780cd5f31b/decision/1",
+ "offset": 1797700000158,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "2eaf893a-cac1-44c1-ac53-d4780cd5f31b",
+  "timestamp": "2026-12-10T18:17:18.285Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The commit points: \"plan, plan review, plan steps, cloud <-> local transitions (dynamic)\""
+ }
+}

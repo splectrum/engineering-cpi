@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "88f16490-8e13-4fea-939e-803afa77c033/relay/1",
+ "offset": 1797700000273,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "88f16490-8e13-4fea-939e-803afa77c033",
+  "timestamp": "2026-12-11T06:51:16.541Z",
+  "task": "step-log",
+  "step": "17",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's run back: \"local is done, 12-16 complete\""
+ }
+}

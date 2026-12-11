@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "048aca5b-ac10-4b54-a8a4-3e151a367594/correction/1",
+ "offset": 1797700000233,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "048aca5b-ac10-4b54-a8a4-3e151a367594",
+  "timestamp": "2026-12-11T05:49:45.206Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Every task step: a cold review, then a collaborative review",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"this whole section is cpi internal, not the concern of hdlc\""
+ }
+}

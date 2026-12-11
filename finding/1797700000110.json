@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bc375dab-8245-4eb9-86c3-cb4354d836a2/question/1",
+ "offset": 1797700000110,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "bc375dab-8245-4eb9-86c3-cb4354d836a2",
+  "timestamp": "2026-12-10T16:50:22.129Z",
+  "task": "step-log",
+  "step": "4",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should strand 4 stay in this task, or move back to the backlog? It changes the digests too, so this task would grow.\""
+ }
+}

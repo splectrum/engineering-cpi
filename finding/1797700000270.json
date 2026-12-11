@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e8e61931-26fb-4ac0-918f-862bde1cfd50/decision/1",
+ "offset": 1797700000270,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "e8e61931-26fb-4ac0-918f-862bde1cfd50",
+  "timestamp": "2026-12-11T06:40:16.373Z",
+  "task": "step-log",
+  "step": "9.11",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"/next should only return steps that are in the list - part of the task planning is to set the commits, and maybe we should add a branch to a review with the route on no-signoff?\""
+ }
+}

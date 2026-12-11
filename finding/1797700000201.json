@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "da3c2cbb-ad88-4cd9-834d-7a8c6b06d0e3/question/1",
+ "offset": 1797700000201,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "da3c2cbb-ad88-4cd9-834d-7a8c6b06d0e3",
+  "timestamp": "2026-12-11T05:22:03.117Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained units",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Does that wording carry what you mean by \\\"meaning and process\\\"?\""
+ }
+}

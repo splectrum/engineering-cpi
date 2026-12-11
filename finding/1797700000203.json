@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "36846bda-20a0-4920-8a1a-4fbb54450f28/question/1",
+ "offset": 1797700000203,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "36846bda-20a0-4920-8a1a-4fbb54450f28",
+  "timestamp": "2026-12-11T05:24:51.989Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Air-gapped, from self-containment",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Is the reading right, and do you agree on the three edges?\" (Claude: keep \"Air-gapped\" a principle of its own)"
+ }
+}

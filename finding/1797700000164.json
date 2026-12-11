@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c62ef0b6-c31e-4368-8c05-a254797ee06d/question/1",
+ "offset": 1797700000164,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "c62ef0b6-c31e-4368-8c05-a254797ee06d",
+  "timestamp": "2026-12-10T18:21:39.997Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "engineering-cpi/docs",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should steps 4 and 5 count as execution steps, with the full how-to of planning left for the `planning-docs` task?\""
+ }
+}

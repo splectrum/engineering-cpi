@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b9f7a767-3f75-4d16-bce5-28079df9d1b5/question/1",
+ "offset": 1797700000166,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 12,
+  "event": "b9f7a767-3f75-4d16-bce5-28079df9d1b5",
+  "timestamp": "2026-12-10T18:23:36.612Z",
+  "task": "step-log",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I send the plan back to the reviewer for sign-off?\" (the plan review runs in cycles until signed off)"
+ }
+}

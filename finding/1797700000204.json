@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "26158e6a-b37d-4327-b905-e51a7e37041e/correction/1",
+ "offset": 1797700000204,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 13,
+  "event": "26158e6a-b37d-4327-b905-e51a7e37041e",
+  "timestamp": "2026-12-11T05:27:40.135Z",
+  "task": "step-log",
+  "step": "9.10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Air-gapped, from self-containment",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"air gapping is platform level self-containment, (what we call air gapping, it is actually control at the boundary) 'done is decided' is wrong - done should be passing signoff tests that accompany a requirement\""
+ }
+}
