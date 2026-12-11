@@ -25,7 +25,9 @@
 // layer opened from main's model-task/ with an empty steps.jsonl.
 // setup.js: --also refused once 11 is logged. action.js: --step=9.2
 // taken, its log.jsonl entries' task_step "9.2"; --step=9.x refused; no
-// --step refused but for cpi/next, its entries' task_step null.
+// --step refused but for cpi/next, its entries' task_step null; the
+// answered entry its ms, the run's own time, and written at --log=warn and
+// --log=error, the other info entries not.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/layer.test.js   (from scripts/)
 import process from 'bare-process'
@@ -371,6 +373,16 @@ try {
   ok('action.js --step=9.2', bare(act, 'action.js', 't.bundle', 'a/b', '--step=9.2'))
   const entries = existsSync(`${act}/log.jsonl`) ? readFileSync(`${act}/log.jsonl`, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : []
   eq('its entries\' task_step', entries.map(e => e.task_step), ['9.2', '9.2'])
+  // the answered entry: the run's own time, its ms
+  const answered = entries.at(-1)
+  if (!(answered?.event === 'a.b.answered' && Number.isInteger(answered.ms) && answered.ms >= 0)) fail(`action.js: the answered entry its ms, the run's own time: ${JSON.stringify(answered)}`)
+  // --log=warn, --log=error: the info entries not kept, the answered entry still written
+  for (const level of ['warn', 'error']) {
+    const before = readFileSync(`${act}/log.jsonl`, 'utf8').length
+    ok(`action.js --log=${level}`, bare(act, 'action.js', 't.bundle', 'a/b', '--step=9.2', `--log=${level}`))
+    const kept = readFileSync(`${act}/log.jsonl`, 'utf8').slice(before).trim().split('\n').map(l => JSON.parse(l))
+    eq(`--log=${level}, its entries`, kept.map(e => [e.event, e.level, e.task_step, Number.isInteger(e.ms)]), [['a.b.answered', 'info', '9.2', true]])
+  }
   refused('action.js --step=9.x', bare(act, 'action.js', 't.bundle', 'a/b', '--step=9.x'), 2)
   // no --step: refused in a layer, but for cpi/next, its entries' task_step null.
   refused('action.js a/b without --step', bare(act, 'action.js', 't.bundle', 'a/b'), 2)

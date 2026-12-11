@@ -17,14 +17,16 @@
 //           step's also ms; outside one, standard error only
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
-//           its arguments, the outcome and the exit code; a refusal's
-//           entry its level info and its step none when those were what
-//           it refused
+//           its arguments, the outcome and the exit code, its ms the run's
+//           own time, from the script's start to its answer; written
+//           whatever the level kept; a refusal's entry its level info and
+//           its step none when those were what it refused
 //   --step=<n>, --step=<n>.<m>  the task step its entries carry (the
 //           list's, 3 or 9.2); refused in a layer without it, but for
 //           cpi/next (the dispatcher, run between steps: no step its own)
 //   --log=<level>  the level kept, for the file and standard error alike:
-//           info by default; error and warn always
+//           info by default; error and warn always, and the boundary's
+//           answered entry
 //   --json  the structure as is, one line; without it, rendered for a person
 //           as mrepo-base-request's printed.js has it: its message, then each
 //           attachment, Attached: <name> (<type>), its value below (a text as
@@ -45,6 +47,8 @@ import process from 'bare-process'
 import { existsSync, statSync, readFileSync, appendFileSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
 
+// The run's own time: from here, the script's start, to its answer.
+const started = Date.now()
 const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>[.<m>]] [--log=<level>] [--json] [--dry-run]'
 // A task step: the list's, <n> or <n>.<m>.
 const STEP = /^\d+(?:\.\d+)?$/
@@ -79,7 +83,8 @@ const codeOf = a => a.refused ? 2 : a.ok ? 0 : 1
 function done (a) {
   // the boundary: one info entry a run, what was asked and how it was answered
   const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
-  log('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`)
+  // the boundary's entry kept whatever the level, its ms the run's own time
+  write('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`, Date.now() - started, true)
   console.log(own.json ? JSON.stringify(a) : rendered(a).join('\n'))
   process.exit(codeOf(a))
 }
@@ -104,15 +109,16 @@ const unitLine = u => `${u.unit}: ${u.ok ? 'passed' : 'failed'}, tests ${counted
 const layer = existsSync('steps.md')
 
 // The exec: log and step only, each entry on standard error and, in a
-// layer, appended to its log.jsonl; kept to the level given.
+// layer, appended to its log.jsonl; kept to the level given, the
+// boundary's answered entry always.
 // A target's protocol and action, as far as it reads; a level or a step
 // not given right: info, none, for the refusal's own entry.
 const protocol = target?.includes('/') ? target.slice(0, target.indexOf('/')) : null
 const action = target?.includes('/') ? target.slice(target.indexOf('/') + 1) : null
 const most = Math.max(LEVELS.includes(own.level) ? LEVELS.indexOf(own.level) : LEVELS.indexOf('info'), 1)
 const kept = lvl => LEVELS.indexOf(lvl) <= most
-function write (lvl, event, line, ms = null) {
-  if (!kept(lvl)) return
+function write (lvl, event, line, ms = null, always = false) {
+  if (!always && !kept(lvl)) return
   const ev = [protocol, action, event].filter(Boolean).join('.')
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${ev}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
