@@ -1,20 +1,23 @@
 // Workspace setup (step 6): a package cloned into the layer's
 // workspace/<org>/<package>, as is but its .git; its commit recorded in
-// workspace/bases.json (lib/layer.js), its base; nothing committed (step 6's
-// commit, commit.js). Run again: its modules/node_modules/ restored from its
-// base, the rest as it is (retired: no repository carries it now; a run
-// again stops there). Run from the layer's root.
-// --also: an additional repository (info only: model-task/steps.md, "Code
-// and info"), copied as is but its .git and modules/node_modules/ into
-// workspace/also/<org>/<name>, its commit recorded; run again, nothing done.
+// workspace/bases.json (lib/layer.js), its base; nothing committed (the
+// next commit point, commit.js). Run again: its modules/node_modules/
+// restored from its base, the rest as it is (retired: no repository
+// carries it now; a run again stops there). Run from the layer's root.
+// --also: an additional repository (info only: base-docs-hdlc, "Validation",
+// "Code and info"; splectrum/engineering-cpi, CPI, its code too), copied as is
+// but its .git and modules/node_modules/ (CPI also its sources/, never
+// copied) into workspace/also/<org>/<name>, its commit recorded; run
+// again, nothing done.
 // Not the package, nor a module it carries (updated within the package).
-// Set up while step 6 is the last commit point, before anything is edited
-// (commit.js).
+// Set up at any time before 11: refused once steps.jsonl has a line of 11
+// (lib/layer.js); its base recorded.
 //   bare <cpi>/scripts/setup.js <org>/<name> [--also]
 import process from 'bare-process'
 import { existsSync, readdirSync, statSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
-import { bases, setBase, ALSO, lastPoint } from './lib/layer.js'
+import { bases, setBase, ALSO, logged } from './lib/layer.js'
+import { CPI } from './lib/info.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const also = process.argv.includes('--also')
@@ -30,7 +33,7 @@ if (also) {
     .flatMap(o => readdirSync(`workspace/${o}`).map(p => `${o}/${p}`)).filter(p => existsSync(`workspace/${p}/package.json`)) : []
   if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: the package or a module it carries, updated within the package, not --also`); process.exit(2) }
 }
-if (also && !bases()[name] && ![5, 6].includes(lastPoint())) { console.error(`${name}: an additional repository is set up at step 6 (the last commit point ${lastPoint()}), not later`); process.exit(2) }
+if (also && !bases()[name] && logged('11')) { console.error(`${name}: an additional repository is set up before 11, not once 11 is in steps.jsonl`); process.exit(2) }
 const base = bases()[name]
 if (existsSync(dir) && !base) { console.error(`${dir}: there, but no base in workspace/bases.json`); process.exit(1) }
 if (also && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
@@ -47,6 +50,7 @@ if (base) {
 } else {
   run('rm', ['-rf', `${tmp}/p/.git`])
   if (also) run('rm', ['-rf', `${tmp}/p/modules/node_modules`])
+  if (also && name === CPI) run('rm', ['-rf', `${tmp}/p/sources`])
   run('mkdir', ['-p', dir.slice(0, dir.lastIndexOf('/'))])
   run('cp', ['-a', `${tmp}/p`, dir])
   if (!also) run('sh', ['-c', `grep -qxF '${IGNORE}' .gitignore 2>/dev/null || echo '${IGNORE}' >> .gitignore`])

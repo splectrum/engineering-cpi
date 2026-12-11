@@ -12,15 +12,16 @@
 //           that throws logged (its line's last period off, then ": failed,
 //           <why>"), then thrown on; in a task layer (steps.md in the folder
 //           it is run from) also a JSON line appended to its log.jsonl,
-//           { time, task_step, level, event, line }, a step's also ms;
-//           outside one, standard error only
+//           { time, task_step, level, event, line }, task_step the step as
+//           given, a string ('9.2'), a step's also ms; outside one,
+//           standard error only
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
 //           its arguments, the outcome and the exit code; a refusal's
 //           entry its level info and its step none when those were what
 //           it refused
-//   --step=<n>  the task step its entries carry; refused in a layer
-//           without it
+//   --step=<n>, --step=<n>.<m>  the task step its entries carry (the
+//           list's, 3 or 9.2); refused in a layer without it
 //   --log=<level>  the level kept, for the file and standard error alike:
 //           info by default; error and warn always
 //   --json  the structure as is, one line; without it, rendered for a person
@@ -29,21 +30,23 @@
 //           it is, a test's report a unit a line, anything else its JSON)
 //   --dry-run  run()'s dryRun; --x=y a flag { x: 'y' }, --x { x: true }, the
 //           rest the action's args
-// Its exit code the answer's: 0 ok, 1 not, 2 refused (the dispatcher's
-// refusals among them). Its own refusals, the structure with refused true,
-// before the bundle is called: its usage (--step or --log without =<value>,
-// an unknown --log level, a --step not a step's number among it), no such
+// Its exit code the answer's: 0 ok, 1 not, 2 refused (the bundle's
+// dispatcher's refusals among them). Its own refusals, the structure with
+// refused true, before the bundle is called: its usage (--step or --log without =<value>,
+// an unknown --log level, a --step not a step, <n> or <n>.<m>, among it), no such
 // bundle, not a bundle, --step missing in a layer, bundle/run (a program,
 // run from the command line, not through this). A failure's rendering its
 // message, nothing more. A throw (run() throwing: a bundle built before the
 // handler mapping, its dispatcher throwing for a target it has not):
 // its message, exit 1.
-//   bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>] [--log=<level>] [--json] [--dry-run]
+//   bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>[.<m>]] [--log=<level>] [--json] [--dry-run]
 import process from 'bare-process'
 import { existsSync, statSync, readFileSync, appendFileSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
 
-const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>] [--log=<level>] [--json] [--dry-run]'
+const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>[.<m>]] [--log=<level>] [--json] [--dry-run]'
+// A task step: the list's, <n> or <n>.<m>.
+const STEP = /^\d+(?:\.\d+)?$/
 // The levels, the most kept first: error and warn always.
 const LEVELS = ['error', 'warn', 'info', 'verbose', 'debug']
 
@@ -112,7 +115,7 @@ function write (lvl, event, line, ms = null) {
   const ev = [protocol, action, event].filter(Boolean).join('.')
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${ev}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
-  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: /^\d+$/.test(own.step ?? '') ? Number(own.step) : null, level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
+  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: STEP.test(own.step ?? '') ? own.step : null, level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
 }
 const log = (lvl, event, line) => write(lvl, event, line)
 const step = async (event, line, fn, lvl = 'verbose') => {
@@ -134,14 +137,14 @@ const exec = new Proxy({ log, step }, {
 
 // The wrapper's own refusals, before the bundle is called.
 if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
-if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>, --log=<level>; the usage, ${USAGE}.`))
+if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>[.<m>], --log=<level>; the usage, ${USAGE}.`))
 if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
-if (own.step !== null && !/^\d+$/.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step's number.`))
+if (own.step !== null && !STEP.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step, <n> or <n>.<m>.`))
 if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
 if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
 // catch: a file that does not read as a bundle: refused, said
 try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bundle: ${file}.`)) }
-if (layer && own.step === null) done(refusal('Refused: --step=<n> missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
+if (layer && own.step === null) done(refusal('Refused: --step=<n>[.<m>] missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
 
 // A standalone run: HAICC_BUILD set before the bundle is imported.
 process.env.HAICC_BUILD = '1'

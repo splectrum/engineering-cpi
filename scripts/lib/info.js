@@ -1,22 +1,41 @@
-// Info and code (model-task/steps.md, "Code and info"): of a repository's
-// changes, those that are code. Info: a page written by hand (*.md), a
+// Info and code (base-docs-hdlc, "Validation", "Code and info"): of a
+// repository's change in the layer, what is code. The change: the layer's
+// copy against its repository at its base (workspace/bases.json), the
+// commit it was copied from. Info: a page written by hand (*.md), a
 // LICENSE, and package.json's description, status, pending, signoff. Code:
 // everything else, code and its set-up, and what a build generates
-// (modules/, test-reports/).
+// (modules/, test-reports/). splectrum/engineering-cpi, CPI, the one
+// additional repository whose code may change (no build, no release):
+// never reported.
+//   CPI: 'splectrum/engineering-cpi'
 //   codeOf(path, before, after) -> whether the change is code
-//   changesIn(from, sub) -> [{ path, before, after }]: a layer's folder
-//     against its commit from, the working tree as it is (untracked files
-//     included; modules/node_modules/ left out, not in an additional
-//     repository's copy); path relative to the folder, before and after
-//     the text or null
-//   codeIn(from, sub) -> the paths that are code
-//   codeBetween(from, to, sub) -> the same between two of the layer's
-//     commits
-import { readFileSync, existsSync } from 'bare-fs'
+//   baseRepo(repo, commit) -> a git repository holding the commit: cloud,
+//     sources/code/<repo> (CPI, its own checkout); local, its own copy
+//     (lib/repos.js, cloned when not there); the commit fetched there when
+//     it is missing (objects only: its checkout as it is); throws when
+//     there is none
+//   changesAgainst(repoAt, base, sub, at = null) -> [{ path, before,
+//     after }]: the layer's folder sub, its working tree (untracked files
+//     included, what the layer ignores left out) or at the layer's commit
+//     at, against the repository repoAt at its base; modules/node_modules/
+//     left out (not in an additional repository's copy); path relative to
+//     the folder; before and after null where the file is not, package.json's
+//     its text, another's '' (its path decides)
+//   codeAgainst(repoAt, base, sub, at = null) -> the paths that are code
+//   additionalCode(repos, bases, { at, repoOf }) -> [{ repo, code }], the
+//     additional repositories' (workspace/also/<repo>) with code, each
+//     against its base; CPI's never; repoOf baseRepo unless given; a
+//     repository with no base throws
+// Paths and contents compared by their blob ids, a symlink's its link
+// text, as git stores it; a file's mode not.
+import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { git } from './run.js'
+import { cpi, sources } from './sources.js'
+import { isLocal, root, copyOf } from './repos.js'
 
+export const CPI = 'splectrum/engineering-cpi'
 const INFO_KEYS = ['description', 'status', 'pending', 'signoff']
+const SKIP = p => p.startsWith('modules/node_modules/')
 
 export function codeOf (path, before, after) {
   if (path.startsWith('modules/') || path.startsWith('test-reports/')) return true
@@ -27,34 +46,69 @@ export function codeOf (path, before, after) {
   return a === null || a !== plain(after)
 }
 
-const show = (from, p) => {
-  const r = spawnSync('git', ['show', `${from}:${p}`], { stdio: ['ignore', 'pipe', 'ignore'] })
-  return r.status === 0 ? String(r.stdout) : null
+const out = (cmd, args) => {
+  const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] })
+  if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr).trim()}`)
+  return String(r.stdout)
+}
+const has = (at, commit) => spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{commit}`]).status === 0
+
+export function baseRepo (repo, commit) {
+  const at = isLocal() ? `${root()}/${repo}` : repo === CPI ? cpi : `${sources}/code/${repo}`
+  if (!existsSync(at)) {
+    if (!isLocal()) throw new Error(`${repo}: not in sources/code/ (sources.json, sources.sh)`)
+    copyOf(repo)
+  }
+  if (!has(at, commit)) {
+    const shallow = out('git', ['-C', at, 'rev-parse', '--is-shallow-repository']).trim() === 'true'
+    out('git', ['-C', at, 'fetch', '-q', '--no-tags', ...(shallow ? ['--depth', '1'] : []), 'origin', commit])
+    if (!has(at, commit)) throw new Error(`${repo}: its base ${commit} not in ${at}`)
+  }
+  return at
 }
 
-export function changesIn (from, sub) {
-  const tracked = git('diff', '--no-renames', '--name-only', from, '--', sub).split('\n')
-  const untracked = git('ls-files', '--others', '--exclude-standard', '--', sub).split('\n')
-  return [...new Set([...tracked, ...untracked])].filter(Boolean).sort()
-    .map(p => ({ full: p, path: p.slice(sub.length + 1) }))
-    .filter(({ path }) => !path.startsWith('modules/node_modules/'))
-    .map(({ full, path }) => ({ path, before: show(from, full), after: existsSync(full) ? readFileSync(full, 'utf8') : null }))
+// A tree's files, path -> blob id: `git ls-tree -r -z`'s lines.
+const treeOf = text => new Map(text.split('\0').filter(Boolean).map(l => { const [meta, path] = l.split('\t'); return [path, meta.split(' ')[2]] }))
+
+// The layer's folder: at a commit, its tree; else its working tree, each
+// file's blob id computed (git hash-object, a few hundred at a time; a
+// symlink's from its link text, not what it points to).
+const lstat = p => { try { return lstatSync(p) } catch { return null } }
+function layerFiles (sub, at) {
+  if (at) return treeOf(out('git', ['ls-tree', '-r', '-z', `${at}:${sub}`]))
+  const paths = [...new Set(out('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', sub]).split('\0').filter(Boolean))]
+    .map(p => [p, lstat(p)]).filter(([, st]) => st)
+  const files = new Map()
+  for (const [p] of paths.filter(([, st]) => st.isSymbolicLink())) {
+    files.set(p.slice(sub.length + 1), out('sh', ['-c', 'readlink -n -- "$1" | git hash-object --stdin', 'sh', p]).trim())
+  }
+  const plain = paths.filter(([, st]) => !st.isSymbolicLink()).map(([p]) => p)
+  for (let k = 0; k < plain.length; k += 200) {
+    const part = plain.slice(k, k + 200)
+    const ids = out('git', ['hash-object', '--', ...part]).trim().split('\n')
+    part.forEach((p, i) => files.set(p.slice(sub.length + 1), ids[i]))
+  }
+  return files
 }
 
-export const codeIn = (from, sub) => changesIn(from, sub).filter(c => codeOf(c.path, c.before, c.after)).map(c => c.path)
-
-// Each additional repository's changes that are code, against the layer's
-// commit from (the last Step 6 commit, the workspace as set up): [{ repo,
-// code }], only those with any; [] before step 6's commit. A repository not
-// in from is newly set up, its own base: nothing to check.
-const inCommit = (from, p) => spawnSync('git', ['cat-file', '-e', `${from}:${p}`]).status === 0
-export function additionalCode (from, repos) {
-  if (!from) return []
-  return repos.filter(r => inCommit(from, `workspace/also/${r}`)).map(r => ({ repo: r, code: codeIn(from, `workspace/also/${r}`) })).filter(x => x.code.length)
+export function changesAgainst (repoAt, base, sub, at = null) {
+  const was = treeOf(out('git', ['-C', repoAt, 'ls-tree', '-r', '-z', base]))
+  const now = layerFiles(sub, at)
+  const text = (side, p) => side === 'base' ? out('git', ['-C', repoAt, 'show', `${base}:${p}`])
+    : at ? out('git', ['show', `${at}:${sub}/${p}`]) : out('cat', [`${sub}/${p}`])
+  return [...new Set([...was.keys(), ...now.keys()])].sort().filter(p => !SKIP(p) && was.get(p) !== now.get(p))
+    .map(path => ({
+      path,
+      before: !was.has(path) ? null : path === 'package.json' ? text('base', path) : '',
+      after: !now.has(path) ? null : path === 'package.json' ? text('layer', path) : ''
+    }))
 }
 
-export function codeBetween (from, to, sub) {
-  return git('diff', '--no-renames', '--name-only', from, to, '--', sub).split('\n').filter(Boolean)
-    .map(full => ({ path: full.slice(sub.length + 1), before: show(from, full), after: show(to, full) }))
-    .filter(c => !c.path.startsWith('modules/node_modules/') && codeOf(c.path, c.before, c.after)).map(c => c.path)
+export const codeAgainst = (repoAt, base, sub, at = null) => changesAgainst(repoAt, base, sub, at).filter(c => codeOf(c.path, c.before, c.after)).map(c => c.path)
+
+export function additionalCode (repos, bases, { at = null, repoOf = baseRepo } = {}) {
+  return repos.filter(r => r !== CPI).map(r => {
+    if (!bases[r]) throw new Error(`${r}: no base in workspace/bases.json (setup.js --also)`)
+    return { repo: r, code: codeAgainst(repoOf(r, bases[r]), bases[r], `workspace/also/${r}`, at) }
+  }).filter(x => x.code.length)
 }

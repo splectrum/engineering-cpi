@@ -1,7 +1,26 @@
 # agents/
 
-The agents of CPI's sessions, offered by Claude Code through `.claude/agents`, a link to this folder.
+Who works a task: the task leader, the collaborator, and the agents of
+CPI's sessions, offered by Claude Code through `.claude/agents`, a link
+to this folder.
 
+## The task leader and the collaborator
+
+- **The task leader** leads the task: runs its steps through the
+  dispatcher, briefs and checks the agents, commits at the commit
+  points, hands over between the sides, digests its own task
+  (`docs/execution/digest.md`); today the session, Claude
+  (`task-leader.md`).
+- **The collaborator**, the human, attends to specific points: the `C`
+  steps are the collaborator's (`docs/execution/steps.md`, "The
+  directives"); beside them, a failure's return, decided with the task
+  leader (`docs/execution/steps.md`, "A failure"), and what is always
+  discussed (`base-docs-hdlc`, "Autonomy").
+
+## The profiles
+
+- `task-leader.md`: a task led down its step list, its agents briefed and checked, its commits, its handovers, its digest.
+- `digester.md`: a task digested from its transcript and its logs, by the task leader with its context and by a fresh agent without.
 - `distiller.md`: one self-contained unit made simpler, shorter, consistent within itself.
 - `hydrator.md`: a defined set of distilled documentation written out in prose.
 - `implementer.md`: a settled plan carried out (step 9) from the plan and the rules alone; a conflict back to design, never worked around.
