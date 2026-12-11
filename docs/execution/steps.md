@@ -91,8 +91,8 @@ the side the list's), `event` one of:
 - **`failed`**: the step failed, its note what failed ("A failure").
 
 A commit's `done` says whether a sign-off preceded it: `signedOff`,
-`true` only if the step it closes ended on its `signed-off` (a commit
-line's, `<step>'s point`: `base-engineering-cpi`'s module README, "The
+`true` only if the line it closes ended on its `signed-off` (a commit
+line's, `<line>'s point`: `base-engineering-cpi`'s module README, "The
 headline log", the walk checking each of these).
 
 Appended by whoever did the step: the implementer a `9.n`'s `done`, the
@@ -103,24 +103,7 @@ them; an `N/A` skipped, through the dispatcher; a point's line, through
 `commit.js`); 16's `done`, `by` `digester`, the task leader's too, once
 it has compared the two digests and committed their records
 (`digest.md`, "The two digests"); on the side in hand ("The sides").
-
-**The headline, what a digest no longer reconstructs** (`step-log`'s
-digest, `digest-2026-12`, the cases found there):
-
-- **Who signed off**: read from the transcript (`step-log`'s item 10
-  settled section by section with the collaborator, no reviewer):
-  `by`, `with`.
-- **A `C` step's checkpoint**: approvals read from the transcript, each
-  judged documented or not (`finding.written`: 4's "let's start with
-  these defaults", item 10's sections; item 9's reading of a `C`
-  checkpoint left unanswered, a slip): `checkpoint`.
-- **A commit without a sign-off**: item 10 committed with no reviewer's
-  sign-off, found only by the fresh digest, a slip: `signedOff`.
-- **The researcher's run**, new: its own entry at 4.
-
-Each optional to the walk, a log without them still read; one missing
-where it applies, a case the digester notes (`agents/digester.md`). A line appended by hand, from the layer's
-root, on haicc's Bare
+A line appended by hand, from the layer's root, on haicc's Bare
 (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/scripts/lib/steps.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`,
 the event checked first (a bad one refused, nothing appended, a
@@ -133,6 +116,19 @@ points". The log ends at 17's line, the closure's, appended before
 `close.js` deletes the layer; 18, the clear, follows the closure, the
 layer gone: it is not logged, whatever its directive (an `N/A` 18 not
 `skipped`). Where it goes: `layers.md`, "The logs".
+
+**The headline, what a digest no longer reconstructs** (the cases
+found, `digest-2026-12`):
+
+- **Who signed off**, read from the transcript: `by`, `with`.
+- **A `C` step's checkpoint**, an approval read from the transcript,
+  judged documented or not (`finding.written`): `checkpoint`.
+- **A commit without a sign-off**, found only by a digest: `signedOff`.
+- **The researcher's run**, new: its own entry at 4.
+
+`with`, `checkpoint` and the researcher's run optional, a missing one
+the digester's to note (`agents/digester.md`); `signedOff` required on
+a commit line's `done`; today's format, no commit lines, still read.
 
 Read with the list, the two walked together: each event the list's
 next line, matching it, in order; a sign-off step (5, 11, a `9.n`)
