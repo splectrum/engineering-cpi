@@ -17,20 +17,22 @@ pushed at 12 like any other, its `main` at its base (`push.js`, with
 one additional repository that may carry code (CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
 mid-task goes into the task's copy, landing with it. Committed on
-`main` outside a task's push: the `wip/` line, added at 1 and removed
-at 17, and the backlog's grooming between tasks (`docs/planning/`); a
-task open meanwhile finds its base moved at 12 and is brought up to
-date first, as for any repository (`update-base.js`, "Bases"); a patch
-onto a moved `main` never.
+`main` outside a task's push: the task's `wip/` block, its line and
+the lines it pulls in beneath it, recorded at 1 and removed at 17
+(`cpi/wip/`, `base-engineering-cpi`), and the backlog's grooming
+between tasks (`docs/planning/`); a task open meanwhile finds its base
+moved at 12 and is brought up to date first, as for any repository
+(`update-base.js`, "Bases"); a patch onto a moved `main` never.
 
 ## `task/<label>`
 
 A task's layer: a fresh branch made from `main`'s `model-task/`, its
 step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
 task's work in it, checked out at a fixed path, not a scratchpad;
-transient, deleted at the closure (`close.js`), once its `wip/` line is
-gone and its log on the remote has the digest's (16) `done`. Its own
-`CLAUDE.md` says where to look in it.
+transient, deleted at the closure (`close.js`), once its `wip/` block is
+gone, its line and each line it pulled in, and its log on the remote
+has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
+it.
 
 ## The workspace
 

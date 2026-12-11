@@ -51,14 +51,21 @@ line its own, not `N/A`); the other writes nothing, hands over, and a
 layer diverged from its remote, or a push refused, stops a run, nothing
 merged, never forced. Both through the dispatcher ("The dispatcher").
 
+- **The record (1)**, on `main`, before the layer: the task's backlog
+  line and each line it pulls in, its closing clause ``pulls in:
+  `<label>`, ...``, moved to `wip/`, the pulled-in beneath it, each as
+  it is (`cpi/wip/record <label>`; a line pulled in later, `cpi/wip/pull
+  <label> <item>`: `base-engineering-cpi`); committed by the task
+  leader.
 - **Local's run, the push to the ripple (12-15)**: each step a dry run
   first where it has one; its report the log, each step's line its
   outcome in words, not only hashes, and its commits; the layer pushed,
-  it and the `wip/` line kept, handed over to cloud.
+  it and the `wip/` block kept, handed over to cloud.
 - **The digest (16)**, cloud, before the closure, while the layer is
   there (`digest.md`); its `done` handed over to local.
 - **The closure (17)**, local, the task leader's: one commit on `main`,
-  the `wip/` line removed, its message the task's summary; then 17's
+  the task's `wip/` block removed, its line and every line beneath it
+  (`cpi/wip/close <label>`), its message the task's summary; then 17's
   `done` ("The log"); then the handover to cloud, which says `close.js
   <label>`; run then, it deletes the layer (`layers.md`,
   "`task/<label>`").
@@ -260,7 +267,7 @@ A reset, in order:
 
 A step failing: its `failed` line, its note what failed, appended by
 whoever ran it; a commit point; the dispatcher stops there, the layer
-and the `wip/` line kept. Where the task returns, the task leader
+and the `wip/` block kept. Where the task returns, the task leader
 decides with the collaborator: a plan reset ("Plan resets"), or a rerun
 alone, a transient failure: the failed step's line put again directly
 after it, no item; nothing goes on before it. Once its lines are in,

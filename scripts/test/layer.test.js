@@ -18,7 +18,9 @@
 // committed line rewritten, and stops at a refused push, nothing merged. commit.js: the points 4, 5, a
 // 9.n, a side change, a failure; a rerun of the same point; a step not a
 // point, a note other than its line's, refused. close.js: refused while in
-// wip/, then without the digest's (16) done (the wip/ line put back);
+// wip/, while a line it pulled in is (its own line out, the pulled-in left
+// beneath another task), then without the digest's (16) done (the wip/
+// line put back);
 // the wip/ line removed at 17, before its done; close.js going on after
 // 17's handover; next.js after the deletion failing, no layer to fetch.
 // open.js: a
@@ -310,8 +312,16 @@ try {
   eq('stopped at the failure', [r.json.step, r.json.do, r.json.note], ['16', 'decide', 'the digest: no transcript'])
   has('the failure, its sentence', r.sentence, 'a rerun or a plan reset is the collaborator\'s decision')
 
-  // close.js: refused in wip/, then without the digest's done.
+  // close.js: refused in wip/; then, its line out but a line it pulled in
+  // left (beneath another task's now), refused naming it; then without the
+  // digest's done.
   refused('close.js in wip/', bare(cloud, 'close.js', 'x'), 1, 'still in wip/')
+  writeFileSync(`${main}/wip/README.md`, '# wip/\n\n- `w`: another task.\n- `x`: the task in progress.\n  - `y`: a line x pulls in.\n')
+  git(main, 'commit', '-q', '-am', 'x pulls in y')
+  writeFileSync(`${main}/wip/README.md`, '# wip/\n\n- `w`: another task.\n  - `y`: a line x pulls in.\n')
+  git(main, 'commit', '-q', '-am', 'x\'s line alone out')
+  git(main, 'push', '-q', 'origin', 'main')
+  refused('close.js, a pulled-in line left', bare(cloud, 'close.js', 'x'), 1, 'x: pulled in, still in wip/: y')
   writeFileSync(`${main}/wip/README.md`, '# wip/\n')
   git(main, 'commit', '-q', '-am', 'x closed')
   git(main, 'push', '-q', 'origin', 'main')
