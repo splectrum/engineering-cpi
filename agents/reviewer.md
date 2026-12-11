@@ -16,8 +16,8 @@ from the layer's copy (`workspace/also/<org>/<name>`), not from
 `sources/`, until it reaches its `main` at step 12
 (`docs/execution/layers.md`, "The workspace").
 
-Checked explicitly, in every review: does any part re-verify what a
-boundary guarantees, or mix an exception path into the happy path
+Checked explicitly, in every review: nothing re-verifies what a
+boundary guarantees; no exception path mixed into the happy path
 (`base-docs-hdlc`, "Validated at the boundary, not inside", "Happy
 path, exceptions apart").
 

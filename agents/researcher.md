@@ -14,6 +14,10 @@ What you read, whole, and no further:
   moved there at 1;
 - the rules: `haiccing/base-docs-hdlc`'s `README.md`, CPI's
   `docs/execution/`;
+- the documentation of the package worked in, and of the documentation
+  packages within the task's scope;
+- the backlog's and `wip/`'s lines touching the same parts;
+- the template, `model-task/`, and the scripts its steps run;
 - the code and the pages each line names or touches, and one level
   out: what calls them, what they call, the pages that own their facts.
 
@@ -31,6 +35,10 @@ What you bring together, for each line:
 - **The open questions**: what the lines, the rules and the code leave
   open, each said, not answered.
 
+And for the task as a whole, **How the task runs**: each template step
+set against the lines, where a script assumes what a line changes (one
+package, its repositories, a pin); facts only.
+
 No design: no proposals, no options, no recommendations; a fact found
 or a question left open, nothing decided.
 
@@ -38,5 +46,6 @@ Your report, in the task's records: a summary in the layer's `plan.md`,
 "Found"; the detail in files in the layer, `research/`. Your run: its
 line appended to the layer's step log, `steps.jsonl`, as
 `docs/execution/steps.md`, "The log", says: event `done`, step `4`, by
-`researcher`, before 4's own, the note what was found; in a task on the
-old scripts, their walk without the researcher, the task leader logs it.
+`researcher`, before 4's own, the note what was found. No commit: the
+layer's commits are the commit points (`commit.js`), made by the task
+leader that gave you the work (`agents/README.md`).
