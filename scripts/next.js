@@ -14,7 +14,10 @@
 //           list (the next line the failed step again, or a 9.n), on to
 //           that line; a handover then names --decided for the other
 //           side, until that line is logged; --decided with no failure
-//           refused
+//           refused, and refused while the layer has uncommitted changes
+//           but the list and the log (named; committed first, commit.js:
+//           a reset's item and lines, a rerun's base update,
+//           update-base.js, in the failure's point)
 //   the other side's hand  the last line run the other side's (none:
 //           the list's first line's side), the next line not handed to
 //           this one (its own, not N/A): handed over, nothing written
@@ -133,6 +136,14 @@ for (;;) {
   const out = s ? { step: s.id, directive: s.directive, side: s.where } : { step: null, directive: null, side: null }
   if (skipped.length) out.skipped = skipped
   if (first && decided && !w.failed) fail('--decided: no failure is the log\'s last line')
+  // --decided: nothing uncommitted but the list and the log (a reset's
+  // item, a rerun's base update committed first, commit.js).
+  if (first && decided) {
+    const st = spawnSync('git', ['status', '--porcelain', '--', '.', `:(exclude)${LIST}`, `:(exclude)${LOG}`], { stdio: ['ignore', 'pipe', 'pipe'] })
+    if (st.status !== 0) fail(`git status: ${String(st.stderr).trim()}`)
+    const dirty = String(st.stdout).split('\n').filter(Boolean).map(l => l.slice(3))
+    if (dirty.length) fail(`--decided: uncommitted changes in the layer (${dirty.join(', ')}); committed first: commit.js ${w.last.step}`)
+  }
   first = false
 
   // 0-2 run before the layer existed: logged first, in order.

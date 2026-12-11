@@ -11,8 +11,9 @@
 // other side fetching, a failure stopping; --decided going on once the
 // rerun's line is in, refused before and with no failure, stopping still
 // without it; 0-2 not logged said; the layer the other side's, handed
-// over, nothing written; a plan reset across the sides (12 failed, cloud
-// with --decided); a handover after skips committing the last step run;
+// over, nothing written; a plan reset across the sides (12 failed and
+// committed, its item and lines then refused by --decided until committed
+// again, commit.js 12; cloud with --decided); a handover after skips committing the last step run;
 // push.js --also-only chosen with no package. commit.js also refuses a
 // committed line rewritten, and stops at a refused push, nothing merged. commit.js: the points 4, 5, a
 // 9.n, a side change, a failure; a rerun of the same point; a step not a
@@ -265,6 +266,12 @@ try {
   r = ok('next.js on local after 12 failed', bare(local, 'next.js', '--side=local'))
   eq('stopped at 12', [r.json.step, r.json.do], ['12', 'decide'])
   writeFileSync(`${local}/steps.md`, readFileSync(`${local}/steps.md`, 'utf8').replace(/(- 12\. .*\n)/, '$1- 9.3. [C cloud] The fix: what 12 found (the implementer, then the reviewer)\n- 10. [N/A cloud] Package testing: the pre-release (`test.js`)\n- 11. [C cloud] Closing review: the change whole (the reviewer, then the task leader with the collaborator)\n$1'))
+  // The reset's item in plan.md, uncommitted: --decided refused, naming
+  // it; committed by commit.js 12 again (the failure's point), it goes on.
+  writeFileSync(`${local}/plan.md`, readFileSync(`${local}/plan.md`, 'utf8') + '\n- 9.3. The fix: what 12 found.\n')
+  refused('next.js --decided, plan.md uncommitted', bare(local, 'next.js', '--side=local', '--decided'), 1, 'uncommitted changes in the layer (plan.md); committed first: commit.js 12')
+  r = ok('commit.js 12 again, the reset', bare(local, 'commit.js', '12'))
+  eq('the reset committed at the failure\'s point', [r.json.committed, remote(), git(local, 'show', '--format=', '--name-only', 'HEAD').split('\n')], [true, 'Step 12: push: a change in the package', ['plan.md', 'steps.md']])
   r = ok('next.js --decided on local', bare(local, 'next.js', '--side=local', '--decided'))
   eq('9.3 cloud\'s, handed over', [r.json.step, r.json.side, r.json.do, r.json.commit?.step, r.json.commit?.why], ['9.3', 'cloud', 'hand over', '12', ['failure']])
   has('the handover names --decided', r.sentence, 'cloud starts with next.js --side=cloud --decided')

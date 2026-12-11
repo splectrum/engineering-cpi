@@ -26,7 +26,8 @@ What you do, each where its rule is:
   names (`model-task/steps.md`), the fresh digester at 16 among them;
   their profiles in `agents/`.
 - **Commit at the commit points**, `commit.js`
-  (`docs/execution/steps.md`, "Commit points").
+  (`docs/execution/steps.md`, "Commit points"); after a sign-off that
+  is a point, `commit.js <n>` before `next.js` (the same section).
 - **Hand over between the sides**, cloud and local
   (`docs/execution/steps.md`, "The sides").
 - **Stop at the `C` steps** for the collaborator

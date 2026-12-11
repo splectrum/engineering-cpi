@@ -30,9 +30,9 @@
 //           it is, a test's report a unit a line, anything else its JSON)
 //   --dry-run  run()'s dryRun; --x=y a flag { x: 'y' }, --x { x: true }, the
 //           rest the action's args
-// Its exit code the answer's: 0 ok, 1 not, 2 refused (the dispatcher's
-// refusals among them). Its own refusals, the structure with refused true,
-// before the bundle is called: its usage (--step or --log without =<value>,
+// Its exit code the answer's: 0 ok, 1 not, 2 refused (the bundle's
+// dispatcher's refusals among them). Its own refusals, the structure with
+// refused true, before the bundle is called: its usage (--step or --log without =<value>,
 // an unknown --log level, a --step not a step, <n> or <n>.<m>, among it), no such
 // bundle, not a bundle, --step missing in a layer, bundle/run (a program,
 // run from the command line, not through this). A failure's rendering its

@@ -130,7 +130,8 @@ log walked ("The log"), the next step dispatched:
   in the list, run again with `--decided`, it goes on to the rerun's
   line or the reset's `9.n`. Its line on the other side: handed over,
   that side running with `--decided` until the line is logged.
-  `--decided` with no failure refused;
+  `--decided` with no failure refused, and while the layer has
+  uncommitted changes but the list and the log ("A failure");
 - **the layer not this side's** ("The sides"): handed over, nothing
   written, before any skip;
 - **18, never logged**, whatever its directive: on 17's side, `C`,
@@ -150,13 +151,13 @@ log walked ("The log"), the next step dispatched:
 - **`A`**: its action said; a script's with its full command, a dry run
   first where the step has one (12, 13, 14), its arguments from the
   layer (the package the one in `workspace/`, the label the branch's,
-  `push.js`'s signed-off commit the last point's), a placeholder where
-  they cannot be worked out; an action not a script (17, the task
-  leader's) said with no command. The dispatcher says, the task leader
-  runs: it runs the command, checks it, and logs `done` or `failed`; the
-  dispatcher runs no step's script, only `commit.js` at a side change.
-  `close.js` is no step's command: 18 says it (above), run after 17's
-  `done`.
+  `push.js`'s signed-off commit the last point's, at a rerun of 12 its
+  failure's: "A failure"), a placeholder where they cannot be worked
+  out; an action not a script (17, the task leader's) said with no
+  command. The dispatcher says, the task leader runs: it runs the
+  command, checks it, and logs `done` or `failed`; the dispatcher runs
+  no step's script, only `commit.js` at a side change. `close.js` is no
+  step's command: 18 says it (above), run after 17's `done`.
 
 Its output a line of JSON (the step, its directive, its side, what to
 do, an `A` step's `command`, a list), then a sentence.
@@ -184,15 +185,18 @@ marked in the template:
 - **a failure** (`failed`), the state before a plan reset kept.
 
 An `N/A` step never a point; what lies between goes in the next one's
-commit. A point's commit adds its log line, appended by `commit.js` if
-not yet there (the task leader's, its note given), with the lines since
-the last point; its message `Step <n>: <note>`, `<n>` the step it closes
-(`4`, `5`, `9.2`, the step before a side change), `<note>` that line's.
-Run again at the same point (a rerun), nothing is appended, what is new
-committed and pushed. The log committed must be the working log's
-start, byte for byte (a line before never rewritten), else it stops. A
-log line's commit is the one that added it, its first appearance in
-`git log -- steps.jsonl`.
+commit. **After a sign-off that is a point** (5, a `9.n`), the task
+leader runs `commit.js <n>` before `next.js`: a skip logged after it
+leaves it no longer the log's last line, and `commit.js` refuses it
+then. A point's commit adds its log line, appended by
+`commit.js` if not yet there (the task leader's, its note given), with
+the lines since the last point; its message `Step <n>: <note>`, `<n>`
+the step it closes (`4`, `5`, `9.2`, the step before a side change),
+`<note>` that line's. Run again at the same point (a rerun), nothing is
+appended, what is new committed and pushed. The log committed must be
+the working log's start, byte for byte (a line before never rewritten),
+else it stops. A log line's commit is the one that added it, its first
+appearance in `git log -- steps.jsonl`.
 
 ## An item done
 
@@ -209,10 +213,21 @@ at again (at 11: `9.n`, 10, 11; at 13: `9.n`, 10, 11, 12, 13; at 10:
 `9.n`, 10; at a `9.k`: `9.n` alone), each its directive and side as at
 4, so a failure at 12-15, local, comes back to cloud; the steps not yet
 run follow as before. The step reset at keeps its line, passed by the
-log (its `failed`, or its end); the walk goes on into the reset's
-lines. 11 back to 9 is one: a change the closing review finds in the
-task's own package, an item of its own, implemented, reviewed and
-signed off as its `9.n`, then 10 and 11 again.
+log (its `failed`, or its end); the walk goes on into the reset's lines.
+11 back to 9 is one: a change the closing review finds within the task's
+scope (its package or an additional repository), 11 logged `failed` by
+the task leader, its note the change found; then the reset as for a
+failure; implemented, reviewed and signed off as its `9.n`, then 10 and
+11 again.
+
+A reset, in order:
+
+1. **The failure logged and committed** (`commit.js <n>`), the state
+   to roll back to.
+2. **The item into `plan.md`, its lines into the list.**
+3. **`commit.js <n>` again**, the same point, what is new committed;
+   then `next.js --decided`, which refuses while they are uncommitted
+   ("A failure").
 
 ## A failure
 
@@ -221,7 +236,17 @@ whoever ran it; a commit point; the dispatcher stops there, the layer
 and the `wip/` line kept. Where the task returns, the task leader
 decides with the collaborator: a plan reset ("Plan resets"), or a rerun
 alone, a transient failure: the failed step's line put again directly
-after it, no item; nothing goes on before it.
+after it, no item; nothing goes on before it. Once its lines are in,
+`next.js --decided` goes on to them ("The dispatcher"); while the layer
+has uncommitted changes but the list and the log it refuses, naming
+them: committed first (`commit.js`).
+
+- **A rerun of 12 after `update-base.js`** (a base moved on:
+  `layers.md`, "Bases"): the copy's change committed by `commit.js 12`,
+  12's `failed` the failure's point, before the rerun (run again if the
+  failure was committed already: what is new committed; `--decided`
+  refuses until then); the rerun's `push.js` given that commit, the last
+  `Step 12:` one, the layer's last point ("The dispatcher").
 
 ## Autonomy by step
 

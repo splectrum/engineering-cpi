@@ -9,14 +9,19 @@
 // allowed; a repository with no base refused. push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
 // copy back after; main moved on, stopped, update-base.js named; its usage.
-// update-base.js: main moved on, the copy brought up and its base updated,
-// push.js going on after; a conflicting main stopping it, nothing
+// update-base.js: main moved on, the copy brought up and its base updated;
+// 12's failure (a fixture list, 11 and 12, and its log), its rerun's line
+// put in: next.js --decided refused while update-base.js's change is
+// uncommitted, naming it; committed by commit.js 12, --decided saying
+// push.js with that commit, the last Step 12: one, and push.js going on
+// with it; a conflicting main stopping it, nothing
 // written. Exit 0 passed, 1 not, each failure a line.
 //   bare test/base.test.js   (from scripts/)
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { codeAgainst, changesAgainst, additionalCode, CPI } from '../lib/info.js'
+import { append } from '../lib/steps.js'
 
 const failures = []
 const fail = why => failures.push(why)
@@ -88,7 +93,8 @@ try {
   git(root, 'init', '-q', '-b', 'task/x', layer)
   identity(layer)
   const sub = `workspace/also/${repo}`
-  write(layer, { 'steps.md': '# Steps\n', 'workspace/bases.json': JSON.stringify({ [repo]: base }, null, 2) + '\n' })
+  const LIST = '# Steps\n\n- 11. [C cloud] Closing review: the change whole (the reviewer)\n- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n'
+  write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base }, null, 2) + '\n' })
   write(`${layer}/${sub}`, BASE)
   sh(`${layer}/${sub}`, 'ln', ['-s', 'docs/page.md', 'link.md'])
   git(layer, 'add', '-A')
@@ -123,6 +129,7 @@ try {
   write(`${layer}/${sub}`, BASE)
   rmSync(`${layer}/${sub}/lib`, { recursive: true, force: true })
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n' })
+  append(`${layer}/steps.jsonl`, { event: 'signed-off', step: '11', by: 'reviewer', note: 'info only' })
   git(layer, 'add', '-A')
   git(layer, 'commit', '-q', '-m', 'Step 11: info only')
   const signed = git(layer, 'rev-parse', 'HEAD')
@@ -163,10 +170,31 @@ try {
   eq('its base updated', JSON.parse(read(`${layer}/workspace/bases.json`))[repo], moved)
   r = bare(layer, 'update-base.js', repo)
   eq('update-base.js again: at its base', [r.status, r.json?.moved], [0, false])
-  git(layer, 'add', '-A')
-  git(layer, 'commit', '-q', '-m', 'Step 11: brought up')
-  const signed2 = git(layer, 'rev-parse', 'HEAD')
-  r = bare(layer, 'push.js', '--also-only', signed2, '--dry-run')
+
+  // 12 failed, its line in, the rerun's line put in; update-base.js's
+  // change not committed: next.js --decided refused, naming it. Committed
+  // by commit.js 12, the failure's point: --decided goes on, push.js given
+  // that commit.
+  const said = r => { try { return JSON.parse(r.out.split('\n')[0]) } catch { return null } }
+  const failure = 'push: main moved on; update-base.js'
+  append(`${layer}/steps.jsonl`, { event: 'failed', step: '12', by: 'task-leader', note: failure })
+  r = bare(layer, 'next.js', '--side=local')
+  eq('next.js after 12 failed: stopped', [r.status, said(r)?.step, said(r)?.do], [0, '12', 'decide'])
+  write(layer, { 'steps.md': LIST + '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n' })
+  r = bare(layer, 'next.js', '--side=local', '--decided')
+  if (r.status !== 1) fail(`next.js --decided, update-base.js uncommitted: exit ${r.status}, not 1 (${r.err || r.out})`)
+  else {
+    has('next.js --decided refused, the files named', r.err, `uncommitted changes in the layer (${sub}/README.md, workspace/bases.json, ${sub}/docs/other.md)`)
+    has('next.js --decided refused, commit.js named', r.err, 'commit.js 12')
+  }
+  r = bare(layer, 'commit.js', '12', failure, '--failed')
+  if (r.status !== 0) fail(`commit.js 12 --failed: exit ${r.status}, ${r.err}`)
+  else eq('12 failed, committed with the copy brought up', [r.json.why, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['failure'], true, '', [`Step 12: ${failure}`, 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  const twelve = git(layer, 'rev-parse', 'HEAD')
+  r = bare(layer, 'next.js', '--side=local', '--decided')
+  const push = `${process.execPath} ${scripts}/push.js`
+  eq('next.js --decided: the rerun, push.js given 12\'s commit', [r.status, said(r)?.step, said(r)?.do, said(r)?.command], [0, '12', 'run', [`${push} --also-only ${twelve} --dry-run`, `${push} --also-only ${twelve}`]])
+  r = bare(layer, 'push.js', '--also-only', twelve, '--dry-run')
   if (r.status !== 0) fail(`push.js after update-base.js: exit ${r.status}, ${r.err}`)
   else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false]])
 

@@ -16,11 +16,12 @@ pushed at 12 like any other, its `main` at its base (`push.js`, with
 `--also-only` when the task has no package); its code may change, the
 one additional repository that may carry code (CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
-mid-task goes into the task's copy, landing with it. Outside a task, on
-`main`: step 1's `wip/` line, and the backlog's grooming between tasks
-(`docs/planning/`); a task open meanwhile finds its base moved at 12
-and is brought up to date first, as for any repository
-(`update-base.js`, "Bases"); a patch onto a moved `main` never.
+mid-task goes into the task's copy, landing with it. Committed on
+`main` outside a task's push: the `wip/` line, added at 1 and removed
+at 17, and the backlog's grooming between tasks (`docs/planning/`); a
+task open meanwhile finds its base moved at 12 and is brought up to
+date first, as for any repository (`update-base.js`, "Bases"); a patch
+onto a moved `main` never.
 
 ## `task/<label>`
 
@@ -87,7 +88,9 @@ additional repository is set up at any time before 11 (`setup.js
   base in `workspace/bases.json` then its `main`, the info check run
   again; committed at the next point. Found at 12, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
-  repository's change, info, a rerun of 12 after `update-base.js`; the
+  repository's change, info, a rerun of 12 after `update-base.js`, its
+  change committed by `commit.js 12` (12's `failed` the point) before
+  the rerun, whose `push.js` is given that commit; the
   package's, a plan reset, back through 10 and 11. A module the package
   carries: `update.js` (7).
 
