@@ -6,7 +6,7 @@ ticked.
 ## Task
 
 Taken up (step 1): the task's backlog line and each line it pulls in, as
-moved to `wip/` (`cpi/wip/record`), unchanged.
+moved to `wip/` (`cpi/wip/take`), unchanged.
 
 Restated (step 4): the task as the plan settles it, when it changed;
 `wip/`'s lines never restated.

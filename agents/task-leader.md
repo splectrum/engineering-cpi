@@ -30,7 +30,7 @@ What you do, each where its rule is:
   fresh digester at 16 among them; their profiles in `agents/`.
 - **Commit at the commit lines**, `commit.js`, each a line of the list
   (`docs/execution/steps.md`, "Commit points").
-- **Record and close the task on `main`**, `cpi/wip/record` at 1 and
+- **Record and close the task on `main`**, `cpi/wip/take` at 1 and
   `cpi/wip/close` at 17, each committed by you
   (`docs/execution/steps.md`, "The sides").
 - **Hand over between the sides**, cloud and local

@@ -3,7 +3,7 @@
 A task's step list, a line a step: in the template each line's directive and side its default; in the task's copy set at 4, its commit lines put in then (`cpi/list/commits`), none here. The line's format and how the list runs: `engineering-cpi`'s `docs/execution/steps.md`, "The template and the task's copy".
 
 - 0. [C cloud] Clear: the session's context cleared at the task's boundary, before it starts, only when substantial planning came before it; else done already, the last task's 18, and logged done with a note saying so (the collaborator)
-- 1. [A cloud] Record: on `main`, the task's backlog line and each line it pulls in moved to `wip/`, the pulled-in beneath it; committed by the task leader (`cpi/wip/record`)
+- 1. [A cloud] Record: on `main`, the task's backlog line and each line it pulls in moved to `wip/`, the pulled-in beneath it; committed by the task leader (`cpi/wip/take`)
 - 2. [A cloud] Open: `task/<label>`, the model copied in (`open.js`)
 - 3. [A cloud] Sources: CPI's `sources/` brought up to date (`sources.sh`)
 - 4. [C cloud] Plan: the legwork first, the pieces brought together, its summary `plan.md`'s "Found", its detail `research/`; then `plan.md`, made together; the task restated there when it changed, never in `wip/`; the task's step list set: each step's directive and side, the plan's items its `9.n`, its commit lines put in, `cpi/list/commits` (the researcher, then the task leader with the collaborator)

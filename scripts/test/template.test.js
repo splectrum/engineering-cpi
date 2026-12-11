@@ -4,7 +4,7 @@
 // line in the format; the steps 0-18 in order, numbered, its commit lines
 // not in it (put in at 4, cpi/list/commits); the directives and sides the
 // defaults (`N/A` the task's copy's only); 1 and 17 the wip/ actions
-// (cpi/wip/record, cpi/wip/close); 5 and 11 carrying their routes; 4's
+// (cpi/wip/take, cpi/wip/close); 5 and 11 carrying their routes; 4's
 // action the researcher first, its profile in agents/ (researcher.md).
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/template.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
@@ -36,7 +36,7 @@ for (const s of steps) {
 }
 
 const step = id => steps.find(s => s.id === id)
-if (step('1') && !step('1').action.includes('cpi/wip/record')) fail(`1: action "${step('1').action}", not cpi/wip/record`)
+if (step('1') && !step('1').action.includes('cpi/wip/take')) fail(`1: action "${step('1').action}", not cpi/wip/take`)
 if (step('17') && !step('17').what.includes('cpi/wip/close')) fail('17: the wip/ block not removed by cpi/wip/close')
 const routes = { 5: '4,commit,5', 11: 'commit,9.n,10,11' }
 for (const [id, route] of Object.entries(routes)) {

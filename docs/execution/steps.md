@@ -68,7 +68,7 @@ a run, nothing merged, never forced.
 - **The record (1)**, on `main`, before the layer: the task's backlog
   line and each line it pulls in, its closing clause ``pulls in:
   `<label>`, ...``, moved to `wip/`, the pulled-in beneath it, each as
-  it is (`cpi/wip/record <label>`; a line pulled in later, `cpi/wip/pull
+  it is (`cpi/wip/take <label>`; a line pulled in later, `cpi/wip/pull
   <label> <item>`: `base-engineering-cpi`); committed by the task
   leader.
 - **Local's run, the push to the ripple (12-15)**: each step a dry run
