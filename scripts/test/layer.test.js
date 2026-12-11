@@ -24,7 +24,8 @@
 // open.js: a
 // layer opened from main's model-task/ with an empty steps.jsonl.
 // setup.js: --also refused once 11 is logged. action.js: --step=9.2
-// taken, its log.jsonl entries' task_step "9.2"; --step=9.x refused.
+// taken, its log.jsonl entries' task_step "9.2"; --step=9.x refused; no
+// --step refused but for cpi/next, its entries' task_step null.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/layer.test.js   (from scripts/)
 import process from 'bare-process'
@@ -371,6 +372,12 @@ try {
   const entries = existsSync(`${act}/log.jsonl`) ? readFileSync(`${act}/log.jsonl`, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : []
   eq('its entries\' task_step', entries.map(e => e.task_step), ['9.2', '9.2'])
   refused('action.js --step=9.x', bare(act, 'action.js', 't.bundle', 'a/b', '--step=9.x'), 2)
+  // no --step: refused in a layer, but for cpi/next, its entries' task_step null.
+  refused('action.js a/b without --step', bare(act, 'action.js', 't.bundle', 'a/b'), 2)
+  const known = readFileSync(`${act}/log.jsonl`, 'utf8').length
+  ok('action.js cpi/next without --step', bare(act, 'action.js', 't.bundle', 'cpi/next'))
+  const nexts = readFileSync(`${act}/log.jsonl`, 'utf8').slice(known).trim().split('\n').map(l => JSON.parse(l))
+  eq('cpi/next, its entries\' task_step', nexts.map(e => [e.event, e.task_step]), [['cpi.next.said', null], ['cpi.next.answered', null]])
 } catch (err) {
   fail(err.message)
 } finally {

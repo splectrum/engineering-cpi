@@ -13,15 +13,16 @@
 //           <why>"), then thrown on; in a task layer (steps.md in the folder
 //           it is run from) also a JSON line appended to its log.jsonl,
 //           { time, task_step, level, event, line }, task_step the step as
-//           given, a string ('9.2'), a step's also ms; outside one,
-//           standard error only
+//           given, a string ('9.2'), null for cpi/next run without one, a
+//           step's also ms; outside one, standard error only
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
 //           its arguments, the outcome and the exit code; a refusal's
 //           entry its level info and its step none when those were what
 //           it refused
 //   --step=<n>, --step=<n>.<m>  the task step its entries carry (the
-//           list's, 3 or 9.2); refused in a layer without it
+//           list's, 3 or 9.2); refused in a layer without it, but for
+//           cpi/next (the dispatcher, run between steps: no step its own)
 //   --log=<level>  the level kept, for the file and standard error alike:
 //           info by default; error and warn always
 //   --json  the structure as is, one line; without it, rendered for a person
@@ -34,7 +35,7 @@
 // dispatcher's refusals among them). Its own refusals, the structure with
 // refused true, before the bundle is called: its usage (--step or --log without =<value>,
 // an unknown --log level, a --step not a step, <n> or <n>.<m>, among it), no such
-// bundle, not a bundle, --step missing in a layer, bundle/run (a program,
+// bundle, not a bundle, --step missing in a layer (but for cpi/next), bundle/run (a program,
 // run from the command line, not through this). A failure's rendering its
 // message, nothing more. A throw (run() throwing: a bundle built before the
 // handler mapping, its dispatcher throwing for a target it has not):
@@ -144,7 +145,10 @@ if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run
 if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
 // catch: a file that does not read as a bundle: refused, said
 try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bundle: ${file}.`)) }
-if (layer && own.step === null) done(refusal('Refused: --step=<n>[.<m>] missing: in a task layer (steps.md here) its log.jsonl entries carry the task step.'))
+// cpi/next, the dispatcher, runs between steps: no step its own, its
+// entries' task_step null.
+const STEPLESS = ['cpi/next']
+if (layer && own.step === null && !STEPLESS.includes(target)) done(refusal('Refused: --step=<n>[.<m>] missing: in a task layer (steps.md here) its log.jsonl entries carry the task step (but cpi/next\'s).'))
 
 // A standalone run: HAICC_BUILD set before the bundle is imported.
 process.env.HAICC_BUILD = '1'
