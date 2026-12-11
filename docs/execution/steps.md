@@ -16,11 +16,12 @@ The task's copy, `steps.md` in the layer (copied in at 2), its list,
 made just in time: set at 4 with the plan, each step's directive and
 side the task's own; step 9's line replaced by the plan's items, a line
 each, `- 9.<n>. [<directive> <where>] <title>: <what> (<action>)`, its
-title the item's, its content in `plan.md`; no bare `9` line. Reviewed
-at 5 with the plan. From 5 on, nothing at or above the position is
-changed: a plan reset, the task leader's, puts its lines directly after
-it, the steps not yet run after them; execution goes only on down the
-list. What was done is the log's ("The log").
+title the item's, its content in `plan.md`; no bare `9` line. A task
+pulling in lines has its 11 line name each one, checked done against
+its text, the outcome in 11's note. Reviewed at 5 with the plan. From 5
+on, nothing at or above the position is changed: a plan reset, the task
+leader's, puts its lines directly after it, the steps not yet run after
+them; execution goes only on down the list. What was done is the log's ("The log").
 
 ## The directives
 

@@ -29,9 +29,9 @@ moved at 12 and is brought up to date first, as for any repository
 A task's layer: a fresh branch made from `main`'s `model-task/`, its
 step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
 task's work in it, checked out at a fixed path, not a scratchpad;
-transient, deleted at the closure (`close.js`), once its `wip/` block is
-gone, its line and each line it pulled in, and its log on the remote
-has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
+transient, deleted at the closure (`close.js`), once its `wip/` line is
+gone (its block removed as one unit, `cpi/wip/close`) and its log on
+the remote has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
 it.
 
 ## The workspace
