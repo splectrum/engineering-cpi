@@ -97,7 +97,7 @@ additional repository is set up at any time before 11 (`setup.js
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
-  again; committed at the next point. Found at 12, a failure, the
+  again; committed at the next commit line. Found at 12, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
   repository's change, info, a rerun of 12 after `update-base.js`, its
   route `commit, 12`, the commit line committing the change before the

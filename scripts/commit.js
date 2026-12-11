@@ -57,6 +57,8 @@ if (w.position && isCommit(w.position) && w.last?.event === 'done') {
 } else {
   const c = closing(list, w)
   if (!c && (w.failed || w.halted)) fail(`not a commit line next: ${named(failedOf(list, w.index))} ${w.failed ? 'failed' : 'halted'}: its evaluation next`)
+  const next = w.open ? null : list[w.index + 1]
+  if (!c && next && isCommit(next)) fail(`${named(next)}: a commit line naming no line above it (\`<line>'s point\`), nothing to close`)
   if (!c) fail(`not a commit line next: ${w.next ? `${named(w.next)}, ${w.next.title}${w.open ? ', its sign-off awaited' : ''}` : 'the list\'s end'}`)
   closed = c.closed
   note = given ?? c.ending.note

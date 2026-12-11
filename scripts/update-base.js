@@ -9,7 +9,7 @@
 // conflict stops it, nothing written; then its base in
 // workspace/bases.json its main; then the info check again, an additional
 // repository's (but CPI's) change against the new base info only, else
-// said, exit 1. Nothing committed (the next commit point, commit.js).
+// said, exit 1. Nothing committed (the next commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
 //   bare <cpi>/scripts/update-base.js <org>/<name>

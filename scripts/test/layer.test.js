@@ -4,7 +4,8 @@
 // list (steps.md, its commit lines put in, 5, 9.1 and 11 carrying their
 // routes) and its log (steps.jsonl), a second clone the other side.
 // commit.js, the commit line's writer: refused with no commit line next (a
-// numbered line, a sign-off awaited, a failure not yet evaluated); a commit
+// numbered line, a sign-off awaited, a failure not yet evaluated), and a
+// commit line naming no line above it, said so; a commit
 // line's done appended, its signedOff the walk's (false after 4 done, true
 // after 5, 9.1 and 11 signed off), its note given or the closed line's,
 // committed `Step <line>: <note>` and pushed; run again, nothing appended,
@@ -146,6 +147,11 @@ try {
 
   // No commit line next: 0 not logged.
   refused('commit.js at 0', bare(cloud, 'commit.js'), 1, 'not a commit line next: 0, Clear')
+  // A commit line next naming no line above it: said so.
+  const list = readFileSync(`${cloud}/steps.md`, 'utf8')
+  writeFileSync(`${cloud}/steps.md`, list.replace('- 0. [C cloud]', `${COMMIT('4')}\n- 0. [C cloud]`))
+  refused('commit.js, a commit line naming no line above it', bare(cloud, 'commit.js'), 1, 'line 1: a commit line naming no line above it')
+  writeFileSync(`${cloud}/steps.md`, list)
 
   // 4 done: its commit line, not signed off, its note 4's.
   append(log, { event: 'done', step: '0', by: 'task-leader', note: 'done already, the last task\'s 18' })

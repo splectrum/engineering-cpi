@@ -17,10 +17,10 @@
 // (the next commit line, commit.js). Run from the layer's root.
 //   bare <cpi>/scripts/update.js <org>/<package> [--bases]
 import process from 'bare-process'
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'bare-fs'
+import { readFileSync, writeFileSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
 import { sources } from './lib/sources.js'
-import { bases, setBase } from './lib/layer.js'
+import { bases, setBase, carried } from './lib/layer.js'
 
 const args = process.argv.slice(2)
 const name = args.find(a => !a.startsWith('--'))
@@ -43,18 +43,15 @@ const tests = d => run('sh', ['-c', `cd "${d}" && { find test -type f 2>/dev/nul
 const deps = d => JSON.stringify(readJson(`${d}/package.json`).dependencies ?? {})
 
 // The package's modules, <org>/<name>; none without modules/.
-const carried = existsSync(`${pkg}/modules`)
-  ? readdirSync(`${pkg}/modules`).filter(o => o !== 'node_modules' && !o.includes('.') && existsSync(`${pkg}/modules/${o}/`))
-    .flatMap(o => readdirSync(`${pkg}/modules/${o}`).map(m => `${o}/${m}`))
-  : []
-if (!carried.length) { console.log(JSON.stringify({ package: name, modules: 0, moved: [] })); process.exit(0) }
+const modules = carried(name)
+if (!modules.length) { console.log(JSON.stringify({ package: name, modules: 0, moved: [] })); process.exit(0) }
 
 // --bases: each module's base where it has none, its repository's main.
 if (only) {
-  const recorded = carried.filter(m => !bases()[m])
+  const recorded = modules.filter(m => !bases()[m])
     .map(m => ({ module: m, commit: run('git', ['ls-remote', `https://github.com/${m}`, 'HEAD']).split(/\s/)[0] }))
   for (const { module, commit } of recorded) setBase(module, commit)
-  console.log(JSON.stringify({ package: name, recorded, kept: carried.filter(m => !recorded.some(r => r.module === m)) }))
+  console.log(JSON.stringify({ package: name, recorded, kept: modules.filter(m => !recorded.some(r => r.module === m)) }))
   process.exit(0)
 }
 
@@ -62,7 +59,7 @@ const tmp = run('mktemp', ['-d'])
 const moved = []
 const stopped = []
 const commits = {}
-for (const module of carried) {
+for (const module of modules) {
   const copy = `${pkg}/modules/${module}`
   const repo = `${tmp}/${module}`
   run('git', ['clone', '-q', '--depth', '1', `https://github.com/${module}`, repo])

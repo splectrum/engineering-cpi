@@ -18,11 +18,10 @@
 // the modules named. Also run at step 8, the baseline.
 //   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
-import { existsSync, readdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { inLayer } from './lib/run.js'
 import { additionalCode } from './lib/info.js'
-import { additional, bases, packages } from './lib/layer.js'
+import { additional, bases, packages, carried } from './lib/layer.js'
 import { sources, readJson } from './lib/sources.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
 
@@ -34,7 +33,6 @@ try { code = additionalCode(additional(), bases()) } catch (err) { console.error
 if (code.length) { console.error(`code in an additional repository (info only): ${JSON.stringify(code)}`); process.exit(1) }
 const work = `${process.cwd()}/workspace`
 // Each module carried by another of the task's packages too, its copies equal.
-const carried = p => existsSync(`${work}/${p}/modules/pear-full-square`) ? readdirSync(`${work}/${p}/modules/pear-full-square`).map(m => `pear-full-square/${m}`) : []
 const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filter(m => carried(name).includes(m))
   .filter(m => spawnSync('diff', ['-rq', `${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`], { stdio: 'ignore' }).status !== 0).map(m => `${m} (${p})`))
 if (unequal.length) { console.error(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`); process.exit(1) }

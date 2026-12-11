@@ -217,9 +217,9 @@ and pushed (`commit.js`)`, `<line>` the line it closes, the nearest
 such line above it:
 
 - **Put in at 4** (`cpi/list/commits`, the template's defaults): after
-  4, 5, each `9.n`, 11, and the last line on a side before a side change
-  (the handover, "The sides"; `N/A` lines passed over, never one); its
-  side that line's; reviewed at 5. Run again, after a route's lines,
+  4, 5, each `9.n`, 11, 17 (the log's last, whatever 18), and the last
+  line on a side before a side change (the handover, "The sides"; `N/A`
+  lines passed over, never one); its side that line's; reviewed at 5. Run again, after a route's lines,
   their defaults put in, none twice.
 - **A route's** ("A failure", "Plan resets"): `commit` among its items,
   a commit line closing the line before it; directly after a failure's

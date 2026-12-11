@@ -6,6 +6,8 @@
 // steps.jsonl: base-engineering-cpi's module, lib/sources.js).
 //   bases(), setBase(name, commit)
 //   packages() -> ['<org>/<name>', ...], the task's packages
+//   carried(pkg) -> ['<org>/<name>', ...], the modules a package carries
+//     (workspace/<pkg>/modules/<org>/<name>; none without modules/)
 //   additional() -> ['<org>/<name>', ...]
 //   LIST, LOG: the step list's and the step log's files
 //   logged(step) -> whether the step log has a line of the step ('11')
@@ -32,6 +34,11 @@ const OUT = ['also', 'pear-full-square', 'build', 'tombstones', 'node_modules']
 export const packages = () => existsSync('workspace')
   ? readdirSync('workspace').filter(o => !OUT.includes(o) && !o.includes('.') && statSync(`workspace/${o}`).isDirectory())
     .flatMap(o => readdirSync(`workspace/${o}`).map(n => `${o}/${n}`)).filter(p => existsSync(`workspace/${p}/package.json`)).sort()
+  : []
+
+export const carried = pkg => existsSync(`workspace/${pkg}/modules`)
+  ? readdirSync(`workspace/${pkg}/modules`).filter(o => o !== 'node_modules' && !o.includes('.') && statSync(`workspace/${pkg}/modules/${o}`).isDirectory())
+    .flatMap(o => readdirSync(`workspace/${pkg}/modules/${o}`).map(m => `${o}/${m}`)).sort()
   : []
 
 export const additional = () => existsSync(ALSO)
