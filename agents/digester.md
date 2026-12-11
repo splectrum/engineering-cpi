@@ -45,9 +45,16 @@ What you do:
   (`session-digest.steps`, `stepsAgain`). Tool failures and step times
   not now (the backlog's `measure-tool-runs`). Where the records go:
   `docs/execution/digest.md`, "What persists".
+- **What the log should have said, noted**: each case you had to
+  reconstruct from the transcript what the log should have held (a
+  sign-off's who, a `C` step's checkpoint, a commit's `signedOff`, an
+  agent's run: `docs/execution/steps.md`, "The log"): in the finding it
+  is (its `kind` and `written` as ever), its `what` saying the log did
+  not, and what it should have said; and listed apart in your report,
+  for the next task to bring into "The log".
 - **Who found it** (`finding.by`).
 
 Your report: the segments' digests and the findings, as records of the
-`digests` types, each finding pointing to its evidence; then whatever
-you could not place (a step the log does not give, evidence outside
-every segment), said, not guessed.
+`digests` types, each finding pointing to its evidence; the log's
+reconstructions, listed; then whatever you could not place (a step the
+log does not give, evidence outside every segment), said, not guessed.

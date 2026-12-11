@@ -73,22 +73,53 @@ merged, never forced. Both through the dispatcher ("The dispatcher").
 line an event, append only, a line never rewritten
 (`scripts/lib/steps.js`): `{ time, event, step, by, note }`, `time` an
 ISO time, `step` the list's, a string (`3`, `9.2`), `by` the actor
-(`task-leader`, `implementer`, `reviewer`, `digester`; the side the
-list's), `event` one of:
+(`task-leader`, `implementer`, `reviewer`, `digester`, `researcher`;
+the side the list's), `event` one of:
 
-- **`done`**: the step done;
+- **`done`**: the step done; the researcher's run at 4 a `done` on 4,
+  `by` `researcher`, before 4's own;
 - **`skipped`**: an `N/A` step, and only it;
-- **`signed-off`**: the reviewer's sign-off ("An item done"), ending a
-  `9.n` after its `done`, and 5 and 11;
+- **`signed-off`**: the sign-off ("An item done"), ending a `9.n` after
+  its `done`, and 5 and 11: `by` `reviewer`; or, a `C` step settled
+  with the collaborator, `by` `task-leader`, `with: "collaborator"` (on
+  a `signed-off` only);
+- **`checkpoint`**: a `C` step's checkpoint, the collaborator's, an
+  entry of its own, `by` `task-leader`, its `outcome` `approved` or
+  `decided`: after the step's `done` (a sign-off step's `signed-off`),
+  once, before the next step; none on a failure's evaluation, its
+  outcome its `done`'s;
 - **`failed`**: the step failed, its note what failed ("A failure").
 
+A commit's `done` says whether a sign-off preceded it: `signedOff`,
+`true` only if the step it closes ended on its `signed-off` (a commit
+line's, `<step>'s point`: `base-engineering-cpi`'s module README, "The
+headline log", the walk checking each of these).
+
 Appended by whoever did the step: the implementer a `9.n`'s `done`, the
-reviewer each `signed-off`, the task leader the rest (the steps it runs,
-the scripts' and the collaborator's; an `N/A` skipped, through the
-dispatcher; a point's line, through `commit.js`); 16's `done`, `by`
-`digester`, the task leader's too, once it has compared the two digests
-and committed their records (`digest.md`, "The two digests"); on the
-side in hand ("The sides"). A line appended by hand, from the layer's
+researcher its run's, the reviewer each `signed-off` of its own, the
+task leader the rest (the steps it runs, the scripts' and the
+collaborator's, a checkpoint and a sign-off with the collaborator among
+them; an `N/A` skipped, through the dispatcher; a point's line, through
+`commit.js`); 16's `done`, `by` `digester`, the task leader's too, once
+it has compared the two digests and committed their records
+(`digest.md`, "The two digests"); on the side in hand ("The sides").
+
+**The headline, what a digest no longer reconstructs** (`step-log`'s
+digest, `digest-2026-12`, the cases found there):
+
+- **Who signed off**: read from the transcript (`step-log`'s item 10
+  settled section by section with the collaborator, no reviewer):
+  `by`, `with`.
+- **A `C` step's checkpoint**: approvals read from the transcript, each
+  judged documented or not (`finding.written`: 4's "let's start with
+  these defaults", item 10's sections; item 9's reading of a `C`
+  checkpoint left unanswered, a slip): `checkpoint`.
+- **A commit without a sign-off**: item 10 committed with no reviewer's
+  sign-off, found only by the fresh digest, a slip: `signedOff`.
+- **The researcher's run**, new: its own entry at 4.
+
+Each optional to the walk, a log without them still read; one missing
+where it applies, a case the digester notes (`agents/digester.md`). A line appended by hand, from the layer's
 root, on haicc's Bare
 (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/scripts/lib/steps.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`,
