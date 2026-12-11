@@ -1,0 +1,26 @@
+{
+ "topic": "/measure",
+ "key": "step-log",
+ "offset": 1797700000001,
+ "timestamp": "2026-12-11T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/measure"
+ },
+ "value": {
+  "segments": [
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/11",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/12",
+   "session_01WxkeD4VhA7PhjzD7frzXQ5/13"
+  ],
+  "correctionsRepeated": 31,
+  "contextLost": 1,
+  "relays": 1,
+  "questionsDocumented": 6,
+  "stepsUnassisted": null,
+  "slips": 3,
+  "findings": 173,
+  "byStep": [],
+  "proposals": [],
+  "summary": "Segments 11 to 13: builder-from-root's step 17, then step-log from the clear to its digest, run on today's model (no step log: byStep and stepsUnassisted empty, proposals none; the measure by step starts with the first task on the new model). The design came from the human through planning and the plan review (4, 5: 68 findings): the logs transient, the digest before the closure, directives and sides in a just-in-time list, local as cloud, CPI's detail out of base-docs-hdlc, the task leader and the collaborator, task-based changes only. Items 5-9 ran in agent cycles with no human turn. Item 10, the distiller's pass over base-docs-hdlc, was the human's (65 findings): most of the distiller's meaning changes corrected, the README restructured to enumerations, 613 to 287 lines. At 9.11 the human stopped the dispatcher's automatic commits and settled the redesign (next returns only the list's lines; next-list-only first in the backlog). Corrections against Claude: automatic commits built at item 4 against the settled rule, caught only at 9.11; item 11 built before the human approved; 'compaction' recorded for the human's 'commit'. Slips no one caught: item 9 committed with the C-checkpoint question unanswered; item 10 committed without a reviewer's sign-off, step 9's annotation saying every item was. Context lost: the N/A steps asked again after the clear. Found by both: 125; Claude alone 18; the fresh agent alone 30, among them the item 10 slip. The rules most concerned: base-docs-hdlc 'Always discussed', 'Finish the discussion before building', 'Signed off by the reviewer'; CPI's docs/execution."
+ }
+}
