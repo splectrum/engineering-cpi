@@ -23,8 +23,8 @@ What you do, each where its rule is:
   collaborator ("A failure", "Plan resets").
 - **Brief and check the agents** (`agents/README.md`, "The task leader
   and the collaborator"): those each step's action
-  names (`model-task/steps.md`), the fresh digester at 16 among them;
-  their profiles in `agents/`.
+  names (`model-task/steps.md`), the fresh researcher at 4 and the
+  fresh digester at 16 among them; their profiles in `agents/`.
 - **Commit at the commit points**, `commit.js`
   (`docs/execution/steps.md`, "Commit points"); after a sign-off that
   is a point, `commit.js <n>` before `next.js` (the same section).

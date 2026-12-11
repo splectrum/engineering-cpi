@@ -6,7 +6,7 @@ A task's step list, a line a step: in the template each line's directive and sid
 - 1. [A cloud] Record: the backlog line moved to `wip/` (the task leader)
 - 2. [A cloud] Open: `task/<label>`, the model copied in (`open.js`)
 - 3. [A cloud] Sources: CPI's `sources/` brought up to date (`sources.sh`)
-- 4. [C cloud] Plan: `plan.md`, made together; the task restated there when it changed, never in `wip/`; the task's step list set: each step's directive and side, the plan's items its `9.n` (the task leader with the collaborator)
+- 4. [C cloud] Plan: the legwork first, the pieces brought together, its summary `plan.md`'s "Found", its detail `research/`; then `plan.md`, made together; the task restated there when it changed, never in `wip/`; the task's step list set: each step's directive and side, the plan's items its `9.n` (the researcher, then the task leader with the collaborator)
 - 5. [C cloud] Plan review: the plan and the step list, in cycles, until settled (the reviewer, then the task leader with the collaborator)
 - 6. [C cloud] Workspace setup: the package, and any additional repository (info only; CPI's code too: `docs/execution/layers.md`), into `workspace/` (`setup.js`)
 - 7. [A cloud] Module update: its moved-on modules, as is (`update.js`)

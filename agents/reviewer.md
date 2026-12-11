@@ -16,6 +16,11 @@ from the layer's copy (`workspace/also/<org>/<name>`), not from
 `sources/`, until it reaches its `main` at step 12
 (`docs/execution/layers.md`, "The workspace").
 
+Checked explicitly, in every review: does any part re-verify what a
+boundary guarantees, or mix an exception path into the happy path
+(`base-docs-hdlc`, "Validated at the boundary, not inside", "Happy
+path, exceptions apart").
+
 Your sign-off, every point closed, for 5, 11 and each `9.n`: its line
 appended to the layer's step log, `steps.jsonl`, as
 `docs/execution/steps.md`, "The log", says: event `signed-off`, the
