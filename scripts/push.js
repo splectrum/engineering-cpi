@@ -79,13 +79,17 @@ function same (a, b) {
 // A repository's change: the diff from its base (fetched into the layer
 // from local's copy, objects only) to its copy at the signed-off commit,
 // modules/node_modules/ left out; whether already there (a rerun); applied.
+const PATCH_MAX = 64 * 1024 * 1024
 function patchOf (repo, at, sub) {
   const b = base[repo]
   baseRepo(repo, b)
   if (spawnSync('git', ['cat-file', '-e', `${b}^{commit}`]).status !== 0) run('git', ['fetch', '-q', '--no-tags', at, b])
   const patch = `${tmp}/${slug(repo)}.patch`
-  const d = spawnSync('git', ['diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', b, `${signedFull}:${sub}`, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', 'pipe', 'inherit'] })
+  const d = spawnSync('git', ['diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', b, `${signedFull}:${sub}`, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: PATCH_MAX })
   if (d.status !== 0) fail(`${repo}: its diff from its base failed`)
+  // spawnSync stops reading at maxBuffer and still exits 0: a patch that
+  // fills it may be cut off, never applied.
+  if (d.stdout.length >= PATCH_MAX) fail(`${repo}: its diff from its base is ${PATCH_MAX} bytes or more, maybe cut off`)
   writeFileSync(patch, d.stdout)
   return patch
 }
