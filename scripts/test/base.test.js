@@ -10,18 +10,21 @@
 // --dry-run: the repository's main at its base, pushed in the dry run, the
 // copy back after; main moved on, stopped, update-base.js named; its usage.
 // update-base.js: main moved on, the copy brought up and its base updated;
-// 12's failure (a fixture list, 11 and 12, and its log), its rerun's line
-// put in: next.js --decided refused while update-base.js's change is
-// uncommitted, naming it; committed by commit.js 12, --decided saying
-// push.js with that commit, the last Step 12: one, and push.js going on
-// with it; a conflicting main stopping it, nothing
-// written. Exit 0 passed, 1 not, each failure a line.
-//   bare test/base.test.js   (from scripts/)
+// 12's failure (a fixture list, 11, its commit line and 12, and its log,
+// 11's commit by commit.js, the info check passing), its evaluation and its
+// route (commit, 12) put in: the route's commit line committing
+// update-base.js's change by commit.js, `Step 12:`, and push.js going on
+// with that commit; a conflicting main stopping it, nothing written. The
+// scripts run from local's tree, a scratch CPI (test/cpi.js).
+// Exit 0 passed, 1 not, each failure a line.
+//   bare test/base.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { codeAgainst, changesAgainst, additionalCode, CPI } from '../lib/info.js'
-import { append } from '../lib/steps.js'
+import { scratchCpi, moduleOf } from './cpi.js'
+
+const { append } = await moduleOf()
 
 const failures = []
 const fail = why => failures.push(why)
@@ -51,9 +54,7 @@ const here = process.cwd()
 try {
   // Local's tree: these scripts as CPI's, the repository's own copy.
   const tree = `${root}/tree`
-  const scripts = `${tree}/splectrum/engineering-cpi/scripts`
-  mkdirSync(`${tree}/splectrum/engineering-cpi`, { recursive: true })
-  sh(root, 'cp', ['-a', new URL('..', import.meta.url).pathname.replace(/\/$/, ''), scripts])
+  const scripts = `${scratchCpi(`${tree}/splectrum/engineering-cpi`)}/scripts`
   const bare = (cwd, name, ...args) => {
     const r = spawnSync(process.execPath, [`${scripts}/${name}`, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
@@ -93,7 +94,9 @@ try {
   git(root, 'init', '-q', '-b', 'task/x', layer)
   identity(layer)
   const sub = `workspace/also/${repo}`
-  const LIST = '# Steps\n\n- 11. [C cloud] Closing review: the change whole (the reviewer)\n- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n'
+  const TWELVE = '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n'
+  const COMMIT = n => `- [A ${n === '12' ? 'local' : 'cloud'}] Commit: ${n}'s point, the layer committed and pushed (\`commit.js\`)\n`
+  const LIST = `# Steps\n\n- 11. [C cloud] Closing review: the change whole (the reviewer)\n${COMMIT('11')}${TWELVE}`
   write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base }, null, 2) + '\n' })
   write(`${layer}/${sub}`, BASE)
   sh(`${layer}/${sub}`, 'ln', ['-s', 'docs/page.md', 'link.md'])
@@ -119,7 +122,7 @@ try {
   const coded = git(layer, 'rev-parse', 'HEAD')
   eq('at a commit', codeAgainst(copy, base, sub, coded), ['index.js', 'lib/more.js', 'package.json'])
   // CPI's code allowed: not reported, no base asked for.
-  write(`${layer}/workspace/also/${CPI}`, { 'scripts/next.js': '// code\n' })
+  write(`${layer}/workspace/also/${CPI}`, { 'scripts/x.js': '// code\n' })
   const bases = { [repo]: base }
   eq('additionalCode: CPI\'s allowed', additionalCode([CPI, repo], bases, { repoOf: () => copy }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
   throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy }), 'no base')
@@ -130,9 +133,12 @@ try {
   rmSync(`${layer}/${sub}/lib`, { recursive: true, force: true })
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n' })
   append(`${layer}/steps.jsonl`, { event: 'signed-off', step: '11', by: 'reviewer', note: 'info only' })
-  git(layer, 'add', '-A')
-  git(layer, 'commit', '-q', '-m', 'Step 11: info only')
+  process.chdir(here)
+  let r = bare(layer, 'commit.js')
+  if (r.status !== 0) fail(`commit.js after 11, info only: exit ${r.status}, ${r.err}`)
   const signed = git(layer, 'rev-parse', 'HEAD')
+  eq('11 committed', git(layer, 'log', '-1', '--format=%s'), 'Step 11: info only')
+  process.chdir(layer)
   eq('the signed-off change: info only', [codeAgainst(copy, base, sub, signed), changesAgainst(copy, base, sub, signed).map(c => c.path)], [[], ['README.md', 'docs/new.md']])
   process.chdir(here)
 
@@ -141,7 +147,7 @@ try {
   refusedUsage('push.js --also-only, no commit', bare(layer, 'push.js', '--also-only'))
   refusedUsage('push.js --also-only, a package too', bare(layer, 'push.js', '--also-only', 'haiccing/x', signed))
   refusedUsage('push.js, a flag unknown', bare(layer, 'push.js', '--also-only', signed, '--force'))
-  let r = bare(layer, 'push.js', '--also-only', signed, '--dry-run')
+  r = bare(layer, 'push.js', '--also-only', signed, '--dry-run')
   if (r.status !== 0) fail(`push.js dry run at the base: exit ${r.status}, ${r.err}`)
   else {
     eq('pushed in the dry run', [r.json.package, r.json.dry, r.json.also.map(a => [a.repo, a.already]), r.json.pushed], [null, true, [[repo, false]], null])
@@ -171,29 +177,18 @@ try {
   r = bare(layer, 'update-base.js', repo)
   eq('update-base.js again: at its base', [r.status, r.json?.moved], [0, false])
 
-  // 12 failed, its line in, the rerun's line put in; update-base.js's
-  // change not committed: next.js --decided refused, naming it. Committed
-  // by commit.js 12, the failure's point: --decided goes on, push.js given
+  // 12 failed; its evaluation and its route (commit, 12) put in, the
+  // evaluation's done route; the route's commit line commits
+  // update-base.js's change, 12's failure closed; push.js goes on with
   // that commit.
-  const said = r => { try { return JSON.parse(r.out.split('\n')[0]) } catch { return null } }
   const failure = 'push: main moved on; update-base.js'
   append(`${layer}/steps.jsonl`, { event: 'failed', step: '12', by: 'task-leader', note: failure })
-  r = bare(layer, 'next.js', '--side=local')
-  eq('next.js after 12 failed: stopped', [r.status, said(r)?.step, said(r)?.do], [0, '12', 'decide'])
-  write(layer, { 'steps.md': LIST + '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n' })
-  r = bare(layer, 'next.js', '--side=local', '--decided')
-  if (r.status !== 1) fail(`next.js --decided, update-base.js uncommitted: exit ${r.status}, not 1 (${r.err || r.out})`)
-  else {
-    has('next.js --decided refused, the files named', r.err, `uncommitted changes in the layer (${sub}/README.md, workspace/bases.json, ${sub}/docs/other.md)`)
-    has('next.js --decided refused, commit.js named', r.err, 'commit.js 12')
-  }
-  r = bare(layer, 'commit.js', '12', failure, '--failed')
-  if (r.status !== 0) fail(`commit.js 12 --failed: exit ${r.status}, ${r.err}`)
-  else eq('12 failed, committed with the copy brought up', [r.json.why, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['failure'], true, '', [`Step 12: ${failure}`, 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  write(layer, { 'steps.md': `${LIST}- [C local] Evaluate failure: 12's failure; resume, route or halt (the task leader with the collaborator)\n${COMMIT('12')}${TWELVE}` })
+  append(`${layer}/steps.jsonl`, { event: 'done', line: 4, by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
+  r = bare(layer, 'commit.js')
+  if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)
+  else eq('12 failed, committed with the copy brought up', [r.json.closes, r.json.signedOff, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], ['12', false, true, '', [`Step 12: ${failure}`, 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
   const twelve = git(layer, 'rev-parse', 'HEAD')
-  r = bare(layer, 'next.js', '--side=local', '--decided')
-  const push = `${process.execPath} ${scripts}/push.js`
-  eq('next.js --decided: the rerun, push.js given 12\'s commit', [r.status, said(r)?.step, said(r)?.do, said(r)?.command], [0, '12', 'run', [`${push} --also-only ${twelve} --dry-run`, `${push} --also-only ${twelve}`]])
   r = bare(layer, 'push.js', '--also-only', twelve, '--dry-run')
   if (r.status !== 0) fail(`push.js after update-base.js: exit ${r.status}, ${r.err}`)
   else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false]])

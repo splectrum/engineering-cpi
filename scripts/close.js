@@ -2,12 +2,14 @@
 // from main (a line of wip/ labelled <label>, a task's or one beneath it;
 // its block removed as one unit by cpi/wip/close) and its step log on the
 // remote, origin/task/<label>'s steps.jsonl, has the digest's (16) done
-// line (lib/steps.js). Local (a cloud session's git proxy refuses the
-// deletion).
+// line (read by base-engineering-cpi's module, lib/sources.js). Local (a
+// cloud session's git proxy refuses the deletion).
 //   bare <cpi>/scripts/close.js <label>
 import process from 'bare-process'
 import { git } from './lib/run.js'
-import { parseLog } from './lib/steps.js'
+import { engineering } from './lib/sources.js'
+
+const { parseLog } = await import(`${engineering}/index.js`)
 
 const label = process.argv[2]
 if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare <cpi>/scripts/close.js <label>'); process.exit(2) }

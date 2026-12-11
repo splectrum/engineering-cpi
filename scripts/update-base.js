@@ -1,7 +1,7 @@
 // A base brought up (docs/execution/layers.md, "Bases"): a repository's
 // main moved on from its base, the layer's copy brought up to date, the
-// package (workspace/<org>/<name>) or an additional repository
-// (workspace/also/<org>/<name>); a module the package carries is
+// a package (workspace/<org>/<name>) or an additional repository
+// (workspace/also/<org>/<name>); a module a package carries is
 // update.js's. Its main fetched in the repository holding its base
 // (lib/info.js, baseRepo: cloud sources/code/<org>/<name>, CPI its own
 // checkout; local its own copy); main's diff from the base
@@ -26,7 +26,7 @@ inLayer()
 const fail = why => { console.error(why); process.exit(1) }
 const also = existsSync(`${ALSO}/${name}`)
 const sub = also ? `${ALSO}/${name}` : `workspace/${name}`
-if (!existsSync(sub)) fail(`${name}: neither the package nor an additional repository in workspace/ (a module: update.js)`)
+if (!existsSync(sub)) fail(`${name}: neither a package nor an additional repository in workspace/ (a module: update.js)`)
 const base = bases()[name]
 if (!base) fail(`${name}: no base in workspace/bases.json`)
 

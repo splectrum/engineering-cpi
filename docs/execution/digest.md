@@ -40,7 +40,8 @@ from `cpi/measure` (`base-engineering-cpi`) over the layer's list, step
 log and `log.jsonl`: the tool log `action.js`'s only, a run's time its
 own (its `answered` entry's `ms`), a step another script ran its time
 its span alone; the runs with no step (`task_step` null: `cpi/next`'s,
-and `action.js`'s own refusals before a step was taken) not kept;
+and `action.js`'s own refusals before a step was taken, no such bundle
+among them only without a valid `--step`) not kept;
 measured at 16, so 16 and the steps after it partial or none; each
 field's doc its definition. Both committed at 16, before the closure, by
 the task leader ("The two digests").

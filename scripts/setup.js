@@ -1,7 +1,8 @@
-// Workspace setup (step 6): a package cloned into the layer's
+// Workspace setup (step 6): a package of the task cloned into the layer's
 // workspace/<org>/<package>, as is but its .git; its commit recorded in
 // workspace/bases.json (lib/layer.js), its base; nothing committed (the
-// next commit point, commit.js). Run again: its modules/node_modules/
+// next commit line, commit.js). A task's packages each set up so, a run
+// each, in the plan's order. Run again: its modules/node_modules/
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
@@ -9,14 +10,15 @@
 // but its .git and modules/node_modules/ (CPI also its sources/, never
 // copied) into workspace/also/<org>/<name>, its commit recorded; run
 // again, nothing done.
-// Not the package, nor a module it carries (updated within the package).
+// Not a package of the task, nor a module one carries (updated within the
+// package).
 // Set up at any time before 11: refused once steps.jsonl has a line of 11
 // (lib/layer.js); its base recorded.
 //   bare <cpi>/scripts/setup.js <org>/<name> [--also]
 import process from 'bare-process'
-import { existsSync, readdirSync, statSync } from 'bare-fs'
+import { existsSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
-import { bases, setBase, ALSO, logged } from './lib/layer.js'
+import { bases, setBase, ALSO, logged, packages } from './lib/layer.js'
 import { CPI } from './lib/info.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
@@ -26,12 +28,11 @@ inLayer()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
 
-// An additional repository is neither the package nor a module it carries
-// (those are updated within the package).
+// An additional repository is neither a package of the task nor a module
+// one carries (those are updated within the package).
 if (also) {
-  const pkgs = existsSync('workspace') ? readdirSync('workspace').filter(o => !['also', 'pear-full-square', 'build', 'tombstones', 'node_modules'].includes(o) && !o.includes('.') && existsSync(`workspace/${o}`) && statSync(`workspace/${o}`).isDirectory())
-    .flatMap(o => readdirSync(`workspace/${o}`).map(p => `${o}/${p}`)).filter(p => existsSync(`workspace/${p}/package.json`)) : []
-  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: the package or a module it carries, updated within the package, not --also`); process.exit(2) }
+  const pkgs = packages()
+  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: a package of the task or a module one carries, updated within the package, not --also`); process.exit(2) }
 }
 if (also && !bases()[name] && logged('11')) { console.error(`${name}: an additional repository is set up before 11, not once 11 is in steps.jsonl`); process.exit(2) }
 const base = bases()[name]

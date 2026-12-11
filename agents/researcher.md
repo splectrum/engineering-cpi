@@ -14,7 +14,7 @@ What you read, whole, and no further:
   moved there at 1;
 - the rules: `haiccing/base-docs-hdlc`'s `README.md`, CPI's
   `docs/execution/`;
-- the documentation of the package worked in, and of the documentation
+- the documentation of the packages worked in, and of the documentation
   packages within the task's scope;
 - the backlog's and `wip/`'s lines touching the same parts;
 - the template, `model-task/`, and the scripts its steps run;
@@ -47,5 +47,5 @@ Your report, in the task's records: a summary in the layer's `plan.md`,
 line appended to the layer's step log, `steps.jsonl`, as
 `docs/execution/steps.md`, "The log", says: event `done`, step `4`, by
 `researcher`, before 4's own, the note what was found. No commit: the
-layer's commits are the commit points (`commit.js`), made by the task
+layer's commits are its commit lines (`commit.js`), made by the task
 leader that gave you the work (`agents/README.md`).
