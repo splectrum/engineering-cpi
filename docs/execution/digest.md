@@ -21,7 +21,10 @@ compared by the task leader, each finding saying who found it; the
 findings kept, not confirmed finding by finding. The task leader then
 makes the measure's proposals (`steps.md`, "Autonomy by step"),
 commits the records ("What persists") and appends 16's `done`, `by`
-`digester` (`steps.md`, "The log"); the digester appends no line.
+`digester` (`steps.md`, "The log"); the digester appends no line. The
+digests' list of what the log should have said, handed on: the task
+leader brings it into a backlog line at the next grooming, its cases
+into "The log" by the task that takes it up.
 Sessions in parallel each digest their own. Once the cycle is proven, it
 runs in agents, each cycle self-contained.
 

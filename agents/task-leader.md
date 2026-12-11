@@ -41,4 +41,6 @@ What you do, each where its rule is:
 - **Digest your own task**, with your context, from the digester's
   brief, `agents/digester.md` (`docs/execution/digest.md`, "The two
   digests"); the measure's proposals yours, at 16
-  (`docs/execution/steps.md`, "Autonomy by step").
+  (`docs/execution/steps.md`, "Autonomy by step"); the digests' list of
+  what the log should have said into a backlog line at the next
+  grooming (`docs/execution/digest.md`, "The two digests").

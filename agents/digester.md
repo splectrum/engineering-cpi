@@ -54,7 +54,8 @@ What you do:
   agent's run: `docs/execution/steps.md`, "The log"): in the finding it
   is (its `kind` and `written` as ever), its `what` saying the log did
   not, and what it should have said; and listed apart in your report,
-  for the next task to bring into "The log".
+  handed on by the task leader (`docs/execution/digest.md`, "The two
+  digests").
 - **Who found it** (`finding.by`).
 
 Your report: the segments' digests and the findings, as records of the
