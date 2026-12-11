@@ -14,8 +14,9 @@ This brief is run twice, apart, neither digest shown the other's
 (`docs/execution/digest.md`, "The two digests"): by the task leader,
 with its context, and by a fresh agent, without. Given to you with the
 run: the task's label, its session and transcript, and its layer (its
-list, `steps.md`, and its log, `steps.jsonl`; `docs/execution/steps.md`,
-"The log").
+list, `steps.md`, its log, `steps.jsonl`, `docs/execution/steps.md`,
+"The log"; its tool log, `log.jsonl`, `docs/execution/layers.md`, "The
+logs").
 
 What you read, whole: the transcript; the layer's list and log; the
 `digests` README and its types (`types/`), each field's doc the
@@ -42,9 +43,11 @@ What you do:
 - **What of the logs persists**: the logs themselves go with the layer
   (`docs/execution/layers.md`, "The logs"); what you extract from them
   persists: a finding's step, a segment's steps, the steps gone back to
-  (`session-digest.steps`, `stepsAgain`). Tool failures and step times
-  not now (the backlog's `measure-tool-runs`). Where the records go:
-  `docs/execution/digest.md`, "What persists".
+  (`session-digest.steps`, `stepsAgain`); the measure's tool runs and
+  times, per step, from `cpi/measure` (`base-engineering-cpi`, run on
+  the layer through `scripts/action.js`, `--step=16`): each step's time,
+  its tool runs, their time, its failures (`measure.byStep`). Where the
+  records go: `docs/execution/digest.md`, "What persists".
 - **What the log should have said, noted**: each case you had to
   reconstruct from the transcript what the log should have held (a
   sign-off's who, a `C` step's checkpoint, a commit's `signedOff`, an

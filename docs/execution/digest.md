@@ -34,6 +34,11 @@ What of the logs persists, in them: a finding's step
 (`session-digest.steps`, `stepsAgain`); the measure by step
 (`measure.byStep`, `stepsUnassisted`) and the defaults it proposes
 promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
-step"); each field's doc its
-definition. Both committed at 16, before the closure, by the task
-leader ("The two digests").
+step"); each step's time, tool runs and failures, read beside them
+(`measure.byStep`'s `timeMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
+from `cpi/measure` (`base-engineering-cpi`) over the layer's list, step
+log and `log.jsonl`: the tool log `action.js`'s only, a step another
+script ran its time its span alone; the runs between steps (`cpi/next`,
+`task_step` null) not kept; each field's doc its definition. Both
+committed at 16, before the closure, by the task leader ("The two
+digests").
