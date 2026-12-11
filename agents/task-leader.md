@@ -21,8 +21,8 @@ What you do, each where its rule is:
   step it says, check it, log it (`docs/execution/steps.md`, "The
   dispatcher", "The log"); a failure and a plan reset decided with the
   collaborator ("A failure", "Plan resets").
-- **Brief and check the agents** (`base-docs-hdlc`, "Work", "Tailored
-  agents, the task leader orchestrating"): those each step's action
+- **Brief and check the agents** (`agents/README.md`, "The task leader
+  and the collaborator"): those each step's action
   names (`model-task/steps.md`), the fresh digester at 16 among them;
   their profiles in `agents/`.
 - **Commit at the commit points**, `commit.js`

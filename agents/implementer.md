@@ -12,7 +12,8 @@ What you read, whole, before you change anything:
   sections are decisions, not suggestions) and its step list, `steps.md`
   (your items' `9.n` lines);
 - the rules: `haiccing/base-docs-hdlc`'s `README.md` (code and info, one
-  package, a module's copy among them), how a task runs, CPI's
+  package among them; a module's copy, `base-docs-package`'s
+  "Modules"), how a task runs, CPI's
   `docs/execution/`, and every page the plan or the rules point you to;
   a documentation package the task changes from the layer's copy
   (`workspace/also/<org>/<name>`; `docs/execution/layers.md`, "The

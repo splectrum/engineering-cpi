@@ -37,8 +37,8 @@ gone and its log on the remote has the digest's (16) `done`. Its own
 `<org>/<name>` (`setup.js`); the additional repositories, info only
 (CPI its code too, "`main`"), at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
-a module's copy is its repository as is (`base-docs-hdlc`, "Single
-concern").
+a module's copy is its repository as is (`base-docs-package`,
+"Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
 - **A build only from the layer's repositories** (8, 10, 13): the
@@ -53,7 +53,7 @@ concern").
   the pre-release removes it after copying the module's clone. A carried
   module needs none: its copy alone is the root's.
 - **An issue found in a module** goes into its `pending`, a known issue
-  (`base-docs-hdlc`, "Single concern"): in the package's copy if the
+  (`base-docs-package`, "package.json"): in the package's copy if the
   package carries it, else an additional repository.
 - **The reviews from 6** read a documentation package the task changes
   from the layer's copy (`workspace/also/`), until it reaches its `main`

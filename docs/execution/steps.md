@@ -173,9 +173,9 @@ carrying a changed module, nothing more.
 ## Commit points
 
 The layer's only commits but `open.js`'s, each by `commit.js`, pushed
-(a refused push stops it, a second writer: "The sides"; CPI's detail of
-`base-docs-hdlc`'s "a push refused is merged", which a layer does not
-take), at the points the log makes, nothing marked in the template:
+(a refused push stops it, a second writer: "The sides"; not merged, as
+a refused push is elsewhere), at the points the log makes, nothing
+marked in the template:
 
 - **4** done, the plan, after the collaborator's approval;
 - **5 and each `9.n`** signed off;
@@ -196,9 +196,8 @@ log line's commit is the one that added it, its first appearance in
 
 ## An item done
 
-A plan item is done only on its reviewer's sign-off (`base-docs-hdlc`,
-"Work", "Signed off by the reviewer"): its `signed-off` line ("The
-log").
+A plan item is done only on its reviewer's sign-off: its `signed-off`
+line ("The log").
 
 ## Plan resets
 

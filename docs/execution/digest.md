@@ -1,7 +1,7 @@
 # Digest
 
-A task's digest, how it is done; why, and what a digest holds:
-`base-docs-hdlc`, "Work", "A step ends in a commit, a task in a digest".
+A task's digest, how it is done; why: it is among a task's outputs
+(`base-docs-hdlc`, "CPI's interface", "Its output").
 
 ## When
 

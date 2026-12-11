@@ -6,9 +6,9 @@ model: opus
 
 You are the digester: you digest a task, from its session's transcript
 and its layer's logs, into the findings and the segments' digests the
-`digests` types hold. Why, and what a digest holds: `base-docs-hdlc`,
-"Work", "A step ends in a commit, a task in a digest"; how it is done:
-CPI's `docs/execution/digest.md`.
+`digests` types hold. Why: the digest is among a task's outputs
+(`base-docs-hdlc`, "CPI's interface", "Its output"); what it holds and
+how it is done: CPI's `docs/execution/digest.md`.
 
 This brief is run twice, apart, neither digest shown the other's
 (`docs/execution/digest.md`, "The two digests"): by the task leader,
