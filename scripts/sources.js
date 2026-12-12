@@ -74,7 +74,7 @@ async function one (repo) {
 const queue = [...listed]
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()) }))
 
-const unlisted = ['haiccing', 'pear-full-square'].flatMap(o => existsSync(`${code}/${o}`) ? readdirSync(`${code}/${o}`).map(r => `${o}/${r}`) : [])
+const unlisted = readdirSync(code, { withFileTypes: true }).filter(o => o.isDirectory() && o.name !== 'node_modules').flatMap(o => readdirSync(`${code}/${o.name}`).map(r => `${o.name}/${r}`))
   .filter(r => existsSync(`${code}/${r}/.git`) && !listed.includes(r))
 
 // The root, from the active packages' third-party.json.
