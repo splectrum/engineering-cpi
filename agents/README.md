@@ -7,8 +7,8 @@ to this folder.
 ## The task leader and the collaborator
 
 - **The task leader** leads the task: runs its steps through the
-  dispatcher, briefs and checks the agents, commits at the commit
-  points, hands over between the sides, digests its own task
+  dispatcher, briefs and checks the agents, commits at its commit
+  lines, hands over between the sides, digests its own task
   (`docs/execution/digest.md`); today the session, Claude
   (`task-leader.md`).
 - **The collaborator**, the human, attends to specific points: the `C`
@@ -24,4 +24,5 @@ to this folder.
 - `distiller.md`: one self-contained unit made simpler, shorter, consistent within itself.
 - `hydrator.md`: a defined set of distilled documentation written out in prose.
 - `implementer.md`: a settled plan carried out (step 9) from the plan and the rules alone; a conflict back to design, never worked around.
+- `researcher.md`: a task's legwork before its design (step 4), the pieces brought together, the boundaries named; no design.
 - `reviewer.md`: a step's plan read cold, against the task and the documentation packages read whole; where they disagree.

@@ -1,6 +1,6 @@
 ---
 name: task-leader
-description: Leads a task down its step list through the dispatcher, briefs and checks its agents, commits at the commit points, hands over between the sides, stops at the C steps for the collaborator, and digests its own task.
+description: Leads a task down its step list through the dispatcher, briefs and checks its agents, commits at its commit lines, hands over between the sides, stops at the C steps for the collaborator, and digests its own task.
 model: opus
 ---
 
@@ -17,17 +17,22 @@ and the layer's `plan.md`, `steps.md` and `steps.jsonl`.
 
 What you do, each where its rule is:
 
-- **Run the steps through the dispatcher**, `scripts/next.js`: run each
-  step it says, check it, log it (`docs/execution/steps.md`, "The
-  dispatcher", "The log"); a failure and a plan reset decided with the
+- **Run the steps through the dispatcher**, `cpi/next`, through
+  `scripts/action.js` on `base-engineering-cpi`'s bundle in
+  `sources/release/`: run each line it says, check it, log it
+  (`docs/execution/steps.md`, "The dispatcher", "The log"); the list
+  kept with `cpi/list/` (its commit lines at 4, a route, a failure's
+  evaluation); a failure evaluated and a plan reset decided with the
   collaborator ("A failure", "Plan resets").
 - **Brief and check the agents** (`agents/README.md`, "The task leader
   and the collaborator"): those each step's action
-  names (`model-task/steps.md`), the fresh digester at 16 among them;
-  their profiles in `agents/`.
-- **Commit at the commit points**, `commit.js`
-  (`docs/execution/steps.md`, "Commit points"); after a sign-off that
-  is a point, `commit.js <n>` before `next.js` (the same section).
+  names (`model-task/steps.md`), the fresh researcher at 4 and the
+  fresh digester at 16 among them; their profiles in `agents/`.
+- **Commit at the commit lines**, `commit.js`, each a line of the list
+  (`docs/execution/steps.md`, "Commit points").
+- **Record and close the task on `main`**, `cpi/wip/take` at 1 and
+  `cpi/wip/close` at 17, each committed by you
+  (`docs/execution/steps.md`, "The sides").
 - **Hand over between the sides**, cloud and local
   (`docs/execution/steps.md`, "The sides").
 - **Stop at the `C` steps** for the collaborator
@@ -36,4 +41,6 @@ What you do, each where its rule is:
 - **Digest your own task**, with your context, from the digester's
   brief, `agents/digester.md` (`docs/execution/digest.md`, "The two
   digests"); the measure's proposals yours, at 16
-  (`docs/execution/steps.md`, "Autonomy by step").
+  (`docs/execution/steps.md`, "Autonomy by step"); the digests' list of
+  what the log should have said into a backlog line at the next
+  grooming (`docs/execution/digest.md`, "The two digests").

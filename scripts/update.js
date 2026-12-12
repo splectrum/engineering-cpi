@@ -1,22 +1,31 @@
-// Module update (step 7): each module copy in the workspace's package
+// Module update (step 7): each module copy in a workspace package
 // compared with its repository's main as is (base-engineering-platform's
 // walk and skipOurs, from its clone: what is not the repository's left
 // out); a moved-on one replaced whole by its repository, as is but its
 // .git; each module's commit recorded in workspace/bases.json
 // (lib/layer.js), the one its copy now is; the package's movedOn removed.
 // A moved-on module with other dependencies or test files stops the
-// update: a new task first. Nothing committed (the next commit point,
-// commit.js).
-// Run from the layer's root.
-//   bare <cpi>/scripts/update.js <org>/<package>
+// update: a new task first. A package without modules/ (a new package's
+// repository, empty but its LICENSE): nothing. A task's packages each so,
+// a run each, in the plan's order: a module two of them carry recorded
+// once, its base its repository's (step 7 bringing each copy to it).
+// --bases, a package made in the task (a clone of the builder package,
+// its own layer added): its modules' bases recorded, nothing compared or
+// replaced: a module without one, its repository's main (its new
+// principal's, empty but its LICENSE), one with one kept (a module another
+// package of the task carries, its copy that one's). Nothing committed
+// (the next commit line, commit.js). Run from the layer's root.
+//   bare <cpi>/scripts/update.js <org>/<package> [--bases]
 import process from 'bare-process'
-import { readFileSync, writeFileSync, readdirSync, existsSync } from 'bare-fs'
+import { readFileSync, writeFileSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
 import { sources } from './lib/sources.js'
-import { setBase } from './lib/layer.js'
+import { bases, setBase, carried } from './lib/layer.js'
 
-const name = process.argv[2]
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/update.js <org>/<package>'); process.exit(2) }
+const args = process.argv.slice(2)
+const name = args.find(a => !a.startsWith('--'))
+const only = args.includes('--bases')
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || args.some(a => a.startsWith('--') && a !== '--bases')) { console.error('bare <cpi>/scripts/update.js <org>/<package> [--bases]'); process.exit(2) }
 inLayer()
 const { walk, skipOurs } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)
 const pkg = `workspace/${name}`
@@ -33,22 +42,32 @@ function same (a, b) {
 const tests = d => run('sh', ['-c', `cd "${d}" && { find test -type f 2>/dev/null || true; } | sort`])
 const deps = d => JSON.stringify(readJson(`${d}/package.json`).dependencies ?? {})
 
+// The package's modules, <org>/<name>; none without modules/.
+const modules = carried(name)
+if (!modules.length) { console.log(JSON.stringify({ package: name, modules: 0, moved: [] })); process.exit(0) }
+
+// --bases: each module's base where it has none, its repository's main.
+if (only) {
+  const recorded = modules.filter(m => !bases()[m])
+    .map(m => ({ module: m, commit: run('git', ['ls-remote', `https://github.com/${m}`, 'HEAD']).split(/\s/)[0] }))
+  for (const { module, commit } of recorded) setBase(module, commit)
+  console.log(JSON.stringify({ package: name, recorded, kept: modules.filter(m => !recorded.some(r => r.module === m)) }))
+  process.exit(0)
+}
+
 const tmp = run('mktemp', ['-d'])
 const moved = []
 const stopped = []
 const commits = {}
-for (const org of readdirSync(`${pkg}/modules`)) {
-  if (org === 'node_modules' || !existsSync(`${pkg}/modules/${org}/`) || org.includes('.')) continue
-  for (const m of readdirSync(`${pkg}/modules/${org}`)) {
-    const copy = `${pkg}/modules/${org}/${m}`
-    const repo = `${tmp}/${org}/${m}`
-    run('git', ['clone', '-q', '--depth', '1', `https://github.com/${org}/${m}`, repo])
-    const commit = run('git', ['-C', repo, 'rev-parse', 'HEAD'])
-    commits[`${org}/${m}`] = commit
-    if (same(copy, repo)) continue
-    if (deps(copy) !== deps(repo) || tests(copy) !== tests(repo)) { stopped.push({ module: `${org}/${m}`, commit }); continue }
-    moved.push({ module: `${org}/${m}`, commit })
-  }
+for (const module of modules) {
+  const copy = `${pkg}/modules/${module}`
+  const repo = `${tmp}/${module}`
+  run('git', ['clone', '-q', '--depth', '1', `https://github.com/${module}`, repo])
+  const commit = run('git', ['-C', repo, 'rev-parse', 'HEAD'])
+  commits[module] = commit
+  if (same(copy, repo)) continue
+  if (deps(copy) !== deps(repo) || tests(copy) !== tests(repo)) { stopped.push({ module, commit }); continue }
+  moved.push({ module, commit })
 }
 if (stopped.length) { run('rm', ['-rf', tmp]); console.log(JSON.stringify({ package: name, stopped, why: 'other dependencies or test files: a new task first' })); process.exit(3) }
 

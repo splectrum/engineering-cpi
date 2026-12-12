@@ -1,9 +1,13 @@
-// Push (step 12), local: the signed-off change of the workspace's package
+// Push (step 12), local: the signed-off change of a package of the task
 // and of the additional repositories, each into its repository, each
 // against its base in workspace/bases.json (lib/layer.js): the copy at the
 // signed-off commit against its repository at that commit. With
-// --also-only, no package: the additional repositories alone. Everything
-// is checked before anything is pushed:
+// --also-only, no package: the additional repositories alone. A task's
+// packages each so, a run each, in the plan's order, a changed module's
+// principal package before the others carrying it (their copies equal,
+// test.js: then already its repository's main, skipped); the additional
+// repositories pushed with the first, found there already by the others
+// (as at a rerun). Everything is checked before anything is pushed:
 //   each module the package carries: its copy at the signed-off commit
 //     against its repository's main, as is (base-engineering-platform's
 //     walk and skipOurs); the same, skipped; else its main must be its

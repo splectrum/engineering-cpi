@@ -6,8 +6,10 @@
 // addons (addons.tar, every one the manifest names): manifest and bundles
 // change in one release, and a download takes all of them from it.
 //   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]
-//     from the layer's root: the package's build tested in workspace/build/
-//     released. Refused without signoff.integration for the signed-off
+//     from the layer's root: a package of the task, its build tested in
+//     workspace/build/ released (its integrate.js run just before: the
+//     build its own); a task's packages each so, in 12's order, each
+//     release on the one before (sources.sh first, the latest release). Refused without signoff.integration for the signed-off
 //     commit, or with a report not current and passed (base-package-
 //     builder's lib/report.js). The organisation's release
 //     <org>/<package>-r-<commit, 7> on base-docs-haicc's main, latest: the

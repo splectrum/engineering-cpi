@@ -1,5 +1,5 @@
 // Open: a task's layer, task/<label>, made from main's model-task/ with an
-// empty step log, steps.jsonl (lib/steps.js), and pushed.
+// empty step log, steps.jsonl (docs/execution/steps.md, "The log"), and pushed.
 //   bare <cpi>/scripts/open.js <label>
 import process from 'bare-process'
 import { git, run } from './lib/run.js'

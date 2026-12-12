@@ -13,3 +13,6 @@ export const entriesOf = (folder, org) => existsSync(`${folder}/${org}/manifest.
 export const bundleOf = (folder, entry) => Bundle.from(readFileSync(`${folder}/${entry.file}`))
 // The builder's own code, from its clone in code/, used as it is.
 export const builder = `${sources}/code/pear-full-square/base-package-builder`
+// CPI's own functionality, base-engineering-cpi's module, from its clone in
+// code/: a task's list and log read and walked (its index.js).
+export const engineering = `${sources}/code/pear-full-square/base-engineering-cpi`

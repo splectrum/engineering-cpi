@@ -1,9 +1,11 @@
-// Integration tests (the model task's step 13), local, after the push: the
-// changed package pre-released from the task's workspace into
+// Integration tests (the model task's step 13), local, after the push: a
+// changed package of the task pre-released from the task's workspace into
 // workspace/build/, and the packages whose minimal install includes it, but
 // itself, deployed from there and their runtime tests (deployed) run; all
 // passing, the release sign-off, signoff.integration, written into the
-// package's repository and pushed. Run from the layer's root, on haicc's Bare
+// package's repository and pushed. A task's packages each so, a run each,
+// in 12's order; workspace/build/ rebuilt by each run, the package's own
+// build: run again just before its publish.js (step 14). Run from the layer's root, on haicc's Bare
 // (sources/haicc/bare/bin/bare). --dry-run first: the packages it will deploy,
 // each with whether it has a deployed set, how many will run; nothing run or
 // written (sources/ brought up to date first). An empty set is not by accident: the run says so and signs off.

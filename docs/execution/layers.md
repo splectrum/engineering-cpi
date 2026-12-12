@@ -17,25 +17,31 @@ pushed at 12 like any other, its `main` at its base (`push.js`, with
 one additional repository that may carry code (CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
 mid-task goes into the task's copy, landing with it. Committed on
-`main` outside a task's push: the `wip/` line, added at 1 and removed
-at 17, and the backlog's grooming between tasks (`docs/planning/`); a
-task open meanwhile finds its base moved at 12 and is brought up to
-date first, as for any repository (`update-base.js`, "Bases"); a patch
-onto a moved `main` never.
+`main` outside a task's push: the task's `wip/` block, its line and
+the lines it pulls in beneath it, recorded at 1 and removed at 17
+(`cpi/wip/`, `base-engineering-cpi`), and the backlog's grooming
+between tasks (`docs/planning/`); a task open meanwhile finds its base
+moved at 12 and is brought up to date first, as for any repository
+(`update-base.js`, "Bases"); a patch onto a moved `main` never.
 
 ## `task/<label>`
 
 A task's layer: a fresh branch made from `main`'s `model-task/`, its
 step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
-task's work in it, checked out at a fixed path, not a scratchpad;
+task's work in it, its research in `research/` (4: `steps.md`, "The
+template and the task's copy"), checked out at a fixed path, not a
+scratchpad;
 transient, deleted at the closure (`close.js`), once its `wip/` line is
-gone and its log on the remote has the digest's (16) `done`. Its own
-`CLAUDE.md` says where to look in it.
+gone (its block removed as one unit, `cpi/wip/close`) and its log on
+the remote has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
+it.
 
 ## The workspace
 
-`workspace/`: the package the task works on, copied in as is at
-`<org>/<name>` (`setup.js`); the additional repositories, info only
+`workspace/`: the packages the task works on, each copied in as is at
+`<org>/<name>` (`setup.js`), code in each and in the modules it is
+principal of (`base-docs-hdlc`, "Validation"); the additional
+repositories, info only
 (CPI its code too, "`main`"), at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
 a module's copy is its repository as is (`base-docs-package`,
@@ -44,18 +50,21 @@ a module's copy is its repository as is (`base-docs-package`,
 - **Changes in `workspace/` only**, never in `sources/`.
 - **A build only from the layer's repositories** (8, 10, 13): the
   workspace the pre-release's root, each carried module the package's
-  copy alone; never rebuilt from `sources/`. Written by `test.js` at 8
+  copy alone; never rebuilt from `sources/`. A module two of the task's
+  packages carry: its copies equal (`test.js` checks), its principal's
+  package pushed first (12). Written by `test.js` at 8
   and 10 and by `integrate.js` at 13, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, the package's
   copies on top, `package.json`, links to `sources/code/`'s
-  `node_modules` and lockfile) and `build/`, its output.
-- **Tombstones**: a file deleted from a module the package does not
+  `node_modules` and lockfile) and `build/`, its output, each a
+  package's, written again for the next.
+- **Tombstones**: a file deleted from a module the package built does not
   carry, an empty file at `tombstones/<org>/<module>/<path>`, committed;
   the pre-release removes it after copying the module's clone. A carried
   module needs none: its copy alone is the root's.
 - **An issue found in a module** goes into its `pending`, a known issue
-  (`base-docs-package`, "package.json"): in the package's copy if the
-  package carries it, else an additional repository.
+  (`base-docs-package`, "package.json"): in a package's copy if a
+  package of the task carries it, else an additional repository.
 - **The reviews from 6** read a documentation package the task changes
   from the layer's copy (`workspace/also/`), until it reaches its `main`
   at 12.
@@ -67,8 +76,10 @@ a module's copy is its repository as is (`base-docs-package`,
 ## Bases
 
 `workspace/bases.json`: each repository's commit its copy was taken
-from, committed: the package and the additional repositories
-(`setup.js`), each module the package carries (`update.js`). An
+from, committed: the packages and the additional repositories
+(`setup.js`), each module a package carries (`update.js`; a package made
+in the task, its modules' with `--bases`, its new principal's its
+`main`, a module another package carries keeping its own). An
 additional repository is set up at any time before 11 (`setup.js
 --also`, refused once the log has a line of 11), its base recorded.
 
@@ -86,13 +97,13 @@ additional repository is set up at any time before 11 (`setup.js
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
-  again; committed at the next point. Found at 12, a failure, the
+  again; committed at the next commit line. Found at 12, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
   repository's change, info, a rerun of 12 after `update-base.js`, its
-  change committed by `commit.js 12` (12's `failed` the point) before
-  the rerun, whose `push.js` is given that commit; the
-  package's, a plan reset, back through 10 and 11. A module the package
-  carries: `update.js` (7).
+  route `commit, 12`, the commit line committing the change before the
+  rerun, whose `push.js` is given that commit; a package's, a plan
+  reset, back through 10 and 11. A module a package carries: `update.js`
+  (7).
 
 ## Cloud and local
 
