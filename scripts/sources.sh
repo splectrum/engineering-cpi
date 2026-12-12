@@ -1,6 +1,7 @@
 #!/bin/sh
 # Sources: what CPI's sources/ is filled from, brought up to date; run at a
-# task's start (the model task's step 3), from anywhere. The release part,
+# session's start (through session.sh) and at a task's start (the model
+# task's step 3), from anywhere. The release part,
 # with plain sh, Bare not there yet: base-linux-haicc cloned into
 # sources/code/, or fetched to its default branch, the remote's HEAD (git
 # ls-remote --symref), checked out under its name (local changes stop it),

@@ -128,9 +128,9 @@ found, `digest-2026-12`):
 - **The researcher's run**, new: its own entry at 4.
 
 `with`, `checkpoint` and the researcher's run optional, a missing one
-the digester's to note (`agents/digester.md`); `signedOff` required on
-a commit line's `done`, the walk's, written by `commit.js`; today's
-format, no commit lines, every entry a `step`, still read.
+the digester's to note (`agents/digester.md`); `signedOff` on a commit
+line's `done`, the walk's, written by `commit.js`, not checked on read;
+today's format, no commit lines, every entry a `step`, still read.
 
 Appended by whoever did the step: the implementer a `9.n`'s `done`, the
 researcher its run's, the reviewer each `signed-off` of its own, the
@@ -139,11 +139,13 @@ collaborator's, a skip, a checkpoint, a sign-off with the collaborator,
 a failure's evaluation; a commit line's, through `commit.js`); 16's
 `done`, `by` `digester`, the task leader's too, once it has compared
 the two digests and committed their records (`digest.md`, "The two
-digests"); on the side in hand ("The sides"). A line appended by hand,
+digests"); on the side in hand ("The sides"). Who wrote an entry and
+where it falls not judged, the task leader's (`agents/task-leader.md`);
+its format checked (`base-engineering-cpi`'s module README, "List and
+log", "The format checked"). A line appended by hand,
 from the layer's root, on haicc's Bare (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/sources/code/pear-full-square/base-engineering-cpi/index.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`
-(an unnumbered line `line: <position>` in `step`'s place), the entry
-checked first (a bad one refused, nothing appended, a non-zero exit).
+(an unnumbered line `line: <position>` in `step`'s place).
 Opened empty with the layer (`open.js`, at 2): 0-2, run by the task
 leader before the layer exists, are logged late, first, in order, once
 it is there, `cpi/next` naming 0 the next line until then; a finding at
@@ -154,25 +156,22 @@ the clear, follows the closure, the layer gone: it is not logged,
 whatever its directive (an `N/A` 18 not `skipped`). Where it goes:
 `layers.md`, "The logs".
 
-**Read with the list**, the two walked together (`base-engineering-cpi`,
-"List and log"): each entry the list's next line, named by it, in
-order; a sign-off step (5, 11, a `9.n`) ends on its `signed-off`, a
-`9.n` after its `done` (done again meanwhile, a review's points
-applied), or on its `failed`; after a `failed`, or an evaluation's
-`halt`, the next entry the evaluation's, any other refused; a
-checkpoint and the researcher's run consume no line. The position: the
-last line so reached; the next line: the list's line after it, or a
-sign-off step's own until it is signed off.
+**Read with the list**, the two walked together, each entry placed,
+nothing judged: `base-engineering-cpi`'s module README, "List and log",
+"The walk places, it does not judge" and "Its limit, the task leader's
+to manage".
 
 ## The dispatcher
 
 `cpi/next`, `base-engineering-cpi`'s entry, reading only, run by the
 task leader from the layer's root through `scripts/action.js` on the
-package's bundle, in the release `sources.sh` downloads (step 3):
+package's bundle, in the release `sources.sh` downloads, put in place
+at a session's start (`scripts/session.sh`), before 0-2, and again at 3:
 `bare <cpi>/scripts/action.js <cpi>/sources/release/haiccing/base-engineering-cpi.bundle cpi/next`,
 no `--step` (run between steps, its tool-log entries' `task_step`
 null); at each transition, after the side in hand has fetched the
-layer ("The sides"). The list and the log walked ("The log"), it says:
+layer ("The sides"). The list and the log walked ("Read with the list"),
+it says:
 
 - **the next line not yet logged**, its side and its action, the task
   leader running it, checking it and logging it (`done`, `failed`; an
@@ -186,9 +185,10 @@ layer ("The sides"). The list and the log walked ("The log"), it says:
   planning came before, else done already, the last task's 18, its note
   saying so);
 - **a sign-off step done** (5, 11, a `9.n`): its sign-off awaited;
-- **a failure** the log's last entry, no evaluation after it yet: the
-  failure to evaluate, `cpi/list/route --evaluate` ("A failure"); a
-  `halt` the last: halted, until a new evaluation is put in;
+- **a failure** the position's, no evaluation after it yet: the
+  failure to evaluate, `cpi/list/route --evaluate` ("A failure"); an
+  evaluation's `halt` the position's: halted, until a new evaluation is
+  put in;
 - **18**, after 17's commit line: said, never logged; the handover saying
   `close.js <label>`, run then, deleting the layer, then the context
   cleared (an `N/A` 18: `close.js <label>`, no clear); `close.js` is no
@@ -197,8 +197,10 @@ layer ("The sides"). The list and the log walked ("The log"), it says:
 
 On `main` (`wip/README.md` there), the tasks in progress, each its next
 line from its layer's remote branch as fetched; none, the backlog's
-first. Its answer a sentence, its value attached (`--json`, the
-structure).
+first; one not read said. Its answer a sentence, its value attached
+(`--json`, the structure). A list or a log not of its format, or an
+entry naming no line at or below the position (not placed): a failure,
+the task leader's.
 
 ## Module update and baseline first
 
@@ -230,11 +232,12 @@ such line above it:
   ending entry's; then committed, the lines since the last commit with
   it, `Step <line>: <note>`, and pushed (a refused push stops it, a
   second writer: "The sides"; not merged, as a refused push is
-  elsewhere). Run again, its `done` the log's last entry (a push
-  refused, then fixed): nothing appended, what is new committed and
-  pushed. The log committed must be the working log's start, byte for
-  byte (a line before never rewritten), else it stops. Each additional
-  repository checked info only first (`layers.md`, "Bases").
+  elsewhere). Run again, its `done` the position's ending entry (a
+  push refused, then fixed): nothing appended, what is new committed and
+  pushed. No commit line next to close (a numbered line, a sign-off
+  awaited, a failure or a halt the position's, a commit line naming no
+  line above it): refused, nothing appended. Each additional repository
+  checked info only first (`layers.md`, "Bases").
 
 A log line's commit is the one that added it, its first appearance in
 `git log -- steps.jsonl`.
@@ -259,7 +262,8 @@ lines.
 
 - **A route each review step carries**, the last clause of its what,
   `; route: <item>, ...` (`base-engineering-cpi`, "The list's
-  maintenance"): 5 `4, commit, 5`; a `9.n` its own number, done again;
+  maintenance"): 5 `4, commit, 5`; a `9.n` its own number, done again
+  after its failure's evaluation, the evaluation the line between;
   11 `commit, 9.n, 10, 11`, a reset through 10 and 11 again.
 - **11 back to 9**: a change the closing review finds within the task's
   scope (its packages or an additional repository), 11 logged `failed`
@@ -267,7 +271,10 @@ lines.
   outcome `route` ("A failure"), the route 11 carries; implemented,
   reviewed and signed off as its `9.n`, then 10 and 11 again.
 - **A review without a sign-off** that sends a step back (5 to 4): its
-  route put in directly after the position, no failure.
+  route put in directly after the position, no failure; a `9.n` sent
+  back by its review no route, done again in place
+  (`base-engineering-cpi`'s module README, "Its limit, the task
+  leader's to manage").
 
 ## A failure
 

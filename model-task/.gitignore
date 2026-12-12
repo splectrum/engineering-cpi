@@ -3,3 +3,5 @@ workspace/package.json
 workspace/package-lock.json
 workspace/node_modules
 workspace/pear-full-square/
+workspace/also/splectrum/engineering-cpi/sources
+workspace/also/splectrum/engineering-cpi/scripts/node_modules

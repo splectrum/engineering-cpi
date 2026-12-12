@@ -30,7 +30,9 @@ A task's layer: a fresh branch made from `main`'s `model-task/`, its
 step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
 task's work in it, its research in `research/` (4: `steps.md`, "The
 template and the task's copy"), checked out at a fixed path, not a
-scratchpad;
+scratchpad; a fresh container has no checkout of it: restored at the
+task's resumption by the task leader, from CPI's checkout, `git
+worktree add <path> task/<label>`, the same path;
 transient, deleted at the closure (`close.js`), once its `wip/` line is
 gone (its block removed as one unit, `cpi/wip/close`) and its log on
 the remote has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
@@ -48,6 +50,10 @@ a module's copy is its repository as is (`base-docs-package`,
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
+- **CPI's copy's links** (6, the task leader, by hand): in
+  `also/splectrum/engineering-cpi`, its `sources` and
+  `scripts/node_modules`, links to CPI's own, for its scripts' tests;
+  ignored as links (the template's `.gitignore`).
 - **A build only from the layer's repositories** (8, 10, 13): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
@@ -129,7 +135,9 @@ extracts (`digest.md`).
 ## `sources/`
 
 CPI's `sources/`, ignored: working folders, not state, brought up to
-date at a task's step 3 (`scripts/sources.sh`):
+date (`scripts/sources.sh`) at a session's start (`scripts/session.sh`,
+its output `session.log`, its last line the outcome) and at a task's
+step 3:
 
 - `code/`: every repository of `scripts/sources.json` cloned read-only
   at `<org>/<repo>`, never committed from cloud; the root the builder

@@ -1,9 +1,10 @@
 // Module update (step 7): each module copy in a workspace package
-// compared with its repository's main as is (base-engineering-platform's
-// walk and skipOurs, from its clone: what is not the repository's left
-// out); a moved-on one replaced whole by its repository, as is but its
-// .git; each module's commit recorded in workspace/bases.json
-// (lib/layer.js), the one its copy now is; the package's movedOn removed.
+// compared with its repository's main as is (lib/modules.js's same:
+// base-engineering-platform's walk and skipOurs, from its clone: what is
+// not the repository's left out); a moved-on one replaced whole by its
+// repository, as is but its .git; each module's commit recorded in
+// workspace/bases.json (lib/layer.js), the one its copy now is; the
+// package's movedOn removed.
 // A moved-on module with other dependencies or test files stops the
 // update: a new task first. A package without modules/ (a new package's
 // repository, empty but its LICENSE): nothing. A task's packages each so,
@@ -19,26 +20,17 @@
 import process from 'bare-process'
 import { readFileSync, writeFileSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
-import { sources } from './lib/sources.js'
 import { bases, setBase, carried } from './lib/layer.js'
+import { same } from './lib/modules.js'
 
 const args = process.argv.slice(2)
 const name = args.find(a => !a.startsWith('--'))
 const only = args.includes('--bases')
 if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || args.some(a => a.startsWith('--') && a !== '--bases')) { console.error('bare <cpi>/scripts/update.js <org>/<package> [--bases]'); process.exit(2) }
 inLayer()
-const { walk, skipOurs } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)
 const pkg = `workspace/${name}`
 const readJson = f => JSON.parse(readFileSync(f, 'utf8'))
 
-// A module's folder and its repository's, the same as is.
-function same (a, b) {
-  const x = walk(a, { skip: skipOurs })
-  const y = walk(b, { skip: skipOurs })
-  if (x.length !== y.length) return false
-  return x.every((f, i) => f.path === y[i].path && f.link === y[i].link && f.exec === y[i].exec &&
-    (f.link !== undefined || readFileSync(`${a}/${f.path}`).equals(readFileSync(`${b}/${f.path}`))))
-}
 const tests = d => run('sh', ['-c', `cd "${d}" && { find test -type f 2>/dev/null || true; } | sort`])
 const deps = d => JSON.stringify(readJson(`${d}/package.json`).dependencies ?? {})
 

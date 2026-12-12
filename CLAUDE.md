@@ -2,9 +2,11 @@
 
 Follow the rules. Where to look:
 
-- The rules: `haiccing/base-docs-hdlc`'s `README.md` (public, cloned
-  read-only to `/home/user/haiccing/base-docs-hdlc`; once `sources/`
-  is filled, also in `sources/code/haiccing/base-docs-hdlc`).
+- The rules: `haiccing/base-docs-hdlc`'s `README.md`, in
+  `sources/code/haiccing/base-docs-hdlc`, filled at a session's start
+  (`scripts/session.sh`, its outcome `sources/session.log`'s last line);
+  until then, a read-only clone at `/home/user/haiccing/base-docs-hdlc`,
+  possibly behind.
 - The tasks to do: `backlog/README.md`; a work in progress: its layer,
   `task/<label>`.
 - CPI's own documentation: `docs/README.md`; the task leader and the

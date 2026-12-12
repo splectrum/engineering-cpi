@@ -9,9 +9,10 @@
 // repositories pushed with the first, found there already by the others
 // (as at a rerun). Everything is checked before anything is pushed:
 //   each module the package carries: its copy at the signed-off commit
-//     against its repository's main, as is (base-engineering-platform's
-//     walk and skipOurs); the same, skipped; else its main must be its
-//     base (the commit step 7 brought in; moved on: stop)
+//     against its repository's main, as is (lib/modules.js:
+//     base-engineering-platform's walk and skipOurs); the same, skipped;
+//     else its main must be its base (the commit step 7 brought in; moved
+//     on: stop)
 //   the package: its main its base, or this task's signoff.package there
 //     already (a rerun)
 //   each additional repository changed: its change info only (lib/info.js;
@@ -35,12 +36,11 @@
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 //   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
 import process from 'bare-process'
-import { readFileSync, openSync, closeSync } from 'bare-fs'
+import { readFileSync, existsSync, lstatSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer } from './lib/run.js'
-import { sources } from './lib/sources.js'
 import { writeSignoff } from './lib/signoff.js'
-import { bases } from './lib/layer.js'
+import { bases, carried, additional } from './lib/layer.js'
 import { codeOf, codeAgainst, changesAgainst, baseRepo, CPI } from './lib/info.js'
 import { copyOf, pushCopy, resetCopy } from './lib/repos.js'
 
@@ -72,13 +72,6 @@ function extract (path, to) {
   run('mkdir', ['-p', to])
   run('sh', ['-c', `git archive ${signedFull} "${path}" | tar -x -C "${to}" --strip-components=${path.split('/').length}`])
   return to
-}
-function same (a, b) {
-  const x = walk(a, { skip: skipOurs })
-  const y = walk(b, { skip: skipOurs })
-  if (x.length !== y.length) return false
-  return x.every((f, i) => f.path === y[i].path && f.link === y[i].link && f.exec === y[i].exec &&
-    (f.link !== undefined || readFileSync(`${a}/${f.path}`).equals(readFileSync(`${b}/${f.path}`))))
 }
 // A repository's change: the diff from its base (fetched into the layer
 // from local's copy, objects only) to its copy at the signed-off commit,
@@ -117,24 +110,13 @@ function cloneAt (r, at, commit) {
   run('sh', ['-c', `git -C "${at}" archive ${commit} | tar -x -C "${to}"`])
   return to
 }
-// Two folders' differences that are code (lib/info.js's codeOf), as is.
+// Two folders' differences that are code (lib/modules.js's differing,
+// lib/info.js's codeOf), as is; a file's text, none for a link or a file
+// not there.
 function codeOfFolders (a, b) {
-  const files = d => new Map(walk(d, { skip: skipOurs }).map(f => [f.path, f]))
-  const x = files(a)
-  const y = files(b)
-  const text = (d, p, f) => f && f.link === undefined ? readFileSync(`${d}/${p}`, 'utf8') : null
-  return [...new Set([...x.keys(), ...y.keys()])].sort().filter(p => {
-    const f = x.get(p)
-    const g = y.get(p)
-    if (f && g && f.link === g.link && f.exec === g.exec && (f.link !== undefined || readFileSync(`${a}/${p}`).equals(readFileSync(`${b}/${p}`)))) return false
-    return codeOf(p, text(a, p, f), text(b, p, g))
-  })
+  const text = (d, p) => existsSync(`${d}/${p}`) && lstatSync(`${d}/${p}`).isFile() ? readFileSync(`${d}/${p}`, 'utf8') : null
+  return differing(a, b).filter(p => codeOf(p, text(a, p), text(b, p)))
 }
-// A folder's subfolders at the signed-off commit; none when it is not there
-// (a package with no modules/, a task with no additional repository).
-const dirsAt = path => spawnSync('git', ['cat-file', '-e', `${signedFull}:${path}`]).status === 0
-  ? git('ls-tree', '-d', '--name-only', `${signedFull}:${path}`).split('\n').filter(Boolean)
-  : []
 // A repository's copy at the signed-off commit changed from its base.
 function changed (repo, sub) {
   try { return changesAgainst(baseRepo(repo, base[repo]), base[repo], sub, signedFull).length > 0 } catch (err) { fail(err.message) }
@@ -145,12 +127,12 @@ function changed (repo, sub) {
 // or not changed), or unchanged from its base (its repository moved on
 // since step 7: integrate.js says so), skipped; else changed: code only in
 // the package's principal modules, info in any; its main its base.
-const { walk, skipOurs } = name ? await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`) : {}
+const { same, differing } = name ? await import('./lib/modules.js') : {}
 const principal = name ? JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || [] : []
-const carried = name ? dirsAt(`${dir}/modules`).filter(o => o !== 'node_modules')
-  .flatMap(o => dirsAt(`${dir}/modules/${o}`).map(m => `${o}/${m}`)) : []
 const modules = []
-for (const m of carried) {
+// Each listed at the signed-off commit (lib/layer.js), as the additional
+// repositories below.
+for (const m of name ? carried(name, signedFull) : []) {
   const copy = extract(`${dir}/modules/${m}`, `${tmp}/copy/${m}`)
   const at = clone(m)
   if (same(copy, cloneAt(m, at, 'HEAD'))) continue
@@ -166,7 +148,7 @@ for (const m of carried) {
 // Each additional repository changed from its base: info only (CPI's code
 // allowed); its main its base, or the change there already (a rerun).
 const alsoAt = []
-for (const r of dirsAt('workspace/also').flatMap(o => dirsAt(`workspace/also/${o}`).map(n => `${o}/${n}`))) {
+for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
   const sub = `workspace/also/${r}`
   if (!changed(r, sub)) continue

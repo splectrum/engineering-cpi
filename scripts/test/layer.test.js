@@ -9,8 +9,10 @@
 // line's done appended, its signedOff the walk's (false after 4 done, true
 // after 5, 9.1 and 11 signed off), its note given or the closed line's,
 // committed `Step <line>: <note>` and pushed; run again, nothing appended,
-// a note then refused; a committed line rewritten refused; a refused push
-// stopping it, nothing merged, then run again; its usage. A failure's
+// a note then refused, and past a checkpoint after its done, the checkpoint
+// committed; the log placed, not judged: 7 not logged, 9.1
+// placed past it, its commit line next; a refused push stopping it,
+// nothing merged, then run again; its usage. A failure's
 // route: 12 failed on local, its evaluation and its route (commit, 12) put
 // in, the evaluation's done route; the commit closing 12, not signed off;
 // 12 again and its commit. The other side fetching, committing on its
@@ -23,6 +25,10 @@
 // --step=9.x refused; no --step refused but for cpi/next, its entries'
 // task_step null; the answered entry its ms, the run's own time, and
 // written at --log=warn and --log=error, the other info entries not.
+// lib/layer.js's carried(pkg, at) and additional(at), on a layer of their
+// own: the working tree's and a commit's, one result (folders only, a
+// linked folder none, names without a ., node_modules left out, sorted), a
+// later change only in the first, none where the path is not.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/layer.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
@@ -164,6 +170,11 @@ try {
   eq('again, nothing new', [r.json?.committed, count()], [false, 3])
   refused('commit.js again, a note', bare(cloud, 'commit.js', 'another'), 1, 'never rewritten')
   eq('nothing appended for them', count(), 3)
+  // A checkpoint after the commit line's done, placing nothing: the rerun
+  // still the position's, the checkpoint committed, nothing appended.
+  append(log, { event: 'checkpoint', step: '4', by: 'task-leader', outcome: 'approved', note: 'the plan approved' })
+  r = ok('commit.js again, a checkpoint after its done', bare(cloud, 'commit.js'))
+  eq('again past the checkpoint', [r.json?.line, r.json?.closes, r.json?.signedOff, r.json?.committed, count(), remote()], [AT.c4, '4', false, true, 4, 'Step 4: the plan made'])
 
   // 5 done, its sign-off awaited: no commit line next; signed off, its
   // commit line signed off.
@@ -173,16 +184,10 @@ try {
   r = ok('commit.js after 5', bare(cloud, 'commit.js'))
   eq('5\'s commit line, signed off', [...line(r), remote()], [AT.c5, '5', true, AT.c5, true, 'task-leader', 'Step 5: the plan signed off'])
 
-  // A committed line rewritten by hand: refused, nothing committed.
+  // 6 done; 7 not logged, not judged: 9.1 done and signed off, placed past
+  // it, its commit line next; a note given. A refused push, a second
+  // writer: stopped, nothing merged.
   append(log, { event: 'done', step: '6', by: 'task-leader', note: 'the workspace set up' })
-  const kept = readFileSync(log, 'utf8')
-  writeFileSync(log, kept.replace('the plan made', 'the plan remade'))
-  refused('commit.js, a committed line rewritten', bare(cloud, 'commit.js'), 1, 'its committed lines rewritten')
-  writeFileSync(log, kept)
-
-  // 7 skipped, 9.1 done and signed off; a note given. A refused push, a
-  // second writer: stopped, nothing merged.
-  append(log, { event: 'skipped', step: '7', by: 'task-leader', note: 'N/A: Module update' })
   append(log, { event: 'done', step: '9.1', by: 'implementer', note: 'the log built' })
   append(log, { event: 'signed-off', step: '9.1', by: 'reviewer', note: 'the log signed off' })
   const other = `${root}/other`
@@ -279,6 +284,49 @@ try {
   ok('action.js cpi/next without --step', bare(act, 'action.js', 't.bundle', 'cpi/next'))
   const nexts = readFileSync(`${act}/log.jsonl`, 'utf8').slice(known).trim().split('\n').map(l => JSON.parse(l))
   eq('cpi/next, its entries\' task_step', nexts.map(e => [e.event, e.task_step]), [['cpi.next.said', null], ['cpi.next.answered', null]])
+
+  // lib/layer.js's listings, from a layer's root: carried(pkg, at) and
+  // additional(at), the working tree's and a commit's.
+  const { carried, additional } = await import(`${cpi}/scripts/lib/layer.js`)
+  const lists = `${root}/lists`
+  git(root, 'init', '-q', '-b', 'task/x', lists)
+  identity(lists)
+  const put = files => { for (const [p, t] of Object.entries(files)) { mkdirSync(`${lists}/${p}`.slice(0, `${lists}/${p}`.lastIndexOf('/')), { recursive: true }); writeFileSync(`${lists}/${p}`, t) } }
+  const commit = message => { git(lists, 'add', '-A'); git(lists, 'commit', '-q', '-m', message); return git(lists, 'rev-parse', 'HEAD') }
+  put({ 'workspace/haiccing/base-b/LICENSE': 'MIT\n' })
+  const none = commit('none')
+  const mods = 'workspace/haiccing/base-a/modules'
+  put({
+    [`${mods}/pear-full-square/x/index.js`]: 'x\n',
+    [`${mods}/pear-full-square/x-y/index.js`]: 'x-y\n',
+    [`${mods}/pear-full-square/NOTES.md`]: 'a file\n',
+    [`${mods}/pear-full-square/.hidden/f`]: 'h\n',
+    [`${mods}/haiccing/m/index.js`]: 'm\n',
+    [`${mods}/node_modules/n/index.js`]: 'n\n',
+    [`${mods}/.cache/c/f`]: 'c\n',
+    [`${mods}/README.md`]: 'a file\n',
+    'workspace/also/haiccing/base-docs-z/README.md': 'z\n',
+    'workspace/also/splectrum/engineering-cpi/README.md': 'cpi\n'
+  })
+  const signed = commit('signed')
+  put({ [`${mods}/pear-full-square/w/index.js`]: 'w\n', 'workspace/also/haiccing/base-docs-w/README.md': 'w\n' })
+  // A linked folder, in the working tree only (git keeps it a link).
+  sh(lists, 'ln', ['-s', 'x', `${mods}/pear-full-square/linked`])
+  const here = process.cwd()
+  process.chdir(lists)
+  try {
+    // The working tree: folders only (the linked one none), names without
+    // a ., node_modules left out; sorted (x before x-y).
+    eq('carried(), the working tree', carried('haiccing/base-a'), ['haiccing/m', 'pear-full-square/w', 'pear-full-square/x', 'pear-full-square/x-y'])
+    eq('carried(), no modules/', carried('haiccing/base-b'), [])
+    eq('additional(), the working tree', additional(), ['haiccing/base-docs-w', 'haiccing/base-docs-z', 'splectrum/engineering-cpi'])
+    // A commit: what it holds, the same result (git lists x-y/ before x/);
+    // none where the path is not in it.
+    eq('carried(pkg, at)', carried('haiccing/base-a', signed), ['haiccing/m', 'pear-full-square/x', 'pear-full-square/x-y'])
+    eq('carried(pkg, at), no modules/ there', [carried('haiccing/base-b', signed), carried('haiccing/base-a', none)], [[], []])
+    eq('additional(at)', additional(signed), ['haiccing/base-docs-z', 'splectrum/engineering-cpi'])
+    eq('additional(at), no workspace/also/ there', additional(none), [])
+  } finally { process.chdir(here) }
 } catch (err) {
   fail(err.message)
 } finally {

@@ -28,7 +28,7 @@
 // haiccing's packages only: the release is haiccing's (base-docs-haicc).
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
-import { existsSync, readFileSync } from 'bare-fs'
+import { existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, read, inLayer } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
@@ -88,13 +88,7 @@ if (plain(`${code}/${name}/package.json`) !== plain(`${ws}/package.json`)) diffs
 if (diffs.length) fail(`the workspace differs from its main: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in
-const { walk, skipOurs } = await import(`${code}/pear-full-square/base-engineering-platform/index.js`)
-const same = (a, b) => {
-  const x = walk(a, { skip: skipOurs })
-  const y = walk(b, { skip: skipOurs })
-  return x.length === y.length && x.every((f, i) => f.path === y[i].path && f.link === y[i].link && f.exec === y[i].exec &&
-    (f.link !== undefined || readFileSync(`${a}/${f.path}`).equals(readFileSync(`${b}/${f.path}`))))
-}
+const { same } = await import('./lib/modules.js')
 const movedOn = Object.keys(bases()).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
   .filter(m => !same(`${ws}/modules/${m}`, `${code}/${m}`))
   .map(m => ({ module: m, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) }))

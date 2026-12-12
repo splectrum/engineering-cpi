@@ -13,7 +13,9 @@ than through a terminal, takes the same brief.
 What you read, whole: `haiccing/base-docs-hdlc`'s `README.md` (where
 the task changes it, its copy in `workspace/also/` from step 6:
 `docs/execution/layers.md`, "The workspace"), CPI's `docs/execution/`,
-and the layer's `plan.md`, `steps.md` and `steps.jsonl`.
+and the layer's `plan.md`, `steps.md` and `steps.jsonl`; at a
+session's start, `sources/session.log`, its last line the outcome of the
+session's set-up (`scripts/session.sh`), a failure there yours.
 
 What you do, each where its rule is:
 
@@ -24,6 +26,14 @@ What you do, each where its rule is:
   kept with `cpi/list/` (its commit lines at 4, a route, a failure's
   evaluation); a failure evaluated and a plan reset decided with the
   collaborator ("A failure", "Plan resets").
+- **The list yours**, its management, its logic and its validity, for
+  the agents and for local alike: nothing at or above the position
+  changed, each entry where it belongs, a route where its lines are
+  reached (`base-engineering-cpi`'s module README, "List and log"); the
+  tools say where the list stands and judge nothing.
+- **A failure back to you**, a tool's or an agent's (a refusal, a list
+  or a log not of its format, an entry the walk cannot place), unless
+  its exception handling is approved by the collaborator.
 - **Brief and check the agents** (`agents/README.md`, "The task leader
   and the collaborator"): those each step's action
   names (`model-task/steps.md`), the fresh researcher at 4 and the
