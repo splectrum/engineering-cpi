@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "404df572-4971-4905-a6ba-f3a9ea6ea9a5/question/1",
+ "offset": 1797800000069,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "404df572-4971-4905-a6ba-f3a9ea6ea9a5",
+  "timestamp": "2026-12-11T09:11:55.522Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should item 1 start with that inventory?\" (the other overlaps)"
+ }
+}

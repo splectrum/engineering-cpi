@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d21c1e48-a543-4fe2-8c80-774234838fc0/decision/1",
+ "offset": 1797800000124,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "d21c1e48-a543-4fe2-8c80-774234838fc0",
+  "timestamp": "2026-12-11T19:44:18.174Z",
+  "task": "cpi-next",
+  "step": "10",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided base-engineering-platform removed, what the builder needs offloaded, the data's generation to hdlc"
+ }
+}

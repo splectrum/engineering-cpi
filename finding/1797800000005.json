@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6c9bbb87-b4a8-4c1d-bcbd-b5f718246d44/question/1",
+ "offset": 1797800000005,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 14,
+  "event": "6c9bbb87-b4a8-4c1d-bcbd-b5f718246d44",
+  "timestamp": "2026-12-11T07:06:48.819Z",
+  "task": "step-log",
+  "step": "18",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Shall I add this as a backlog line, `headline-logging`, right after `next-list-only`?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "189c1981-9c4d-429d-b402-97928b7ec30f/question/1",
+ "offset": 1797800000037,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "189c1981-9c4d-429d-b402-97928b7ec30f",
+  "timestamp": "2026-12-11T08:03:08.116Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Citing \"Localised, then the ripples\": \"Should only the owning pages change in this task, with the ripples listed and left to the backlog?\""
+ }
+}

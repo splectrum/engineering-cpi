@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "60ecda25-490e-4640-a593-088b55b47510/question/1",
+ "offset": 1797800000071,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "60ecda25-490e-4640-a593-088b55b47510",
+  "timestamp": "2026-12-11T11:41:30.136Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should `full` be computed from discovery in this task, with `validate` left as it is until the test protocol?\""
+ }
+}

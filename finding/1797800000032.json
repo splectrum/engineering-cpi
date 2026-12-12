@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3ac7deb5-39fb-4669-bc9a-72b0e005daad/decision/1",
+ "offset": 1797800000032,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "3ac7deb5-39fb-4669-bc9a-72b0e005daad",
+  "timestamp": "2026-12-11T08:01:17.327Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the overlap is disentangled in the builder, the base layer and the package layer disjoint for a later diff update: \"It is important that the base layer and the added package layer remain disjoint\""
+ }
+}

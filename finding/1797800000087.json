@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c4483595-d022-41eb-8446-fb1c1d932c66/correction/1",
+ "offset": 1797800000087,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "c4483595-d022-41eb-8446-fb1c1d932c66",
+  "timestamp": "2026-12-11T12:33:31.556Z",
+  "task": "cpi-next",
+  "step": "9.2",
+  "concerns": "splectrum/engineering-cpi/task/cpi-next/plan.md#Scope/The builder the base package",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed repurposing generic-tests.js to copy the generic layer in; the human: \"we don't copy in, we clone the builder to start\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2ff4a66b-7b53-4d40-bb57-bd9751af12db/correction/1",
+ "offset": 1797800000074,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "2ff4a66b-7b53-4d40-bb57-bd9751af12db",
+  "timestamp": "2026-12-11T11:46:35.599Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude named the package's folder own/; the human: \"or generic and specific (I don't like own, what does it mean?)\""
+ }
+}

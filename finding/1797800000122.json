@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f73a40e4-a7f3-4aba-a9e1-c48c0e25babd/correction/1",
+ "offset": 1797800000122,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "f73a40e4-a7f3-4aba-a9e1-c48c0e25babd",
+  "timestamp": "2026-12-11T19:41:40.781Z",
+  "task": "cpi-next",
+  "step": "10",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Principles/State in layers, a concern each",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude defended base-engineering-platform's copy by \"Shared in development, copied into packages\"; the human: \"that is nonsense. The value is in it being dynamic\""
+ }
+}

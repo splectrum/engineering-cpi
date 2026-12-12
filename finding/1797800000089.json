@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2df12021-72a9-4933-822f-771b5f3d8e15/decision/1",
+ "offset": 1797800000089,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "2df12021-72a9-4933-822f-771b5f3d8e15",
+  "timestamp": "2026-12-11T12:36:51.433Z",
+  "task": "cpi-next",
+  "step": "9.2",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human removed generic-tests.js and shell.json; the diff tool for existing packages, not a build-time check"
+ }
+}

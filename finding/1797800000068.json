@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "276d7740-c2f9-4236-baa2-0412d67ca227/decision/1",
+ "offset": 1797800000068,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "276d7740-c2f9-4236-baa2-0412d67ca227",
+  "timestamp": "2026-12-11T09:11:33.127Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set the builder's tests to take package tests by hooks: \"the test functionality provided by the builder should use 'hooks' to include package specific tests\""
+ }
+}

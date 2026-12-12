@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f98b1df9-4282-456c-a83a-aadc3264f0f5/question/1",
+ "offset": 1797800000007,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "f98b1df9-4282-456c-a83a-aadc3264f0f5",
+  "timestamp": "2026-12-11T07:08:53.644Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the top 5: \"Do you want to reorder anything, merge #1 and #2, or pick the next task?\""
+ }
+}

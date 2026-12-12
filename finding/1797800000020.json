@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "aa2cfd31-90d4-4f65-a06d-1130ec3219a5/decision/1",
+ "offset": 1797800000020,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "aa2cfd31-90d4-4f65-a06d-1130ec3219a5",
+  "timestamp": "2026-12-11T07:36:04.651Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set the way of working to grow into a planning step list: \"take note of this way or working, this will develop in a cpi-planning step list at a later stage\""
+ }
+}

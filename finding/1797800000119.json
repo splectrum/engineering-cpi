@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0415d379-4bde-4785-b3e4-a613c3997c4b/correction/1",
+ "offset": 1797800000119,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "0415d379-4bde-4785-b3e4-a613c3997c4b",
+  "timestamp": "2026-12-11T19:25:25.151Z",
+  "task": "cpi-next",
+  "step": "9.8",
+  "concerns": "splectrum/engineering-cpi/task/cpi-next/plan.md#Scope/Old scripts to the end",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude put a switch-over issue (sources/ before step 3) to the human as a design choice again; the human: \"I have said before: if we have an issue in this task then resolve it with manual correction deviating from normal flow - be agile\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "aa084fdc-0f4d-4bdc-ba23-ca23a6deff34/correction/1",
+ "offset": 1797800000017,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "aa084fdc-0f4d-4bdc-ba23-ca23a6deff34",
+  "timestamp": "2026-12-11T07:34:03.590Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": "splectrum/engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human undid Claude's merge of the lines into one: \"keep the original entry labels (even text), create a new 'next item' listing all the items to be merged ... put all items in WIP\""
+ }
+}

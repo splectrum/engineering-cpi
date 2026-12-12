@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e60f2d0e-f8f8-4b63-b23c-5eb8717a0ab4/decision/1",
+ "offset": 1797800000127,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "e60f2d0e-f8f8-4b63-b23c-5eb8717a0ab4",
+  "timestamp": "2026-12-11T19:46:15.129Z",
+  "task": "cpi-next",
+  "step": "10",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided a new backlog task and the task finished with the rename to cpi/wip/take"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "efe1fc0e-dcc6-410a-abd0-d0ccdc8a5ede/decision/1",
+ "offset": 1797800000070,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "efe1fc0e-dcc6-410a-abd0-d0ccdc8a5ede",
+  "timestamp": "2026-12-11T11:41:10.432Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set a test protocol for later and, for the transition, the full selection executed"
+ }
+}

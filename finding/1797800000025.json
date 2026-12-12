@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d11c0ee5-bb7e-43fc-bdff-71ed8e18a2db/question/1",
+ "offset": 1797800000025,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "d11c0ee5-bb7e-43fc-bdff-71ed8e18a2db",
+  "timestamp": "2026-12-11T07:48:31.069Z",
+  "task": "cpi-next",
+  "step": "0",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I start `cpi-next` in this session without clearing, logging step 0 with that note?\""
+ }
+}

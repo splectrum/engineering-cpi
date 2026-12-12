@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "26ec8faa-01ef-44ad-befb-73393d46bb8e/decision/1",
+ "offset": 1797800000063,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "26ec8faa-01ef-44ad-befb-73393d46bb8e",
+  "timestamp": "2026-12-11T08:45:26.373Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human left base-docs-package unbuilt: \"We only make docs changes that make sense in the context of this task\""
+ }
+}

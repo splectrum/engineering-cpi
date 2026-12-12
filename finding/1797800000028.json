@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "26d1b28e-12ab-40b7-ba54-02d2feeca2ae/decision/1",
+ "offset": 1797800000028,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "26d1b28e-12ab-40b7-ba54-02d2feeca2ae",
+  "timestamp": "2026-12-11T07:54:20.178Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human chose one package task, the package and /next at once: \"option 1, one package task\""
+ }
+}

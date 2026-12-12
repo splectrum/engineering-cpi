@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0364e43c-25ac-4620-a213-f70e0df27b9f/question/1",
+ "offset": 1797800000092,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "0364e43c-25ac-4620-a213-f70e0df27b9f",
+  "timestamp": "2026-12-11T12:56:51.187Z",
+  "task": "cpi-next",
+  "step": "9.3",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should commits and routes be lines in the list in this form?\""
+ }
+}

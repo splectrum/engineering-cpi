@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6dbfe5e8-5045-4838-821f-472ede856928/decision/1",
+ "offset": 1797800000091,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "6dbfe5e8-5045-4838-821f-472ede856928",
+  "timestamp": "2026-12-11T12:39:47.013Z",
+  "task": "cpi-next",
+  "step": "9.2",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human placed the diff's bundle action with the internal protocols, later"
+ }
+}

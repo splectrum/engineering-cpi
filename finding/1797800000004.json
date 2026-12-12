@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "def15d42-2058-4b5e-a767-d5c5cfc6cac4/decision/1",
+ "offset": 1797800000004,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 14,
+  "event": "def15d42-2058-4b5e-a767-d5c5cfc6cac4",
+  "timestamp": "2026-12-11T07:06:40.378Z",
+  "task": "step-log",
+  "step": "18",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Given by step",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human settled that the step log should say explicitly what the digest reconstructs: \"explicit in task log would be better, but the digest contains it. We can use the digest to improve the 'headline logging'\""
+ }
+}

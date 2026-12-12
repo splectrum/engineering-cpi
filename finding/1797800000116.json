@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "71a052a5-4986-48a3-bb4c-c48fbd8ef32b/question/1",
+ "offset": 1797800000116,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "71a052a5-4986-48a3-bb4c-c48fbd8ef32b",
+  "timestamp": "2026-12-11T18:35:55.057Z",
+  "task": "cpi-next",
+  "step": "9.8",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should CPI's scripts import the module from `sources/code/`...?\"; Claude after: \"an implementation detail inside 9.8... That's the implementer's to settle within the plan, not yours\""
+ }
+}

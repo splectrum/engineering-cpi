@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8709a102-7a3d-4fe5-8a29-e026de910145/question/1",
+ "offset": 1797800000102,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "8709a102-7a3d-4fe5-8a29-e026de910145",
+  "timestamp": "2026-12-11T16:50:23.963Z",
+  "task": "cpi-next",
+  "step": "9.4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I brief the implementer for 9.4 on this design?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b2c3a445-beaf-4763-a3c8-47d874dad8af/decision/1",
+ "offset": 1797800000061,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "b2c3a445-beaf-4763-a3c8-47d874dad8af",
+  "timestamp": "2026-12-11T08:43:40.840Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set the researcher's report in the task's records, a summary with files for the detail, and its name: \"Call the profile researcher\""
+ }
+}

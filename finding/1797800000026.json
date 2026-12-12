@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b3546f57-7d36-45d4-b675-8b9e3fe71400/decision/1",
+ "offset": 1797800000026,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "b3546f57-7d36-45d4-b675-8b9e3fe71400",
+  "timestamp": "2026-12-11T07:51:21.380Z",
+  "task": "cpi-next",
+  "step": "0",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set the digest into the planning steps to come: \"Once we have the plan steps in place then digest becomes part of it\""
+ }
+}

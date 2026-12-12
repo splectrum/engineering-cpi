@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "080d2535-9032-432c-a3a7-e676a13ca28f/decision/1",
+ "offset": 1797800000099,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "080d2535-9032-432c-a3a7-e676a13ca28f",
+  "timestamp": "2026-12-11T16:33:14.231Z",
+  "task": "cpi-next",
+  "step": "9.3",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set the failure's evaluation: \"/next on failure returns 'evaluate failure' which insert an exception handling route, resume next or halt\""
+ }
+}

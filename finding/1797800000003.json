@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "20c7b64c-d18c-422c-b0fa-624b8efb1f63/question/1",
+ "offset": 1797800000003,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 14,
+  "event": "20c7b64c-d18c-422c-b0fa-624b8efb1f63",
+  "timestamp": "2026-12-11T07:01:58.614Z",
+  "task": "step-log",
+  "step": "17",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude, reporting 17's records, asked again the question left open since item 9: \"Does a `C` step's own checkpoint approval count as documented? I committed it that way.\" Not answered in the segment"
+ }
+}

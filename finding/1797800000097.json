@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5bc9535d-4272-4555-8454-47c7eb481dc9/correction/1",
+ "offset": 1797800000097,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "5bc9535d-4272-4555-8454-47c7eb481dc9",
+  "timestamp": "2026-12-11T16:29:46.280Z",
+  "task": "cpi-next",
+  "step": "9.3",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Happy path, exceptions apart",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed /next guarding a failure; the human: \"but who executes the step?\""
+ }
+}

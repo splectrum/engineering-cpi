@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c052b8cf-8d05-4ab7-a9ff-2fbbe133a67d/correction/1",
+ "offset": 1797800000024,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "c052b8cf-8d05-4ab7-a9ff-2fbbe133a67d",
+  "timestamp": "2026-12-11T07:48:10.304Z",
+  "task": "cpi-next",
+  "step": "0",
+  "concerns": "splectrum/engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human stopped the clear: \"we loose the digest if we clear now\"; the grooming kept as the task's first segment"
+ }
+}

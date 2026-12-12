@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3422263b-20f2-40eb-b4bf-58a2adc52d9b/correction/1",
+ "offset": 1797800000034,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "3422263b-20f2-40eb-b4bf-58a2adc52d9b",
+  "timestamp": "2026-12-11T08:02:08.196Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Validation/The flow",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude raised the one-package rule as blocking the builder's changes; the human: \"forget about out of date or badly written rules, we are making new headway here\""
+ }
+}

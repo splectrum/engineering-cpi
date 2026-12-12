@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ae2ba5c8-8c21-4ce0-b502-2e5aaee715db/question/1",
+ "offset": 1797800000045,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "ae2ba5c8-8c21-4ce0-b502-2e5aaee715db",
+  "timestamp": "2026-12-11T08:18:10.733Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Cycle 1's three points for the human, among them \"Should the overlap be resolved with (b)...?\" (pkgm-base-check enforcing the pin)"
+ }
+}

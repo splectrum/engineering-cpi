@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "66a416d1-b013-4b63-9cd3-e0813dcd702b/question/1",
+ "offset": 1797800000018,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "66a416d1-b013-4b63-9cd3-e0813dcd702b",
+  "timestamp": "2026-12-11T07:34:23.786Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should I go ahead with that, using the label `cpi-next`?\""
+ }
+}

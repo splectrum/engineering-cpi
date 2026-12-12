@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "408fa8b9-0b39-4b78-8469-f8bc4581d1af/question/1",
+ "offset": 1797800000100,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "408fa8b9-0b39-4b78-8469-f8bc4581d1af",
+  "timestamp": "2026-12-11T16:33:25.124Z",
+  "task": "cpi-next",
+  "step": "9.3",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should 9.3 get the evaluate-failure step in this form before review?\""
+ }
+}

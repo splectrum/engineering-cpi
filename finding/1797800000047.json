@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2d35a4f9-6b0f-4cb6-923b-f7f05c5102c4/decision/2",
+ "offset": 1797800000047,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "2d35a4f9-6b0f-4cb6-923b-f7f05c5102c4",
+  "timestamp": "2026-12-11T08:33:24.513Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": "engineering-cpi/plan.md#Scope/Disjointness tested",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"the discipline not create links and overlap over time is the difficult part - we need a test for it\""
+ }
+}

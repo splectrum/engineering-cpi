@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f40ded29-e419-438e-8227-d7bd04456213/approval/1",
+ "offset": 1797800000107,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "f40ded29-e419-438e-8227-d7bd04456213",
+  "timestamp": "2026-12-11T17:35:14.006Z",
+  "task": "cpi-next",
+  "step": "9.6",
+  "concerns": "splectrum/engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The go-ahead for 9.6"
+ }
+}

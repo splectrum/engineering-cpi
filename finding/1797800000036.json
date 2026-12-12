@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c069deea-613b-4023-94ff-a4b247e910a2/decision/1",
+ "offset": 1797800000036,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "c069deea-613b-4023-94ff-a4b247e910a2",
+  "timestamp": "2026-12-11T08:03:01.991Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human opened the other packages' documentation: \"We will probably have to update documentation in other package (probably afterwards, but can be done now as well)\""
+ }
+}

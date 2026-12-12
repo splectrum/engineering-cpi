@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "77d5a778-9787-4f06-996d-c44cc5851161/question/1",
+ "offset": 1797800000076,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "77d5a778-9787-4f06-996d-c44cc5851161",
+  "timestamp": "2026-12-11T11:46:43.306Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should `validate` include `specific/` as well as `full`?\""
+ }
+}

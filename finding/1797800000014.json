@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "cf50e937-7195-45b1-b587-34bf7605be83/decision/1",
+ "offset": 1797800000014,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "cf50e937-7195-45b1-b587-34bf7605be83",
+  "timestamp": "2026-12-11T07:30:45.834Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human merged roles in as well: \"ok, merge the roles entry in as well\""
+ }
+}

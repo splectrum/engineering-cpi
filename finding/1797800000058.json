@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0c011a9a-87e2-4d57-b37a-1b26634221cf/question/1",
+ "offset": 1797800000058,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "0c011a9a-87e2-4d57-b37a-1b26634221cf",
+  "timestamp": "2026-12-11T08:41:35.353Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Is that the role you mean?\""
+ }
+}

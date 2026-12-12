@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "46511503-c32c-4d08-a8e5-e061681c5dec/correction/1",
+ "offset": 1797800000126,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "46511503-c32c-4d08-a8e5-e061681c5dec",
+  "timestamp": "2026-12-11T19:46:02.107Z",
+  "task": "cpi-next",
+  "step": "10",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude read \"hdlc\" as CPI's package; the human: \"I said the hdlc package which takes a broader view of the platform, cpi is the executor\""
+ }
+}

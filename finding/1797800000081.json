@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "69ed95e0-2928-4470-8708-a15dcf4253c9/correction/1",
+ "offset": 1797800000081,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "69ed95e0-2928-4470-8708-a15dcf4253c9",
+  "timestamp": "2026-12-11T12:05:33.539Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human renamed the shell: \"rather than shell, why not base? Or even generic?\""
+ }
+}

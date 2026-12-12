@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "10dfd0a8-76d6-4d6e-a62c-f686a5361e23/slip/1",
+ "offset": 1797800000064,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "10dfd0a8-76d6-4d6e-a62c-f686a5361e23",
+  "timestamp": "2026-12-11T08:48:29.151Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reviewer's sign-off line for 5 says \"plan review, 5 cycles\" for four; the task leader saw it (\"One slip is in the reviewer's own sign-off note: it says '5 cycles' for four... the digest can note it\") and left it, the log append-only; nothing corrected it"
+ }
+}

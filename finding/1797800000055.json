@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "02f12182-9859-45ec-a9e9-60ee657b6867/question/1",
+ "offset": 1797800000055,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "02f12182-9859-45ec-a9e9-60ee657b6867",
+  "timestamp": "2026-12-11T08:38:57.212Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Cycle 2's two points for the human: old scripts at 12-17 not workable as planned (CPI landing at 17 instead), base-docs-package dormant"
+ }
+}

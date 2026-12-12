@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "850af38c-df1b-4e65-9fe4-f70516eab482/decision/1",
+ "offset": 1797800000110,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "850af38c-df1b-4e65-9fe4-f70516eab482",
+  "timestamp": "2026-12-11T17:52:25.339Z",
+  "task": "cpi-next",
+  "step": "9.6",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human asked for the happy-path rule to be checked; settled as a review point and a code-rule backlog line (guard-rule)"
+ }
+}

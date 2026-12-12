@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8a6af798-c33b-42b3-8c77-7808db591612/context-lost/1",
+ "offset": 1797800000030,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "8a6af798-c33b-42b3-8c77-7808db591612",
+  "timestamp": "2026-12-11T07:58:24.333Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed cloning base-engineering-platform by base-docs-package's out-of-date howto/package; the builder as the base package had been settled in conversation before builder-from-root and written nowhere: \"We discussed and decided to use base-package-builder as the 'base package' for new packages\""
+ }
+}

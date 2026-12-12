@@ -1,0 +1,49 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/15",
+ "offset": 1797800000002,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "start": "2026-12-11T07:08:39.536Z",
+  "end": "2026-12-12T05:11:59.042Z",
+  "tasks": [
+   "cpi-next"
+  ],
+  "steps": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "9.5",
+   "9.6",
+   "9.7",
+   "9.8",
+   "10",
+   "9.9",
+   "11",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "stepsAgain": [
+   "10"
+  ],
+  "lastEvent": "43add8f1-11c9-4baf-88de-2be2386e5cc7",
+  "summary": "Backlog grooming shaped cpi-next: Claude merged the top lines into one, the human had the labels kept and a new line pulling the others in explicitly, managed as their own, with manual steps where the scripts do not yet; the context was not cleared at 0 so the grooming is digested with the task. Planning and its review were long and decision-heavy: base-package-builder as the base package with two disjoint layers, two code packages in one task, every template pin gone, the task run on the old scripts to its end with CPI landing on main only at the closure, the designer reshaped into the researcher. In implementation the human steered each item's design before its go-ahead (the generic and specific layers, commits and routes as list lines with an evaluate-failure step), removed machinery the agents added (the layer marker, the copy-in script, close.js's history lookup, a slip at 9.6 against the happy-path rule that implementer and reviewer had both passed), and twice had to restate that switch-over issues are manual touches, not design questions. Step 10 failed on a handler folder named record dropped by the assembly; the human questioned base-engineering-platform's static copy of platform state, a removal went to the backlog and the task finished on a rename by plan reset. The closing review was settled without a reset, local ran 12-15 from a handover the human carried, and the human brought cloud back for the digest."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "325136d0-6495-4c03-b09a-2887553ba03d/decision/1",
+ "offset": 1797800000008,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "325136d0-6495-4c03-b09a-2887553ba03d",
+  "timestamp": "2026-12-11T07:26:30.584Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human chose to merge the first two backlog lines and engineering-cpi-package: \"merge 1 and 2 into one task, add 11 to it?\""
+ }
+}

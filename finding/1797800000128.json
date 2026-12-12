@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "37e05a37-41b3-4bd3-8080-d553ddd54350/question/1",
+ "offset": 1797800000128,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "37e05a37-41b3-4bd3-8080-d553ddd54350",
+  "timestamp": "2026-12-11T20:02:22.522Z",
+  "task": "cpi-next",
+  "step": "11",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's finding 2 (the digests' log notes handed on to no one): \"Should I fix the digest hand-on now with the ripples' commit, without a plan reset?\""
+ }
+}

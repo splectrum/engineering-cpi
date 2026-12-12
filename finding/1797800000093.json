@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f6f26e8c-4f10-4c8f-8522-39811fed86d8/decision/1",
+ "offset": 1797800000093,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "f6f26e8c-4f10-4c8f-8522-39811fed86d8",
+  "timestamp": "2026-12-11T13:06:16.303Z",
+  "task": "cpi-next",
+  "step": "9.3",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set commits and routes as lines of the just-in-time list, a marker enough, logic to maintain the list apart from /next"
+ }
+}

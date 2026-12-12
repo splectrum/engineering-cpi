@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2a622dcc-8a28-4df4-b1ce-638d54e92db1/decision/1",
+ "offset": 1797800000021,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "2a622dcc-8a28-4df4-b1ce-638d54e92db1",
+  "timestamp": "2026-12-11T07:38:45.504Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human made the pulling-in explicit, for management, with explicit open and close in the scripts: \"it explicitly pulls in the other items, also for management ... explicit open, close, etc instead of implicit\""
+ }
+}

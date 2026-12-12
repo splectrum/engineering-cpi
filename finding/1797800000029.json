@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "36ce0ef4-7173-46c2-8e47-17c4fceef6ff/question/1",
+ "offset": 1797800000029,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "36ce0ef4-7173-46c2-8e47-17c4fceef6ff",
+  "timestamp": "2026-12-11T07:54:38.939Z",
+  "task": "cpi-next",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Draft items, the package cloned from base-engineering-platform per base-docs-package's howto/package: \"Is this split into seven items right?\""
+ }
+}

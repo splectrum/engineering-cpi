@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e2a546e3-fd27-4031-943c-d317ca36036e/correction/1",
+ "offset": 1797800000053,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "e2a546e3-fd27-4031-943c-d317ca36036e",
+  "timestamp": "2026-12-11T08:37:23.773Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude had folded the designer into item 7 undiscussed; the human: \"we didn't discuss the roles - designer\""
+ }
+}

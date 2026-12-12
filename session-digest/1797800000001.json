@@ -1,0 +1,22 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/14",
+ "offset": 1797800000001,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 14,
+  "start": "2026-12-11T06:52:14.914Z",
+  "end": "2026-12-11T07:08:06.498Z",
+  "tasks": [
+   "step-log"
+  ],
+  "steps": [],
+  "stepsAgain": [],
+  "lastEvent": "a7208f8e-3625-44c8-9a52-cc3d223df5c1",
+  "summary": "The end of step-log: the two digests of its last segments compared and merged, their records committed on the digest branches with the measure, the fresh digest's find of item 10 committed without a reviewer's sign-off acknowledged. Asked again whether a C step's own checkpoint counts as documented, the human answered rather that the log should say such things explicitly and that the digest can improve the headline logging; Claude proposed the backlog line headline-logging, the human approved it, and after confirming the task was closed the human cleared the context."
+ }
+}

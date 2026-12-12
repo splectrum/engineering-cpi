@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "70dfcb48-77f1-45f2-8322-08dc380208ac/question/1",
+ "offset": 1797800000023,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "70dfcb48-77f1-45f2-8322-08dc380208ac",
+  "timestamp": "2026-12-11T07:47:23.565Z",
+  "task": "cpi-next",
+  "step": "0",
+  "concerns": "splectrum/engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Claude asked to /clear before step 0, as step 0 says when substantial planning came before"
+ }
+}

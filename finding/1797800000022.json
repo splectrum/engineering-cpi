@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "287a4615-2f85-4579-bd63-1db8c696a42a/decision/1",
+ "offset": 1797800000022,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "287a4615-2f85-4579-bd63-1db8c696a42a",
+  "timestamp": "2026-12-11T07:46:58.892Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human settled the bootstrap: \"we add it as 'manual' (AI or human) step to the task list in this case\""
+ }
+}

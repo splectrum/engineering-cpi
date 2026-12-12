@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "847d3f51-fd00-4f9a-a122-e85ea50982e8/decision/1",
+ "offset": 1797800000050,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "847d3f51-fd00-4f9a-a122-e85ea50982e8",
+  "timestamp": "2026-12-11T08:34:58.507Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human moved pkgm-base-check's principal to the builder, the rest of the merge to the backlog: \"yes, option a\""
+ }
+}

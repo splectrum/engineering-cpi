@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2d35a4f9-6b0f-4cb6-923b-f7f05c5102c4/decision/1",
+ "offset": 1797800000046,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "2d35a4f9-6b0f-4cb6-923b-f7f05c5102c4",
+  "timestamp": "2026-12-11T08:33:24.513Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided every template pin gone, template-unpinned pulled into wip/, a disjointness test, and base-docs-package to merge into the builder: \"please get rid of all pins ... we need a test for it ... base-docs-package will IMO disappear and merge into base-package-builder\""
+ }
+}

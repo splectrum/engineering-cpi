@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8afd284e-11d9-4042-a82d-9f2f894817e1/question/1",
+ "offset": 1797800000125,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "8afd284e-11d9-4042-a82d-9f2f894817e1",
+  "timestamp": "2026-12-11T19:44:27.869Z",
+  "task": "cpi-next",
+  "step": "10",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should this be a new backlog task, with `cpi-next` finishing on the rename, or do you want it pulled into this task?\" (again at b449202e)"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3c6c995a-6fc2-42b3-bec9-ec4bebae2699/question/1",
+ "offset": 1797800000009,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "3c6c995a-6fc2-42b3-bec9-ec4bebae2699",
+  "timestamp": "2026-12-11T07:26:58.324Z",
+  "task": "cpi-next",
+  "step": null,
+  "concerns": "splectrum/engineering-cpi/docs/execution/layers.md#`main`",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked whether to push the grooming commit to main, though docs/execution/layers.md puts the backlog's grooming on main between tasks; asked again at each stop hook"
+ }
+}

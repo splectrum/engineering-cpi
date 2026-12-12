@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "988da600-d955-4c96-ad23-33a59738fe57/question/1",
+ "offset": 1797800000060,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "988da600-d955-4c96-ad23-33a59738fe57",
+  "timestamp": "2026-12-11T08:42:16.003Z",
+  "task": "cpi-next",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "\"Should the design researcher's report go into `plan.md`'s \\\"Found\\\" section?\""
+ }
+}

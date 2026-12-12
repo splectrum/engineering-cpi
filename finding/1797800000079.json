@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "958e6f22-b880-4774-988f-0e53a7a658f5/decision/1",
+ "offset": 1797800000079,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "958e6f22-b880-4774-988f-0e53a7a658f5",
+  "timestamp": "2026-12-11T11:49:25.833Z",
+  "task": "cpi-next",
+  "step": "9.1",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After seeing the test records, the human added the specific tests to validate as well: \"add the specific test to validate, leave validate-in-situ for the moment\""
+ }
+}

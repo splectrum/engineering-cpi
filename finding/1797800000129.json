@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1f7abf51-b796-4784-a42d-8a16b4bf2c59/decision/1",
+ "offset": 1797800000129,
+ "timestamp": "2026-12-12T06:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 15,
+  "event": "1f7abf51-b796-4784-a42d-8a16b4bf2c59",
+  "timestamp": "2026-12-11T20:04:36.549Z",
+  "task": "cpi-next",
+  "step": "11",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human fixed the digest hand-on with the ripples without a plan reset: \"yes, fix it now with the ripples, no reset\""
+ }
+}
