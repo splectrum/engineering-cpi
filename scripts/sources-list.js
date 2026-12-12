@@ -1,15 +1,15 @@
 // Sources list, local (its gh lists an organisation's repositories, a cloud
 // session's cannot): sources.json's code rewritten, the non-archived
-// repositories of haiccing and pear-full-square (a profile repository,
-// .github, left out), sorted; committed and pushed on CPI's main when it
-// changed. Run from CPI's main checkout.
+// repositories of haiccing, pear-full-square, splectral and bare-for-pear
+// (a profile repository, .github, left out), sorted; committed and pushed
+// on CPI's main when it changed. Run from CPI's main checkout.
 //   bare <cpi>/scripts/sources-list.js
 import process from 'bare-process'
 import { readFileSync, writeFileSync } from 'bare-fs'
 import { run } from './lib/run.js'
 import { cpi } from './lib/sources.js'
 
-const ORGS = ['haiccing', 'pear-full-square']
+const ORGS = ['haiccing', 'pear-full-square', 'splectral', 'bare-for-pear']
 const file = `${cpi}/scripts/sources.json`
 if (run('git', ['-C', cpi, 'symbolic-ref', '--short', 'HEAD']) !== 'main') { console.error('not on main'); process.exit(2) }
 const code = []
