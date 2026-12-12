@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "646be086-ee30-4f6e-b090-f0c895d4d17c/question/1",
+ "offset": 1798000000031,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "646be086-ee30-4f6e-b090-f0c895d4d17c",
+  "timestamp": "2026-12-12T09:26:01.117Z",
+  "task": "scripts-truthful",
+  "step": "9.4",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude, after 9.3: \"For you to decide: the test helpers in `scripts/test/` still read the scripts' output through pipes... I could add it as a fourth backlog line at 9.4, or leave it.\" (asked again at 43a6ba0f with publish.js running sources.sh in a dry run, and at b8688ade at 11); unanswered till 11"
+ }
+}

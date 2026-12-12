@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9b2d876e-1986-4055-9f24-392269c95d28/question/1",
+ "offset": 1798000000023,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "9b2d876e-1986-4055-9f24-392269c95d28",
+  "timestamp": "2026-12-12T09:05:00.752Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the reviewer's sign-off in its third cycle, Claude asked 5's checkpoint: \"Do you approve the plan as settled at step 5\""
+ }
+}

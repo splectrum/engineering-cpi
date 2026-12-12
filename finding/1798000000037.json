@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d1058f28-ee7c-44ce-8b92-c4a0bf0d9f26/relay/1",
+ "offset": 1798000000037,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "d1058f28-ee7c-44ce-8b92-c4a0bf0d9f26",
+  "timestamp": "2026-12-12T12:30:25.052Z",
+  "task": "scripts-truthful",
+  "step": "16",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's 12-15 back: \"local handed back, proceed to the digest\"; written null: a relay's documentation not what it measures"
+ }
+}

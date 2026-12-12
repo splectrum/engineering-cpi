@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ac4c2f39-07c0-4b8e-8834-324e8c51c0d8/question/1",
+ "offset": 1798000000032,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "ac4c2f39-07c0-4b8e-8834-324e8c51c0d8",
+  "timestamp": "2026-12-12T09:33:04.546Z",
+  "task": "scripts-truthful",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's finding 1, spawn-max-buffer not literally done for scripts/test/: \"How should finding 1 close: (a) or (b)?\", (a) a plan reset 9.5, (b) the line restated to the scripts"
+ }
+}

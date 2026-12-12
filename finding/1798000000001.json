@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a94f674e-1ba2-4e0c-8bfc-49f3a0cbf667/question/1",
+ "offset": 1798000000001,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "a94f674e-1ba2-4e0c-8bfc-49f3a0cbf667",
+  "timestamp": "2026-12-12T07:57:24.897Z",
+  "task": "scripts-truthful",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The record (1)",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "At grooming, Claude recommended stale-clones with release-drop and asked: \"Should the next task be `stale-clones` with `release-drop`, or another line?\"; the choice the collaborator's (step 1 from the transcript, 0-2 logged late)"
+ }
+}

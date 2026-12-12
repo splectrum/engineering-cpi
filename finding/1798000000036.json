@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f8dcd6b8-e674-8c37-a33f-f4b587adad42/relay/1",
+ "offset": 1798000000036,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "f8dcd6b8-e674-8c37-a33f-f4b587adad42",
+  "timestamp": "2026-12-12T11:07:59.004Z",
+  "task": "scripts-truthful",
+  "step": "12",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried 11's handover to local: \"handing over to local\"; written null: a relay's documentation not what it measures"
+ }
+}

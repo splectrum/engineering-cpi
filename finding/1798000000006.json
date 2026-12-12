@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f45424b9-2e32-4a17-add8-1c441f49edbe/question/1",
+ "offset": 1798000000006,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "f45424b9-2e32-4a17-add8-1c441f49edbe",
+  "timestamp": "2026-12-12T08:01:03.302Z",
+  "task": "scripts-truthful",
+  "step": "line 5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Decided with the collaborator",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked 3's failure's evaluation (sources.js fetching main, avsc on master): \"Do you approve the route: commit, remove the old `bare-for-pear/avsc` clone in `sources/`, rerun step 3, and plan the `sources.js` fix as an item?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9df79f1f-6546-4058-a060-031ac6113626/correction/1",
+ "offset": 1798000000026,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "9df79f1f-6546-4058-a060-031ac6113626",
+  "timestamp": "2026-12-12T09:07:38.476Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The dispatcher",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude treating the walk's refusals as governing the list; the human: \"you do the list management, not the /next command. THe command only returns next. If there is other logic in its implementation, then that is wrong.\"; Claude took the three route lines out by hand; recorded in plan.md as new (\"At 5, the list (the collaborator)\"), a backlog line next-line-only made for it, the docs having the walk refuse entries"
+ }
+}

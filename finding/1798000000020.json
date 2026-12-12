@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a18cb1b3-ec64-4343-aa3a-1fa91744ffd3/slip/2",
+ "offset": 1798000000020,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "a18cb1b3-ec64-4343-aa3a-1fa91744ffd3",
+  "timestamp": "2026-12-12T08:56:59.277Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "5's route (4, commit, 5) put in after the reviewer's first cycle was logged done on 5, unsigned: the walk reaches no line after a sign-off step until its signed-off, so the route was unreachable; 5 settled in its own cycles and the three lines taken out at 09:07 under the collaborator's ruling"
+ }
+}

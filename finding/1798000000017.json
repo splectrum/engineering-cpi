@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ab73f131-ad2b-4b4c-b12c-aa64b569a739/question/1",
+ "offset": 1798000000017,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "ab73f131-ad2b-4b4c-b12c-aa64b569a739",
+  "timestamp": "2026-12-12T08:56:17.971Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/layers.md#`main`",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reviewer's first cycle, no sign-off, 11 findings (the early push breaking 12 and layers.md); Claude: \"Do you agree to drop the early push, list instead of refuse in the drop mode, and apply the rest as above?\""
+ }
+}

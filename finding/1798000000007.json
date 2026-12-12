@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4d45632b-31a1-4a7a-bc41-5ebb2cf3ae5a/correction/1",
+ "offset": 1798000000007,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "4d45632b-31a1-4a7a-bc41-5ebb2cf3ae5a",
+  "timestamp": "2026-12-12T08:01:51.624Z",
+  "task": "scripts-truthful",
+  "step": "line 5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Decided with the collaborator",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude planned \"A commit first, to keep the failure state\"; the human: \"no need for commit, proceed with rerun\" (the route's go-ahead with it); the rule puts a commit first only where the failure's state is kept, and the failure lay in sources/, not the layer; logged in line 5's done (outcome route)"
+ }
+}

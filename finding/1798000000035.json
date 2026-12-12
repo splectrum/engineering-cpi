@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f8dcd6b8-e674-8c37-a33f-f4b587adad42/decision/1",
+ "offset": 1798000000035,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "f8dcd6b8-e674-8c37-a33f-f4b587adad42",
+  "timestamp": "2026-12-12T11:07:59.004Z",
+  "task": "scripts-truthful",
+  "step": "12",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"no backlog line needed\" for publish.js running sources.sh in a dry run, the reviewer's view till then; not in the log: cloud no longer held the layer, the decision fell after 11's checkpoint; it should have been in 11's checkpoint note"
+ }
+}

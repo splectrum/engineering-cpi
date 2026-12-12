@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "401aa884-c8ad-4cb1-a45d-d245695bd3b0/question/1",
+ "offset": 1798000000003,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "401aa884-c8ad-4cb1-a45d-d245695bd3b0",
+  "timestamp": "2026-12-12T07:58:54.610Z",
+  "task": "scripts-truthful",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The record (1)",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed the label and asked: \"Should I take it up as `scripts-truthful` now? That means writing the new line, running step 1 (`cpi/wip/take`) and committing it on `main`.\"; step 1 an A step, its go-ahead the list's (the label alone new)"
+ }
+}

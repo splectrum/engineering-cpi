@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "119d3c06-f159-873e-83e3-32d265cfa82a/decision/1",
+ "offset": 1798000000033,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "119d3c06-f159-873e-83e3-32d265cfa82a",
+  "timestamp": "2026-12-12T11:06:45.772Z",
+  "task": "scripts-truthful",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"Close as b\": spawn-max-buffer restated at 11 to the scripts, not their tests; logged as 11's checkpoint (decided)"
+ }
+}

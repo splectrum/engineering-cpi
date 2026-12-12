@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "32a0ac95-3b7c-408b-ad97-39ca4a474800/approval/1",
+ "offset": 1798000000010,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "32a0ac95-3b7c-408b-ad97-39ca4a474800",
+  "timestamp": "2026-12-12T08:02:58.145Z",
+  "task": "scripts-truthful",
+  "step": "3",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human granted the one command removing the uncommitted checkpoint line (\"Permission granted for this exact command only\"), the log append only, a line never rewritten"
+ }
+}

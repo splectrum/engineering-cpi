@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5a3aecd5-d0e9-4e06-8da6-66c90d0ed169/decision/1",
+ "offset": 1798000000002,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "5a3aecd5-d0e9-4e06-8da6-66c90d0ed169",
+  "timestamp": "2026-12-12T07:58:44.393Z",
+  "task": "scripts-truthful",
+  "step": "1",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human widened the task: \"can spawn-max-buffer be included?\", a third line pulled in, the new line scripts-truthful made for the three; 1's note does not say the collaborator chose or added it"
+ }
+}

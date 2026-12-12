@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "40390614-3ded-4674-8fd6-92451a9807cc/question/1",
+ "offset": 1798000000021,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "40390614-3ded-4674-8fd6-92451a9807cc",
+  "timestamp": "2026-12-12T08:57:49.551Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked again to remove a wrong checkpoint line: \"What's left is to remove that last `checkpoint` line\""
+ }
+}

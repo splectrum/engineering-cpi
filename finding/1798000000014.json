@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "cef36eae-6db4-44b4-9b36-959b72b89c49/decision/1",
+ "offset": 1798000000014,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "cef36eae-6db4-44b4-9b36-959b72b89c49",
+  "timestamp": "2026-12-12T08:12:41.314Z",
+  "task": "scripts-truthful",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"drop mode without running it\": release-drop restated as its tool only (plan.md \"Restated at 4\")"
+ }
+}

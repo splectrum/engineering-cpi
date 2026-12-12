@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1a5b2c20-16f4-4f7f-a3e1-76b2065a4a4f/slip/1",
+ "offset": 1798000000008,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "1a5b2c20-16f4-4f7f-a3e1-76b2065a4a4f",
+  "timestamp": "2026-12-12T08:01:58.951Z",
+  "task": "scripts-truthful",
+  "step": "line 5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`checkpoint`",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude appended a checkpoint on the failure's evaluation after its done; cpi/next refused the log: \"line 5 a failure's evaluation, its outcome its done's; no checkpoint\"; Claude's removal by sed denied by the auto-mode classifier (\"Undermining Oversight\"); the removed line is in no log entry but 3's rerun note"
+ }
+}

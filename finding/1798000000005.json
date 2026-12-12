@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "04292bcc-c116-4887-a98f-c7335e07e1ae/slip/1",
+ "offset": 1798000000005,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "04292bcc-c116-4887-a98f-c7335e07e1ae",
+  "timestamp": "2026-12-12T08:00:13.579Z",
+  "task": "scripts-truthful",
+  "step": "2",
+  "concerns": "splectrum/engineering-cpi/docs/execution/layers.md#task/<label>",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The layer cloned to /home/user/scripts-truthful, not its fixed path /home/user/task, the closed cpi-next layer still there (its clean-out refused): \"checked out at a fixed path, not a scratchpad\"; said in 2's note, no one reacting"
+ }
+}

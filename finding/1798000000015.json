@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "03e9c5aa-03d8-4ae5-a0c8-51527d8ccb41/question/1",
+ "offset": 1798000000015,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "03e9c5aa-03d8-4ae5-a0c8-51527d8ccb41",
+  "timestamp": "2026-12-12T08:13:38.116Z",
+  "task": "scripts-truthful",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked 4's checkpoint: \"Do you approve the plan and step list as above?\""
+ }
+}

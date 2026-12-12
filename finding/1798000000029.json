@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "96e44327-2fc3-4d89-8266-cf18f67be1b5/question/1",
+ "offset": 1798000000029,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "96e44327-2fc3-4d89-8266-cf18f67be1b5",
+  "timestamp": "2026-12-12T09:08:31.665Z",
+  "task": "scripts-truthful",
+  "step": "6",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked 6's checkpoint: \"Do you approve the workspace setup, so I can go on to 9.1?\""
+ }
+}

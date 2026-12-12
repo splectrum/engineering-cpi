@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "352592d3-ec12-4cf3-b11c-5603d7ecbd1f/approval/1",
+ "offset": 1798000000028,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "352592d3-ec12-4cf3-b11c-5603d7ecbd1f",
+  "timestamp": "2026-12-12T09:08:06.275Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "5's checkpoint: \"approved, proceed to the workspace setup\"; logged (checkpoint, approved)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6c1b96ce-eaee-4806-9af1-4953637d3086/question/1",
+ "offset": 1798000000011,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "6c1b96ce-eaee-4806-9af1-4953637d3086",
+  "timestamp": "2026-12-12T08:12:14.379Z",
+  "task": "scripts-truthful",
+  "step": "4",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the researcher's legwork, Claude's five recommendations (unlisted clones removed, output through a file, default branch in sources.js/sources.sh only, CPI pushed early after 9.1, tests): \"Do you agree with recommendations 1-5?\" (its 4th, the early push, against layers.md \"main\")"
+ }
+}

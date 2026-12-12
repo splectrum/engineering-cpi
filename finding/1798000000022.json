@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "09fcf498-d67d-480c-b0fc-f3a7c73829dd/approval/1",
+ "offset": 1798000000022,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "09fcf498-d67d-480c-b0fc-f3a7c73829dd",
+  "timestamp": "2026-12-12T09:03:04.057Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human granted the one command removing the second wrong checkpoint line (\"Permission granted for this exact command only\")"
+ }
+}

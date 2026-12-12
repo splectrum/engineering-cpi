@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a18cb1b3-ec64-4343-aa3a-1fa91744ffd3/slip/1",
+ "offset": 1798000000019,
+ "timestamp": "2026-12-12T13:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 17,
+  "event": "a18cb1b3-ec64-4343-aa3a-1fa91744ffd3",
+  "timestamp": "2026-12-12T08:56:59.277Z",
+  "task": "scripts-truthful",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`checkpoint`",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude appended a checkpoint on 5 before its sign-off; cpi/next: \"5 awaits its sign-off; its checkpoint after it\"; Claude: \"Another slip of mine\"; its removal by sed denied again by the classifier; the removed line in no log note"
+ }
+}
