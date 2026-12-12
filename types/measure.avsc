@@ -57,12 +57,12 @@
         "items": {
           "type": "record",
           "name": "stepCounts",
-          "doc": "one step's findings in the span, counted by kind",
+          "doc": "one step's findings in the span, counted by kind; its time, tool runs and failures, from the task's logs while its layer is there (base-engineering-cpi's cpi/measure, CPI's docs/execution/digest.md, What persists)",
           "fields": [
             {
               "name": "step",
               "type": "string",
-              "doc": "the step, as the task's list numbers it (finding.step)"
+              "doc": "the step, as the task's list numbers it (finding.step); an unnumbered line (a commit, a failure's evaluation) by its position, line <position>"
             },
             {
               "name": "ran",
@@ -98,12 +98,57 @@
               "name": "questions",
               "type": "int",
               "doc": "its question findings"
+            },
+            {
+              "name": "timeMs",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null,
+              "doc": "the time spent on the step, in ms, from the task's step log (steps.jsonl): each of its entries' time since the entry before it, summed over its entries and its lines (a step again after a route); the log's first entry none; a step run by a script other than action.js has this only; measured at 16, the digest, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
+            },
+            {
+              "name": "runs",
+              "type": [
+                "null",
+                "int"
+              ],
+              "default": null,
+              "doc": "its tool runs: the task's tool log (log.jsonl, action.js's) answered entries, one a run, their task_step the step; the runs with no step (task_step null: cpi/next's, the dispatcher's, and action.js's own refusals before a step was taken) no step's; measured at 16, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
+            },
+            {
+              "name": "runsMs",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null,
+              "doc": "its tool runs' time, in ms: each run's own, its answered entry's ms (action.js, from its start to its answer), summed; a run logged before action.js gave it 0; null where not measured (the records made before it)"
+            },
+            {
+              "name": "failed",
+              "type": [
+                "null",
+                "int"
+              ],
+              "default": null,
+              "doc": "its failed entries in the task's step log; null where not measured (the records made before it)"
+            },
+            {
+              "name": "runsNotOk",
+              "type": [
+                "null",
+                "int"
+              ],
+              "default": null,
+              "doc": "of its tool runs, those not ok: their outcome not ok or refused (exit 1 or 2); null where not measured (the records made before it)"
             }
           ]
         }
       },
       "default": [],
-      "doc": "the span's findings counted by their step (finding.step): an entry for every step logged in the span (the task's step log) or carrying a finding there, zero counts included: what a default's promotion or demotion is proposed from; [] where the span has no step log (the records made before it)"
+      "doc": "the span's findings counted by their step (finding.step), and each step's time, tool runs and failures from the task's logs (cpi/measure): an entry for every step logged in the span (the task's step log) or carrying a finding or a tool run there, zero counts included: what a default's promotion or demotion is proposed from; [] where the span has no step log (the records made before it)"
     },
     {
       "name": "proposals",
