@@ -20,7 +20,7 @@
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
 import { readFileSync, existsSync } from 'bare-fs'
-import { git, inLayer } from './lib/run.js'
+import { git, read, inLayer } from './lib/run.js'
 import { additional, bases, LIST, LOG } from './lib/layer.js'
 import { additionalCode } from './lib/info.js'
 import { engineering } from './lib/sources.js'
@@ -35,7 +35,7 @@ inLayer()
 const fail = why => { console.error(why); process.exit(1) }
 
 // The committed log a prefix of the working one, byte for byte.
-const shown = spawnSync('git', ['show', `HEAD:${LOG}`], { stdio: ['ignore', 'pipe', 'ignore'] })
+const shown = read('git', ['show', `HEAD:${LOG}`], { stderr: 'ignore' })
 const committedLog = shown.status === 0 ? shown.stdout : Buffer.alloc(0)
 const workingLog = existsSync(LOG) ? readFileSync(LOG) : Buffer.alloc(0)
 if (committedLog.length > workingLog.length || !workingLog.subarray(0, committedLog.length).equals(committedLog)) fail(`${LOG}: its committed lines rewritten (the log appended to only); stopped`)

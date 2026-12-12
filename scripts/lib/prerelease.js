@@ -30,8 +30,7 @@
 //     root: workspaceRoot's
 import process from 'bare-process'
 import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
-import { spawnSync } from 'bare-subprocess'
-import { run } from './run.js'
+import { run, read } from './run.js'
 import { sources, readJson, entriesOf } from './sources.js'
 
 const release = `${sources}/release`
@@ -86,7 +85,7 @@ export function workspaceRoot (work, name) {
 }
 
 export function preRelease (work, name, root) {
-  const pre = spawnSync(process.execPath, [`${root}/pear-full-square/base-package-builder/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stdio: ['ignore', 'pipe', 'inherit'] })
+  const pre = read(process.execPath, [`${root}/pear-full-square/base-package-builder/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stderr: 'inherit' })
   const line = String(pre.stdout).trim().split('\n').at(-1)
   try { return JSON.parse(line) } catch { console.error(`${name}: the pre-release failed: ${line}`); process.exit(1) }
 }

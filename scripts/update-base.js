@@ -14,7 +14,7 @@
 // root.
 //   bare <cpi>/scripts/update-base.js <org>/<name>
 import process from 'bare-process'
-import { existsSync, writeFileSync } from 'bare-fs'
+import { existsSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer } from './lib/run.js'
 import { bases, setBase, ALSO } from './lib/layer.js'
@@ -40,9 +40,13 @@ if (main === base) { console.log(JSON.stringify({ repo: name, base, moved: false
 // main's diff from the base, applied to the copy; checked first.
 const tmp = run('mktemp', ['-d'])
 const patch = `${tmp}/base.patch`
-const d = spawnSync('git', ['-C', at, 'diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', base, main, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', 'pipe', 'pipe'] })
+// Written straight to its file, never read through a pipe (lib/run.js).
+const fd = openSync(patch, 'w')
+let d
+try {
+  d = spawnSync('git', ['-C', at, 'diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', base, main, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', fd, 'pipe'] })
+} finally { closeSync(fd) }
 if (d.status !== 0) { run('rm', ['-rf', tmp]); fail(`${name}: main's diff from its base: ${String(d.stderr).trim()}`) }
-writeFileSync(patch, d.stdout)
 const files = git('-C', at, 'diff', '--name-only', base, main, '--', '.', ':(exclude)modules/node_modules').split('\n').filter(Boolean)
 if (files.length) {
   const check = spawnSync('git', ['apply', '--check', '-p1', `--directory=${sub}`, patch], { stdio: ['ignore', 'pipe', 'pipe'] })

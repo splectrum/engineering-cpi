@@ -35,7 +35,7 @@
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 //   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
 import process from 'bare-process'
-import { readFileSync, writeFileSync } from 'bare-fs'
+import { readFileSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer } from './lib/run.js'
 import { sources } from './lib/sources.js'
@@ -82,19 +82,19 @@ function same (a, b) {
 }
 // A repository's change: the diff from its base (fetched into the layer
 // from local's copy, objects only) to its copy at the signed-off commit,
-// modules/node_modules/ left out; whether already there (a rerun); applied.
-const PATCH_MAX = 64 * 1024 * 1024
+// modules/node_modules/ left out, written straight to its file (never read
+// through a pipe: lib/run.js); whether already there (a rerun); applied.
 function patchOf (repo, at, sub) {
   const b = base[repo]
   baseRepo(repo, b)
   if (spawnSync('git', ['cat-file', '-e', `${b}^{commit}`]).status !== 0) run('git', ['fetch', '-q', '--no-tags', at, b])
   const patch = `${tmp}/${slug(repo)}.patch`
-  const d = spawnSync('git', ['diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', b, `${signedFull}:${sub}`, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: PATCH_MAX })
+  const fd = openSync(patch, 'w')
+  let d
+  try {
+    d = spawnSync('git', ['diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', b, `${signedFull}:${sub}`, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', fd, 'inherit'] })
+  } finally { closeSync(fd) }
   if (d.status !== 0) fail(`${repo}: its diff from its base failed`)
-  // spawnSync stops reading at maxBuffer and still exits 0: a patch that
-  // fills it may be cut off, never applied.
-  if (d.stdout.length >= PATCH_MAX) fail(`${repo}: its diff from its base is ${PATCH_MAX} bytes or more, maybe cut off`)
-  writeFileSync(patch, d.stdout)
   return patch
 }
 function already (repo, at, sub) {

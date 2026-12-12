@@ -26,20 +26,34 @@
 //     manifest's sha256, 7>; to carry every package where an earlier
 //     release did not. Its packages downloaded first into sources/release/
 //     (haicc sources download <org>, checked as downloaded).
+//   bare <cpi>/scripts/publish.js <org> --drop=<package> [--dry-run]
+//     as <org> alone, the release made again without a package of <org>
+//     (<package> its bare name): the manifest of sources/release/<org>/
+//     without <org>/<package>'s entry, so its bundle and its addons no
+//     other entry names not carried; <org>-<the new manifest's sha256, 7>.
+//     Each other released bundle naming <org>/<package> in its bytes
+//     listed in the answer (namedBy), the run and its dry run alike, never
+//     refused on (a mention, not a dependency: the people decide). The
+//     package not in the manifest (a rerun once the drop is released):
+//     nothing done, said so.
 // A package: haiccing's only (its builds are workspace/build/'s).
 // --dry-run first: what it would create, nothing created (sources/ brought
 // up to date first). Run again, a release there is not made again. An upload
 // failing partway leaves a release a re-run takes as done (scripts/README.md,
 // notes).
 import process from 'bare-process'
-import { writeFileSync, existsSync } from 'bare-fs'
+import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, inLayer } from './lib/run.js'
 import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
 
-const arg = process.argv.slice(2).find(a => !a.startsWith('--'))
-const dry = process.argv.includes('--dry-run')
-if (!arg || !/^(haiccing\/[a-z0-9-]+|[a-z0-9-]+)$/.test(arg)) { console.error('bare <cpi>/scripts/publish.js <org> | haiccing/<package> [--dry-run]'); process.exit(2) }
+const args = process.argv.slice(2)
+const arg = args.find(a => !a.startsWith('--'))
+const dry = args.includes('--dry-run')
+// --drop=<package>: with <org> alone, once, its value a bare package name
+const drops = args.filter(a => a.startsWith('--drop'))
+const drop = drops.length === 1 ? (drops[0].match(/^--drop=([a-z0-9-]+)$/) || [])[1] : null
+if (!arg || !/^(haiccing\/[a-z0-9-]+|[a-z0-9-]+)$/.test(arg) || (drops.length && (!drop || arg.includes('/')))) { console.error('bare <cpi>/scripts/publish.js <org> [--drop=<package>] | haiccing/<package> [--dry-run]'); process.exit(2) }
 const [org, pkg] = arg.split('/')
 const name = pkg ? arg : null
 if (name) inLayer()
@@ -49,9 +63,20 @@ const release = `${sources}/release`
 const gh = (...args) => run('gh', args)
 const has = (...args) => spawnSync('gh', args, { stdio: ['ignore', 'ignore', 'ignore'] }).status === 0
 const sha256 = f => run('sha256sum', [f]).split(' ')[0]
+// A manifest as orgRelease writes it, and its sha256 (written in a folder of
+// its own, removed after).
+const manifestText = manifest => JSON.stringify(manifest, null, 2) + '\n'
+function sha256Of (text) {
+  const dir = mkdtempSync(`${process.env.TMPDIR || '/tmp'}/cpi-publish-`)
+  try {
+    writeFileSync(`${dir}/manifest.json`, text)
+    return sha256(`${dir}/manifest.json`)
+  } finally { rmSync(dir, { recursive: true }) }
+}
 
 // code/ and the release brought up to date
-const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'pipe', 'inherit'] })
+// (its status only: stdout not read, sources.js's line not ours to print)
+const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'ignore', 'inherit'] })
 if (s.status !== 0) fail('sources.sh failed')
 
 // The organisation's release: a manifest, its bundles and addons from the
@@ -60,7 +85,7 @@ function orgRelease (tag, manifest, from, notes) {
   const tmp = run('mktemp', ['-d'])
   run('mkdir', ['-p', `${tmp}/x/addons`])
   const files = [`${tmp}/manifest.json`, `${tmp}/addons.tar`]
-  writeFileSync(`${tmp}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n')
+  writeFileSync(`${tmp}/manifest.json`, manifestText(manifest))
   for (const [n, e] of Object.entries(manifest.packages)) {
     const dir = from[n] || release
     const to = `${tmp}/${n.split('/')[1]}.bundle`
@@ -78,14 +103,32 @@ function orgRelease (tag, manifest, from, notes) {
 }
 const sorted = packages => Object.fromEntries(Object.entries(packages).sort(([a], [b]) => a < b ? -1 : 1))
 
-// The organisation's release again, nothing changed.
+// The organisation's release again, nothing changed; or, --drop, without
+// one package.
 if (!name) {
   if (org !== 'haiccing') run(`${sources}/bin/haicc`, ['sources', 'download', org])
   const manifest = readJson(`${release}/${org}/manifest.json`)
-  const tag = `${org}-${sha256(`${release}/${org}/manifest.json`).slice(0, 7)}`
+  let tag = `${org}-${sha256(`${release}/${org}/manifest.json`).slice(0, 7)}`
+  let notes = `${org}'s packages, every one carried (its manifest as released)`
+  let dropped = {}
+  if (drop) {
+    const gone = `${org}/${drop}`
+    if (!manifest.packages[gone]) {
+      console.log(JSON.stringify({ org, dry, repo: DOCS, drop: gone, inManifest: false, done: false, note: `not in ${org}'s released manifest: nothing to drop, nothing done` }))
+      process.exit(0)
+    }
+    // each other released bundle naming it, by its bytes: listed, not refused
+    const namedBy = Object.entries(manifest.packages)
+      .filter(([n, e]) => n !== gone && readFileSync(`${release}/${e.file}`).includes(gone))
+      .map(([n]) => n)
+    delete manifest.packages[gone]
+    tag = `${org}-${sha256Of(manifestText(manifest)).slice(0, 7)}`
+    notes = `${org}'s packages, ${gone} dropped (its manifest as released, without it)`
+    dropped = { drop: gone, namedBy }
+  }
   const there = has('release', 'view', tag, '-R', DOCS)
-  const plan = { org, dry, repo: DOCS, tag, packages: Object.keys(manifest.packages).length, there }
-  if (!dry && !there) orgRelease(tag, manifest, {}, `${org}'s packages, every one carried (its manifest as released)`)
+  const plan = { org, dry, repo: DOCS, tag, packages: Object.keys(manifest.packages).length, ...dropped, there }
+  if (!dry && !there) orgRelease(tag, manifest, {}, notes)
   console.log(JSON.stringify({ ...plan, done: !dry || there }))
   process.exit(0)
 }

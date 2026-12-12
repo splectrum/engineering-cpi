@@ -2,9 +2,14 @@
 // repositories, the root written over them, and what it all is, one line of
 // JSON. Run by sources.sh on haicc's Bare; again, nothing new is fetched.
 //   code/   each repository cloned shallow, whole (a clone left sparse by
-//           an earlier run widened); a clone there fetched to its main; a
+//           an earlier run widened); a clone there fetched to its default
+//           branch, the remote's HEAD (git ls-remote --symref; a fetch never
+//           sets origin/HEAD), checked out under that branch's name; a
 //           clone with local changes stops it, named (never reset); a clone
-//           not listed said, kept.
+//           not listed (an <org>/<repo> folder with a .git) removed, said;
+//           one with local changes stops it, named, before anything is
+//           fetched or removed. The organisation folders kept, emptied or
+//           not (the root reads code/pear-full-square/).
 //   root    from the active haiccing packages that carry a
 //           modules/third-party.json, merged: a version, an alias or an
 //           omission differing between two stops it, naming them.
@@ -22,8 +27,8 @@
 //                with those fetched here; cloned by it, not counted
 import process from 'bare-process'
 import { writeFileSync, existsSync, readdirSync, mkdirSync, symlinkSync } from 'bare-fs'
-import { spawn, spawnSync } from 'bare-subprocess'
-import { run } from './lib/run.js'
+import { spawn } from 'bare-subprocess'
+import { run, read } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { thirdParty } from './lib/third-party.js'
 
@@ -36,21 +41,35 @@ const fail = (why) => { console.error(why); process.exit(1) }
 const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
 const carries = dir => existsSync(`${dir}/modules/third-party.json`)
 
-// A command, asynchronously: its exit status and its stderr.
+// A command, asynchronously: its exit status, its stdout and its stderr,
+// once its pipes are closed (bare-subprocess's exit comes before they are
+// read to their end; its close after).
 const exec = (cmd, args) => new Promise(resolve => {
-  const p = spawn(cmd, args, { stdio: ['ignore', 'ignore', 'pipe'] })
+  const p = spawn(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] })
+  let out = ''
   let err = ''
+  p.stdout.on('data', d => { out += d })
   p.stderr.on('data', d => { err += d })
-  p.on('exit', status => resolve({ status, err: err.trim() }))
+  p.on('close', status => resolve({ status, out: out.trim(), err: err.trim() }))
 })
 
-// What a clone is to become, said before the network is used.
+// The clones not listed: every <org>/<repo> folder with a .git (not
+// node_modules/, nor a file); code/ not there yet, none.
+const unlisted = (existsSync(code) ? readdirSync(code, { withFileTypes: true }) : []).filter(o => o.isDirectory() && o.name !== 'node_modules').flatMap(o => readdirSync(`${code}/${o.name}`).map(r => `${o.name}/${r}`))
+  .filter(r => existsSync(`${code}/${r}/.git`) && !listed.includes(r)).sort()
+
+// What a clone is to become, said before the network is used: a clone with
+// local changes, listed or not, stops it.
 for (const repo of listed) {
   const dir = `${code}/${repo}`
   if (existsSync(`${dir}/.git`) && git(dir, 'status', '--porcelain')) fail(`${repo}: local changes in ${dir}; nothing fetched`)
 }
+for (const repo of unlisted) {
+  const dir = `${code}/${repo}`
+  if (git(dir, 'status', '--porcelain')) fail(`${repo}: not listed, local changes in ${dir}; nothing fetched, nothing removed`)
+}
 
-// Each repository, a few at a time: cloned, or fetched to its main.
+// Each repository, a few at a time: cloned, or fetched to its default branch.
 const cloned = []
 // fetched by sources.sh already (base-linux-haicc, its installer first)
 const fetched = process.argv.filter(a => a.startsWith('--fetched=')).map(a => a.slice('--fetched='.length))
@@ -63,19 +82,24 @@ async function one (repo) {
     cloned.push(repo)
   } else {
     const before = git(dir, 'rev-parse', 'HEAD')
-    const r = await exec('git', ['-C', dir, 'fetch', '-q', '--depth', '1', 'origin', 'main'])
+    // the default branch, the remote's HEAD: ref: refs/heads/<branch>\tHEAD
+    const h = await exec('git', ['-C', dir, 'ls-remote', '--symref', 'origin', 'HEAD'])
+    if (h.status !== 0) fail(`${repo}: ls-remote: ${h.err}`)
+    const branch = /^ref: refs\/heads\/(\S+)\tHEAD$/m.exec(h.out)?.[1] ?? fail(`${repo}: no default branch at origin`)
+    const r = await exec('git', ['-C', dir, 'fetch', '-q', '--depth', '1', 'origin', branch])
     if (r.status !== 0) fail(`${repo}: fetch: ${r.err}`)
-    if (git(dir, 'rev-parse', 'FETCH_HEAD') !== before) { git(dir, 'checkout', '-q', '-B', 'main', 'FETCH_HEAD'); fetched.push(repo) }
+    if (git(dir, 'rev-parse', 'FETCH_HEAD') !== before) { git(dir, 'checkout', '-q', '-B', branch, 'FETCH_HEAD'); fetched.push(repo) }
   }
   // whole: a clone left sparse by an earlier run widened
-  const sparse = String(spawnSync('git', ['-C', dir, 'config', 'core.sparseCheckout'], { stdio: ['ignore', 'pipe', 'ignore'] }).stdout).trim() === 'true'
+  const sparse = String(read('git', ['-C', dir, 'config', 'core.sparseCheckout'], { stderr: 'ignore' }).stdout).trim() === 'true'
   if (sparse) git(dir, 'sparse-checkout', 'disable')
 }
 const queue = [...listed]
 await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) await one(queue.shift()) }))
 
-const unlisted = readdirSync(code, { withFileTypes: true }).filter(o => o.isDirectory() && o.name !== 'node_modules').flatMap(o => readdirSync(`${code}/${o.name}`).map(r => `${o.name}/${r}`))
-  .filter(r => existsSync(`${code}/${r}/.git`) && !listed.includes(r))
+// The clones not listed, removed: the list the truth (their organisation
+// folders kept).
+for (const repo of unlisted) run('rm', ['-rf', `${code}/${repo}`])
 
 // The root, from the active packages' third-party.json.
 const active = listed.filter(r => r.startsWith('haiccing/') && isActive(`${code}/${r}`) && carries(`${code}/${r}`)).sort()
@@ -138,7 +162,7 @@ for (const m of workspaces) {
 const manifest = `${sources}/release/haiccing/manifest.json`
 const release = existsSync(manifest) ? Object.keys(readJson(manifest).packages).length : 0
 console.log(JSON.stringify({
-  code: { repositories: listed.length, cloned: cloned.length, fetched: fetched.sort(), unlisted, active },
+  code: { repositories: listed.length, cloned: cloned.length, fetched: fetched.sort(), removed: unlisted, active },
   root: { workspaces: workspaces.length, third: third.size, fetched: got.fetched, cached: got.cached, github: got.github, addons: got.addons, aliases: Object.keys(aliases).length, omit: JSON.parse(omitted?.list ?? '[]') },
   release: { packages: release },
   bare: Bare.version

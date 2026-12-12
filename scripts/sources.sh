@@ -2,8 +2,9 @@
 # Sources: what CPI's sources/ is filled from, brought up to date; run at a
 # task's start (the model task's step 3), from anywhere. The release part,
 # with plain sh, Bare not there yet: base-linux-haicc cloned into
-# sources/code/, or fetched to its main (local changes stop it), its haicc
-# installed (sources/haicc, its command
+# sources/code/, or fetched to its default branch, the remote's HEAD (git
+# ls-remote --symref), checked out under its name (local changes stop it),
+# its haicc installed (sources/haicc, its command
 # sources/bin/haicc), the pinned Bare and the latest published haiccing
 # release downloaded by it (sources/release, a link to haicc's sources);
 # then sources.js on that Bare, its line of JSON the answer.
@@ -16,8 +17,10 @@ mkdir -p "$src/code/haiccing"
 if [ -d "$linux/.git" ]; then
   [ -z "$(git -C "$linux" status --porcelain)" ] || { echo "haiccing/base-linux-haicc: local changes in $linux; nothing fetched" >&2; exit 1; }
   before=$(git -C "$linux" rev-parse HEAD)
-  git -C "$linux" fetch -q --depth 1 origin main
-  git -C "$linux" checkout -q -B main FETCH_HEAD
+  branch=$(git -C "$linux" ls-remote --symref origin HEAD | awk '$1 == "ref:" && $3 == "HEAD" { sub("^refs/heads/", "", $2); print $2 }')
+  [ -n "$branch" ] || { echo "haiccing/base-linux-haicc: no default branch at origin" >&2; exit 1; }
+  git -C "$linux" fetch -q --depth 1 origin "$branch"
+  git -C "$linux" checkout -q -B "$branch" FETCH_HEAD
   [ "$(git -C "$linux" rev-parse HEAD)" = "$before" ] || set -- "$@" --fetched=haiccing/base-linux-haicc
 else
   git clone -q --depth 1 https://github.com/haiccing/base-linux-haicc "$linux"

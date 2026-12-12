@@ -30,7 +30,7 @@
 import process from 'bare-process'
 import { existsSync, readFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, inLayer } from './lib/run.js'
+import { run, read, inLayer } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
@@ -47,7 +47,8 @@ const work = `${process.cwd()}/workspace`
 const build = `${work}/build`
 
 // code/ brought up to date, the release with it
-const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'pipe', 'inherit'] })
+// (its status only: stdout not read, sources.js's line not ours to print)
+const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'ignore', 'inherit'] })
 if (s.status !== 0) fail('sources.sh failed')
 // base-engineering-platform's, from its clone (code/node_modules/ resolving)
 const { listOf, packagesHere } = await import(`${code}/pear-full-square/base-engineering-platform/index.js`)
@@ -103,7 +104,7 @@ const results = []
 for (const a of affected) {
   if (!a.deployed) { results.push({ ...a, ran: false }); continue }
   const e = readJson(`${build}/${org}/manifest.json`).packages[a.package]
-  const r = spawnSync(process.execPath, [`${build}/${e.file}`, '/test/deployed'], { stdio: ['ignore', 'pipe', 'inherit'], env: { ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])), SOURCES: build } })
+  const r = read(process.execPath, [`${build}/${e.file}`, '/test/deployed'], { stderr: 'inherit', env: { ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])), SOURCES: build } })
   results.push({ ...a, ran: true, ok: r.status === 0, last: String(r.stdout).trim().split('\n').at(-1) })
 }
 const failed = results.filter(r => r.ran && !r.ok)

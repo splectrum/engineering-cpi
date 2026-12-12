@@ -30,6 +30,7 @@
 // text, as git stores it; a file's mode not.
 import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
+import { read } from './run.js'
 import { cpi, sources } from './sources.js'
 import { isLocal, root, copyOf } from './repos.js'
 
@@ -46,9 +47,10 @@ export function codeOf (path, before, after) {
   return a === null || a !== plain(after)
 }
 
+// A command's output, read whole (lib/run.js); a failure thrown.
 const out = (cmd, args) => {
-  const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] })
-  if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr).trim()}`)
+  const r = read(cmd, args)
+  if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr ?? '').trim()}`)
   return String(r.stdout)
 }
 const has = (at, commit) => spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{commit}`]).status === 0
