@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a597969c-3e7b-4e4c-ab03-08fad5f499af/correction/1",
+ "offset": 1797900000037,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "a597969c-3e7b-4e4c-ab03-08fad5f499af",
+  "timestamp": "2026-12-12T06:27:29.588Z",
+  "task": "repos-in-line",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed splitting bare-for-pear off; the human: \"is this not a plan sequencing issue? Why not combine the deletion of repos and the update of sourcing as the first part of the plan...\"; Claude: \"You're right, it's a sequencing problem, not a reason to split the task\""
+ }
+}

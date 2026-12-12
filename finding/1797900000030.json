@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "32e5205b-c9d5-47b8-a4a6-7af08a8a784d/question/1",
+ "offset": 1797900000030,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "32e5205b-c9d5-47b8-a4a6-7af08a8a784d",
+  "timestamp": "2026-12-12T06:13:17.256Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Q10: the last four haiccing packages without state: \"Agreed? Or is package-docs-mrepo superseded?\""
+ }
+}

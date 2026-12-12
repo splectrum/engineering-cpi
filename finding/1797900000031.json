@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "693a131e-f034-49f1-abb5-30b419fc08eb/approval/1",
+ "offset": 1797900000031,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "693a131e-f034-49f1-abb5-30b419fc08eb",
+  "timestamp": "2026-12-12T06:13:59.329Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"agreed, keep package-docs-mrepo\" (base-component-node deleted, the rest kept)"
+ }
+}

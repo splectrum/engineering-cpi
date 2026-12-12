@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6d19403d-5a5b-478c-8067-fea6015b9626/question/1",
+ "offset": 1797900000045,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "6d19403d-5a5b-478c-8067-fea6015b9626",
+  "timestamp": "2026-12-12T07:27:28.472Z",
+  "task": "repos-in-line",
+  "step": "11",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "11 not signed off, two changes within scope in CPI: \"Do you agree with this route and 9.6's content?\" (CPI's base moved to 34fd792, two backlog lines)"
+ }
+}

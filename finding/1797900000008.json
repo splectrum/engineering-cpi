@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4c452c71-028c-403a-ab5e-057f981e6474/correction/1",
+ "offset": 1797900000008,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "4c452c71-028c-403a-ab5e-057f981e6474",
+  "timestamp": "2026-12-12T05:46:28.309Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude read a package.json added to an empty repository as code by the letter (\"So 'info only' can't cover the 15\"); the human: \"apply the spirit of the rules, not the letter: is there functional impact?\""
+ }
+}

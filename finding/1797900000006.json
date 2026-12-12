@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6ffdd48b-557e-4efc-ab9a-380b058e4522/correction/1",
+ "offset": 1797900000006,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "6ffdd48b-557e-4efc-ab9a-380b058e4522",
+  "timestamp": "2026-12-12T05:34:37.797Z",
+  "task": "repos-in-line",
+  "step": "1",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#The directives/`A`, autonomous",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After \"is commit in the task step list?\", the human: \"why do you ask if you should, when it is part of the step?\"; Claude: \"Steps 1 and 2 are A steps, and the step list is your standing authorisation for them\""
+ }
+}

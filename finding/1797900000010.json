@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8a94e4f4-0125-41eb-a26d-a5d0f2e0c086/question/1",
+ "offset": 1797900000010,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "8a94e4f4-0125-41eb-a26d-a5d0f2e0c086",
+  "timestamp": "2026-12-12T05:47:16.271Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Q2: \"Are bare-for-pear's three modules in scope?\", splectrum left out"
+ }
+}

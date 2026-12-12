@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b6ac43b4-4ec1-4555-b86b-f51432ee4529/slip/1",
+ "offset": 1797900000004,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "b6ac43b4-4ec1-4555-b86b-f51432ee4529",
+  "timestamp": "2026-12-12T05:30:55.803Z",
+  "task": "repos-in-line",
+  "step": "1",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#The template and the task's copy/Nothing at or above the position changed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "sources.sh (3) run before 1 and 2, the list's order passed over: \"The release in sources/ is older than base-engineering-cpi's, so the dispatcher can't run yet. I'm bringing sources/ up to date first.\"; logged as 3 after 2, its note saying so; the dispatcher needing sources/ before 3 known from cpi-next, no one reacted here"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c458e8d9-1306-4fa6-baa0-bf819243bbc3/approval/1",
+ "offset": 1797900000019,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "c458e8d9-1306-4fa6-baa0-bf819243bbc3",
+  "timestamp": "2026-12-12T05:59:21.689Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, base-docs-splectral included\""
+ }
+}

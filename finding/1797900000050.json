@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8c19a5f6-7e14-4db4-a18c-5d15f47ca71d/approval/1",
+ "offset": 1797900000050,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "8c19a5f6-7e14-4db4-a18c-5d15f47ca71d",
+  "timestamp": "2026-12-12T07:35:04.725Z",
+  "task": "repos-in-line",
+  "step": "11",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "11's checkpoint after the second closing review's sign-off: \"yes, approved. next?\"; logged"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "520798d1-90b1-4a11-a060-58960f13e069/question/1",
+ "offset": 1797900000018,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "520798d1-90b1-4a11-a060-58960f13e069",
+  "timestamp": "2026-12-12T05:59:03.719Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Shall I settle it this way, base-docs-splectral included?\""
+ }
+}

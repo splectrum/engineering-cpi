@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "817023e8-d211-4ce3-9b60-a71c830358f9/question/1",
+ "offset": 1797900000016,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "817023e8-d211-4ce3-9b60-a71c830358f9",
+  "timestamp": "2026-12-12T05:56:53.821Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Do you agree with keeping the 7 and removing the 8? And should base-docs-splectral stay?\""
+ }
+}

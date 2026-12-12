@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2a33300d-7909-4c67-b7e4-9d4d8e84091a/question/1",
+ "offset": 1797900000038,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "2a33300d-7909-4c67-b7e4-9d4d8e84091a",
+  "timestamp": "2026-12-12T06:28:01.903Z",
+  "task": "repos-in-line",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"Should I rework the plan and step list like this, then send it back to the reviewer (route 4, commit, 5)?\", CPI's early push at 9.3 a deviation from layers.md"
+ }
+}

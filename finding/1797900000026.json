@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "989e8a4d-9269-4a15-8592-72a16351184e/question/1",
+ "offset": 1797900000026,
+ "timestamp": "2026-12-12T09:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 16,
+  "event": "989e8a4d-9269-4a15-8592-72a16351184e",
+  "timestamp": "2026-12-12T06:07:28.969Z",
+  "task": "repos-in-line",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Q8: \"Does dev-env-2-p2p-cluster still exist (archived), so that deletion loses nothing?\""
+ }
+}
