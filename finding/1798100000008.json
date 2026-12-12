@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bb8d897d-ee8d-4770-944e-8c7208980581/decision/1",
+ "offset": 1798100000008,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "bb8d897d-ee8d-4770-944e-8c7208980581",
+  "timestamp": "2026-12-12T16:05:23.643Z",
+  "task": "task-leader-tools",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human set a new rule: \"the task leader should own the logic of list management ... Failures should return to the task leader unless there is approved exception handling.\"; brought into task-leader.md by 9.2"
+ }
+}

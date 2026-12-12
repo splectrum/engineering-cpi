@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6fd1a59f-1da6-49ff-b00e-3dfe6c40cd4d/question/1",
+ "offset": 1798100000019,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "6fd1a59f-1da6-49ff-b00e-3dfe6c40cd4d",
+  "timestamp": "2026-12-12T16:38:17.577Z",
+  "task": "task-leader-tools",
+  "step": "9.1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.1's sign-off (three cold reviews; the implementer had corrected Claude's strict-below placing rule in between), Claude asked: \"Do you approve 9.1, so I can log your checkpoint, commit it, and go on to 9.2\""
+ }
+}

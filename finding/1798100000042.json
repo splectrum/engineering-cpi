@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3a450232-9626-4ec5-9b81-464035253b10/correction/1",
+ "offset": 1798100000042,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "3a450232-9626-4ec5-9b81-464035253b10",
+  "timestamp": "2026-12-12T17:51:27.419Z",
+  "task": "task-leader-tools",
+  "step": "line 44",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human refused the rewrite Claude proposed: \"Just add a correction line and continue\"; logged as a checkpoint on line 44, outcome decided, and 16, its commit, 17 and its commit put in again below the position (cpi/list/route); written: the log append only, a line never rewritten. Step: as the checkpoint names it (the walk by time gives 18; the matter is line 40)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "610a19ae-a95f-4624-ad06-f35f57a11471/question/1",
+ "offset": 1798100000029,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "610a19ae-a95f-4624-ad06-f35f57a11471",
+  "timestamp": "2026-12-12T17:18:22.768Z",
+  "task": "task-leader-tools",
+  "step": "9.5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.5's sign-off (two rounds), Claude asked: \"Do you approve 9.5?\""
+ }
+}

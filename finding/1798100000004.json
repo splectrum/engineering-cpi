@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "81495a52-12e2-4e15-8241-536fc711c862/approval/1",
+ "offset": 1798100000004,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "81495a52-12e2-4e15-8241-536fc711c862",
+  "timestamp": "2026-12-12T12:49:47.327Z",
+  "task": "task-leader-tools",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The record (1)",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved the line and the session.sh design Claude recommended: \"yes, write the task leader tools into WIP and get started.\"; the line taken (43ffc5a)"
+ }
+}

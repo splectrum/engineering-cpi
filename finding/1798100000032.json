@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8fbfafcd-baed-43fe-98dd-eedfd77ab0ea/approval/1",
+ "offset": 1798100000032,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "8fbfafcd-baed-43fe-98dd-eedfd77ab0ea",
+  "timestamp": "2026-12-12T17:24:15.161Z",
+  "task": "task-leader-tools",
+  "step": "line 28",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation of 11's second failure: \"approved, route it with 9.6\"; logged as the evaluation's done, outcome route"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "92a9594e-c550-4ee9-9231-d1c4a359a8f4/slip/1",
+ "offset": 1798100000040,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "92a9594e-c550-4ee9-9231-d1c4a359a8f4",
+  "timestamp": "2026-12-12T17:49:36.413Z",
+  "task": "task-leader-tools",
+  "step": "line 40",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude logged the Environment line's done and checkpoint as line 44, its line in the file, not its position in the list, 40; the new walk (released at 14, sources refreshed by session.sh) placed them on 17's commit line, cpi/next saying \"Next: 18\", 16 and 17 passed; found by Claude itself on the human's \"are you ready for local?\": \"I've just made a slip that needs your decision first\". The log should have said line: 40 on both entries"
+ }
+}

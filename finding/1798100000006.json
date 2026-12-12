@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f0e6a07a-38ad-452e-a4e5-5efb1cb95de5/correction/1",
+ "offset": 1798100000006,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "f0e6a07a-38ad-452e-a4e5-5efb1cb95de5",
+  "timestamp": "2026-12-12T16:02:29.955Z",
+  "task": "task-leader-tools",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human challenged the recommendation to keep the place checks in append: \"Why the place checks?\"; Claude reversed: \"There's no good reason left for them\", the checks to go entirely; written: next-line-only's line already said the list is the task leader's to manage"
+ }
+}

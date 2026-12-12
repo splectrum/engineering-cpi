@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9c116040-6de5-49c0-b1fa-7bf695fdbf35/question/1",
+ "offset": 1798100000043,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "9c116040-6de5-49c0-b1fa-7bf695fdbf35",
+  "timestamp": "2026-12-12T12:48:31.637Z",
+  "task": "task-leader-tools",
+  "step": "1",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Asked where the environment script is stored, Claude recommended scripts/session.sh in CPI with the stored setup script a guarded call, and asked to write the line and take it up"
+ }
+}

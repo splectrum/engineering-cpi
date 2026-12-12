@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "766bfb06-4dab-41b8-95be-0b015c03ef16/question/1",
+ "offset": 1798100000007,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "766bfb06-4dab-41b8-95be-0b015c03ef16",
+  "timestamp": "2026-12-12T16:02:40.517Z",
+  "task": "task-leader-tools",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's revised recommendation (place checks gone, format checks kept, cpi/list/check format only): \"Shall I settle it that way?\""
+ }
+}

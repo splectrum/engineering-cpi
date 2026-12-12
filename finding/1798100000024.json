@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "28f5aa5d-f4da-4561-a26a-4c461fe8866e/approval/1",
+ "offset": 1798100000024,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "28f5aa5d-f4da-4561-a26a-4c461fe8866e",
+  "timestamp": "2026-12-12T17:01:30.576Z",
+  "task": "task-leader-tools",
+  "step": "9.3",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "9.3's checkpoint: \"approved, go on to 9.4\"; logged (checkpoint, approved)"
+ }
+}

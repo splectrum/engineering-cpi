@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "091d4a46-6011-4ed2-bf80-0c9db21b8f7e/question/1",
+ "offset": 1798100000027,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "091d4a46-6011-4ed2-bf80-0c9db21b8f7e",
+  "timestamp": "2026-12-12T17:14:41.191Z",
+  "task": "task-leader-tools",
+  "step": "line 22",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "11 failed on the closing review 11-1 (the CPI copy's links documented nowhere, a fourth module-copy comparison in test.js); Claude asked its evaluation: \"Should I route it that way, with 9.5 and then 10 and 11 again?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "88f06f82-acc6-441d-b6ed-833f990f8168/question/1",
+ "offset": 1798100000035,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "88f06f82-acc6-441d-b6ed-833f990f8168",
+  "timestamp": "2026-12-12T17:32:57.468Z",
+  "task": "task-leader-tools",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the third closing review found nothing open, Claude asked 11's checkpoint (again at 0f8c9d36 once the sign-off was in): \"Do you approve step 11, so I can commit it and hand over to local for steps 12-15?\""
+ }
+}

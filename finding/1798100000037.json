@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "19285712-0c6f-4684-b3f2-85aaae98e47d/slip/1",
+ "offset": 1798100000037,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "19285712-0c6f-4684-b3f2-85aaae98e47d",
+  "timestamp": "2026-12-12T17:34:13.502Z",
+  "task": "task-leader-tools",
+  "step": "12",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/One writer at a time",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Cloud ran cpi/next in the same command as 11's handover commit (line 34), after it, writing two tool-log entries into log.jsonl while local held the layer; found by Claude at 17:43 when git pull refused, the lines set aside to the scratchpad and the file checked out: the same slip as scripts-truthful's at 12, again"
+ }
+}

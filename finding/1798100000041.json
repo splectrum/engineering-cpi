@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d8f55fa9-3904-4a9a-b709-da1acd75f8b7/question/1",
+ "offset": 1798100000041,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "d8f55fa9-3904-4a9a-b709-da1acd75f8b7",
+  "timestamp": "2026-12-12T17:49:53.670Z",
+  "task": "task-leader-tools",
+  "step": "line 44",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked leave to rewrite the append-only log: \"May I remove the two mis-numbered, uncommitted entries from `steps.jsonl` and log them again at position 40?\"; written: the log append only, a line never rewritten. Step: the log's own record of the matter is on line 44 (the walk by time gives 18, never logged; the matter is line 40)"
+ }
+}

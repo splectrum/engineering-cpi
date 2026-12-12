@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f8c8ab62-89eb-4345-a0f2-faf8e8972a59/question/1",
+ "offset": 1798100000025,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "f8c8ab62-89eb-4345-a0f2-faf8e8972a59",
+  "timestamp": "2026-12-12T17:08:25.787Z",
+  "task": "task-leader-tools",
+  "step": "9.4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.4's sign-off (two rounds), Claude asked: \"Do you approve 9.4, so I can log your checkpoint, commit it, and run step 10?\""
+ }
+}

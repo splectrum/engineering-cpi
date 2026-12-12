@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b56d26af-e0e0-410d-8128-4fd9959f6a38/question/1",
+ "offset": 1798100000003,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "b56d26af-e0e0-410d-8128-4fd9959f6a38",
+  "timestamp": "2026-12-12T12:46:46.624Z",
+  "task": "task-leader-tools",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The record (1)",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed the line and its label and asked: \"Should I write this line into the backlog, take the task up with `cpi/wip/take` ... and continue from step 2?\"; the human answered first with \"where is the environment script to be stored?\", Claude then recommending scripts/session.sh called by a guarded stored script"
+ }
+}

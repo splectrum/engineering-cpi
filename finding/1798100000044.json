@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0079e529-a6a1-4c44-9b11-9388da41f24f/correction/1",
+ "offset": 1798100000044,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "0079e529-a6a1-4c44-9b11-9388da41f24f",
+  "timestamp": "2026-12-12T17:52:43.124Z",
+  "task": "task-leader-tools",
+  "step": "16",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Mid-turn: \"don't rewrte history, just append and be honest.\" (the log append only, already written; the correction checkpoint already appended)"
+ }
+}

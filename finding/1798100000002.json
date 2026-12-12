@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "16308f19-ef62-4470-8c05-ceba41ccf4af/decision/1",
+ "offset": 1798100000002,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "16308f19-ef62-4470-8c05-ceba41ccf4af",
+  "timestamp": "2026-12-12T12:46:24.573Z",
+  "task": "task-leader-tools",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The record (1)",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human chose the task by widening it: \"what about combining 3,4 and 5?\", next-line-only, cpi-scripts-helpers and environment-setup pulled in under a new line, task-leader-tools"
+ }
+}

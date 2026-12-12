@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "579d1bd4-2c57-43a3-b30a-2faa8a7da74f/relay/1",
+ "offset": 1798100000038,
+ "timestamp": "2026-12-12T18:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 18,
+  "event": "579d1bd4-2c57-43a3-b30a-2faa8a7da74f",
+  "timestamp": "2026-12-12T17:43:08.174Z",
+  "task": "task-leader-tools",
+  "step": "line 40",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The handover, the layer itself",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's 12-15 back: \"local has run 15, go on to the environment\"; written null: a relay's documentation not what it measures"
+ }
+}
