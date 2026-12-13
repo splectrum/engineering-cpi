@@ -15,7 +15,7 @@
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run } from './run.js'
+import { run, fail } from './run.js'
 import { cpi } from './sources.js'
 
 export function isLocal () {
@@ -48,7 +48,7 @@ export function copyOf (repo) {
     run('mkdir', ['-p', at.slice(0, at.lastIndexOf('/'))])
     run('git', ['clone', '-q', `https://github.com/${repo}`, at])
   }
-  const stop = why => { console.error(`${repo} (${at}): ${why}`); process.exit(1) }
+  const stop = why => fail(`${repo} (${at}): ${why}`)
   if (g(at, 'status', '--porcelain')) stop('local changes; not touched')
   if (g(at, 'symbolic-ref', '--short', 'HEAD') !== 'main') stop('not on main; not touched')
   g(at, 'fetch', '-q', 'origin', 'main')
@@ -63,7 +63,7 @@ export function pushCopy (at) {
   if (push()) return
   g(at, 'fetch', '-q', 'origin', 'main')
   g(at, 'merge', '-q', '--no-edit', 'origin/main')
-  if (!push()) { console.error(`${at}: the push refused, after a merge too`); process.exit(1) }
+  if (!push()) fail(`${at}: the push refused, after a merge too`)
 }
 
 export const resetCopy = at => g(at, 'reset', '-q', '--hard', 'origin/main')

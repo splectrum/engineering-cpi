@@ -60,8 +60,8 @@ a module's copy is its repository as is (`base-docs-package`,
   packages carry: its copies equal (`test.js` checks), its principal's
   package pushed first (12). Written by `test.js` at 8
   and 10 and by `integrate.js` at 13, ignored: the root (every module of
-  `sources/code/`'s root copied to `pear-full-square/`, the package's
-  copies on top, `package.json`, links to `sources/code/`'s
+  `sources/code/`'s root copied to `pear-full-square/`, each the package
+  carries its copy alone, `package.json`, links to `sources/code/`'s
   `node_modules` and lockfile) and `build/`, its output, each a
   package's, written again for the next.
 - **Tombstones**: a file deleted from a module the package built does not
@@ -143,7 +143,9 @@ step 3:
   at `<org>/<repo>`, never committed from cloud; the root the builder
   and the Platform State Report read (`--root=sources/code`).
 - `release/`: the latest published release, as `haicc` downloads it
-  (`haicc/`, its own folder; `bin/haicc`); never written by a task.
+  (`haicc/`, its own folder; `bin/haicc`); never written by a task;
+  haicc's list of source folders pruned between tasks by CPI's planning
+  (`scripts/sources-prune.sh`; `docs/planning/`).
 - `build/`: a build from `code/`, compared with the release
   (`base-package-builder`'s `bundle/diff`, through `scripts/action.js`).
 - `npm/`: the third-party code the root is built from, cached: npm's

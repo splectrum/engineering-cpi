@@ -44,7 +44,7 @@
 import process from 'bare-process'
 import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, inLayer } from './lib/run.js'
+import { run, inLayer, fail } from './lib/run.js'
 import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
 
 const args = process.argv.slice(2)
@@ -57,7 +57,6 @@ if (!arg || !/^(haiccing\/[a-z0-9-]+|[a-z0-9-]+)$/.test(arg) || (drops.length &&
 const [org, pkg] = arg.split('/')
 const name = pkg ? arg : null
 if (name) inLayer()
-const fail = why => { console.error(`${arg}: ${why}`); process.exit(1) }
 const DOCS = `${org}/${org === 'haiccing' ? 'base-docs-haicc' : `base-docs-${org}`}`
 const release = `${sources}/release`
 const gh = (...args) => run('gh', args)
@@ -77,7 +76,7 @@ function sha256Of (text) {
 // code/ and the release brought up to date
 // (its status only: stdout not read, sources.js's line not ours to print)
 const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'ignore', 'inherit'] })
-if (s.status !== 0) fail('sources.sh failed')
+if (s.status !== 0) fail(`${arg}: sources.sh failed`)
 
 // The organisation's release: a manifest, its bundles and addons from the
 // folders given ({ <name>: folder }, the rest sources/release/).
@@ -90,11 +89,11 @@ function orgRelease (tag, manifest, from, notes) {
     const dir = from[n] || release
     const to = `${tmp}/${n.split('/')[1]}.bundle`
     run('cp', [`${dir}/${e.file}`, to])
-    if (sha256(to) !== e.sha256) fail(`${n}: its bundle not as the manifest says (sha256)`)
+    if (sha256(to) !== e.sha256) fail(`${arg}: ${n}: its bundle not as the manifest says (sha256)`)
     files.push(to)
     for (const a of e.addons) {
       run('cp', [`${dir}/addons/${a}`, `${tmp}/x/addons/${a}`])
-      if (sha256(`${tmp}/x/addons/${a}`) !== a) fail(`${n}: addon ${a} not as named (sha256)`)
+      if (sha256(`${tmp}/x/addons/${a}`) !== a) fail(`${arg}: ${n}: addon ${a} not as named (sha256)`)
     }
   }
   run('tar', ['-cf', `${tmp}/addons.tar`, '-C', `${tmp}/x`, 'addons'])
@@ -137,13 +136,13 @@ const ws = `${process.cwd()}/workspace/${name}`
 const build = `${process.cwd()}/workspace/build`
 const pj = readJson(`${sources}/code/${name}/package.json`)
 const commit = pj.signoff?.package?.commit
-if (!commit) fail('no signoff.package on its main')
-if (pj.signoff?.integration?.commit !== commit) fail(`no signoff.integration for ${commit} (integrate.js)`)
+if (!commit) fail(`${arg}: no signoff.package on its main`)
+if (pj.signoff?.integration?.commit !== commit) fail(`${arg}: no signoff.integration for ${commit} (integrate.js)`)
 const tag = `r-${commit.slice(0, 7)}`
 
 // An installer: its own release alone, latest, from the signed-off commit.
 if (!existsSync(`${ws}/modules`)) {
-  if (!existsSync(`${ws}/haicc-install.sh`)) fail('no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer')
+  if (!existsSync(`${ws}/haicc-install.sh`)) fail(`${arg}: no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer`)
   const own = has('release', 'view', tag, '-R', name)
   const plan = { package: name, commit, dry, installer: true, own: { repo: name, tag, assets: ['haicc-install.sh'], there: own } }
   if (!dry && !own) {
@@ -157,10 +156,10 @@ if (!existsSync(`${ws}/modules`)) {
 }
 
 const entry = entriesOf(build, org)[name]
-if (!entry) fail('not in workspace/build/ (integrate.js)')
+if (!entry) fail(`${arg}: not in workspace/build/ (integrate.js)`)
 const { statusOf } = await import(`${builder}/lib/report.js`)
 const report = statusOf(ws, entry.content)
-if (report !== 'current') fail(`its report is ${report}, not current and passed`)
+if (report !== 'current') fail(`${arg}: its report is ${report}, not current and passed`)
 const docsTag = `${name}-${tag}`
 const there = has('release', 'view', docsTag, '-R', DOCS)
 const plan = { package: name, commit, dry, repo: DOCS, tag: docsTag, there }

@@ -8,11 +8,14 @@
 # its haicc installed (sources/haicc, its command
 # sources/bin/haicc), the pinned Bare and the latest published haiccing
 # release downloaded by it (sources/release, a link to haicc's sources);
-# then sources.js on that Bare, its line of JSON the answer.
+# then sources.js on that Bare, its line of JSON the answer. sources/ made,
+# then resolved (pwd -P): run from a copy of CPI, its sources a link to
+# CPI's own, what haicc registers is CPI's own folder, not the copy's.
 #   sh <cpi>/scripts/sources.sh
 set -eu
 cpi=$(cd "$(dirname "$0")/.." && pwd)
-src=$cpi/sources
+mkdir -p "$cpi/sources"
+src=$(cd "$cpi/sources" && pwd -P)
 linux=$src/code/haiccing/base-linux-haicc
 mkdir -p "$src/code/haiccing"
 if [ -d "$linux/.git" ]; then

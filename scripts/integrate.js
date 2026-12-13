@@ -16,9 +16,10 @@
 //                    (lib/prerelease.js, the workspace its root, as step 10
 //                    ran it: a build only from the layer's repositories)
 //   the workspace package, pre-released, compared with its main in code/
-//   (.git/, modules/node_modules/, test-reports/, package.json's signoff left
-//   out): a difference stops it, the files named; step 10 pushed what the
-//   pre-release writes, so none is expected
+//   (lib/modules.js's differing: node_modules, .git, record, a top-level log
+//   left out, a link's text and an exec bit compared; test-reports/ and
+//   package.json's signoff left out here): a difference stops it, the files
+//   named; step 10 pushed what the pre-release writes, so none is expected
 //   movedOn: each carried module whose repository's main in code/ differs
 //   from the package's copy, as is (moved on since the push: said, not
 //   built in; a module this task pushed is its copy)
@@ -30,7 +31,7 @@
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, inLayer } from './lib/run.js'
+import { run, read, inLayer, fail } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
@@ -40,7 +41,6 @@ const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
 if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]'); process.exit(2) }
 inLayer()
-const fail = why => { console.error(`${name}: ${why}`); process.exit(1) }
 const org = name.split('/')[0]
 const code = `${sources}/code`
 const work = `${process.cwd()}/workspace`
@@ -49,15 +49,15 @@ const build = `${work}/build`
 // code/ brought up to date, the release with it
 // (its status only: stdout not read, sources.js's line not ours to print)
 const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'ignore', 'inherit'] })
-if (s.status !== 0) fail('sources.sh failed')
+if (s.status !== 0) fail(`${name}: sources.sh failed`)
 // base-engineering-platform's, from its clone (code/node_modules/ resolving)
 const { listOf, packagesHere } = await import(`${code}/pear-full-square/base-engineering-platform/index.js`)
-if (!existsSync(`${work}/${name}/package.json`)) fail(`not in the workspace (setup.js)`)
+if (!existsSync(`${work}/${name}/package.json`)) fail(`${name}: not in the workspace (setup.js)`)
 
 // The signed-off commit, the package's main in code/; done already for it?
 const pj = readJson(`${code}/${name}/package.json`)
 const commit = pj.signoff?.package?.commit
-if (!commit) fail('no signoff.package on its main')
+if (!commit) fail(`${name}: no signoff.package on its main`)
 if (pj.signoff?.integration?.commit === commit) { console.log(JSON.stringify({ package: name, commit, already: true })); process.exit(0) }
 
 // The packages whose minimal install includes it, but itself: the active
@@ -73,22 +73,20 @@ const bundled = existsSync(`${work}/${name}/modules`)
 let pre = null
 if (bundled) {
   seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
-  pre = preRelease(work, name, workspaceRoot(work, name))
-  if (!pre.ok) fail(`the pre-release failed: ${JSON.stringify(pre)}`)
+  pre = preRelease(work, name, workspaceRoot(name))
+  if (!pre.ok) fail(`${name}: the pre-release failed: ${JSON.stringify(pre)}`)
 }
 
 // The workspace package, as pre-released, against its main
 const ws = `${work}/${name}`
-const diffs = run('sh', ['-c', `diff -rq -x .git -x test-reports "${code}/${name}" "${ws}" || true`])
-  .split('\n').filter(Boolean)
-  .map(l => { const m = /^Only in (.+): (.+)$/.exec(l); const f = m ? `${m[1]}/${m[2]}` : /^Files (.+) and .+ differ$/.exec(l)?.[1] ?? l; return f.replace(`${code}/${name}/`, '').replace(`${ws}/`, '') })
-  .filter(f => f !== 'package.json' && f !== 'modules/node_modules' && !f.startsWith('modules/node_modules/'))
+const { differing, same } = await import('./lib/modules.js')
+const diffs = differing(`${code}/${name}`, ws)
+  .filter(f => f !== 'package.json' && !f.split('/').includes('test-reports'))
 const plain = f => { const j = readJson(f); delete j.signoff; return JSON.stringify(j) }
 if (plain(`${code}/${name}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
-if (diffs.length) fail(`the workspace differs from its main: ${diffs.join('; ')}`)
+if (diffs.length) fail(`${name}: the workspace differs from its main: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in
-const { same } = await import('./lib/modules.js')
 const movedOn = Object.keys(bases()).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
   .filter(m => !same(`${ws}/modules/${m}`, `${code}/${m}`))
   .map(m => ({ module: m, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) }))

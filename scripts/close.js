@@ -6,7 +6,7 @@
 // cloud session's git proxy refuses the deletion).
 //   bare <cpi>/scripts/close.js <label>
 import process from 'bare-process'
-import { git } from './lib/run.js'
+import { git, fail } from './lib/run.js'
 import { engineering } from './lib/sources.js'
 
 const { parseLog } = await import(`${engineering}/index.js`)
@@ -14,7 +14,6 @@ const { parseLog } = await import(`${engineering}/index.js`)
 const label = process.argv[2]
 if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare <cpi>/scripts/close.js <label>'); process.exit(2) }
 const branch = `task/${label}`
-const fail = why => { console.error(why); process.exit(1) }
 git('fetch', '-q', 'origin', 'main')
 // wip/'s lines' labels, a task's or one beneath it
 const labelsIn = lines => lines.map(l => /^\s*- `([^`]+)`:/.exec(l)?.[1]).filter(Boolean)

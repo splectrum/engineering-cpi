@@ -38,7 +38,7 @@
 import process from 'bare-process'
 import { readFileSync, existsSync, lstatSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, git, inLayer } from './lib/run.js'
+import { run, git, inLayer, fail } from './lib/run.js'
 import { writeSignoff } from './lib/signoff.js'
 import { bases, carried, additional } from './lib/layer.js'
 import { codeOf, codeAgainst, changesAgainst, baseRepo, CPI } from './lib/info.js'
@@ -52,7 +52,6 @@ const given = args.filter(a => !a.startsWith('--'))
 const [name, signed] = alsoOnly ? [null, given[0]] : given
 if (given.length !== (alsoOnly ? 1 : 2) || !signed || (name !== null && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) || args.some(a => a.startsWith('--') && !['--dry-run', '--also-only'].includes(a))) { console.error(USAGE); process.exit(2) }
 inLayer()
-const fail = why => { console.error(why); process.exit(1) }
 const dir = name && `workspace/${name}`
 const label = git('symbolic-ref', '--short', 'HEAD').slice('task/'.length)
 const base = bases()

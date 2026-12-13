@@ -18,10 +18,11 @@
 // (the next commit line, commit.js). Run from the layer's root.
 //   bare <cpi>/scripts/update.js <org>/<package> [--bases]
 import process from 'bare-process'
-import { readFileSync, writeFileSync } from 'bare-fs'
+import { writeFileSync } from 'bare-fs'
 import { run, inLayer } from './lib/run.js'
 import { bases, setBase, carried } from './lib/layer.js'
 import { same } from './lib/modules.js'
+import { readJson } from './lib/sources.js'
 
 const args = process.argv.slice(2)
 const name = args.find(a => !a.startsWith('--'))
@@ -29,7 +30,6 @@ const only = args.includes('--bases')
 if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || args.some(a => a.startsWith('--') && a !== '--bases')) { console.error('bare <cpi>/scripts/update.js <org>/<package> [--bases]'); process.exit(2) }
 inLayer()
 const pkg = `workspace/${name}`
-const readJson = f => JSON.parse(readFileSync(f, 'utf8'))
 
 const tests = d => run('sh', ['-c', `cd "${d}" && { find test -type f 2>/dev/null || true; } | sort`])
 const deps = d => JSON.stringify(readJson(`${d}/package.json`).dependencies ?? {})

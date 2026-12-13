@@ -28,14 +28,13 @@
 import process from 'bare-process'
 import { writeFileSync, existsSync, readdirSync, mkdirSync, symlinkSync } from 'bare-fs'
 import { spawn } from 'bare-subprocess'
-import { run, read } from './lib/run.js'
+import { run, read, fail } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { thirdParty } from './lib/third-party.js'
 
 const code = `${sources}/code`
 const listed = readJson(`${cpi}/scripts/sources.json`).code
 const git = (dir, ...args) => run('git', ['-C', dir, ...args])
-const fail = (why) => { console.error(why); process.exit(1) }
 // Its own, not base-engineering-platform's: the platform's clone and
 // code/node_modules/, which its import needs, come later in this run.
 const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'

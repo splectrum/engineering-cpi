@@ -17,7 +17,7 @@
 //   bare <cpi>/scripts/setup.js <org>/<name> [--also]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
-import { run, inLayer } from './lib/run.js'
+import { run, inLayer, fail } from './lib/run.js'
 import { bases, setBase, ALSO, logged, packages } from './lib/layer.js'
 import { CPI } from './lib/info.js'
 
@@ -36,7 +36,7 @@ if (also) {
 }
 if (also && !bases()[name] && logged('11')) { console.error(`${name}: an additional repository is set up before 11, not once 11 is in steps.jsonl`); process.exit(2) }
 const base = bases()[name]
-if (existsSync(dir) && !base) { console.error(`${dir}: there, but no base in workspace/bases.json`); process.exit(1) }
+if (existsSync(dir) && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
 if (also && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
 const tmp = run('mktemp', ['-d'])
 if (base) {

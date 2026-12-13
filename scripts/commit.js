@@ -21,7 +21,7 @@
 //   bare <cpi>/scripts/commit.js ["<note>"]
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
-import { git, inLayer } from './lib/run.js'
+import { git, inLayer, fail } from './lib/run.js'
 import { additional, bases, LIST, LOG } from './lib/layer.js'
 import { additionalCode } from './lib/info.js'
 import { engineering } from './lib/sources.js'
@@ -33,7 +33,6 @@ const args = process.argv.slice(2)
 const given = args[0] === undefined ? null : args[0].trim()
 if (args.length > 1 || given === '' || args.some(a => a.startsWith('--'))) { console.error(USAGE); process.exit(2) }
 inLayer()
-const fail = why => { console.error(why); process.exit(1) }
 
 let list, w
 try {

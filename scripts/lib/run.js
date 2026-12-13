@@ -10,6 +10,8 @@
 //   run(cmd, args, { env, stderr }) -> stdout as a string, trimmed: read's;
 //     a non-zero status printed with its stderr, the script stopped
 //   git(...args) -> run('git', args)
+//   fail(why): the script stopped, the reason on stderr, exit 1: the work
+//     cannot be done
 //   inLayer(): stops unless run from a task layer's root
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
@@ -30,11 +32,13 @@ export function read (cmd, args, { env, stderr = 'pipe' } = {}) {
 
 export function run (cmd, args, opts = {}) {
   const r = read(cmd, args, opts)
-  if (r.status !== 0) { console.error(`${cmd} ${args.join(' ')}: ${String(r.stderr ?? '').trim()}`); process.exit(1) }
+  if (r.status !== 0) fail(`${cmd} ${args.join(' ')}: ${String(r.stderr ?? '').trim()}`)
   return String(r.stdout).trim()
 }
 
 export const git = (...args) => run('git', args)
+
+export function fail (why) { console.error(why); process.exit(1) }
 
 export function inLayer () {
   const branch = String(read('git', ['symbolic-ref', '--short', 'HEAD']).stdout).trim()

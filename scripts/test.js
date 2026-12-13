@@ -13,32 +13,32 @@
 // Before it, each additional repository info only, its copy against its
 // base (lib/info.js, as commit.js checks it; CPI's code allowed); code
 // there stops it. And each module the package carries that another of the
-// task's packages carries too: their copies equal, as is (diff -r), so the
+// task's packages carries too: their copies equal (lib/modules.js's same), so the
 // root's copy, the package's, is every package's; a difference stops it,
 // the modules named. Also run at step 8, the baseline.
 //   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
-import { spawnSync } from 'bare-subprocess'
-import { inLayer } from './lib/run.js'
+import { inLayer, fail } from './lib/run.js'
 import { additionalCode } from './lib/info.js'
 import { additional, bases, packages, carried } from './lib/layer.js'
 import { sources, readJson } from './lib/sources.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
+import { same } from './lib/modules.js'
 
 const name = process.argv[2]
 if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
 inLayer()
 let code
-try { code = additionalCode(additional(), bases()) } catch (err) { console.error(err.message); process.exit(1) }
-if (code.length) { console.error(`code in an additional repository (info only): ${JSON.stringify(code)}`); process.exit(1) }
+try { code = additionalCode(additional(), bases()) } catch (err) { fail(err.message) }
+if (code.length) fail(`code in an additional repository (info only): ${JSON.stringify(code)}`)
 const work = `${process.cwd()}/workspace`
 // Each module carried by another of the task's packages too, its copies equal.
 const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filter(m => carried(name).includes(m))
-  .filter(m => spawnSync('diff', ['-rq', `${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`], { stdio: 'ignore' }).status !== 0).map(m => `${m} (${p})`))
-if (unequal.length) { console.error(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`); process.exit(1) }
+  .filter(m => !same(`${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`)).map(m => `${m} (${p})`))
+if (unequal.length) fail(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`)
 const { listOf } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)
 seedBuild(`${work}/build`, name.split('/')[0], listOf(work, name).filter(p => p !== name))
-const pre = preRelease(work, name, workspaceRoot(work, name))
+const pre = preRelease(work, name, workspaceRoot(name))
 const res = readJson(`${work}/${name}/test-reports/full.json`)
 const sum = k => res.units.reduce((n, u) => n + u[k].passed, 0) + '/' + res.units.reduce((n, u) => n + u[k].total, 0)
 console.log(JSON.stringify({ package: name, ok: pre.ok && res.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit) }))

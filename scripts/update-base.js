@@ -16,14 +16,13 @@
 import process from 'bare-process'
 import { existsSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, git, inLayer } from './lib/run.js'
+import { run, git, inLayer, fail } from './lib/run.js'
 import { bases, setBase, ALSO } from './lib/layer.js'
 import { baseRepo, codeAgainst, CPI } from './lib/info.js'
 
 const name = process.argv[2]
 if (!name || process.argv.length !== 3 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/update-base.js <org>/<name>'); process.exit(2) }
 inLayer()
-const fail = why => { console.error(why); process.exit(1) }
 const also = existsSync(`${ALSO}/${name}`)
 const sub = also ? `${ALSO}/${name}` : `workspace/${name}`
 if (!existsSync(sub)) fail(`${name}: neither a package nor an additional repository in workspace/ (a module: update.js)`)
@@ -59,4 +58,4 @@ setBase(name, main)
 // The info check again, against the new base.
 const code = also && name !== CPI ? codeAgainst(at, main, sub) : []
 console.log(JSON.stringify({ repo: name, from: base, to: main, moved: true, files: files.length, code }))
-if (code.length) { console.error(`${name}: code in an additional repository (info only): ${code.join(', ')}`); process.exit(1) }
+if (code.length) fail(`${name}: code in an additional repository (info only): ${code.join(', ')}`)

@@ -4,34 +4,39 @@
 // bundles, entries and addons of the packages given (base-boot-boot's
 // added: a test set boots with it), then base-package-builder's
 // package-test.js over the workspace package, the workspace its root and
-// the builder the root's (a package's copy on top of its clone: a task's
+// the builder the root's (a package's copy alone, not its clone: a task's
 // change to the builder the one run; its imports by name sources/code/'s,
 // through the root's node_modules). A build is only ever from the layer's
 // repositories, never from sources/code/ alone (steps 8, 10, 13). It
 // writes into the package what the builder generates (its module copies,
 // modules/README.md, third-party.json, test-reports/), so what is pushed is
 // what is released. Its line returned, parsed (ok false: a unit failed);
-// no line, the script stopped.
+// no line, the script stopped. Imports lib/layer.js, which loads
+// base-engineering-cpi's module from sources/code/ at its import
+// (lib/sources.js): never imported before sources/code/ is filled.
 // The root, the workspace (workspaceRoot): every module of sources/code/'s
 // root copied to workspace/pear-full-square/ (a module the package comes to need found
 // there), each the package carries the package's copy alone (the task's
 // change kept; the copy is the module's repository as is); the
 // third-party code and the lockfile sources/code/'s, linked. Our modules
-// are pear-full-square's: another organisation's stops it.
-// A module's file deleted by a tombstone: an empty file at
-// workspace/tombstones/<org>/<module>/<path>, committed in the layer; removed
-// after the copy, so the assembly drops it from the package's copy (the
-// clone's would come back on top otherwise), each run. Only
+// are pear-full-square's: another organisation's stops it. The modules a
+// package carries listed by lib/layer.js's carried, from the current
+// folder's workspace/, the layer's root.
+// A file deleted from a module the package does not carry, by a tombstone:
+// an empty file at workspace/tombstones/<org>/<module>/<path>, committed in
+// the layer; removed after copying the module's clone, each run. A carried
+// module needs none: its copy alone is the root's. Only
 // pear-full-square/<module>/<path> of a module in the root: another stops
 // it; one whose file is not there said (stderr), nothing removed.
 //   seedBuild(build, org, packages)
-//   workspaceRoot(work, name) -> the root, work
+//   workspaceRoot(name) -> the root, the current folder's workspace/
 //   preRelease(work, name, root) -> { package, report, ok, content }
 //     root: workspaceRoot's
 import process from 'bare-process'
-import { writeFileSync, existsSync, readdirSync } from 'bare-fs'
-import { run, read } from './run.js'
+import { writeFileSync, existsSync } from 'bare-fs'
+import { run, read, fail } from './run.js'
 import { sources, readJson, entriesOf } from './sources.js'
+import { carried as carriedBy } from './layer.js'
 
 const release = `${sources}/release`
 
@@ -42,7 +47,7 @@ export function seedBuild (build, org, packages) {
   const manifest = { packages: {}, depends: readJson(`${release}/${org}/manifest.json`).depends }
   for (const p of new Set([...packages, `${org}/base-boot-boot`])) {
     const e = released[p]
-    if (!e) { console.error(`${p}: not in the release, nothing to seed it from`); process.exit(1) }
+    if (!e) fail(`${p}: not in the release, nothing to seed it from`)
     run('cp', [`${release}/${e.file}`, `${build}/${e.file}`])
     for (const a of e.addons) run('cp', [`${release}/addons/${a}`, `${build}/addons/${a}`])
     manifest.packages[p] = e
@@ -50,13 +55,13 @@ export function seedBuild (build, org, packages) {
   writeFileSync(`${build}/${org}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n')
 }
 
-export function workspaceRoot (work, name) {
+export function workspaceRoot (name) {
   const code = `${sources}/code`
+  const work = `${process.cwd()}/workspace`
   const pkg = `${work}/${name}`
-  const orgs = existsSync(`${pkg}/modules`) ? readdirSync(`${pkg}/modules`).filter(o => o !== 'node_modules' && !o.includes('.')) : []
-  const other = orgs.filter(o => o !== 'pear-full-square')
-  if (other.length) { console.error(`${name}: modules of ${other.join(', ')}; only pear-full-square's are built here`); process.exit(1) }
-  const carried = orgs.length ? readdirSync(`${pkg}/modules/pear-full-square`).map(m => `pear-full-square/${m}`) : []
+  const carried = carriedBy(name)
+  const other = [...new Set(carried.map(m => m.split('/')[0]))].filter(o => o !== 'pear-full-square')
+  if (other.length) fail(`${name}: modules of ${other.join(', ')}; only pear-full-square's are built here`)
   const top = readJson(`${code}/package.json`)
   run('rm', ['-rf', `${work}/pear-full-square`])
   for (const m of top.workspaces) {
@@ -74,7 +79,7 @@ export function workspaceRoot (work, name) {
   const graves = run('sh', ['-c', `[ -d "${work}/tombstones" ] && cd "${work}/tombstones" && find . -type f | sed 's|^\\./||' || true`]).split('\n').filter(Boolean)
   for (const g of graves) {
     const [org, mod, ...rest] = g.split('/')
-    if (org !== 'pear-full-square' || !rest.length || !workspaces.includes(`${org}/${mod}`)) { console.error(`tombstones/${g}: not pear-full-square/<module>/<path> of a module here`); process.exit(1) }
+    if (org !== 'pear-full-square' || !rest.length || !workspaces.includes(`${org}/${mod}`)) fail(`tombstones/${g}: not pear-full-square/<module>/<path> of a module here`)
     if (existsSync(`${work}/${g}`)) run('rm', ['-rf', `${work}/${g}`])
     else console.error(`tombstones/${g}: no such file, nothing removed`)
   }
@@ -87,5 +92,5 @@ export function workspaceRoot (work, name) {
 export function preRelease (work, name, root) {
   const pre = read(process.execPath, [`${root}/pear-full-square/base-package-builder/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stderr: 'inherit' })
   const line = String(pre.stdout).trim().split('\n').at(-1)
-  try { return JSON.parse(line) } catch { console.error(`${name}: the pre-release failed: ${line}`); process.exit(1) }
+  try { return JSON.parse(line) } catch { fail(`${name}: the pre-release failed: ${line}`) }
 }

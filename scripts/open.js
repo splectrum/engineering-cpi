@@ -2,14 +2,14 @@
 // empty step log, steps.jsonl (docs/execution/steps.md, "The log"), and pushed.
 //   bare <cpi>/scripts/open.js <label>
 import process from 'bare-process'
-import { git, run } from './lib/run.js'
+import { git, run, fail } from './lib/run.js'
 
 const label = process.argv[2]
 if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare <cpi>/scripts/open.js <label>'); process.exit(2) }
 const branch = `task/${label}`
 
 git('fetch', '-q', 'origin', 'main')
-if (git('ls-remote', '--heads', 'origin', branch)) { console.error(`${branch}: exists`); process.exit(1) }
+if (git('ls-remote', '--heads', 'origin', branch)) fail(`${branch}: exists`)
 // The tree: model-task/'s, an empty steps.jsonl added, through an index of
 // its own (the checkout's left as it is).
 const tmp = run('mktemp', ['-d'])
