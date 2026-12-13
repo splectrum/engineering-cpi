@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "98a30ec6-c2ba-4107-baff-ca9b893b8f20/question/1",
+ "offset": 1798200000038,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "98a30ec6-c2ba-4107-baff-ca9b893b8f20",
+  "timestamp": "2026-12-13T03:49:39.626Z",
+  "task": "cpi-tools-once",
+  "step": "9.8",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.8's sign-off with no findings, Claude asked: \"Do you approve 9.8, so I can commit it and run step 10, the package's pre-release test?\""
+ }
+}

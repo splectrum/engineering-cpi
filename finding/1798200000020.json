@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ef536e13-9c62-466c-9404-a1e618d99339/question/1",
+ "offset": 1798200000020,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "ef536e13-9c62-466c-9404-a1e618d99339",
+  "timestamp": "2026-12-12T19:17:40.896Z",
+  "task": "cpi-tools-once",
+  "step": "6",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked 6's checkpoint: \"Do you approve the workspace setup, so I can go on with 7, the module update, and 8, the baseline test?\""
+ }
+}

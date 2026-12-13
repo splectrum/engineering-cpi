@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ae9b9ffe-e166-4930-94db-15dcbb1f929e/question/1",
+ "offset": 1798200000028,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "ae9b9ffe-e166-4930-94db-15dcbb1f929e",
+  "timestamp": "2026-12-12T19:36:36.655Z",
+  "task": "cpi-tools-once",
+  "step": "9.4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.4's sign-off on its second pass, Claude asked: \"Do you approve 9.4, so I can commit it and move on to 9.5, CPI's real path?\""
+ }
+}

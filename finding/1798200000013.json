@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "18fd4776-d9f6-44de-8534-c3c25f7573ad/correction/1",
+ "offset": 1798200000013,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "18fd4776-d9f6-44de-8534-c3c25f7573ad",
+  "timestamp": "2026-12-12T19:12:39.351Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human turned down the rule amendment Claude proposed and moved sources/' upkeep out of the task: \"can't sources be done by the backlog manager prior to a task?\"; layers.md kept as is; written false: docs/planning/ then said nothing of sources/' upkeep (written there by 9.5)"
+ }
+}

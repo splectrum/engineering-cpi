@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1428f7f6-53f2-48d1-8044-b3bc0c82bbf7/decision/1",
+ "offset": 1798200000015,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "1428f7f6-53f2-48d1-8044-b3bc0c82bbf7",
+  "timestamp": "2026-12-12T19:15:04.081Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"you can remove it here, but as a script it works on main and is owned by cpi-plan. We are building this functionality up.\"; a new script sources-prune.sh, CPI's planning's, run once from the copy at 9.5 (against Claude's answer that the removal wait for the next grooming)"
+ }
+}

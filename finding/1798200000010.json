@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3afc2b1d-2e6a-4d15-befb-79a2fffb167b/question/1",
+ "offset": 1798200000010,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "3afc2b1d-2e6a-4d15-befb-79a2fffb167b",
+  "timestamp": "2026-12-12T19:09:31.455Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human asked what finding 9's insert is about, then \"shouldn't it work on append only?\"; Claude explained the list is edited only below the position and asked: \"Which did you mean, 1, 2, or something else?\""
+ }
+}

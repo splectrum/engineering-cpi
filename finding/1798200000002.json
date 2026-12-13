@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "fcbde4e8-4a4c-4a2a-aa8b-c6bd5b9f74ec/decision/1",
+ "offset": 1798200000002,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "fcbde4e8-4a4c-4a2a-aa8b-c6bd5b9f74ec",
+  "timestamp": "2026-12-12T18:48:31.208Z",
+  "task": "cpi-tools-once",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human chose the task by widening it: \"could you include the first two of other options?\"; insert-all-reverify and reset-route-clause joined the six, one line cpi-tools-once pulling in eight, written and pushed to main by Claude (1702d5d)"
+ }
+}

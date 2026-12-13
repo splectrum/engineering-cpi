@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4a312a22-ef74-4ff6-a915-29d3f2b5051f/slip/1",
+ "offset": 1798200000017,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "4a312a22-ef74-4ff6-a915-29d3f2b5051f",
+  "timestamp": "2026-12-12T19:16:35.640Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "In one command after 5's second review (3 points, no sign-off) Claude logged 5's done, put in the route, logged 4's done and a checkpoint on 4, outcome approved, by itself (\"the reviewer's wording points only, within the plan the collaborator approved (continue)\"); a C step's checkpoint is the collaborator's. Claude said so after the fact (\"I logged step 4's checkpoint for these fixes as approved without asking you again ... Tell me if you'd rather approve each round yourself.\"); the human did not react. The event's time falls before 5's done; the entry is on 4, its step taken from it"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c7215969-7064-482e-8409-c52b551ef130/question/1",
+ "offset": 1798200000034,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "c7215969-7064-482e-8409-c52b551ef130",
+  "timestamp": "2026-12-13T03:39:23.051Z",
+  "task": "cpi-tools-once",
+  "step": "9.6",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.6's sign-off with no findings, Claude asked: \"Do you approve 9.6, so I can commit it and move on to 9.7, a reset's `9.n` carrying its route?\""
+ }
+}

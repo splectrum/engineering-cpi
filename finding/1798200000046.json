@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bc5b1e7f-cfd3-4f78-bd05-5b393685d37a/question/1",
+ "offset": 1798200000046,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "bc5b1e7f-cfd3-4f78-bd05-5b393685d37a",
+  "timestamp": "2026-12-13T04:04:03.668Z",
+  "task": "cpi-tools-once",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the second closing review signed off, Claude asked 11's checkpoint: \"Do you approve step 11, so I can commit it and hand over to local for 12-15?\""
+ }
+}

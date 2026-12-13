@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "842650bd-441c-4bd9-8aeb-83f442b289fa/question/1",
+ "offset": 1798200000036,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "842650bd-441c-4bd9-8aeb-83f442b289fa",
+  "timestamp": "2026-12-13T03:43:07.211Z",
+  "task": "cpi-tools-once",
+  "step": "9.7",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.7's sign-off on its second pass (the new test rewritten to reach routeLines), Claude asked: \"Do you approve 9.7, so I can commit it and move on to 9.8, the principal's test page?\""
+ }
+}

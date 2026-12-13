@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8853acae-c111-43d0-9d23-38d37ca22fe3/slip/1",
+ "offset": 1798200000042,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "8853acae-c111-43d0-9d23-38d37ca22fe3",
+  "timestamp": "2026-12-13T03:57:03.465Z",
+  "task": "cpi-tools-once",
+  "step": "line 36",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation's done (outcome route) appended by hand as line 37, the route's commit line, not 36, the evaluation's; commit.js then took it as the commit line's done and committed (df834a8), so the evaluation line has no entry and the commit line no signedOff of its own. Claude caught it at 03:57:28 (\"I gave the evaluation's `done` entry the commit line's position (37) instead of the evaluation's own (36)\") and left it, append only; the human did not react. Repeats task-leader-tools's position slip (line 44 for 40)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0e5c0dd9-30fd-43ae-b450-004c4c2aade3/question/1",
+ "offset": 1798200000007,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "0e5c0dd9-30fd-43ae-b450-004c4c2aade3",
+  "timestamp": "2026-12-12T19:02:59.170Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked 4's checkpoint: \"Do you approve step 4's plan and step list, so I can commit it and pass it to the reviewer for step 5?\""
+ }
+}

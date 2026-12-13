@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bcfeb7d4-fa5b-4bb8-b5a2-fac12ad688f3/question/1",
+ "offset": 1798200000040,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "bcfeb7d4-fa5b-4bb8-b5a2-fac12ad688f3",
+  "timestamp": "2026-12-13T03:56:09.779Z",
+  "task": "cpi-tools-once",
+  "step": "line 36",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "11 failed on the closing review (CPI copy's prerelease.js header, its tombstone sentence still on top, 9.4 having fixed l. 7 only); Claude asked its evaluation: \"Do you agree to route 11 back through a new 9.9 for the tombstone sentence, and to add the import-style line to the backlog?\""
+ }
+}

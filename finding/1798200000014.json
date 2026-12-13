@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f4f4efd8-3a8f-418f-a42a-804a57822a3e/question/1",
+ "offset": 1798200000014,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "f4f4efd8-3a8f-418f-a42a-804a57822a3e",
+  "timestamp": "2026-12-12T19:12:49.476Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude restated the reading (rule kept, removal at grooming, outside any task) and asked: \"Is that the reading you meant, and do you agree with those two answers?\""
+ }
+}

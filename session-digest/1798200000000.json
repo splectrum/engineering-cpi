@@ -1,0 +1,52 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/19",
+ "offset": 1798200000000,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "start": "2026-12-12T18:45:07.373Z",
+  "end": "2026-12-13T04:23:47.581Z",
+  "tasks": [
+   "cpi-tools-once"
+  ],
+  "steps": [
+   "0",
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "9.5",
+   "9.6",
+   "9.7",
+   "9.8",
+   "10",
+   "11",
+   "9.9",
+   "12",
+   "13",
+   "14",
+   "15"
+  ],
+  "stepsAgain": [
+   "4",
+   "5",
+   "10",
+   "11"
+  ],
+  "lastEvent": "300b2688-ce5d-481e-b293-9b4100702de5",
+  "summary": "After the clear the human asked what was next; Claude recommended bundling the six CPI-script cleanups, the human widened it with the two base-engineering-cpi list lines, and Claude wrote and took up cpi-tools-once, eight lines pulled in. A researcher did 4's legwork; the human settled sources-list-stale's open question (CPI's real path, the stale entry unlinked) and approved the plan. The plan review went three rounds, back to 4 twice by its route: on the unlink touching sources/ Claude proposed amending layers.md's rule; the human questioned insert against append only, then turned the amendment down, putting sources/' upkeep with CPI's planning, a new script sources-prune.sh run once here; Claude logged the third round's 4 checkpoint itself. Items 9.1-9.8 ran implementer, cold reviewer, checkpoint, four of them sent back once by their review and done again in place; 9.5's one real run, logged after its sign-off, needed a second sign-off. The closing review failed on a tombstone sentence 9.4 had missed; the human routed it through 9.9 with a backlog line, the evaluation logged under the commit line's position and the route's commit lines put in late; the second closing review signed off. Cloud ran the dispatcher after its handover commit again; local pushed, integrated, released and found no ripple; the human carried it back and the digest began. The two digests compared by the task leader: 49 findings by the fresh agent, 28 by the task leader, 27 held by both; the task leader's one more a slip at 11 (logged done before failed); 50 kept. Proposals: promote 0 and 6, again."
+ }
+}

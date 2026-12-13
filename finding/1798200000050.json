@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "05a71a6c-0f70-4543-bdb8-c260eb1900f5/slip/1",
+ "offset": 1798200000050,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "05a71a6c-0f70-4543-bdb8-c260eb1900f5",
+  "timestamp": "2026-12-13T03:56:01.224Z",
+  "task": "cpi-tools-once",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "11 logged done then failed by the task leader; the rule: 11 logged failed, its note the change found (no done)"
+ }
+}

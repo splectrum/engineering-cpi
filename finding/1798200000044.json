@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "32518e3a-e043-49ca-8add-30c8e5a7ee45/question/1",
+ "offset": 1798200000044,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "32518e3a-e043-49ca-8add-30c8e5a7ee45",
+  "timestamp": "2026-12-13T04:01:12.630Z",
+  "task": "cpi-tools-once",
+  "step": "9.9",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.9's sign-off on its second pass, Claude asked: \"Do you approve 9.9, so I can commit it and run 10 and 11 again?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1864a685-c724-4282-acd0-6867ffcac0d7/question/1",
+ "offset": 1798200000001,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "1864a685-c724-4282-acd0-6867ffcac0d7",
+  "timestamp": "2026-12-12T18:47:02.663Z",
+  "task": "cpi-tools-once",
+  "step": "1",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "At grooming, nothing in progress, Claude recommended bundling the six CPI-script lines (cpi-scripts-one-each) and asked: \"Shall I write the grouped `cpi-scripts-one-each` line into `backlog/README.md`, or would you rather take one of the other options?\"; the next chosen the collaborator's (step 1 from the transcript, 0-2 logged late)"
+ }
+}

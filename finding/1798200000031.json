@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "563fc994-862c-4963-ac42-17944edc4a92/slip/1",
+ "offset": 1798200000031,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "563fc994-862c-4963-ac42-17944edc4a92",
+  "timestamp": "2026-12-12T19:48:33.008Z",
+  "task": "cpi-tools-once",
+  "step": "9.5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "9.5's one real run (sources-prune.sh from the copy on cloud's sources/) done after the reviewer's sign-off and logged as a done on 9.5 after it, so the walk awaited a sign-off again; Claude caught it at once (\"I made a logging slip: I recorded the run after the reviewer's sign-off instead of before it\") and had the reviewer check the run and sign off again; the human did not react"
+ }
+}

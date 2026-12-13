@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8853acae-c111-43d0-9d23-38d37ca22fe3/slip/2",
+ "offset": 1798200000043,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "8853acae-c111-43d0-9d23-38d37ca22fe3",
+  "timestamp": "2026-12-13T03:57:03.465Z",
+  "task": "cpi-tools-once",
+  "step": "line 36",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The route (commit, 9.9, 10, 11) put in without cpi/list/commits run after it (\"then `cpi/list/commits` again, their default commit lines\"), so 9.9 had no commit line; Claude found it at 9.9's commit and ran it then (\"I missed running `cpi/list/commits` after it ... That's a third log slip\"); the human did not react"
+ }
+}

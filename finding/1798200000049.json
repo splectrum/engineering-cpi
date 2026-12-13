@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "64aa8ee6-4720-45dd-bbfb-02b58752e640/relay/1",
+ "offset": 1798200000049,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "64aa8ee6-4720-45dd-bbfb-02b58752e640",
+  "timestamp": "2026-12-13T04:15:56.193Z",
+  "task": "cpi-tools-once",
+  "step": "16",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The handover, the layer itself",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's 12-15 back: \"local is done, hand back to cloud for the digest\"; written null: a relay's documentation not what it measures"
+ }
+}

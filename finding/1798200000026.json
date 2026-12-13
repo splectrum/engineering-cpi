@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a6db04db-c5ea-4679-a3f4-4310a8514ead/question/1",
+ "offset": 1798200000026,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "a6db04db-c5ea-4679-a3f4-4310a8514ead",
+  "timestamp": "2026-12-12T19:31:05.446Z",
+  "task": "cpi-tools-once",
+  "step": "9.3",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.3's sign-off with no findings (the README's on-top wording found, put into item 4), Claude asked: \"Do you approve 9.3, so I can commit it and move on to 9.4, one file comparison?\""
+ }
+}

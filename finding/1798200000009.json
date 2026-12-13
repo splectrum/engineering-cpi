@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "89c0382c-d170-4acf-b181-124ef8a01dc9/question/1",
+ "offset": 1798200000009,
+ "timestamp": "2026-12-13T04:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 19,
+  "event": "89c0382c-d170-4acf-b181-124ef8a01dc9",
+  "timestamp": "2026-12-12T19:06:54.845Z",
+  "task": "cpi-tools-once",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/layers.md#The workspace/Changes in `workspace/` only",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "5's first review (9 findings, no sign-off) routed back to 4; on finding 2 (the unlink touching sources/) Claude proposed amending the rule rather than working round it: \"Do you agree to amend the rule in `layers.md` with that wording?\"; a rule's change the collaborator's"
+ }
+}
