@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "10ce53ca-8f71-44a8-b048-e1c52bc968dd/correction/1",
+ "offset": 1798300000020,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "10ce53ca-8f71-44a8-b048-e1c52bc968dd",
+  "timestamp": "2026-12-13T05:37:57.636Z",
+  "task": "platform-data-hdlc",
+  "step": "4",
+  "concerns": "haiccing/base-docs-package/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected Claude's framing (the builder's tools into the generic layer, a backlog line builder-internal-tools proposed): \"we use generic for testing, not for building. That is wrong naming.\""
+ }
+}

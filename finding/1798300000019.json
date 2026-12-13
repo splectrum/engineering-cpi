@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bb3a4eda-a500-4968-a962-b38b602161a3/correction/1",
+ "offset": 1798300000019,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "bb3a4eda-a500-4968-a962-b38b602161a3",
+  "timestamp": "2026-12-13T05:33:45.808Z",
+  "task": "platform-data-hdlc",
+  "step": "4",
+  "concerns": "haiccing/base-docs-package/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected Claude's account of a clone (its specific layer replaced, per base-docs-package): \"a clone 'is' the builder. A newly created package uses 'internal tools' to build itself.\""
+ }
+}

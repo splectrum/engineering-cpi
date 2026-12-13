@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1db35fe0-f8ba-408f-84c9-758b5495311f/question/1",
+ "offset": 1798300000064,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "1db35fe0-f8ba-408f-84c9-758b5495311f",
+  "timestamp": "2026-12-13T08:34:12.283Z",
+  "task": "platform-data-hdlc",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/11 back to 9",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review left two points (pkgm-base-check's \"ours\", within scope; single organisation names in CPI's code); Claude recommended routing the first as 9.7, a backlog line for the second: \"How do you want each point handled?\""
+ }
+}

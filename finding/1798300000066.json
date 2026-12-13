@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1b46bcea-988e-4178-b64c-b296e15747f3/slip/1",
+ "offset": 1798300000066,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "1b46bcea-988e-4178-b64c-b296e15747f3",
+  "timestamp": "2026-12-13T08:35:18.168Z",
+  "task": "platform-data-hdlc",
+  "step": "line 36",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Its evaluation put in",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the evaluation was put in directly after the failed 11, cpi/list/commits (run after the route) put a commit line between them (line 35, \"Commit: 11's point\"), the evaluation moved to 36; not noticed by Claude or the second closing review; the cause of the mis-logged entry that followed"
+ }
+}

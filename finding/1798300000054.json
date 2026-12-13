@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "551f82bb-d35a-4894-b64d-c04ba7fc483e/question/1",
+ "offset": 1798300000054,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "551f82bb-d35a-4894-b64d-c04ba7fc483e",
+  "timestamp": "2026-12-13T07:32:02.638Z",
+  "task": "platform-data-hdlc",
+  "step": "9.5",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The implementer stopped at \"the release's manifests\" (nothing said what to take); Claude proposed dropping them and one pins reader: \"Do you agree to drop the manifests and to the shared pins reader?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a2495a9b-0db6-476b-ba58-bfb411a9fdee/decision/1",
+ "offset": 1798300000006,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "a2495a9b-0db6-476b-ba58-bfb411a9fdee",
+  "timestamp": "2026-12-13T04:48:46.389Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human asked for a grooming tool: \"The reason I favour a script for adding to the backlog (simple version now), because then we can wrap in the commit of main. And we have another action for the cpi-plan protocol.\"; the cpi-plan line followed"
+ }
+}

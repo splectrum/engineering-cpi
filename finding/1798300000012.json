@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c32bb58c-6cce-4cba-a6be-ab563f0508eb/approval/1",
+ "offset": 1798300000012,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "c32bb58c-6cce-4cba-a6be-ab563f0508eb",
+  "timestamp": "2026-12-13T05:00:26.541Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human's go-ahead on the grooming: \"ok, that all makes sense ... Let's do what we planned: 1.8 and 9.\"; Claude wrote and committed three lines (platform-data-hdlc, cpi-plan, log-by-hand) in afc4f00; grooming has no written rules yet (planning-docs)"
+ }
+}

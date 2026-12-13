@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0a1e1d7b-c031-4d32-9d0e-10b369b87e79/slip/1",
+ "offset": 1798300000067,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "0a1e1d7b-c031-4d32-9d0e-10b369b87e79",
+  "timestamp": "2026-12-13T08:35:27.100Z",
+  "task": "platform-data-hdlc",
+  "step": "line 36",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation's done (outcome route) appended on line 35, the commit line, not the evaluation's; Claude caught it and appended the right one on line 36 (\"the previous entry mis-logged on line 35 ... the dispatcher position read as the next line\"), the stray entry left, line 35's commit never run as such"
+ }
+}

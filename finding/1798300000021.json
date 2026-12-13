@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "46f11532-736b-4522-b481-e04d47c9ae6f/correction/1",
+ "offset": 1798300000021,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "46f11532-736b-4522-b481-e04d47c9ae6f",
+  "timestamp": "2026-12-13T05:43:47.280Z",
+  "task": "platform-data-hdlc",
+  "step": "4",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human turned down Claude's second proposed backlog line (package-self-build) and its reading: \"I don't want the package to read external sources ... it 'accept in' ... Don't put another backlog item, you are creating items for hypotheticals\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "712caff9-6a03-4a10-b0af-43f96be2861a/question/1",
+ "offset": 1798300000034,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "712caff9-6a03-4a10-b0af-43f96be2861a",
+  "timestamp": "2026-12-13T06:20:41.235Z",
+  "task": "platform-data-hdlc",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the re-review's 6 points Claude put one decision, where the builder gets the platforms: \"(a) The package's own `package.json` declares them ... (b) The root that `sources.js` writes ... I recommend (a). Which do you want?\""
+ }
+}

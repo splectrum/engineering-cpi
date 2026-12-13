@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8a211c6e-a360-4679-848f-a27f5d08a9c4/slip/79",
+ "offset": 1798300000079,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "8a211c6e-a360-4679-848f-a27f5d08a9c4",
+  "timestamp": "2026-12-13T07:09:26.300Z",
+  "task": "platform-data-hdlc",
+  "step": "9.3",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "plan.md's \"Task\" restatement still says the report's \"types registered in CPI\" after Settled 14 dropped the types at 9.3; not brought to it, no review caught it",
+  "concerns": "platform-data-hdlc/plan.md"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0272ed81-ed14-45ba-b9e5-eff66b062994/question/1",
+ "offset": 1798300000001,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "0272ed81-ed14-45ba-b9e5-eff66b062994",
+  "timestamp": "2026-12-13T04:30:04.281Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "At grooming, nothing in progress, Claude proposed the owed log-notes line then the backlog's first, platform-offload: \"Shall I write the log-notes line into `backlog/README.md` and commit it to `main`, then take up `platform-offload` as the next task?\""
+ }
+}

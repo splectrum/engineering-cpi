@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7c8892a3-6489-4830-8e40-278d4170b03b/question/1",
+ "offset": 1798300000052,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "7c8892a3-6489-4830-8e40-278d4170b03b",
+  "timestamp": "2026-12-13T07:23:49.767Z",
+  "task": "platform-data-hdlc",
+  "step": "9.4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.4's sign-off (three points, fixed) Claude asked: \"9.4 needs your checkpoint. Do you approve it?\""
+ }
+}

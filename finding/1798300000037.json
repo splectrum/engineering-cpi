@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5c2987b0-341b-4dc9-b777-36dee2d10088/question/1",
+ "offset": 1798300000037,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "5c2987b0-341b-4dc9-b777-36dee2d10088",
+  "timestamp": "2026-12-13T06:37:52.544Z",
+  "task": "platform-data-hdlc",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the human's \"if you update the engineering-cpi package, then that functionality only comes into play upon release\" Claude asked which of two readings: \"Which do you mean?\""
+ }
+}

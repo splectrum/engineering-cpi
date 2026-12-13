@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ba85f3ba-b0e0-4c04-825f-8fefa4cb71e6/approval/1",
+ "offset": 1798300000059,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "ba85f3ba-b0e0-4c04-825f-8fefa4cb71e6",
+  "timestamp": "2026-12-13T08:17:41.896Z",
+  "task": "platform-data-hdlc",
+  "step": "line 29",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation of 10's failure: \"yes, route it, go ahead\"; logged as the evaluation's done, outcome route, but under line 30 (the slip below)"
+ }
+}

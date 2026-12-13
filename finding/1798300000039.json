@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "247ed513-ffea-4ac9-a499-50fe73cd1468/slip/1",
+ "offset": 1798300000039,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "247ed513-ffea-4ac9-a499-50fe73cd1468",
+  "timestamp": "2026-12-13T06:39:56.024Z",
+  "task": "platform-data-hdlc",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The third review left 3 points (18 not N/A, 9.1's reach, the twin's line); Claude changed plan.md and the list in place (18 marked N/A, the 9.1 and 11 lines rewritten, by hand) and had the reviewer sign off, without the route 5 carries (4, commit, 5): \"I fixed them inside the same step 5, so no route back to 4 was needed\"; the human approved 5 after, not reacting"
+ }
+}

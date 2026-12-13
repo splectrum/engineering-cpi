@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "87554531-a127-4261-9cd5-ce719d277ff5/slip/78",
+ "offset": 1798300000078,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "87554531-a127-4261-9cd5-ce719d277ff5",
+  "timestamp": "2026-12-13T08:35:05.388Z",
+  "task": "platform-data-hdlc",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "\"ours\" for the modules layer left in pear-full-square/pkgm-base-check (both packages carry it, the builder its principal) and CPI's lib/prerelease.js through the reviews of 9.1-9.4, against Settled 8; 9.2's reviewer named it for 11, the task leader passed it on without raising it; caught at 11, fixed as 9.7",
+  "concerns": "pear-full-square/pkgm-base-check"
+ }
+}

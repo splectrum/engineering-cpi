@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cdeb9cd8-0d3d-4caa-a117-d8e49981f2e4/question/1",
+ "offset": 1798300000048,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "cdeb9cd8-0d3d-4caa-a117-d8e49981f2e4",
+  "timestamp": "2026-12-13T07:08:11.513Z",
+  "task": "platform-data-hdlc",
+  "step": "9.3",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The implementer stopped at the types (no record set settled); Claude proposed two types, package-state and module-state: \"Do you agree with this shape?\""
+ }
+}

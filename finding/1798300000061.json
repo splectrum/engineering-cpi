@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3a133073-c8a3-4725-882a-019b808547ec/slip/1",
+ "offset": 1798300000061,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "3a133073-c8a3-4725-882a-019b808547ec",
+  "timestamp": "2026-12-13T08:18:05.228Z",
+  "task": "platform-data-hdlc",
+  "step": "line 29",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation's done (outcome route) appended by hand as line 30, the route's commit line, not 29, the evaluation's; commit.js then took it as line 30's done, appending no done of its own (no signedOff); line 29 has no entry. Claude saw it (a note to commit.js refused) and told the human (\"One log slip to own\"); no reaction, the log as it is"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a885f715-a730-4536-948a-d89e41be6602/decision/1",
+ "offset": 1798300000002,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "a885f715-a730-4536-948a-d89e41be6602",
+  "timestamp": "2026-12-13T04:40:58.250Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human settled part of the task's make-up and questioned the rest: \"8 is ok with 1, but do you think we are ready for 9?\" (platform-state-info with platform-offload; engineering-platform in doubt)"
+ }
+}

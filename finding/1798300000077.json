@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ba85f3ba-b0e0-4c04-825f-8fefa4cb71e6/slip/77",
+ "offset": 1798300000077,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "ba85f3ba-b0e0-4c04-825f-8fefa4cb71e6",
+  "timestamp": "2026-12-13T08:17:41.896Z",
+  "task": "platform-data-hdlc",
+  "step": "10",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "9.2's new platforms.test.js bundling for every platform aborted the whole unit under the pre-release (an uncaught ADDON_NOT_FOUND in the instance holding only the running platform's prebuilds); passed directly, missed by 9.2's review, found at 10, fixed as 9.6",
+  "concerns": "pear-full-square/base-package-builder/test/platforms.test.js"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "07ca2d32-6b50-42a4-8648-169daaec4ee2/question/1",
+ "offset": 1798300000005,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "07ca2d32-6b50-42a4-8648-169daaec4ee2",
+  "timestamp": "2026-12-13T04:45:04.614Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude drafted platform-data-hdlc and asked: \"Shall I add both lines to `backlog/README.md` and commit them to `main` as \\\"backlog: platform-data-hdlc, groomed with the collaborator\\\"?\""
+ }
+}

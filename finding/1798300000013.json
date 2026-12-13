@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2f687517-adc5-4423-a68a-257a124b5c06/question/1",
+ "offset": 1798300000013,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "2f687517-adc5-4423-a68a-257a124b5c06",
+  "timestamp": "2026-12-13T05:01:22.606Z",
+  "task": "platform-data-hdlc",
+  "step": "0",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the grooming Claude put step 0 to the human: \"Step 0 is a clear, and it's yours ... After you run `/clear`, say \\\"what's next?\\\"\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "418b8d01-d159-4561-813a-18a2ac462c45/slip/1",
+ "offset": 1798300000060,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "418b8d01-d159-4561-813a-18a2ac462c45",
+  "timestamp": "2026-12-13T08:18:00.457Z",
+  "task": "platform-data-hdlc",
+  "step": "line 29",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The template and the task's copy/Nothing at or above the position changed",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The reset's route given as --route=\"commit, 9.n, 10, 11\" (10 carries none) put a second 11 beside the one already there; Claude deleted it from steps.md by hand (del L[i]) rather than put the route in as commit, 9.n, 10"
+ }
+}

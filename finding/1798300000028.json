@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ece6b7db-c5bb-45f6-a8a5-289a100dd72d/question/1",
+ "offset": 1798300000028,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "ece6b7db-c5bb-45f6-a8a5-289a100dd72d",
+  "timestamp": "2026-12-13T06:04:03.460Z",
+  "task": "platform-data-hdlc",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the opening review's 16 points Claude put four decisions, first the timing (CPI's changes reach main only at 12): \"(a) One task ... (b) Two tasks ... I recommend (a)\""
+ }
+}

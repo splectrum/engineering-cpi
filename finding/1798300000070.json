@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e7e127ac-df7a-49f5-b08c-e28d6d1cc630/slip/1",
+ "offset": 1798300000070,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "e7e127ac-df7a-49f5-b08c-e28d6d1cc630",
+  "timestamp": "2026-12-13T08:43:40.087Z",
+  "task": "platform-data-hdlc",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The closing reviewer appended its signed-off on 11 with an unpinned Bare from the npx cache (v1.40.0, not haicc's v1.36.0, sources/haicc/bare/bin/bare: \"bare is not on PATH in this container\"); Claude passed it to the digest, no reaction"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ef3cdfe2-8ea9-4fb4-8151-dd43561e30fa/decision/1",
+ "offset": 1798300000035,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "ef3cdfe2-8ea9-4fb4-8151-dd43561e30fa",
+  "timestamp": "2026-12-13T06:35:00.732Z",
+  "task": "platform-data-hdlc",
+  "step": "5",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided against both options: \"so put new functionality in place, if the old can be deleted then it is push to a follow up task, or do this task as a twin - spin the task list twice with out clear\"; Settled 13, the twin"
+ }
+}

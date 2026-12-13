@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e0bda530-527e-43f4-a61b-533d5a4f95ff/approval/1",
+ "offset": 1798300000033,
+ "timestamp": "2026-12-13T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 20,
+  "event": "e0bda530-527e-43f4-a61b-533d5a4f95ff",
+  "timestamp": "2026-12-13T06:18:12.006Z",
+  "task": "platform-data-hdlc",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The route's 4 checkpoint: \"and reading a module (structure) goes beyond a package as well\\nYes, approved\"; logged (checkpoint 4, decided, 06:18:18)"
+ }
+}
