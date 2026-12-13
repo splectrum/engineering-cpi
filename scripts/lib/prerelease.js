@@ -18,7 +18,7 @@
 // root copied to workspace/pear-full-square/ (a module the package comes to need found
 // there), each the package carries the package's copy alone (the task's
 // change kept; the copy is the module's repository as is); the
-// third-party code and the lockfile sources/code/'s, linked. Our modules
+// third-party code and the lockfile sources/code/'s, linked. The modules
 // are pear-full-square's: another organisation's stops it. The modules a
 // package carries listed by lib/layer.js's carried, from the current
 // folder's workspace/, the layer's root.

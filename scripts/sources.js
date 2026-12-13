@@ -15,9 +15,11 @@
 //           omission differing between two stops it, naming them.
 //           code/package.json: workspaces, the pear-full-square clones with
 //           a package.json, but those carried as third-party code;
-//           dependencies, the npm: aliases; assemble.omit, what they omitted.
+//           dependencies, the npm: aliases; assemble.omit, what they omitted;
+//           assemble.platforms, haicc's pins' (haicc/pins, BARE_PLATFORMS),
+//           the platforms the builder builds for.
 //           code/node_modules/: the third-party code from npm and GitHub, the
-//           .bare builds from the release's addons (lib/third-party.js); our
+//           .bare builds from the release's addons (lib/third-party.js); the
 //           modules linked by name (node_modules/<name> ->
 //           ../pear-full-square/<m>). code/package-lock.json, from the
 //           third-party.json.
@@ -31,13 +33,11 @@ import { spawn } from 'bare-subprocess'
 import { run, read, fail } from './lib/run.js'
 import { cpi, sources, readJson } from './lib/sources.js'
 import { thirdParty } from './lib/third-party.js'
+import { isActive, platformsOf } from './lib/packages.js'
 
 const code = `${sources}/code`
 const listed = readJson(`${cpi}/scripts/sources.json`).code
 const git = (dir, ...args) => run('git', ['-C', dir, ...args])
-// Its own, not base-engineering-platform's: the platform's clone and
-// code/node_modules/, which its import needs, come later in this run.
-const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
 const carries = dir => existsSync(`${dir}/modules/third-party.json`)
 
 // A command, asynchronously: its exit status, its stdout and its stderr,
@@ -123,11 +123,13 @@ for (const pkg of active) {
     }
   }
 }
-// our modules: the pear-full-square clones with a package.json, but those the
+// the modules: the pear-full-square clones with a package.json, but those the
 // active packages carry as third-party code (p2p-git: at its commit, as
 // third-party.json names it, not built from its clone)
 const workspaces = readdirSync(`${code}/pear-full-square`).sort().map(m => `pear-full-square/${m}`)
   .filter(m => listed.includes(m) && existsSync(`${code}/${m}/package.json`) && !third.has(readJson(`${code}/${m}/package.json`).name))
+// the platforms, haicc's pins' (lib/packages.js)
+const platforms = platformsOf(sources)
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1))
 writeFileSync(`${code}/package.json`, JSON.stringify({
   name: 'cpi-sources-code',
@@ -135,7 +137,7 @@ writeFileSync(`${code}/package.json`, JSON.stringify({
   description: 'Written by engineering-cpi\'s scripts/sources.js: the root the builder and the Platform State Report read.',
   workspaces,
   dependencies: sorted(aliases),
-  assemble: { omit: JSON.parse(omitted?.list ?? '[]') }
+  assemble: { omit: JSON.parse(omitted?.list ?? '[]'), platforms }
 }, null, 2) + '\n')
 const lock = { name: 'cpi-sources-code', lockfileVersion: 3, requires: true, packages: { '': { name: 'cpi-sources-code', workspaces } } }
 for (const [name, { entry }] of [...third].sort(([a], [b]) => a < b ? -1 : 1)) {
@@ -143,7 +145,7 @@ for (const [name, { entry }] of [...third].sort(([a], [b]) => a < b ? -1 : 1)) {
   lock.packages[`node_modules/${name}`] = { version, resolved, integrity, license }
 }
 writeFileSync(`${code}/package-lock.json`, JSON.stringify(lock, null, 2) + '\n')
-// node_modules: the third-party code (lib/third-party.js), then our modules
+// node_modules: the third-party code (lib/third-party.js), then the modules
 // linked by name
 run('rm', ['-rf', `${code}/node_modules`])
 mkdirSync(`${code}/node_modules`, { recursive: true })

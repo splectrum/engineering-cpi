@@ -141,11 +141,19 @@ step 3:
 
 - `code/`: every repository of `scripts/sources.json` cloned read-only
   at `<org>/<repo>`, never committed from cloud; the root the builder
-  and the Platform State Report read (`--root=sources/code`).
+  (`--root=sources/code`) and CPI's Platform State Report
+  (`scripts/platform-state.js`) read, written over it by
+  `scripts/sources.js`: its `package.json` the modules, the
+  third-party code's aliases, `assemble.omit` and `assemble.platforms`
+  (haicc's pins', `haicc/pins`).
 - `release/`: the latest published release, as `haicc` downloads it
   (`haicc/`, its own folder; `bin/haicc`); never written by a task;
   haicc's list of source folders pruned between tasks by CPI's planning
   (`scripts/sources-prune.sh`; `docs/planning/`).
+- `platform-state/`: the Platform State Report's records, plain JSON
+  (`state.json`) and its Markdown (`report.md`), read from `code/` and
+  `haicc/pins`; written anew by `scripts/platform-state.js` when run, a
+  working folder, no state.
 - `build/`: a build from `code/`, compared with the release
   (`base-package-builder`'s `bundle/diff`, through `scripts/action.js`).
 - `npm/`: the third-party code the root is built from, cached: npm's

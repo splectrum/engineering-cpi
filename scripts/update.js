@@ -1,10 +1,9 @@
 // Module update (step 7): each module copy in a workspace package
 // compared with its repository's main as is (lib/modules.js's same:
-// base-engineering-platform's walk and skipOurs, from its clone: what is
-// not the repository's left out); a moved-on one replaced whole by its
-// repository, as is but its .git; each module's commit recorded in
-// workspace/bases.json (lib/layer.js), the one its copy now is; the
-// package's movedOn removed.
+// CPI's own walk and filter, what is not the repository's left out); a
+// moved-on one replaced whole by its repository, as is but its .git; each
+// module's commit recorded in workspace/bases.json (lib/layer.js), the one
+// its copy now is; the package's movedOn removed.
 // A moved-on module with other dependencies or test files stops the
 // update: a new task first. A package without modules/ (a new package's
 // repository, empty but its LICENSE): nothing. A task's packages each so,

@@ -9,8 +9,8 @@
 // repositories pushed with the first, found there already by the others
 // (as at a rerun). Everything is checked before anything is pushed:
 //   each module the package carries: its copy at the signed-off commit
-//     against its repository's main, as is (lib/modules.js:
-//     base-engineering-platform's walk and skipOurs); the same, skipped;
+//     against its repository's main, as is (lib/modules.js: CPI's own
+//     walk and filter); the same, skipped;
 //     else its main must be its base (the commit step 7 brought in; moved
 //     on: stop)
 //   the package: its main its base, or this task's signoff.package there
@@ -43,6 +43,7 @@ import { writeSignoff } from './lib/signoff.js'
 import { bases, carried, additional } from './lib/layer.js'
 import { codeOf, codeAgainst, changesAgainst, baseRepo, CPI } from './lib/info.js'
 import { copyOf, pushCopy, resetCopy } from './lib/repos.js'
+import { same, differing } from './lib/modules.js'
 
 const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
 const args = process.argv.slice(2)
@@ -126,7 +127,6 @@ function changed (repo, sub) {
 // or not changed), or unchanged from its base (its repository moved on
 // since step 7: integrate.js says so), skipped; else changed: code only in
 // the package's principal modules, info in any; its main its base.
-const { same, differing } = name ? await import('./lib/modules.js') : {}
 const principal = name ? JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || [] : []
 const modules = []
 // Each listed at the signed-off commit (lib/layer.js), as the additional

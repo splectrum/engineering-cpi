@@ -13,6 +13,8 @@
 // the run, named, nothing fetched (a third commit on each listed origin
 // waiting) nor removed; its change undone, run again: both removed, named
 // in removed, the listed kept and fetched, the organisation folders kept.
+// The root's platforms, assemble.platforms, haicc's pins' (a stand-in
+// sources/haicc/pins, its BARE_PLATFORMS), beside assemble.omit.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/sources.test.js   (from scripts/)
 import process from 'bare-process'
@@ -61,12 +63,15 @@ try {
     first[repo] = commit(repo, 'first\n')
   }
 
-  // The scratch CPI: these scripts, its list the two, an empty code/.
+  // The scratch CPI: these scripts, its list the two, an empty code/,
+  // haicc's pins a stand-in.
   const cpi = `${root}/cpi`
   mkdirSync(cpi)
   sh(root, 'cp', ['-a', SCRIPTS, `${cpi}/scripts`])
   writeFileSync(`${cpi}/scripts/sources.json`, JSON.stringify({ code: Object.keys(REPOS) }, null, 2) + '\n')
   mkdirSync(`${cpi}/sources/code/pear-full-square`, { recursive: true })
+  mkdirSync(`${cpi}/sources/haicc`)
+  writeFileSync(`${cpi}/sources/haicc/pins`, "# pins: a stand-in\nBARE_VERSION=1.36.0\nBARE_PLATFORMS='linux-x64 darwin-arm64'\nHAICC_ORG=haiccing\n")
   const code = `${cpi}/sources/code`
   const sourcesRun = () => {
     const r = spawnSync(process.execPath, [`${cpi}/scripts/sources.js`], { cwd: cpi, env, stdio: ['ignore', 'pipe', 'pipe'] })
@@ -133,6 +138,7 @@ try {
   for (const [repo, branch] of Object.entries(REPOS)) eq(`${repo} kept`, state(repo), [branch, third[repo], ''])
   for (const org of ['bare-for-pear', 'pear-full-square', 'other']) eq(`${org}/ kept`, existsSync(`${code}/${org}`), true)
   eq('the root\'s workspaces', JSON.parse(readFileSync(`${code}/package.json`)).workspaces, [])
+  eq('the root\'s assemble: its omit, haicc\'s pins\' platforms', JSON.parse(readFileSync(`${code}/package.json`)).assemble, { omit: [], platforms: ['linux-x64', 'darwin-arm64'] })
 
   // Run again: none removed.
   r = sources()

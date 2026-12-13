@@ -21,7 +21,8 @@ import process from 'bare-process'
 import { inLayer, fail } from './lib/run.js'
 import { additionalCode } from './lib/info.js'
 import { additional, bases, packages, carried } from './lib/layer.js'
-import { sources, readJson } from './lib/sources.js'
+import { readJson } from './lib/sources.js'
+import { listOf } from './lib/packages.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
 import { same } from './lib/modules.js'
 
@@ -36,7 +37,6 @@ const work = `${process.cwd()}/workspace`
 const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filter(m => carried(name).includes(m))
   .filter(m => !same(`${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`)).map(m => `${m} (${p})`))
 if (unequal.length) fail(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`)
-const { listOf } = await import(`${sources}/code/pear-full-square/base-engineering-platform/index.js`)
 seedBuild(`${work}/build`, name.split('/')[0], listOf(work, name).filter(p => p !== name))
 const pre = preRelease(work, name, workspaceRoot(name))
 const res = readJson(`${work}/${name}/test-reports/full.json`)
