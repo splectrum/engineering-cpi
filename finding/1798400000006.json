@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "31af9bae-aa59-4305-a0c1-38797068fec6/correction/1",
+ "offset": 1798400000006,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "31af9bae-aa59-4305-a0c1-38797068fec6",
+  "timestamp": "2026-12-14T06:20:18.125Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human turned down Claude's recommended exception: \"There should be no exceptions: The actions that operate on main should be a backlog planning cycle which fires off task execution cycles\"; written true: layers.md already allowed no such commit on main, the exception Claude recommended went against it",
+  "concerns": "engineering-cpi/docs/execution/layers.md#main/Task-based changes only"
+ }
+}

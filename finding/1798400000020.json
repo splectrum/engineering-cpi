@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d7fd3dca-c1d5-4ecb-b384-c9ca2180bcb2/question/1",
+ "offset": 1798400000020,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "d7fd3dca-c1d5-4ecb-b384-c9ca2180bcb2",
+  "timestamp": "2026-12-14T07:26:29.063Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "9.2",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.2's sign-off (nothing open) Claude asked: \"9.2 is the twin's last item and needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

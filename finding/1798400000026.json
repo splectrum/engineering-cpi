@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c4ee818e-a372-405d-bf3e-b6d101eb492f/relay/1",
+ "offset": 1798400000026,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "c4ee818e-a372-405d-bf3e-b6d101eb492f",
+  "timestamp": "2026-12-14T08:39:02.470Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "16",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried local's 12-15 back: \"local is done, continue with the digest\" (14 failed on the integrate.js gap again, routed with the workaround by the collaborator, both packages released; in the log only, run in another session); written null: a relay's documentation not what it measures",
+  "concerns": null
+ }
+}

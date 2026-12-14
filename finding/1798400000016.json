@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0cbe4d68-c277-4160-a7c4-d1393b19e4ca/question/1",
+ "offset": 1798400000016,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "0cbe4d68-c277-4160-a7c4-d1393b19e4ca",
+  "timestamp": "2026-12-14T06:44:41.122Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "6",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After setup.js Claude asked 6's checkpoint: \"6 is still a C step: the promotion hasn't landed yet, the triplet does that. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

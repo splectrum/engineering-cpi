@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8a8fa4ca-3c2f-433f-98f7-c160c567ef86/question/1",
+ "offset": 1798400000008,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "8a8fa4ca-3c2f-433f-98f7-c160c567ef86",
+  "timestamp": "2026-12-14T06:22:04.872Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude put the reworked plan for the route's 4 checkpoint, the triplet drafted as model-plan/ pulling in planning-docs and cpi-plan and replacing layers.md's list: \"Do you approve this version of the twin's plan?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

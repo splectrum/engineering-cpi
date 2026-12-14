@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "547a519f-9fc4-415e-a6e7-2a72087b5029/question/1",
+ "offset": 1798400000014,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "547a519f-9fc4-415e-a6e7-2a72087b5029",
+  "timestamp": "2026-12-14T06:34:44.737Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "5",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the reviewer's sign-off Claude asked 5's checkpoint: \"5 needs your checkpoint. Do you approve the plan?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

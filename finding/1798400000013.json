@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2f5f3503-596a-4b6b-8573-6b3bbacc44be/slip/1",
+ "offset": 1798400000013,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "2f5f3503-596a-4b6b-8573-6b3bbacc44be",
+  "timestamp": "2026-12-14T06:34:30.181Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "5",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the reviewer to append its signed-off on the route's 5 with no done on that 5 logged (the last 5 done was the opening one, line 7, 06:13:55; the route's 5, line 10, has only the signed-off, 06:34:35); the walk placed it and commit.js gave line 11 signedOff true; at 11 the reviewer held its sign-off for the same gap (\"the log has no done on 11 for it to follow\") and the task leader called it \"exactly the kind of ordering slip log-by-hand is about\", at 5 no one reacted; the log did not say it: a done on 5, by task-leader, before the reviewer's signed-off; written null: \"ending a 9.n after its done, and 5 and 11\" reads either way, and platform-data-hdlc's log has the same",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log"
+ }
+}

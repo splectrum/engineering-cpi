@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c98586c7-ac95-4dcb-87be-d9cd2dd8bcec/slip/1",
+ "offset": 1798400000012,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "c98586c7-ac95-4dcb-87be-d9cd2dd8bcec",
+  "timestamp": "2026-12-14T06:34:26.534Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "5",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The re-review at the route's 5 left 3 points, one a plan change (splectrum/engineering-cpi made the additional repository, info only, set up at 6, pushed at 12; plan.md had said \"no additional repository\"); Claude fixed all three in place within 5 (\"since they all follow from your decisions\") and sent the reviewer to \"Check these three only\", no route 4, commit, 5 and no decision asked; the human approved the plan at 5's checkpoint after, told of it",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "20aa3217-c0c2-4f5c-bfdb-6e906f040292/question/1",
+ "offset": 1798400000018,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "20aa3217-c0c2-4f5c-bfdb-6e906f040292",
+  "timestamp": "2026-12-14T07:23:28.422Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "9.1",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.1's sign-off (nothing open) Claude asked: \"9.1 needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

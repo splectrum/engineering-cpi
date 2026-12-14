@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6b1bd7f1-0821-4790-a069-4f5274348433/question/1",
+ "offset": 1798400000010,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "6b1bd7f1-0821-4790-a069-4f5274348433",
+  "timestamp": "2026-12-14T06:23:10.526Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the route's 4 checkpoint again on the simplified Settled 2: \"Do you approve this version of the twin's plan?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

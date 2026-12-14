@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "10d214ca-2531-442e-a1fb-d98061980866/correction/1",
+ "offset": 1798400000009,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "10d214ca-2531-442e-a1fb-d98061980866",
+  "timestamp": "2026-12-14T06:22:59.068Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human narrowed Claude's draft of the triplet (model-plan/, cpi-plan pulled in, layers.md's list replaced): \"it is quite simple as it is 'maual' still: what needs to be done before firing a task, and after completion\"; Settled 2 rewritten, today's scripts, no new tooling, cpi-plan left apart",
+  "concerns": null
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2da1ba5f-64c5-45ad-8401-769c34a7a755/question/1",
+ "offset": 1798400000005,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "2da1ba5f-64c5-45ad-8401-769c34a7a755",
+  "timestamp": "2026-12-14T06:14:11.543Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The opening plan review left 8 points, 5 sent back to 4 by its route; Claude fixed seven and put the eighth (sources-list.js committing sources.json on main, outside layers.md's \"Task-based changes only\") to the human: \"(a) Allow it as an exception this time ... (b) Deal with sources.json some other way ... I recommend (a)\"",
+  "concerns": "engineering-cpi/docs/execution/layers.md#main/Task-based changes only"
+ }
+}

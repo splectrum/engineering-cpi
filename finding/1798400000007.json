@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "fbde20bc-f463-4cfb-8aa4-0d575bb89a18/decision/1",
+ "offset": 1798400000007,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "fbde20bc-f463-4cfb-8aa4-0d575bb89a18",
+  "timestamp": "2026-12-14T06:21:46.262Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the planning cycle's form: \"can we do it as a continuation - triplet task?\"; Settled 2: the deletion and sources-list.js out of the twin, a third run, planning-cycle, after the closure without a clear (18 N/A), its line written at 11",
+  "concerns": null
+ }
+}

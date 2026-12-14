@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9b7e0cd2-6b83-421c-b678-25c0d329ebf4/slip/29",
+ "offset": 1798400000029,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "9b7e0cd2-6b83-421c-b678-25c0d329ebf4",
+  "timestamp": "2026-12-14T07:38:01.310Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The reviewer asked to sign off 11 with no done on 11 logged; the reviewer held the sign-off and named the order; 11's done appended by the task leader after, then the sign-off",
+  "concerns": "platform-data-hdlc-twin/steps.jsonl"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "52029e97-487f-42a5-9229-12513eea9633/decision/1",
+ "offset": 1798400000023,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "52029e97-487f-42a5-9229-12513eea9633",
+  "timestamp": "2026-12-14T07:36:20.777Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "11",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"yes, keep the pull-in, fix it in place\"; a change found at 11 within scope fixed in place, not 11 failed and routed (the rule written says route; the exception the human's); logged only in 11's done note (\"fixed in place on the collaborator decision, no route\"), no entry of its own",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/11 back to 9"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9313f28d-b0c2-4c6b-a804-01158b5a6e35/slip/1",
+ "offset": 1798400000002,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "9313f28d-b0c2-4c6b-a804-01158b5a6e35",
+  "timestamp": "2026-12-14T05:55:38.787Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "0",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The grooming before 0 (2ae689b) wrote autonomy-step-6 and log-by-hand's new cases but nothing for platform-data-hdlc's 14 failure (integrate.js rerun returning \"already\" without a build, workspace/build/ holding the last package only); the task leader foresaw it at the handover (\"expect that workaround again\", 07:38:12) and local hit it again at 14 (failed 08:27:08), its evaluation's note \"already with the digest of platform-data-hdlc, for the grooming\": carried twice, in the backlog nowhere; written null: no rule names where such a gap goes before the next grooming",
+  "concerns": "engineering-cpi/backlog/README.md"
+ }
+}

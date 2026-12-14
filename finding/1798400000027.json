@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e6106534-5451-416e-92bc-87c89317c1d8/slip/27",
+ "offset": 1798400000027,
+ "timestamp": "2026-12-14T08:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 21,
+  "event": "e6106534-5451-416e-92bc-87c89317c1d8",
+  "timestamp": "2026-12-14T06:09:58.018Z",
+  "task": "platform-data-hdlc-twin",
+  "step": "4",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The first plan, written by the task leader at 4 and approved, missed what the opening review found (8 points): assemble.test.js's root without platforms, the running platform in the stand-in roots, platformsOf's ?. left, 11's check of the bare name, 17's deletion in an A step, sources-list.js's commit against layers.md, the packages' order; caught at 5",
+  "concerns": "platform-data-hdlc-twin/plan.md"
+ }
+}
