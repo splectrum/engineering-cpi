@@ -5,12 +5,11 @@ A task's digest, how it is done; why: it is among a task's outputs
 
 ## When
 
-16, cloud, after local's run (12-15) and before the closure (17): from
-the session's transcript and the layer's logs, read while the layer is
-there (`layers.md`, "The logs"); 0-2, logged late, a finding there its
-step from the transcript (`steps.md`, "The log"). Done, its `done` line
-in the step log once the records are committed ("The two digests"); the
-closure waits for it (`close.js`).
+16, cloud, after local's run (12-15) and before Close, the layer's
+deletion: from the session's transcript and the layer's logs, read
+while the layer is there (`layers.md`, "The logs"). Done, its `done`
+line in the step log once the records are committed ("The two
+digests"); Close after its commit line (`steps.md`, "The sides").
 
 ## The two digests
 
@@ -23,7 +22,8 @@ makes the measure's proposals (`steps.md`, "Autonomy by step"),
 commits the records ("What persists") and appends 16's `done`, `by`
 `digester` (`steps.md`, "The log"); the digester appends no line. The
 digests' list of what the log should have said, handed on: the task
-leader brings it into a backlog line at the next grooming, its cases
+leader brings it into a backlog line at the next grooming
+(`docs/planning/README.md`), its cases
 into "The log" by the task that takes it up.
 Sessions in parallel each digest their own. Once the cycle is proven, it
 runs in agents, each cycle self-contained.
@@ -46,5 +46,5 @@ its span alone; the runs with no step (`task_step` null: `cpi/next`'s,
 and `action.js`'s own refusals before a step was taken, no such bundle
 among them only without a valid `--step`) not kept;
 measured at 16, so 16 and the steps after it partial or none; each
-field's doc its definition. Both committed at 16, before the closure, by
+field's doc its definition. Both committed at 16, before Close, by
 the task leader ("The two digests").

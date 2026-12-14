@@ -22,7 +22,7 @@
 //           whatever the level kept; a refusal's entry its level info and
 //           its step none when those were what it refused
 //   --step=<n>, --step=<n>.<m>  the task step its entries carry (the
-//           list's, 3 or 9.2); refused in a layer without it, but for
+//           list's, 4 or 9.2); refused in a layer without it, but for
 //           cpi/next (the dispatcher, run between steps: no step its own)
 //   --log=<level>  the level kept, for the file and standard error alike:
 //           info by default; error and warn always, and the boundary's

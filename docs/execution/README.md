@@ -1,6 +1,7 @@
 # docs/execution/
 
-A task's execution, from its step 0 to its end, a page a concern:
+A task's execution, its list from its first line, 2, to its last,
+Close, a page a concern:
 
 - [layers.md](layers.md): where a task's work lives: `main`, its layer,
   the workspace and its bases, cloud and local, the logs, `sources/`.

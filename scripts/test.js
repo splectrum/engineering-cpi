@@ -9,7 +9,7 @@
 // main. Its totals, from the report (test-reports/full.json). A task's
 // packages each so, a run each, in the plan's order (workspace/build/ and
 // the root written again by each run). Run from the layer's root, on
-// haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh (step 3).
+// haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh.
 // Before it, each additional repository info only, its copy against its
 // base (lib/info.js, as commit.js checks it; CPI's code allowed); code
 // there stops it. And each module the package carries that another of the

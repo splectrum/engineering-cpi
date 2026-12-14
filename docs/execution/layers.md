@@ -16,13 +16,18 @@ pushed at 12 like any other, its `main` at its base (`push.js`, with
 `--also-only` when the task has no package); its code may change, the
 one additional repository that may carry code (CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
-mid-task goes into the task's copy, landing with it. Committed on
-`main` outside a task's push: the task's `wip/` block, its line and
-the lines it pulls in beneath it, recorded at 1 and removed at 17
-(`cpi/wip/`, `base-engineering-cpi`), and the backlog's grooming
-between tasks (`docs/planning/`); a task open meanwhile finds its base
-moved at 12 and is brought up to date first, as for any repository
-(`update-base.js`, "Bases"); a patch onto a moved `main` never.
+mid-task goes into the task's copy, landing with it.
+
+**Every other commit on `main` the planning list's**
+(`docs/planning/cycle.md`; the rule: `base-docs-hdlc`, "CPI's
+interface", "Its planning, outside that rule"): the backlog's grooming;
+a task taken up, its `wip/` block, its line and the lines it pulls in
+beneath it; a line pulled in; the block closed (`cpi/wip/`,
+`base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
+`sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
+its base moved at 12 and is brought up to date first, as for any
+repository (`update-base.js`, "Bases"); a patch onto a moved `main`
+never.
 
 ## `task/<label>`
 
@@ -33,10 +38,10 @@ template and the task's copy"), checked out at a fixed path, not a
 scratchpad; a fresh container has no checkout of it: restored at the
 task's resumption by the task leader, from CPI's checkout, `git
 worktree add <path> task/<label>`, the same path;
-transient, deleted at the closure (`close.js`), once its `wip/` line is
-gone (its block removed as one unit, `cpi/wip/close`) and its log on
-the remote has the digest's (16) `done`. Its own `CLAUDE.md` says where to look in
-it.
+transient, deleted by the task's last line, Close (`close.js`), after
+16's commit line, before its `wip/` block is closed on `main`
+(`cpi/wip/close`, the planning list's: `docs/planning/cycle.md`). Its
+own `CLAUDE.md` says where to look in it.
 
 ## The workspace
 
@@ -86,8 +91,8 @@ from, committed: the packages and the additional repositories
 (`setup.js`), each module a package carries (`update.js`; a package made
 in the task, its modules' with `--bases`, its new principal's its
 `main`, a module another package carries keeping its own). An
-additional repository is set up at any time before 11 (`setup.js
---also`, refused once the log has a line of 11), its base recorded.
+additional repository is set up at any time (`setup.js --also`), its
+base recorded; when, the task leader's.
 
 - **A copy's change**: the copy against its repository at its base
   (`scripts/lib/info.js`), the repository read where it is (cloud, its
@@ -116,7 +121,7 @@ additional repository is set up at any time before 11 (`setup.js
 A task runs on two sides, cloud and local; which steps each runs, and
 the handover between them: `steps.md`, "The sides". What each can do:
 
-- **Cloud**: its git proxy refuses a branch deletion (the closure is
+- **Cloud**: its git proxy refuses a branch deletion (Close is
   local's); its `gh` lists no organisation (`sources-list.js` is
   local's).
 - **Local writes a repository only in its own copy**, outside CPI, one
@@ -136,8 +141,8 @@ extracts (`digest.md`).
 
 CPI's `sources/`, ignored: working folders, not state, brought up to
 date (`scripts/sources.sh`) at a session's start (`scripts/session.sh`,
-its output `session.log`, its last line the outcome) and at a task's
-step 3:
+its output `session.log`, its last line the outcome) and before a task,
+the planning list's (`docs/planning/cycle.md`):
 
 - `code/`: every repository of `scripts/sources.json` cloned read-only
   at `<org>/<repo>`, never committed from cloud; the root the builder
@@ -148,8 +153,8 @@ step 3:
   (haicc's pins', `haicc/pins`).
 - `release/`: the latest published release, as `haicc` downloads it
   (`haicc/`, its own folder; `bin/haicc`); never written by a task;
-  haicc's list of source folders pruned between tasks by CPI's planning
-  (`scripts/sources-prune.sh`; `docs/planning/`).
+  haicc's list of source folders pruned after a task by the planning
+  list (`scripts/sources-prune.sh`; `docs/planning/cycle.md`).
 - `platform-state/`: the Platform State Report's records, plain JSON
   (`state.json`) and its Markdown (`report.md`), read from `code/` and
   `haicc/pins`; written anew by `scripts/platform-state.js` when run, a

@@ -1,7 +1,7 @@
 // Local's own copies of the repositories, outside CPI: one folder tree,
 // <root>/<org>/<name>, CPI one of them (<root>/splectrum/engineering-cpi);
 // what local writes to a repository is written there: synced with GitHub,
-// the change applied, committed, pushed. Not sources/ (read-only, step 3).
+// the change applied, committed, pushed. Not sources/ (read-only).
 //   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
 //     tree (a cloud session's checkout is not)
 //   root(): the tree's root, from CPI's place

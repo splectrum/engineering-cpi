@@ -3,24 +3,25 @@
 // repository, a bare repository its origin, the branch task/x, a fixture
 // list (steps.md, its commit lines put in, 5, 9.1 and 11 carrying their
 // routes) and its log (steps.jsonl), a second clone the other side.
-// commit.js, the commit line's writer: refused with no commit line next (a
-// numbered line, a sign-off awaited, a failure not yet evaluated), and a
-// commit line naming no line above it, said so; a commit
+// commit.js, the commit line's writer: with no commit line next (a
+// numbered line, a sign-off awaited, a failure not yet evaluated), what is
+// new committed with the note given, its message, and pushed, nothing
+// appended, without a note refused; a commit line naming no line above it,
+// refused, said so; a commit
 // line's done appended, its signedOff the walk's (false after 4 done, true
 // after 5, 9.1 and 11 signed off), its note given or the closed line's,
 // committed `Step <line>: <note>` and pushed; run again, nothing appended,
-// a note then refused, and past a checkpoint after its done, the checkpoint
+// with a note what is new committed, its message, and past a checkpoint after its done, the checkpoint
 // committed; the log placed, not judged: 7 not logged, 9.1
 // placed past it, its commit line next; a refused push stopping it,
 // nothing merged, then run again; its usage. A failure's
 // route: 12 failed on local, its evaluation and its route (commit, 12) put
 // in, the evaluation's done route; the commit closing 12, not signed off;
 // 12 again and its commit. The other side fetching, committing on its
-// side. close.js: refused while in wip/ (its line, not another's naming
-// it), then without the digest's (16) done (the wip/ block put back); the
-// wip/ block removed at 17, its done and its commit line, then close.js
-// deleting the layer. open.js: a layer opened from main's model-task/ with
-// an empty steps.jsonl. setup.js: --also refused once 11 is logged.
+// side. close.js, nothing of the sequence checked: a layer just opened,
+// its log empty, deleted; after 16's commit line, the task's line still in
+// wip/, the layer deleted. open.js: a layer opened from main's model-task/
+// with an empty steps.jsonl.
 // action.js: --step=9.2 taken, its log.jsonl entries' task_step "9.2";
 // --step=9.x refused; no --step refused but for cpi/next, its entries'
 // task_step null; the answered entry its ms, the run's own time, and
@@ -56,13 +57,13 @@ const refused = (what, r, code, part) => {
   else if (part) has(what, r.err, part)
 }
 
-const COMMIT = id => `- [A ${['12', '17'].includes(id) ? 'local' : 'cloud'}] Commit: ${id}'s point, the layer committed and pushed (\`commit.js\`)`
+const COMMIT = id => `- [A ${id === '12' ? 'local' : 'cloud'}] Commit: ${id}'s point, the layer committed and pushed (\`commit.js\`)`
 const TWELVE = '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)'
 const LIST = `# Steps
 
 A fixture task's list.
 
-- 0. [C cloud] Clear: the context, before the task (the collaborator)
+- 2. [A cloud] Open: \`task/<label>\`, the model copied in (\`open.js\`)
 - 4. [C cloud] Plan: \`plan.md\`, made together (the task leader with the collaborator)
 ${COMMIT('4')}
 - 5. [C cloud] Plan review: in cycles; route: 4, commit, 5 (the reviewer, then the task leader with the collaborator)
@@ -77,9 +78,7 @@ ${TWELVE}
 ${COMMIT('12')}
 - 16. [C cloud] Digest: from the transcript and the logs (the task leader and a fresh agent, \`digester.md\`)
 ${COMMIT('16')}
-- 17. [A local] Closure: the \`wip/\` block removed (\`cpi/wip/close\`), 17's done and its commit line, the handover (the task leader)
-${COMMIT('17')}
-- 18. [C cloud] Clear: the context, once the task is closed (the collaborator)
+- [A local] Close: the layer branch deleted, not logged (\`close.js\`)
 
 ## Notes
 
@@ -122,11 +121,6 @@ try {
   git(main, 'commit', '-q', '-m', 'main')
   git(main, 'remote', 'add', 'origin', origin)
   git(main, 'push', '-q', 'origin', 'main')
-  const onMain = (text, message) => {
-    writeFileSync(`${main}/wip/README.md`, text)
-    git(main, 'commit', '-q', '-am', message)
-    git(main, 'push', '-q', 'origin', 'main')
-  }
 
   // open.js: the layer from main's model-task/, its log empty.
   ok('open.js x', bare(main, 'open.js', 'x'))
@@ -151,25 +145,32 @@ try {
   refused('commit.js --failed', bare(cloud, 'commit.js', 'a', '--failed'), 2)
   refused('commit.js outside a layer', bare(main, 'commit.js'), 2)
 
-  // No commit line next: 0 not logged.
-  refused('commit.js at 0', bare(cloud, 'commit.js'), 1, 'not a commit line next: 0, Clear')
+  // No commit line next, 2 not logged: without a note refused; with one,
+  // what is new committed, the note its message, and pushed, nothing
+  // appended.
+  refused('commit.js at 2, no note', bare(cloud, 'commit.js'), 1, 'not a commit line next: 2, Open')
+  writeFileSync(`${cloud}/notes.md`, 'a note\n')
+  let r = ok('commit.js at 2, a note', bare(cloud, 'commit.js', 'the notes in'))
+  eq('at 2, committed, nothing appended', [r.json?.line, r.json?.closes, r.json?.signedOff, r.json?.committed, count(), remote()], [null, null, null, true, 0, 'the notes in'])
   // A commit line next naming no line above it: said so.
   const list = readFileSync(`${cloud}/steps.md`, 'utf8')
-  writeFileSync(`${cloud}/steps.md`, list.replace('- 0. [C cloud]', `${COMMIT('4')}\n- 0. [C cloud]`))
+  writeFileSync(`${cloud}/steps.md`, list.replace('- 2. [A cloud]', `${COMMIT('4')}\n- 2. [A cloud]`))
   refused('commit.js, a commit line naming no line above it', bare(cloud, 'commit.js'), 1, 'line 1: a commit line naming no line above it')
   writeFileSync(`${cloud}/steps.md`, list)
 
   // 4 done: its commit line, not signed off, its note 4's.
-  append(log, { event: 'done', step: '0', by: 'task-leader', note: 'done already, the last task\'s 18' })
+  append(log, { event: 'done', step: '2', by: 'task-leader', note: 'the layer opened' })
   append(log, { event: 'done', step: '4', by: 'task-leader', note: 'the plan made' })
-  let r = ok('commit.js after 4', bare(cloud, 'commit.js'))
+  r = ok('commit.js after 4', bare(cloud, 'commit.js'))
   eq('4\'s commit line, its done', [...line(r), r.json?.committed, last().note], [AT.c4, '4', false, AT.c4, false, 'task-leader', true, 'the plan made'])
   eq('4 pushed', remote(), 'Step 4: the plan made')
-  // Run again: nothing appended, nothing to commit; a note refused.
+  // Run again: nothing appended, nothing to commit; with a note, what is
+  // new committed, its message, nothing appended.
   r = ok('commit.js again', bare(cloud, 'commit.js'))
   eq('again, nothing new', [r.json?.committed, count()], [false, 3])
-  refused('commit.js again, a note', bare(cloud, 'commit.js', 'another'), 1, 'never rewritten')
-  eq('nothing appended for them', count(), 3)
+  writeFileSync(`${cloud}/notes.md`, 'another note\n')
+  r = ok('commit.js again, a note', bare(cloud, 'commit.js', 'another'))
+  eq('again with a note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 3, 'another'])
   // A checkpoint after the commit line's done, placing nothing: the rerun
   // still the position's, the checkpoint committed, nothing appended.
   append(log, { event: 'checkpoint', step: '4', by: 'task-leader', outcome: 'approved', note: 'the plan approved' })
@@ -179,7 +180,9 @@ try {
   // 5 done, its sign-off awaited: no commit line next; signed off, its
   // commit line signed off.
   append(log, { event: 'done', step: '5', by: 'task-leader', note: 'the plan reviewed' })
-  refused('commit.js, 5 awaiting its sign-off', bare(cloud, 'commit.js'), 1, '5, Plan review, its sign-off awaited')
+  refused('commit.js, 5 awaiting its sign-off, no note', bare(cloud, 'commit.js'), 1, '5, Plan review, its sign-off awaited')
+  r = ok('commit.js, 5 awaiting its sign-off, a note', bare(cloud, 'commit.js', 'the review in hand'))
+  eq('5 awaiting, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 5, 'the review in hand'])
   append(log, { event: 'signed-off', step: '5', by: 'reviewer', note: 'the plan signed off' })
   r = ok('commit.js after 5', bare(cloud, 'commit.js'))
   eq('5\'s commit line, signed off', [...line(r), remote()], [AT.c5, '5', true, AT.c5, true, 'task-leader', 'Step 5: the plan signed off'])
@@ -210,20 +213,21 @@ try {
   r = ok('commit.js after 9.1 again, the push through', bare(cloud, 'commit.js'))
   eq('9.1 committed, nothing appended', [r.json?.committed, r.json?.closes, count(), remote()], [true, '9.1', 11, 'Step 9.1: the log in'])
 
-  // 11 signed off; setup.js --also refused once 11 is logged; its commit
-  // line, the last on cloud before 12, local's.
+  // 11 signed off; its commit line, the last on cloud before 12, local's.
   append(log, { event: 'signed-off', step: '11', by: 'reviewer', note: 'the closing review signed off' })
-  refused('setup.js --also after 11', bare(cloud, 'setup.js', 'haiccing/base-docs-hdlc', '--also'), 2, 'before 11')
   r = ok('commit.js after 11', bare(cloud, 'commit.js'))
   eq('11\'s commit line, the handover', [r.json?.closes, r.json?.signedOff, remote()], ['11', true, 'Step 11: the closing review signed off'])
 
-  // Local: fetches; 12 failed: no commit line, its evaluation next. Its
+  // Local: fetches; 12 failed: no commit line, its evaluation next; with a
+  // note, the failure committed, nothing appended. Its
   // evaluation and its route (commit, 12) put in after it, the
   // evaluation's done route; the commit closes 12, not signed off; 12
   // again, its commit.
   pull(local)
   append(llog, { event: 'failed', step: '12', by: 'task-leader', note: 'push: main moved on' })
-  refused('commit.js after 12 failed', bare(local, 'commit.js'), 1, '12 failed: its evaluation next')
+  const n12 = count(local)
+  r = ok('commit.js after 12 failed, a note', bare(local, 'commit.js', 'the failure in'))
+  eq('12 failed, committed, nothing appended', [r.json?.closes, r.json?.committed, count(local), remote()], [null, true, n12, 'the failure in'])
   const evaluation = '- [C local] Evaluate failure: 12\'s failure; resume, route or halt (the task leader with the collaborator)'
   writeFileSync(`${local}/steps.md`, readFileSync(`${local}/steps.md`, 'utf8').replace(`${TWELVE}\n`, `${TWELVE}\n${evaluation}\n${COMMIT('12')}\n${TWELVE}\n`))
   append(llog, { event: 'done', line: AT.twelve + 1, by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up first' })
@@ -234,27 +238,23 @@ try {
   r = ok('commit.js after 12 again', bare(local, 'commit.js'))
   eq('12 again committed, the handover', [r.json?.line, r.json?.closes, r.json?.signedOff, remote()], [AT.twelve + 4, '12', false, 'Step 12: pushed'])
 
-  // close.js: refused in wip/, then without the digest's done.
-  refused('close.js in wip/', bare(cloud, 'close.js', 'x'), 1, 'still in wip/')
-  // its block gone, another task's line naming it: not x's line, no refusal
-  onMain('# wip/\n\n- `w`: another task, after `x`.\n', 'x closed')
-  refused('close.js without 16 done', bare(cloud, 'close.js', 'x'), 1, 'the digest (16) not done')
-  onMain(WIP, 'x back in wip/')
+  // close.js, nothing of the sequence checked: a layer just opened, its
+  // log empty, deleted.
+  ok('open.js z', bare(main, 'open.js', 'z'))
+  r = ok('close.js z, just opened', bare(local, 'close.js', 'z'))
+  eq('z deleted', [r.json?.deleted, git(cloud, 'ls-remote', '--heads', 'origin', 'task/z')], [true, ''])
 
   // Cloud: fetches, 16 done, its commit line.
   pull(cloud)
   append(log, { event: 'done', step: '16', by: 'digester', note: 'the digest done' })
   r = ok('commit.js after 16', bare(cloud, 'commit.js'))
   eq('16 committed', [r.json?.closes, remote()], ['16', 'Step 16: the digest done'])
-  // 17, local's: the wip/ block removed on main, its done, its commit
-  // line; run again with a note, refused; then close.js deletes the layer.
+  writeFileSync(`${cloud}/notes.md`, 'after 16\n')
+  r = ok('commit.js after 16\'s commit, a note', bare(cloud, 'commit.js', 'x'))
+  eq('after 16 with a note, committed, nothing appended', [r.json?.closes, r.json?.committed, remote()], [null, true, 'x'])
+  // Close, local's: the task's line still in wip/, the layer deleted.
   pull(local)
-  onMain('# wip/\n', 'x closed')
-  append(llog, { event: 'done', step: '17', by: 'task-leader', note: 'the wip/ block removed' })
-  r = ok('commit.js after 17', bare(local, 'commit.js'))
-  eq('17 committed', [r.json?.closes, remote()], ['17', 'Step 17: the wip/ block removed'])
-  refused('commit.js after 17\'s commit, a note', bare(local, 'commit.js', 'x'), 1, 'never rewritten')
-  r = ok('close.js with 16 done', bare(local, 'close.js', 'x'))
+  r = ok('close.js after 16\'s commit, x in wip/', bare(local, 'close.js', 'x'))
   eq('the layer deleted', [r.json?.deleted, git(cloud, 'ls-remote', '--heads', 'origin', 'task/x')], [true, ''])
 
   // action.js: --step=9.2 taken, a string in log.jsonl.

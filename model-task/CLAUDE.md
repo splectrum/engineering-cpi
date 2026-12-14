@@ -23,5 +23,6 @@ Follow the rules. This layer is one task's. Where to look:
   `docs/execution/steps.md`, "Commit points").
 - Every package and module, read-only, and the latest release:
   `engineering-cpi`'s `sources/` (`scripts/sources.sh`, at a session's
-  start through `scripts/session.sh`, and at step 3).
+  start through `scripts/session.sh`, and before a task:
+  `engineering-cpi`'s `docs/planning/cycle.md`).
 - The backlog, the record of the work and this model: `engineering-cpi`'s `main`.

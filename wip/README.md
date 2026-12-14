@@ -1,5 +1,13 @@
 # wip/
 
+## Waiting
+
+The planning list's pending actions on `main`, in order, each with the collaborator's go-ahead where irreversible (`base-docs-hdlc`, "Autonomy"); an entry added and removed here directly, committed on `main` as a task's block is (`docs/planning/cycle.md`).
+
+- **`base-engineering-platform` gone**: `pear-full-square/base-engineering-platform` and `haiccing/base-engineering-platform` deleted on GitHub; then `scripts/sources-list.js`, `sources.json` without them, committed and pushed on `main` (local: `docs/execution/layers.md`, "Cloud and local"); then CPI's checkout pulled and `scripts/sources.sh` run again. In between, `sources.sh` stops on their clones.
+
+## In progress
+
 The tasks in progress, each on its layer `task/<label>` (`docs/execution/layers.md`).
 
 - `planning-cycle`: CPI's planning a cycle of its own on `main`, kept simple, manual as it is: a step list beside `model-task/`, what is done before a task is fired (grooming, `cpi/wip/take`) and after it completes (`cpi/wip/close`, `sources-list.js`, `sources-prune.sh`, accepted proposals landed, repositories deleted), run by hand with today's scripts and actions, no new tooling; no exceptions for actions on `main`: `docs/execution/layers.md`'s list of commits on `main` brought to it, and the task's steps 1 and 17 to it; its first after-completion actions: `pear-full-square/base-engineering-platform` and `haiccing/base-engineering-platform` deleted, then `sources-list.js` (`sources.json` without them); taken up right after `platform-data-hdlc-twin`'s closure without a clear, its third run (`platform-data-hdlc-twin`, Settled 2); pulls in: `planning-docs`, `autonomy-step-6`

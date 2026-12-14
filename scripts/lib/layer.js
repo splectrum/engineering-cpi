@@ -14,13 +14,9 @@
 //     only (a linked folder none, git listing no link as a folder), names
 //     without a ., sorted; none where the path is not there
 //   LIST, LOG: the step list's and the step log's files
-//   logged(step) -> whether the step log has a line of the step ('11')
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { git } from './run.js'
-import { engineering } from './sources.js'
-
-const { readLog } = await import(`${engineering}/index.js`)
 
 const BASES = 'workspace/bases.json'
 export const ALSO = 'workspace/also'
@@ -59,4 +55,3 @@ export const carried = (pkg, at) => {
 
 export const additional = at => listed(ALSO, folders(ALSO, at), at)
 
-export const logged = step => readLog(LOG).some(e => e.step === step)

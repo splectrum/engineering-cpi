@@ -1,16 +1,20 @@
 # Steps
 
 How a task's steps run; the steps themselves, their titles and what
-each does: the template, `model-task/steps.md`.
+each does: the template, `model-task/steps.md`. What is done on `main`
+before a task and after it, apart: the planning list
+(`docs/planning/cycle.md`).
 
 ## The template and the task's copy
 
-The template, `model-task/steps.md` on `main`: the steps 0-18, a line a
-step, numbered, `- <n>. [<directive> <side>] <title>: <what> (<action>)`;
-its directive and its side the step's defaults, its action what runs it
-(a script, an action, an agent, the collaborator); 5 and 11 carrying
-their routes ("Plan resets"). Nothing ticked, nothing annotated: the list
-says what is to be done, never what was.
+The template, `model-task/steps.md` on `main`: the steps 2 and 4-16, a
+line a step, numbered, `- <n>. [<directive> <side>] <title>: <what>
+(<action>)`, its commit lines among them ("Commit points"), its last
+line Close, the layer deleted; its directive and its side the step's
+defaults, its action what runs it (a script, an action, an agent, the
+collaborator); 5 and 11 carrying their routes ("Plan resets"). Nothing
+ticked, nothing annotated: the list says what is to be done, never what
+was.
 
 The task's copy, `steps.md` in the layer (copied in at 2), its list, the
 plan of execution just in time: set at 4 with the plan, after the
@@ -21,7 +25,7 @@ detail the layer's `research/`; each open question there answered into
 side the task's own; step 9's line replaced by the plan's
 items, a line each, `- 9.<n>. [...]`, its title the item's, its content
 in `plan.md`, its route its own number; no bare `9` line; its commit
-lines put in (`cpi/list/commits`, "Commit points"). A task pulling in
+lines added or removed ("Commit points"). A task pulling in
 lines has its 11 line name each one, checked done against its text, the
 outcome in 11's note. Reviewed at 5 with the plan.
 
@@ -31,15 +35,15 @@ outcome in 11's note. Reviewed at 5 with the plan.
   the list's lines, its number where it has one: `base-engineering-cpi`'s
   module README, "List and log", the format's home.
 - **Nothing at or above the position changed** from 5 on: lines put in
-  directly after it, by the task leader (`cpi/list/`), a route or a
-  failure's evaluation ("A failure"); execution goes only on down the
-  list. What was done is the log's ("The log").
+  directly after it, by the task leader, a route ("Plan resets"), a
+  failure's evaluation ("A failure") or a commit line ("Commit
+  points"); execution goes only on down the list. What was done is the
+  log's ("The log").
 
 ## The directives
 
 - **`C`, collaborative**: waits for the collaborator; a checkpoint, the
-  collaborator approving the outcome, is one; so is a clear (0, 18),
-  the collaborator clearing the context.
+  collaborator approving the outcome, is one.
 - **`A`, autonomous**: run, stopped on a failure.
 - **`N/A`**, the task's copy only: skipped, said so.
 
@@ -56,39 +60,26 @@ can do: `layers.md`, "Cloud and local".
 
 **The handover, the layer itself** (its list, its log, its commits): the
 next line on the other side, the side in hand has run the commit line
-before it (`cpi/list/commits` puts one before each side change: "Commit
-points"), the layer committed and pushed, and stops; the other starts by
-fetching it (a fast-forward, `git pull --ff-only`), then `cpi/next`, and
-runs on until the next line is back on the first side, then the same.
+before it (one before each side change: "Commit points"), the layer
+committed and pushed, and stops; the other starts by fetching it (a
+fast-forward, `git pull --ff-only`), then `cpi/next`, and runs on until
+the next line is back on the first side, then the same.
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
 nothing, and a layer diverged from its remote, or a push refused, stops
 a run, nothing merged, never forced.
 
-- **The record (1)**, on `main`, before the layer: the task's backlog
-  line and each line it pulls in, its closing clause ``pulls in:
-  `<label>`, ...``, moved to `wip/`, the pulled-in beneath it, each as
-  it is (`cpi/wip/take <label>`; a line pulled in later, `cpi/wip/pull
-  <label> <item>`: `base-engineering-cpi`); committed by the task
-  leader.
 - **Local's run, the push to the ripple (12-15)**: each step a dry run
   first where it has one, each package in the plan's order; its report
   the log, each step's line its outcome in words, not only hashes, and
   its commits; the layer pushed, it and the `wip/` block kept, handed
   over to cloud.
-- **The digest (16)**, cloud, before the closure, while the layer is
-  there (`digest.md`); its `done` and its commit line, handed over to
-  local.
-- **The closure (17)**, local, the task leader's: one commit on `main`,
-  the task's `wip/` block removed, its line and every line beneath it
-  (`cpi/wip/close <label>`), its message the task's summary; then 17's
-  `done` and its commit line ("The log"); then the handover to cloud,
-  which says `close.js <label>`; run then, it deletes the layer
-  (`layers.md`, "`task/<label>`").
-- **The clear (18)**, cloud, after the closure, the layer gone ("The
-  log"): said by 17's handover alone, cloud to clear its context;
-  `close.js` runs after that handover, so cloud has no layer to fetch
-  and runs no dispatcher at 18.
+- **The digest (16)**, cloud, before Close, while the layer is there
+  (`digest.md`); its `done` and its commit line, the log's end ("The
+  log"), the handover to local.
+- **Close**, local, the task's last line: the layer deleted (`close.js
+  <label>`; `layers.md`, "`task/<label>`"), not logged ("The log"); on
+  `main` after it, the planning list's (`docs/planning/cycle.md`).
 
 ## The log
 
@@ -96,7 +87,7 @@ a run, nothing merged, never forced.
 line an entry, append only, a line never rewritten; its format's home
 `base-engineering-cpi`'s module README, "List and log", "The headline
 log": `{ time, event, step, by, note }`, `time` an ISO time, `step` the
-line's number, a string (`3`, `9.2`), an unnumbered line's entry naming
+line's number, a string (`4`, `9.2`), an unnumbered line's entry naming
 it by its position, `line`, in `step`'s place; `by` the actor
 (`task-leader`, `implementer`, `reviewer`, `digester`, `researcher`;
 the side the list's), `event` one of:
@@ -146,14 +137,10 @@ log", "The format checked"). A line appended by hand,
 from the layer's root, on haicc's Bare (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/sources/code/pear-full-square/base-engineering-cpi/index.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<step>', by: '<by>', note: '<note>' }))"`
 (an unnumbered line `line: <position>` in `step`'s place).
-Opened empty with the layer (`open.js`, at 2): 0-2, run by the task
-leader before the layer exists, are logged late, first, in order, once
-it is there, `cpi/next` naming 0 the next line until then; a finding at
-0-2 so takes its step from the transcript, not from the log's times. A
+Opened empty with the layer (`open.js`, at 2), its first entry 2's. A
 line's commit: "Commit points". The log ends at the commit line after
-17's, the closure's, appended before `close.js` deletes the layer; 18,
-the clear, follows the closure, the layer gone: it is not logged,
-whatever its directive (an `N/A` 18 not `skipped`). Where it goes:
+16's, the handover to local; Close, the layer deleted, follows it: not
+logged, the layer it would be logged in what it deletes. Where it goes:
 `layers.md`, "The logs".
 
 **Read with the list**, the two walked together, each entry placed,
@@ -165,8 +152,8 @@ to manage".
 
 `cpi/next`, `base-engineering-cpi`'s entry, reading only, run by the
 task leader from the layer's root through `scripts/action.js` on the
-package's bundle, in the release `sources.sh` downloads, put in place
-at a session's start (`scripts/session.sh`), before 0-2, and again at 3:
+package's bundle, in the release `sources.sh` downloads (`layers.md`,
+"`sources/`"):
 `bare <cpi>/scripts/action.js <cpi>/sources/release/haiccing/base-engineering-cpi.bundle cpi/next`,
 no `--step` (run between steps, its tool-log entries' `task_step`
 null); at each transition, after the side in hand has fetched the
@@ -180,19 +167,13 @@ it says:
   the plan's order; the label the branch's; `push.js`'s signed-off
   commit the last commit line's, a rerun of 12 its route's: "A
   failure"); a line on the other side, the handover ("The sides"); a
-  `C` line, stopped for the collaborator; 0, 1, 2 first while the log
-  has none of them (0, the clear: done now only when substantial
-  planning came before, else done already, the last task's 18, its note
-  saying so);
+  `C` line, stopped for the collaborator; Close, the last line, run and
+  never logged ("The log");
 - **a sign-off step done** (5, 11, a `9.n`): its sign-off awaited;
 - **a failure** the position's, no evaluation after it yet: the
   failure to evaluate, `cpi/list/route --evaluate` ("A failure"); an
   evaluation's `halt` the position's: halted, until a new evaluation is
   put in;
-- **18**, after 17's commit line: said, never logged; the handover saying
-  `close.js <label>`, run then, deleting the layer, then the context
-  cleared (an `N/A` 18: `close.js <label>`, no clear); `close.js` is no
-  step's command;
 - **the list's end**.
 
 On `main` (`wip/README.md` there), the tasks in progress, each its next
@@ -213,16 +194,20 @@ carrying a changed module, nothing more.
 
 ## Commit points
 
-The layer's only commits but `open.js`'s, each a line of the list, a
-commit line, `- [A <side>] Commit: <line>'s point, the layer committed
-and pushed (`commit.js`)`, `<line>` the line it closes, the nearest
-such line above it:
+The layer's commits but `open.js`'s, made at its commit lines, each a
+line of the list, `- [A <side>] Commit: <line>'s point, the layer
+committed and pushed (`commit.js`)`, `<line>` the line it closes, the
+nearest such line above it:
 
-- **Put in at 4** (`cpi/list/commits`, the template's defaults): after
-  4, 5, each `9.n`, 11, 17 (the log's last, whatever 18), and the last
-  line on a side before a side change (the handover, "The sides"; `N/A`
-  lines passed over, never one); its side that line's; reviewed at 5. Run again, after a route's lines,
-  their defaults put in, none twice.
+- **Written in the template**, its defaults: after 4, 5, 9 (in the
+  task's copy, one after each `9.n`), 11, 16 (the log's end, the
+  handover to local for Close: "The log"), and the last line on a side
+  before a side change (15; the handover, "The sides"); its side that
+  line's.
+- **Added or removed by the task leader**, in the task's copy: at 4,
+  reviewed at 5, and with a route's lines ("Plan resets"); the sequence
+  the task leader's, no tool's (`agents/task-leader.md`): the module's
+  `cpi/list/commits` not run.
 - **A route's** ("A failure", "Plan resets"): `commit` among its items,
   a commit line closing the line before it; directly after a failure's
   evaluation, closing the line failed: the state before the route kept.
@@ -232,12 +217,15 @@ such line above it:
   ending entry's; then committed, the lines since the last commit with
   it, `Step <line>: <note>`, and pushed (a refused push stops it, a
   second writer: "The sides"; not merged, as a refused push is
-  elsewhere). Run again, its `done` the position's ending entry (a
-  push refused, then fixed): nothing appended, what is new committed and
-  pushed. No commit line next to close (a numbered line, a sign-off
-  awaited, a failure or a halt the position's, a commit line naming no
-  line above it): refused, nothing appended. Each additional repository
-  checked info only first (`layers.md`, "Bases").
+  elsewhere). Run again without a note, its `done` the position's ending
+  entry (a push refused, then fixed): nothing appended, what is new
+  committed and pushed. No commit line next (a numbered line, a sign-off
+  awaited, a failure or a halt the position's, the list's end), or a
+  note given at a commit line already done: nothing appended, what is
+  new committed with the note given, its message, and pushed; without a
+  note, refused. A commit line next naming no line above it: refused,
+  said so. Each additional repository checked info only first
+  (`layers.md`, "Bases").
 
 A log line's commit is the one that added it, its first appearance in
 `git log -- steps.jsonl`.
@@ -251,12 +239,14 @@ line ("The log").
 
 A loop-back is a plan reset, a route, the task leader's, decided with
 the collaborator (a failure, or what a review finds): its item added to
-`plan.md`, the next number; its lines put directly after the position
-(`cpi/list/route`), from the route the line carries or one given
-(`--route`), a `9.n` among them the plan's item's line (its directive,
-side and action the last `9.n`'s); each other line again as the list has
-it, its side its own (a reset at 12-15, local, back to cloud through its
-`9.n`); then `cpi/list/commits` again, their default commit lines. The step reset at
+`plan.md`, the next number; its lines added by the task leader once the
+route is decided, directly after the position (`cpi/list/route` may put
+them in, from the route the line carries or one given, `--route`), a
+`9.n` among them the plan's item's line (its directive, side and action
+the last `9.n`'s); each other line again as the list has it, its side
+its own (a reset at 12-15, local, back to cloud through its `9.n`); its
+commit lines with them, as the template's ("Commit points"). The step
+reset at
 keeps its line, passed by the log; the walk goes on into the route's
 lines.
 
@@ -337,5 +327,5 @@ The proposals are made by the task leader at 16, reading this task's
 measure with the measures before it on `digests`; each recorded in
 `measure.proposals`, its step, its direction (`promote`, `demote`) and
 why; the collaborator decides. An accepted proposal lands through a
-task, as any change to `main`: a backlog line (`layers.md`, "`main`",
-"Task-based changes only").
+task, the template CPI's own (`layers.md`, "`main`"): brought into the
+backlog as a line at the grooming (`docs/planning/README.md`).
