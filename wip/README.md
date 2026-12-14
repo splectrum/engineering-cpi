@@ -1,3 +1,5 @@
 # wip/
 
 The tasks in progress, each on its layer `task/<label>` (`docs/execution/layers.md`).
+
+- `platform-data-hdlc-twin`: `platform-data-hdlc`'s second run, taken up right after its closure without a clear, on `main`'s CPI as it leaves it (`sources.js` writing the root's `assemble.platforms`): the old removed: the builder's fallback to `pear-full-square/base-engineering-platform`'s `PLATFORMS` (`lib/layers.js` `platformsOf`), the platform module out of the builder's `lib/generic.js` `MODULES` and `modules` and out of `haiccing/base-engineering-cpi`'s, the pages saying it is carried brought to it (the builder's "What it carries", "Builder and package"; `base-engineering-cpi`'s README); then `pear-full-square/base-engineering-platform` and `haiccing/base-engineering-platform` deleted by local, named in the twin's handover to local after its 14 and 15, then `sources-list.js` run from `main`, `sources.json` without them; its 11 checking nothing names them but its own records and `sources.json` until that run (`platform-data-hdlc`, Settled 12, 13).
