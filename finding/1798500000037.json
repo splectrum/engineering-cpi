@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ccdbc01f-cb13-47e3-a0bb-40609c9408cf/question/1",
+ "offset": 1798500000037,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "ccdbc01f-cb13-47e3-a0bb-40609c9408cf",
+  "timestamp": "2026-12-14T16:57:49.627Z",
+  "task": "planning-cycle",
+  "step": "9.5",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.5's sign-off (two rounds, seven points) Claude asked: \"9.5 needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

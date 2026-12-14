@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8423a4de-2249-4591-ae16-413dcab76c93/question/1",
+ "offset": 1798500000025,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "8423a4de-2249-4591-ae16-413dcab76c93",
+  "timestamp": "2026-12-14T14:17:02.523Z",
+  "task": "planning-cycle",
+  "step": "6",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After setup.js Claude asked: \"6 is still a C step, because this task changes the template only when it lands. It needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

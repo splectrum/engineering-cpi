@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "88476244-6138-45e3-9d87-c568f9b9d9b8/slip/46",
+ "offset": 1798500000046,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "88476244-6138-45e3-9d87-c568f9b9d9b8",
+  "timestamp": "2026-12-14T16:47:18.804Z",
+  "task": "planning-cycle",
+  "step": "9.4",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "9.4's first pass left commit.js's never-rewritten refusal, close.js's unused parse and the dead logged(); found by the item review",
+  "concerns": "engineering-cpi/scripts/commit.js"
+ }
+}

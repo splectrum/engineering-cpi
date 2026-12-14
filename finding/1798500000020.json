@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2645a3bd-a3bb-4ca3-9103-5812633bf984/decision/1",
+ "offset": 1798500000020,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "2645a3bd-a3bb-4ca3-9103-5812633bf984",
+  "timestamp": "2026-12-14T14:06:00.187Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "In the same message the human decided the open point: \"add base-docs-hdlc info only\"; base-docs-hdlc's \"CPI's interface\" an additional repository, info only, a new item",
+  "concerns": null
+ }
+}

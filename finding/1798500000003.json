@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "53021d02-6925-41e9-94ed-52506e0fc54e/correction/1",
+ "offset": 1798500000003,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "53021d02-6925-41e9-94ed-52506e0fc54e",
+  "timestamp": "2026-12-14T13:28:53.976Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human, 4h20 later, turned down keeping 1 and 17 in the task's list: \"we need two disjoint lists, one for planning and one for the task ... Don't keep step in task list that you say are in planning, bad. Just extract from task list what acts on main.\"; written: the task's own wip/ line (\"no exceptions for actions on main ... the task's steps 1 and 17 to it\")",
+  "concerns": "engineering-cpi/wip/README.md"
+ }
+}

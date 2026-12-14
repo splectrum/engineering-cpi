@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6a376b78-521e-4214-8549-7d3089ef1d38/decision/1",
+ "offset": 1798500000006,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "6a376b78-521e-4214-8549-7d3089ef1d38",
+  "timestamp": "2026-12-14T13:41:46.032Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "In the same message the human decided the scope, answering the numbering question by it (numbers kept): \"For now, remove the steps from task, leave all the task logic intact. cpi-plan is kept manual until further notice\"; recorded in Settled and in checkpoint 4's note",
+  "concerns": null
+ }
+}

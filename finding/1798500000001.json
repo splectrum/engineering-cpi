@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3d744bae-6340-45b0-9006-bfd2dec72ae3/approval/1",
+ "offset": 1798500000001,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "3d744bae-6340-45b0-9006-bfd2dec72ae3",
+  "timestamp": "2026-12-14T08:59:48.332Z",
+  "task": "planning-cycle",
+  "step": "0",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's closure of platform-data-hdlc-twin back and gave 0's go-ahead: \"local is done, continue with the triplet\"; no clear (the twin's 18 N/A, its Settled 2); the short grooming on main before it (de70e91: integrate-build-gap, log-by-hand's twin cases) the one approved at the twin's 16; 0-3 logged late (done 0, checkpoint 0 decided, 09:00:46); step from the transcript, 0-2 logged late",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

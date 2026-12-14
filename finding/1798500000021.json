@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "836ce68c-4f59-498f-8f7f-9a5cb496a0ba/question/1",
+ "offset": 1798500000021,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "836ce68c-4f59-498f-8f7f-9a5cb496a0ba",
+  "timestamp": "2026-12-14T14:07:28.373Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The re-review left 4 points; Claude fixed them in the plan and asked before the sign-off, citing the twin: \"Last time, in the twin, I fixed review points in place inside 5 without asking you first ... Do you approve these four fixes?\"; the rule as written answers it (a review without a sign-off: its route)",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off"
+ }
+}

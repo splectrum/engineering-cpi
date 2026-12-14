@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "006f91e2-3c8c-4682-a82f-3f65906017c1/question/1",
+ "offset": 1798500000029,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "006f91e2-3c8c-4682-a82f-3f65906017c1",
+  "timestamp": "2026-12-14T14:26:59.932Z",
+  "task": "planning-cycle",
+  "step": "9.2",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "9.2's review left two points, one a gap in the item (Waiting on a page edited only by a task); Claude asked: \"(a) Move \\\"Waiting\\\" into wip/README.md ... (b) Keep it in cycle.md ... Do you agree with (a)?\"",
+  "concerns": null
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6a376b78-521e-4214-8549-7d3089ef1d38/correction/1",
+ "offset": 1798500000005,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "6a376b78-521e-4214-8549-7d3089ef1d38",
+  "timestamp": "2026-12-14T13:41:46.032Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected the rework, which kept 0, 3 and 18 in the task's list: \"and doesn't it include a clear at the start of planning, and a sources update? clear concerns the overarching activity.\"",
+  "concerns": null
+ }
+}

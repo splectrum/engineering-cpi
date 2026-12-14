@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d7f102f6-2ec5-4362-a2bd-8e18e7d6db4a/slip/47",
+ "offset": 1798500000047,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "d7f102f6-2ec5-4362-a2bd-8e18e7d6db4a",
+  "timestamp": "2026-12-14T19:06:27.933Z",
+  "task": "planning-cycle",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The list-labels line, written by the task leader at 11, credited the package's handler records to the module and missed commits.json; found by the closing review",
+  "concerns": "engineering-cpi/backlog/README.md"
+ }
+}

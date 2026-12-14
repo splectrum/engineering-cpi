@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "51f660fc-f0b9-430c-9eef-8791fd62e29b/approval/1",
+ "offset": 1798500000032,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "51f660fc-f0b9-430c-9eef-8791fd62e29b",
+  "timestamp": "2026-12-14T16:32:23.369Z",
+  "task": "planning-cycle",
+  "step": "9.2",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "9.2's checkpoint: \"yes, approved, go ahead\"; logged (checkpoint 9.2, approved, 16:32:36)",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

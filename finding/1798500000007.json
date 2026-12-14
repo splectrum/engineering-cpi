@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "f66e3000-c831-4806-9c0d-df02b21787f7/question/1",
+ "offset": 1798500000007,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "f66e3000-c831-4806-9c0d-df02b21787f7",
+  "timestamp": "2026-12-14T13:42:19.979Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude put the plan reworked on the human's decisions: \"Do you approve this version?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

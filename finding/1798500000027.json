@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "551d573e-3023-4638-9480-c48cc306c85c/question/1",
+ "offset": 1798500000027,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "551d573e-3023-4638-9480-c48cc306c85c",
+  "timestamp": "2026-12-14T14:19:54.521Z",
+  "task": "planning-cycle",
+  "step": "9.1",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After 9.1's sign-off (nothing open) Claude asked: \"9.1 needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

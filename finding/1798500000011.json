@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3a7b4516-4240-4600-8d11-85f23c7dd9b2/decision/1",
+ "offset": 1798500000011,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "3a7b4516-4240-4600-8d11-85f23c7dd9b2",
+  "timestamp": "2026-12-14T13:56:32.073Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "In the same message the human decided the task's end: \"The task should still close and delete the branch. Main removes WIP on removal of branch. cpi-plan will most probably clear upon removal of WIP\"; it became Close [A local] and the planning list's \"after\"",
+  "concerns": null
+ }
+}

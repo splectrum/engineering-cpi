@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2edf9562-fe6d-4809-a538-424108ea360f/slip/1",
+ "offset": 1798500000017,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "2edf9562-fe6d-4809-a538-424108ea360f",
+  "timestamp": "2026-12-14T14:05:15.353Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The route's 4 worked ahead of the log: plan.md reworked on the split and the 9.n lines rewritten at 14:05:15, before 5's done (14:05:22) and before the route's lines were put in (cpi/list/route --step=5, after that done); the outcome in order, the work done at a position the log did not yet hold; no one reacted",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The template and the task's copy/Nothing at or above the position changed"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "39c52a26-6e3f-4ac8-8021-c4573bbc11ec/relay/1",
+ "offset": 1798500000042,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "39c52a26-6e3f-4ac8-8021-c4573bbc11ec",
+  "timestamp": "2026-12-14T19:13:49.417Z",
+  "task": "planning-cycle",
+  "step": "16",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried local's 12 back: \"local is done, continue with the digest\" (push.js --also-only, base-docs-hdlc cb1ab06, CPI 9f1066d; 6fb1886); its step 13 by the walk, local having left 13-15 (N/A) unlogged, the relay meant for 16",
+  "concerns": null
+ }
+}

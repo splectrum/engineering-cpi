@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "dead18d9-a1a2-4ce2-b175-5051fbdf3d11/approval/1",
+ "offset": 1798500000022,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "dead18d9-a1a2-4ce2-b175-5051fbdf3d11",
+  "timestamp": "2026-12-14T14:15:48.982Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved the four fixes in place, no route: \"yes, approved, go ahead\"; the rule calls for the route; recorded only in the route's 5 done note (14:15:55, \"approved by the collaborator before the sign-off\"), no entry of its own",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off"
+ }
+}

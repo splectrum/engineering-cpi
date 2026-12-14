@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a640ae8b-12c3-461d-a87d-30f9de823bd6/slip/1",
+ "offset": 1798500000039,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "a640ae8b-12c3-461d-a87d-30f9de823bd6",
+  "timestamp": "2026-12-14T19:03:46.295Z",
+  "task": "planning-cycle",
+  "step": "11",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's one point, the list-labels line Claude wrote at 11 crediting the handler records to the module, fixed in place before 11's done, not 11 failed and routed, on the twin's precedent (\"as the collaborator decided for the same case at platform-data-hdlc-twin's 11\"), not asked this time; the human approved 11 without reacting; the change within the task's scope (CPI's copy), though the line is 11's own output",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/11 back to 9"
+ }
+}

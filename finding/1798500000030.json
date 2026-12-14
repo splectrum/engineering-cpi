@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ec3ba3cf-e0ca-4050-9636-8d6034be1ea6/decision/1",
+ "offset": 1798500000030,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "ec3ba3cf-e0ca-4050-9636-8d6034be1ea6",
+  "timestamp": "2026-12-14T16:22:21.599Z",
+  "task": "planning-cycle",
+  "step": "9.2",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided, 1h55 later: \"yes, move Waiting into wip, go ahead\"; recorded in Settled 1 and only in 9.2's checkpoint note (16:32:36, \"decided within 9.2\")",
+  "concerns": null
+ }
+}

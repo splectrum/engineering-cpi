@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "08b6bf89-196a-4de5-92a8-a95a84714f4b/decision/1",
+ "offset": 1798500000014,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "08b6bf89-196a-4de5-92a8-a95a84714f4b",
+  "timestamp": "2026-12-14T14:02:41.363Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "In the same message the human decided: \"routes should be entered explicitly once the decision of a route is made ... It would be better that the task list management works with labels rather than step numbers\"; the labels became the follow-up list-labels",
+  "concerns": null
+ }
+}

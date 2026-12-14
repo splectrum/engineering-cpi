@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "72acf9c7-2d06-49e9-9fdc-be5a24aacbc9/question/1",
+ "offset": 1798500000040,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "72acf9c7-2d06-49e9-9fdc-be5a24aacbc9",
+  "timestamp": "2026-12-14T19:04:06.536Z",
+  "task": "planning-cycle",
+  "step": "11",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the closing reviewer's sign-off (done logged first this time) Claude asked: \"11 needs your checkpoint. Do you approve it?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

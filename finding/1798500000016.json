@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "07903fe8-9215-47fe-99a2-2b3751a09985/approval/1",
+ "offset": 1798500000016,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "07903fe8-9215-47fe-99a2-2b3751a09985",
+  "timestamp": "2026-12-14T14:04:45.629Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human's go-ahead on the route back to 4: \"A tool can generate the lines for a route, but they should be added explicitly. Rework the triplet's plan on the split\"; the log has it only in notes (5's done 14:05:22, \"back to 4\"; the route's checkpoint 4 at 14:06:09): no entry of its own",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets"
+ }
+}

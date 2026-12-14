@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "623dec98-d6de-49eb-930c-7dee8d260fd8/question/1",
+ "offset": 1798500000018,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "623dec98-d6de-49eb-930c-7dee8d260fd8",
+  "timestamp": "2026-12-14T14:05:31.037Z",
+  "task": "planning-cycle",
+  "step": "4",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude put the reworked plan for the route's 4 checkpoint and one open point: \"Do you approve the reworked plan? And how do you want \\\"CPI's interface\\\" handled?\", recommending base-docs-hdlc as an additional repository, info only",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative"
+ }
+}

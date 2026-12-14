@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "08b6bf89-196a-4de5-92a8-a95a84714f4b/correction/1",
+ "offset": 1798500000013,
+ "timestamp": "2026-12-14T19:20:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 22,
+  "event": "08b6bf89-196a-4de5-92a8-a95a84714f4b",
+  "timestamp": "2026-12-14T14:02:41.363Z",
+  "task": "planning-cycle",
+  "step": "5",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"The logic in the cpi scripts (8,9,10) is not happy path implementation - against the rules. The task leader is responsible for the sanity of the step sequence.\"; close.js's 16 and wip/ checks, setup.js's 11 refusal, commit.js's refusal, put in by earlier tasks and passed by their reviews; they went at 9.4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Happy path, exceptions apart"
+ }
+}
