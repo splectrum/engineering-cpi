@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "518f3ce9-f693-44f4-939a-ad8dd9591aa6/slip/1",
+ "offset": 1798900000034,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "518f3ce9-f693-44f4-939a-ad8dd9591aa6",
+  "timestamp": "2026-12-15T16:54:12.628Z",
+  "task": "list-labels",
+  "step": "cpi",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "CPI's action.js validating --step with a hand-made copy of the module's label pattern, against \"never copied by hand\"; found by 9.3's cold review (finding 5), with five other findings (the in-scope rule contradicting itself among them); closed by a new item, step-export"
+ }
+}

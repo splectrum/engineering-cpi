@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ab3f75a7-b827-48f9-8260-198b678de2b1/correction/1",
+ "offset": 1798900000011,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "ab3f75a7-b827-48f9-8260-198b678de2b1",
+  "timestamp": "2026-12-15T14:05:58.892Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After the clear, on Claude's backlog overview: \"you keep adding new task and we never develop anything new, that is a big issue\"; Claude acknowledged most of the 46 lines came from process tasks"
+ }
+}

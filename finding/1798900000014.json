@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8968e4f1-ba8d-4fbc-b344-c826a0ede7db/decision/1",
+ "offset": 1798900000014,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "8968e4f1-ba8d-4fbc-b344-c826a0ede7db",
+  "timestamp": "2026-12-15T14:16:44.102Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the order and a merge of lines: \"is it not better to combine pins and upstream? Then put that unit second, and let's do the list labels first\"; third-party-current (7621c69) and list-labels taken up (76d65c8)"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "275e0fef-d77e-4db6-9672-0bcb1db311d0/decision/1",
+ "offset": 1798900000009,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "275e0fef-d77e-4db6-9672-0bcb1db311d0",
+  "timestamp": "2026-12-15T13:54:56.005Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided, after asking Claude's opinion: \"yes, add pins-to-records to the backlog but only for the runtime inclusions\" (d3ea636)"
+ }
+}

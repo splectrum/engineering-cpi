@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b7d05449-57cc-4f37-938e-796c20cd6caa/correction/1",
+ "offset": 1798900000026,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "b7d05449-57cc-4f37-938e-796c20cd6caa",
+  "timestamp": "2026-12-15T16:30:29.953Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude, having conceded, asked again (\"Shall I make that change?\"); the human: \"You are performing very poorly and wasting time and not following the rules. Very disappointed\", then \"Show me what you do, I have no confidence you are doing it right\" (2f1dce43); Claude listed its rule breaks and showed the layer from the files"
+ }
+}

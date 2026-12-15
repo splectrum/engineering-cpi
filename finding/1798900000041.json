@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2b17a05e-a9d9-43cd-a789-0494837e9c6e/question/1",
+ "offset": 1798900000041,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "2b17a05e-a9d9-43cd-a789-0494837e9c6e",
+  "timestamp": "2026-12-15T17:05:02.282Z",
+  "task": "list-labels",
+  "step": "step-export",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.4's checkpoint after two re-checks"
+ }
+}

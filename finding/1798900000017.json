@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e323bb30-1dbe-4cd6-90de-ec2db54a3d76/question/1",
+ "offset": 1798900000017,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "e323bb30-1dbe-4cd6-90de-ec2db54a3d76",
+  "timestamp": "2026-12-15T14:22:59.490Z",
+  "task": "list-labels",
+  "step": "plan",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude brought the researcher's findings and a design for 4's decisions: \"Step 4 is a stop where you decide\""
+ }
+}

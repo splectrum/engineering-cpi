@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "518f3ce9-f693-44f4-939a-ad8dd9591aa6/question/1",
+ "offset": 1798900000035,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "518f3ce9-f693-44f4-939a-ad8dd9591aa6",
+  "timestamp": "2026-12-15T16:54:12.628Z",
+  "task": "list-labels",
+  "step": "cpi",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the human for the in-scope rule's wording and for a plan reset, a new item step-export (9.4), before adding it: \"Two decisions for you\""
+ }
+}

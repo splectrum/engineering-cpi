@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "24366054-bfd7-49c4-ab0a-5d7775b33191/relay/1",
+ "offset": 1798900000001,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "24366054-bfd7-49c4-ab0a-5d7775b33191",
+  "timestamp": "2026-12-15T13:28:01.210Z",
+  "task": "git-engines-triplet",
+  "step": "16",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's handback of the triplet's 12-15 (run by the AI colleague in the local session) into this session: \"local has handed back, go on to the digest\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1215457e-3abd-4e65-bf57-327adfef99f8/approval/1",
+ "offset": 1798900000056,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "1215457e-3abd-4e65-bf57-327adfef99f8",
+  "timestamp": "2026-12-15T17:36:56.188Z",
+  "task": "list-labels",
+  "step": "evaluate closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the route: \"yes, route it, go on\"; logged as the evaluation's done, outcome route"
+ }
+}

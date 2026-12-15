@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a917b47b-29a1-419b-b2bd-314d48f73474/slip/1",
+ "offset": 1798900000020,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "a917b47b-29a1-419b-b2bd-314d48f73474",
+  "timestamp": "2026-12-15T14:32:26.348Z",
+  "task": "list-labels",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan approved at 4 left the switch-over out: the research said the task runs on the old tools, but 15, 16 and Close would run on the released tools, which would refuse the task's own old-format list and logs; found by the opening review (finding 1 of 11), closed by the route back to plan (the Switch line)"
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/26",
+ "offset": 1798900000000,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "start": "2026-12-15T13:28:01.210Z",
+  "end": "2026-12-15T18:10:34.830Z",
+  "tasks": [
+   "git-engines-triplet",
+   "list-labels"
+  ],
+  "steps": [
+   "12",
+   "13",
+   "14",
+   "15",
+   "16",
+   "open",
+   "plan",
+   "commit",
+   "plan-review",
+   "setup",
+   "update",
+   "baseline",
+   "module",
+   "package",
+   "cpi",
+   "step-export",
+   "package-test",
+   "evaluate package-test",
+   "closing-review",
+   "evaluate closing-review",
+   "push",
+   "integrate",
+   "release",
+   "switch",
+   "ripple",
+   "digest"
+  ],
+  "stepsAgain": [
+   "plan",
+   "plan-review",
+   "module",
+   "package",
+   "package-test",
+   "closing-review"
+  ],
+  "lastEvent": "d8ce1438-18d3-4a30-99cf-8186ad1a6060",
+  "summary": "The triplet's 16 closed: local handed back, the two digests ran apart and were merged, the human approved the digest at its checkpoint before 16's done and commit; Claude groomed main and gave the closing note, local closed the triplet and wip/. On main between tasks, the human dropped carriers-repin, decided pins-to-records for what a bundle carries at run time, and after the clear corrected Claude twice: the backlog only grows, and git-engines-twin's in-scope upstream fixes deferred instead of taken in (\"lazy rather than eager\"); third-party-current made one unit, second, and list-labels taken up and opened, with no sources update first. list-labels: the researcher's legwork, the human's design decisions at 4 (a commit closes what is before it, numbers never ids); the opening review's 11 points, the four touching 4's decisions asked before the route back to plan (lesson applied), the human overruling Claude's constraints (label plus pointer, forward only); 5 signed off after three rounds and approved; 6-8 clean. 9.1, the module: Claude asked again what 4 had settled and the human rebuked it sharply (\"very poorly ... not following the rules\"); 9.1's review record and log fixed, then signed off and approved; 9.2 clean; 9.3 CPI with a plan reset asked first, a new item step-export taking the module's patterns in place of CPI's copies. package-test failed on page lengths, routed through 9.1 and 9.2; the closing review failed on an incomplete Switch and module leftovers, routed through 9.1, its Switch fixed in place before asking; 11 signed off and approved, Claude's missing done for 11 owned. Local ran push, integrate, release, the Switch to the label format and ripple; the human handed back for the digest."
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8b4cc6d9-3366-4aa1-8887-f2d0092d235c/approval/1",
+ "offset": 1798900000031,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "8b4cc6d9-3366-4aa1-8887-f2d0092d235c",
+  "timestamp": "2026-12-15T16:37:10.452Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved 9.1: \"yes, approved, go on to the package\""
+ }
+}

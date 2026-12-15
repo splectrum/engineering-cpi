@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "62ddf070-73e5-4c16-a277-e1251b323d6e/slip/1",
+ "offset": 1798900000052,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "62ddf070-73e5-4c16-a277-e1251b323d6e",
+  "timestamp": "2026-12-15T17:36:22.923Z",
+  "task": "list-labels",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/plan.md#Settled",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The plan's Switch left the tool log (log.jsonl), the evaluation entry and the route's 9.n unconverted, so cpi/measure would refuse 9.3 at digest; found by the closing review's simulation of the switch-over"
+ }
+}

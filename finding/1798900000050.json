@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "be222f1b-47c0-4a9f-92e5-652141545853/question/1",
+ "offset": 1798900000050,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "be222f1b-47c0-4a9f-92e5-652141545853",
+  "timestamp": "2026-12-15T17:28:12.160Z",
+  "task": "list-labels",
+  "step": "package",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for the routed 9.2's checkpoint"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c0159d16-c41a-4c28-9d9d-f3a00131b3b9/slip/1",
+ "offset": 1798900000027,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "c0159d16-c41a-4c28-9d9d-f3a00131b3b9",
+  "timestamp": "2026-12-15T16:30:38.357Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "9.1's six review findings and how each closed not recorded in plan.md as the template wants; reacted to only after the human's rebuke, Claude naming it itself: \"I haven't recorded 9.1's\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e3ac5b78-7d16-412b-9795-d7f0d9f30572/correction/1",
+ "offset": 1798900000025,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "e3ac5b78-7d16-412b-9795-d7f0d9f30572",
+  "timestamp": "2026-12-15T16:29:41.163Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/plan.md#Settled",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "At 9.1's review Claude asked two questions already answered by 4's decisions (a route's commit copy's side, the commit and evaluation lines by position for the measure); the human: \"starting with a commit does not make sense, Why are you still quoting numbers? A commit always commit what came before, why this dithering? ... Isn't the log append only?\""
+ }
+}

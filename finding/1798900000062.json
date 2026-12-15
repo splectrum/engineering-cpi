@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bfb05e88-fc78-4236-8674-f55949c8ed52/relay/1",
+ "offset": 1798900000062,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "bfb05e88-fc78-4236-8674-f55949c8ed52",
+  "timestamp": "2026-12-15T17:47:11.825Z",
+  "task": "list-labels",
+  "step": "push",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's handover note for push, integrate, release, the Switch and ripple, for the human to carry to the local AI colleague"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "62ddf070-73e5-4c16-a277-e1251b323d6e/slip/2",
+ "offset": 1798900000053,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "62ddf070-73e5-4c16-a277-e1251b323d6e",
+  "timestamp": "2026-12-15T17:36:22.923Z",
+  "task": "list-labels",
+  "step": "closing-review",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The module defining LABEL twice (lib/steps.js and lib/wip.js) and lib/next.js keying the last step \"line\"; found by the closing review, routed back to 9.1"
+ }
+}

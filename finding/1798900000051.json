@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8a6fb83a-cf98-4b46-96bc-3e4662952c0e/approval/1",
+ "offset": 1798900000051,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "8a6fb83a-cf98-4b46-96bc-3e4662952c0e",
+  "timestamp": "2026-12-15T17:28:34.607Z",
+  "task": "list-labels",
+  "step": "package",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved the routed 9.2: \"yes, approved, go on to the package test\""
+ }
+}

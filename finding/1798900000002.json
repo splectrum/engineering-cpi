@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "24366054-bfd7-49c4-ab0a-5d7775b33191/approval/1",
+ "offset": 1798900000002,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "24366054-bfd7-49c4-ab0a-5d7775b33191",
+  "timestamp": "2026-12-15T13:28:01.210Z",
+  "task": "git-engines-triplet",
+  "step": "16",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human's go-ahead for the triplet's 16 once local had handed back: \"go on to the digest\"; the digest a C step, its start called for by its directive"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "73d3297c-274d-4a5e-b103-2c16e260caa7/relay/1",
+ "offset": 1798900000005,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "73d3297c-274d-4a5e-b103-2c16e260caa7",
+  "timestamp": "2026-12-15T13:37:25.029Z",
+  "task": "git-engines-triplet",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's note \"Closing git-engines, local\" (close.js git-engines-triplet; sources-list.js and sources-prune.sh on main) for the human to carry to the local AI colleague; step null: Close, the triplet's last line, is never logged and has no number in the triplet's old-format list"
+ }
+}

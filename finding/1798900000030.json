@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6527b244-144c-4ef1-b2e4-da682a0818f4/question/1",
+ "offset": 1798900000030,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "6527b244-144c-4ef1-b2e4-da682a0818f4",
+  "timestamp": "2026-12-15T16:36:41.264Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.1's checkpoint after the reviewer's sign-off"
+ }
+}

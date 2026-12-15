@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1ed05dc6-af7f-4dac-919c-68cd8037db19/slip/1",
+ "offset": 1798900000046,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "1ed05dc6-af7f-4dac-919c-68cd8037db19",
+  "timestamp": "2026-12-15T17:19:40.774Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The routed 9.1's implementer logged its done while the take README's first line was still 121 characters, over the limit it reported met; caught by the implementer's second done (\"correction to the entry before\")"
+ }
+}

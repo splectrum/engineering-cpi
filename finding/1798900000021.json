@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a917b47b-29a1-419b-b2bd-314d48f73474/question/1",
+ "offset": 1798900000021,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "a917b47b-29a1-419b-b2bd-314d48f73474",
+  "timestamp": "2026-12-15T14:32:26.348Z",
+  "task": "list-labels",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the opening review (11 findings, no sign-off), Claude asked the human the four that touched what was settled at 4, before putting in a route (the triplet's lesson applied): \"Four touch what you settled at step 4, so they need your decision\""
+ }
+}

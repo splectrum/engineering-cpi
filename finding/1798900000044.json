@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6ea95618-f48d-4f6f-a9f1-8c2b1ef98534/question/1",
+ "offset": 1798900000044,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "6ea95618-f48d-4f6f-a9f1-8c2b1ef98534",
+  "timestamp": "2026-12-15T17:14:35.390Z",
+  "task": "list-labels",
+  "step": "evaluate package-test",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the evaluation's outcome, proposing a route: \"Do you agree to route 9.1, commit, 9.2, commit, 10?\""
+ }
+}

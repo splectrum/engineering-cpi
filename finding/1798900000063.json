@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3a38429b-7d3f-4326-81dc-e2b995eb57dd/relay/1",
+ "offset": 1798900000063,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "3a38429b-7d3f-4326-81dc-e2b995eb57dd",
+  "timestamp": "2026-12-15T18:00:21.942Z",
+  "task": "list-labels",
+  "step": "digest",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human carried local's handback (push to ripple, the Switch) into this session: \"local is done, go on to the digest\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "62ddf070-73e5-4c16-a277-e1251b323d6e/question/1",
+ "offset": 1798900000055,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "62ddf070-73e5-4c16-a277-e1251b323d6e",
+  "timestamp": "2026-12-15T17:36:22.923Z",
+  "task": "list-labels",
+  "step": "evaluate closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked the evaluation's outcome, proposing a route: \"Do you agree to route commit, 9.1, commit, 10, 11?\""
+ }
+}

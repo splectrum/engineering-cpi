@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6ea95618-f48d-4f6f-a9f1-8c2b1ef98534/slip/1",
+ "offset": 1798900000043,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "6ea95618-f48d-4f6f-a9f1-8c2b1ef98534",
+  "timestamp": "2026-12-15T17:14:35.390Z",
+  "task": "list-labels",
+  "step": "package-test",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "9.1's and 9.2's pages broke the info check's limits (the package README summary 102 words, the route and take READMEs' first lines 124 and 126 characters), unchecked at the items (\"each item ran only its unit tests\"); found by package-test's failure (441/442)"
+ }
+}

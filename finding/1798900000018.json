@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5b6e1a9a-6636-44ca-afc2-1173b642ea77/correction/1",
+ "offset": 1798900000018,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "5b6e1a9a-6636-44ca-afc2-1173b642ea77",
+  "timestamp": "2026-12-15T14:27:09.979Z",
+  "task": "list-labels",
+  "step": "plan",
+  "concerns": "engineering-cpi/plan.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected the proposal that a commit line names the line it closes and that numbers may serve as ids: \"a commit label is a commit label, why does it have to name a line it closes - it is obvious: what is there before. Item number can still be added ... but they don't act as ids\"; logged as plan's checkpoint, decided"
+ }
+}

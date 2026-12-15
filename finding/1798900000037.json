@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e2be76bd-3775-44f9-8782-91a1dd3d74fd/slip/1",
+ "offset": 1798900000037,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "e2be76bd-3775-44f9-8782-91a1dd3d74fd",
+  "timestamp": "2026-12-15T16:57:00.810Z",
+  "task": "list-labels",
+  "step": "cpi",
+  "concerns": "engineering-cpi/docs/execution/steps.md#An item done",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: after the reviewer's sign-off of 9.3 (16:56:45), the task leader changed the item's code itself (a stale comment in CPI's scripts/test/layer.test.js), with no done of its own and no re-check, then asked for the checkpoint; an item is done on its reviewer's sign-off (9.4's later change, by contrast, re-reviewed)"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "fcb88865-a219-4a88-9506-b6b60a419c30/correction/1",
+ "offset": 1798900000012,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "fcb88865-a219-4a88-9506-b6b60a419c30",
+  "timestamp": "2026-12-15T14:14:54.113Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "On why p2p-git's upstream fixes were not done in git-engines-twin: \"you should have changed the plan, now it is the cost of a full task, Your approach is lazy rather than eager\"; the template's 11 already sent an in-scope finding back to 9 (Claude: \"the eager behaviour was already the rule, and I broke it\"). The act corrected is the twin's (its 9.5 and 11), the evidence on main between tasks: task null"
+ }
+}

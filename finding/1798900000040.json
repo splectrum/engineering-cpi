@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3cf1c05f-9ebb-4f05-bff6-4284a52c21e5/slip/1",
+ "offset": 1798900000040,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "3cf1c05f-9ebb-4f05-bff6-4284a52c21e5",
+  "timestamp": "2026-12-15T17:00:49.080Z",
+  "task": "list-labels",
+  "step": "step-export",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/One concern, one place",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "CPI's open.js and close.js each kept their own copy of the task-label pattern the module has as LABEL, the rule step-export was for; found by 9.4's reviewer as a note, taken in in place and re-reviewed"
+ }
+}

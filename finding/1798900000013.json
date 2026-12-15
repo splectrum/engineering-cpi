@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "eaffc8fc-4107-4578-a7e5-dbbf6ac07a46/slip/1",
+ "offset": 1798900000013,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "eaffc8fc-4107-4578-a7e5-dbbf6ac07a46",
+  "timestamp": "2026-12-15T14:15:09.396Z",
+  "task": null,
+  "step": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Answering the correction, Claude said \"I checked the rules\" and proposed to \"Make the eager path the default\" in Plan resets, a rule the template's 11 already held; caught by Claude itself three minutes later (\"Correction to my earlier answer ... the eager behaviour was already the rule\"); written null, the slip being Claude's misreading"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f5d49e08-389f-4dbc-a7e8-fe5341b8d641/correction/1",
+ "offset": 1798900000007,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "f5d49e08-389f-4dbc-a7e8-fe5341b8d641",
+  "timestamp": "2026-12-15T13:52:38.228Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human rejected the carriers-repin backlog line Claude had added at the triplet's grooming (1979b4e), and the clause Claude proposed in its place: \"I don't think it is necessary and when a package gets update, rebuild then the first act is to sign off the updated third party and included modules\"; the line dropped (e9a9cf7)"
+ }
+}

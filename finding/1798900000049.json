@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "eb336733-779b-459d-88be-4de978fc4469/slip/1",
+ "offset": 1798900000049,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "eb336733-779b-459d-88be-4de978fc4469",
+  "timestamp": "2026-12-15T17:28:04.080Z",
+  "task": "list-labels",
+  "step": "package",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught in the log: the task leader rewrote the routed 9.2's summary itself (\"to add\" put back, \", the base package\" cut, 99 words), no done of its own; the implementer's done still says \"printed for the task leader to add\" now \"printed for the task leader\", the state the task leader undid; the reviewer's sign-off describes the final state"
+ }
+}

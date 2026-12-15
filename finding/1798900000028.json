@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ebd069f3-3265-404b-a9ce-b2e26bf26bf5/slip/1",
+ "offset": 1798900000028,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "ebd069f3-3265-404b-a9ce-b2e26bf26bf5",
+  "timestamp": "2026-12-15T16:31:20.000Z",
+  "task": "list-labels",
+  "step": "module",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Uncaught: the collaborator's 9.1 decisions logged as a checkpoint (decided) mid-item, before the item's sign-off and appended late (\"the entry missed at the decision\"), then a second checkpoint (approved) after the sign-off; likewise at cpi (16:55:48 decided, 16:57:42 approved): a checkpoint is \"after the step's done (a sign-off step's signed-off), once\"; the format check passed it"
+ }
+}

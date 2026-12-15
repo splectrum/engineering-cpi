@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "19f87315-6303-4a75-89a1-63a00cb32457/slip/1",
+ "offset": 1798900000059,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "19f87315-6303-4a75-89a1-63a00cb32457",
+  "timestamp": "2026-12-15T17:46:29.012Z",
+  "task": "list-labels",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "No done of the task leader for closing-review's second run before the reviewer's signed-off; caught by the task leader itself, told the human and written in the checkpoint's note (\"The task leader slipped\")"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "dc62736d-4c5c-4f01-b914-fd983d473c0f/slip/1",
+ "offset": 1798900000015,
+ "timestamp": "2026-12-15T18:08:12.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 26,
+  "event": "dc62736d-4c5c-4f01-b914-fd983d473c0f",
+  "timestamp": "2026-12-15T14:17:40.148Z",
+  "task": null,
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: list-labels taken up (cpi/wip/take) and its layer opened with no sources update first, CPI's sources/ not brought up to date after the triplet's releases at 13:24 (no sources.sh in the span; cycle.md, \"Before a task\": \"The sources update\"); its effect on setup and update (6-7) not determined"
+ }
+}
