@@ -62,7 +62,16 @@
             {
               "name": "step",
               "type": "string",
-              "doc": "the step, as the task's list numbers it (finding.step); an unnumbered line (a commit, a failure's evaluation) by its position, line <position>"
+              "doc": "the step, by its label, its pointer aside (finding.step: plan, module, commit, evaluate); in the records made before list-labels, as the list numbered it, an unnumbered line by its position, line <position>"
+            },
+            {
+              "name": "group",
+              "type": [
+                "null",
+                "string"
+              ],
+              "default": null,
+              "doc": "the first part of the step's number, where its line has one (a task's plan items under 9): what Autonomy by step counts by where there is one, else by step (CPI's docs/execution/steps.md); null where its line has none, and in the records made before list-labels"
             },
             {
               "name": "ran",
@@ -162,7 +171,7 @@
             {
               "name": "step",
               "type": "string",
-              "doc": "the template's step, as its list numbers it"
+              "doc": "the template's step, by its label (in the records made before list-labels, as its list numbered it)"
             },
             {
               "name": "direction",

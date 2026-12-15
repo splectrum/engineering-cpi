@@ -47,7 +47,7 @@
         "string"
       ],
       "default": null,
-      "doc": "the task's step it falls in, as the task's list numbers it, a string (3, 9.2), read from the task's step log (CPI's docs/execution/steps.md, The log): the measures by step aggregate on it; null where no step log gives it (a finding outside a task, the records made before the step log)"
+      "doc": "the task's step it falls in, by its label (plan, module, evaluate package-test; in the records made before list-labels, the list's number, 3, 9.2), read from the task's step log (CPI's docs/execution/steps.md, The log): the measures by step aggregate on it; null where no step log gives it (a finding outside a task, the records made before the step log)"
     },
     {
       "name": "concerns",
