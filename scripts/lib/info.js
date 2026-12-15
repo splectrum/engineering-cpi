@@ -4,16 +4,25 @@
 // commit it was copied from. Info: a page written by hand (*.md), a
 // LICENSE, and package.json's description, status, pending, signoff. Code:
 // everything else, code and its set-up, and what a build generates
-// (modules/, test-reports/). splectrum/engineering-cpi, CPI, the one
-// additional repository whose code may change (no build, no release):
-// never reported.
+// (modules/, test-reports/). The additional repositories whose code may
+// change (base-docs-hdlc, "Validation", "The flow": no build, no release of
+// their own), never reported: splectrum/engineering-cpi, CPI; and the own
+// third-party repositories, every GitHub entry of the root (the root
+// lockfile, sources/code/package-lock.json, its resolved as
+// lib/third-party.js's githubOf parses it).
 //   CPI: 'splectrum/engineering-cpi'
+//   LOCK: the root lockfile
+//   ownThirdParty(lock = LOCK) -> the own third-party repositories,
+//     <org>/<name>, sorted; a lockfile not there throws (sources.sh)
+//   carriesCode(repo, lock = LOCK) -> whether the repository's code may
+//     change: CPI (the lockfile not read), or an own third-party one
 //   codeOf(path, before, after) -> whether the change is code
 //   baseRepo(repo, commit) -> a git repository holding the commit: cloud,
 //     sources/code/<repo> (CPI, its own checkout); local, its own copy
 //     (lib/repos.js, cloned when not there); the commit fetched there when
-//     it is missing (objects only: its checkout as it is); throws when
-//     there is none
+//     it is missing (objects only: its checkout as it is), git's empty
+//     tree, a new repository's base (lib/repos.js's EMPTY_TREE), never:
+//     every repository holds it; throws when there is none
 //   changesAgainst(repoAt, base, sub, at = null) -> [{ path, before,
 //     after }]: the layer's folder sub, its working tree (untracked files
 //     included, what the layer ignores left out) or at the layer's commit
@@ -22,19 +31,28 @@
 //     the folder; before and after null where the file is not, package.json's
 //     its text, another's '' (its path decides)
 //   codeAgainst(repoAt, base, sub, at = null) -> the paths that are code
-//   additionalCode(repos, bases, { at, repoOf }) -> [{ repo, code }], the
-//     additional repositories' (workspace/also/<repo>) with code, each
-//     against its base; CPI's never; repoOf baseRepo unless given; a
-//     repository with no base throws
+//   additionalCode(repos, bases, { at, repoOf, lock }) -> [{ repo, code }],
+//     the additional repositories' (workspace/also/<repo>) with code, each
+//     against its base; those whose code may change (carriesCode) left out
+//     first, their base never read; repoOf baseRepo unless given, lock LOCK;
+//     a repository with no base throws
 // Paths and contents compared by their blob ids, a symlink's its link
 // text, as git stores it; a file's mode not.
 import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { read } from './run.js'
-import { cpi, sources } from './sources.js'
+import { cpi, sources, readJson } from './sources.js'
 import { isLocal, root, copyOf } from './repos.js'
+import { githubOf } from './third-party.js'
 
 export const CPI = 'splectrum/engineering-cpi'
+export const LOCK = `${sources}/code/package-lock.json`
+
+export function ownThirdParty (lock = LOCK) {
+  if (!existsSync(lock)) throw new Error(`${lock}: not there, the root not written (sources.sh)`)
+  return [...new Set(Object.values(readJson(lock).packages).map(p => githubOf(p.resolved)?.repo).filter(Boolean))].sort()
+}
+export const carriesCode = (repo, lock = LOCK) => repo === CPI || ownThirdParty(lock).includes(repo)
 const INFO_KEYS = ['description', 'status', 'pending', 'signoff']
 const SKIP = p => p.startsWith('modules/node_modules/')
 
@@ -53,7 +71,8 @@ const out = (cmd, args) => {
   if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr ?? '').trim()}`)
   return String(r.stdout)
 }
-const has = (at, commit) => spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{commit}`]).status === 0
+// A base held: its tree, a commit's or the empty tree itself.
+const has = (at, commit) => spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{tree}`]).status === 0
 
 export function baseRepo (repo, commit) {
   const at = isLocal() ? `${root()}/${repo}` : repo === CPI ? cpi : `${sources}/code/${repo}`
@@ -108,8 +127,8 @@ export function changesAgainst (repoAt, base, sub, at = null) {
 
 export const codeAgainst = (repoAt, base, sub, at = null) => changesAgainst(repoAt, base, sub, at).filter(c => codeOf(c.path, c.before, c.after)).map(c => c.path)
 
-export function additionalCode (repos, bases, { at = null, repoOf = baseRepo } = {}) {
-  return repos.filter(r => r !== CPI).map(r => {
+export function additionalCode (repos, bases, { at = null, repoOf = baseRepo, lock = LOCK } = {}) {
+  return repos.filter(r => !carriesCode(r, lock)).map(r => {
     if (!bases[r]) throw new Error(`${r}: no base in workspace/bases.json (setup.js --also)`)
     return { repo: r, code: codeAgainst(repoOf(r, bases[r]), bases[r], `workspace/also/${r}`, at) }
   }).filter(x => x.code.length)

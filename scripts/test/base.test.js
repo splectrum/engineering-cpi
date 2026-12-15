@@ -5,23 +5,31 @@
 // additional repository's copy and its base in workspace/bases.json.
 // lib/info.js: the copy at its base told unchanged (a symlink in it, its
 // link text); changed in info and in
-// code, both told, in the working tree and at a commit; CPI's code
-// allowed; a repository with no base refused. push.js --also-only
+// code, both told, in the working tree and at a commit; the own third-party
+// repositories, a stand-in root lockfile's GitHub entries (lib/third-party.js's
+// parse: ssh and https, an npm entry and a short commit none), no lockfile
+// refused; CPI's and theirs code allowed, no base asked for; a repository
+// with no base refused. A second additional repository, an own third-party
+// one (the scratch CPI's root lockfile a stand-in naming it), its code
+// changed throughout: commit.js, push.js and update-base.js passing it.
+// push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
-// copy back after; main moved on, stopped, update-base.js named; its usage.
+// copy back after, its commit `info`, the own third-party one's not; main
+// moved on, stopped, update-base.js named; its usage.
 // update-base.js: main moved on, the copy brought up and its base updated;
 // 12's failure (a fixture list, 11, its commit line and 12, and its log,
 // 11's commit by commit.js, the info check passing), its evaluation and its
 // route (commit, 12) put in: the route's commit line committing
 // update-base.js's change by commit.js, `Step 12:`, and push.js going on
-// with that commit; a conflicting main stopping it, nothing written. The
+// with that commit; a conflicting main stopping it, nothing written; the
+// own third-party one's main moved on, brought up, its code passing. The
 // scripts run from local's tree, a scratch CPI (test/cpi.js).
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/base.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { codeAgainst, changesAgainst, additionalCode, CPI } from '../lib/info.js'
+import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, CPI } from '../lib/info.js'
 import { scratchCpi, moduleOf } from './cpi.js'
 
 const { append } = await moduleOf()
@@ -63,6 +71,39 @@ try {
     return { status: r.status, out, err: String(r.stderr).trim(), json }
   }
 
+  // The root lockfile, a stand-in (the scratch CPI's, and lib/info.js's
+  // given): two GitHub entries, ssh and https; an npm one; a short commit.
+  const own = 'pear-full-square/p2p-z'
+  const C40 = 'd7d154d043dbc293eacde2b6bb1feba1e8ca9588'
+  const lock = `${tree}/splectrum/engineering-cpi/sources/code/package-lock.json`
+  rmSync(lock)
+  writeFileSync(lock, JSON.stringify({ name: 'cpi-sources-code', lockfileVersion: 3, packages: {
+    '': { name: 'cpi-sources-code' },
+    'node_modules/p2p-z': { version: '1.0.0', resolved: `git+ssh://git@github.com/${own}.git#${C40}`, integrity: null },
+    'node_modules/p2p-z-again': { version: '1.0.0', resolved: `git+ssh://git@github.com/${own}.git#${C40}`, integrity: null },
+    'node_modules/avsc-z': { version: '5.8.0', resolved: `git+https://github.com/bare-for-pear/avsc-z.git#${C40}`, integrity: null },
+    'node_modules/short-z': { version: '1.0.0', resolved: 'git+ssh://git@github.com/bare-for-pear/short-z.git#d7d154d', integrity: null },
+    'node_modules/npm-z': { version: '1.0.0', resolved: 'https://registry.npmjs.org/npm-z/-/npm-z-1.0.0.tgz', integrity: 'sha512-x' }
+  } }, null, 2) + '\n')
+
+  // The own third-party repository, pear-full-square/p2p-z: its origin, its
+  // base, local's copy.
+  const ownOrigin = `${root}/origins/p2p-z.git`
+  git(root, 'init', '-q', '--bare', '-b', 'main', ownOrigin)
+  const ownWork = `${root}/own-work`
+  git(root, 'init', '-q', '-b', 'main', ownWork)
+  identity(ownWork)
+  const OWN = { 'README.md': '# p2p-z\n', 'index.js': 'export default 1\n', 'package.json': '{\n  "name": "p2p-z",\n  "version": "1.0.0"\n}\n' }
+  write(ownWork, OWN)
+  git(ownWork, 'add', '-A')
+  git(ownWork, 'commit', '-q', '-m', 'base')
+  git(ownWork, 'remote', 'add', 'origin', ownOrigin)
+  git(ownWork, 'push', '-q', 'origin', 'main')
+  const ownBase = git(ownWork, 'rev-parse', 'HEAD')
+  const ownCopy = `${tree}/${own}`
+  git(root, 'clone', '-q', ownOrigin, ownCopy)
+  identity(ownCopy)
+
   // The repository, haiccing/base-docs-z: its origin, its base commit.
   const repo = 'haiccing/base-docs-z'
   const origin = `${root}/origins/base-docs-z.git`
@@ -97,8 +138,10 @@ try {
   const TWELVE = '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n'
   const COMMIT = n => `- [A ${n === '12' ? 'local' : 'cloud'}] Commit: ${n}'s point, the layer committed and pushed (\`commit.js\`)\n`
   const LIST = `# Steps\n\n- 11. [C cloud] Closing review: the change whole (the reviewer)\n${COMMIT('11')}${TWELVE}`
-  write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base }, null, 2) + '\n' })
+  const ownSub = `workspace/also/${own}`
+  write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base, [own]: ownBase }, null, 2) + '\n' })
   write(`${layer}/${sub}`, BASE)
+  write(`${layer}/${ownSub}`, OWN)
   sh(`${layer}/${sub}`, 'ln', ['-s', 'docs/page.md', 'link.md'])
   git(layer, 'add', '-A')
   git(layer, 'commit', '-q', '-m', 'set up')
@@ -121,17 +164,26 @@ try {
   git(layer, 'commit', '-q', '-m', 'code')
   const coded = git(layer, 'rev-parse', 'HEAD')
   eq('at a commit', codeAgainst(copy, base, sub, coded), ['index.js', 'lib/more.js', 'package.json'])
-  // CPI's code allowed: not reported, no base asked for.
+  // The own third-party repositories: the root lockfile's GitHub entries.
+  eq('ownThirdParty: the GitHub entries', ownThirdParty(lock), ['bare-for-pear/avsc-z', own])
+  eq('carriesCode', [CPI, own, 'bare-for-pear/avsc-z', 'bare-for-pear/short-z', 'npm-z', repo].map(r => carriesCode(r, lock)), [true, true, true, false, false, false])
+  throws('ownThirdParty: no lockfile', () => ownThirdParty(`${root}/none.json`), 'sources.sh')
+  eq('carriesCode: CPI, no lockfile read', carriesCode(CPI, `${root}/none.json`), true)
+  // CPI's and the own third-party repositories' code allowed: not reported,
+  // no base asked for.
   write(`${layer}/workspace/also/${CPI}`, { 'scripts/x.js': '// code\n' })
   const bases = { [repo]: base }
-  eq('additionalCode: CPI\'s allowed', additionalCode([CPI, repo], bases, { repoOf: () => copy }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
-  throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy }), 'no base')
+  eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, lock }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
+  throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, lock }), 'no base')
+  throws('additionalCode: no lockfile', () => additionalCode([repo], bases, { repoOf: () => copy, lock: `${root}/none.json` }), 'sources.sh')
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
   // The signed-off change: info only.
   write(`${layer}/${sub}`, BASE)
   rmSync(`${layer}/${sub}/lib`, { recursive: true, force: true })
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n' })
+  // The own third-party repository's code changed: allowed.
+  write(`${layer}/${ownSub}`, { 'index.js': 'export default 2\n', 'lib/more.js': 'export const x = 1\n' })
   append(`${layer}/steps.jsonl`, { event: 'signed-off', step: '11', by: 'reviewer', note: 'info only' })
   process.chdir(here)
   let r = bare(layer, 'commit.js')
@@ -150,12 +202,17 @@ try {
   r = bare(layer, 'push.js', '--also-only', signed, '--dry-run')
   if (r.status !== 0) fail(`push.js dry run at the base: exit ${r.status}, ${r.err}`)
   else {
-    eq('pushed in the dry run', [r.json.package, r.json.dry, r.json.also.map(a => [a.repo, a.already]), r.json.pushed], [null, true, [[repo, false]], null])
+    eq('pushed in the dry run', [r.json.package, r.json.dry, r.json.also.map(a => [a.repo, a.already]), r.json.pushed], [null, true, [[repo, false], [own, false]], null])
     has('said', r.err, `${repo}: would push`)
+    has('said, the own third-party one', r.err, `${own}: would push`)
+    const subject = (at, r) => git(at, 'log', '-1', '--format=%s', r.json.also.find(a => a.repo === r.repo).commit)
+    eq('its commit: info; the own third-party one\'s: not', [subject(copy, { json: r.json, repo }), subject(ownCopy, { json: r.json, repo: own })], [`x: info, from engineering-cpi task/x at ${signed}`, `x: from engineering-cpi task/x at ${signed}`])
+    eq('the own third-party one\'s code in it', git(ownCopy, 'show', '--name-only', '--format=', r.json.also.find(a => a.repo === own).commit).split('\n'), ['index.js', 'lib/more.js'])
   }
   eq('the copy back at origin/main', git(copy, 'rev-parse', 'HEAD'), base)
   eq('nothing left in it', git(copy, 'status', '--porcelain'), '')
   eq('origin untouched', git(work, 'ls-remote', origin, 'main').split(/\s/)[0], base)
+  eq('the own third-party one back, its origin untouched', [git(ownCopy, 'rev-parse', 'HEAD'), git(ownCopy, 'status', '--porcelain'), git(ownWork, 'ls-remote', ownOrigin, 'main').split(/\s/)[0]], [ownBase, '', ownBase])
 
   // main moved on: push.js stopped, update-base.js named.
   write(work, { 'docs/other.md': '# Other\n', 'README.md': '# base-docs-z\n\nOne.\n\na\n\nb\n\nc\n\nd\n\nTwo, moved on.\n' })
@@ -191,7 +248,7 @@ try {
   const twelve = git(layer, 'rev-parse', 'HEAD')
   r = bare(layer, 'push.js', '--also-only', twelve, '--dry-run')
   if (r.status !== 0) fail(`push.js after update-base.js: exit ${r.status}, ${r.err}`)
-  else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false]])
+  else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false], [own, false]])
 
   // A conflicting main: stopped, nothing written.
   write(work, { 'README.md': '# base-docs-z\n\nOne, said otherwise.\n\na\n\nb\n\nc\n\nd\n\nTwo, moved on.\n' })
@@ -205,6 +262,17 @@ try {
   // update-base.js on what is neither the package nor an additional one.
   r = bare(layer, 'update-base.js', 'haiccing/base-docs-w')
   if (r.status !== 1) fail(`update-base.js, not in workspace/: exit ${r.status}`)
+
+  // The own third-party repository's main moved on: brought up, its code
+  // passing the check again.
+  write(ownWork, { 'README.md': '# p2p-z\n\nMoved on.\n' })
+  git(ownWork, 'commit', '-q', '-am', 'moved on')
+  git(ownWork, 'push', '-q', 'origin', 'main')
+  const ownMoved = git(ownWork, 'rev-parse', 'HEAD')
+  r = bare(layer, 'update-base.js', own)
+  if (r.status !== 0) fail(`update-base.js, the own third-party one: exit ${r.status}, ${r.err}`)
+  else eq('update-base.js, the own third-party one: its code passing', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [ownBase, ownMoved, true, 1, []])
+  eq('its copy brought up, its code kept', [read(`${layer}/${ownSub}/README.md`), read(`${layer}/${ownSub}/index.js`), JSON.parse(read(`${layer}/workspace/bases.json`))[own]], ['# p2p-z\n\nMoved on.\n', 'export default 2\n', ownMoved])
 } catch (err) {
   fail(err.message)
 } finally {

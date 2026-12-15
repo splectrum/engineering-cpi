@@ -6,24 +6,32 @@
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
-// "Code and info"; splectrum/engineering-cpi, CPI, its code too), copied as is
+// "The flow"; CPI, splectrum/engineering-cpi, and the own third-party
+// repositories, their code too: lib/info.js), copied as is
 // but its .git and modules/node_modules/ (CPI also its sources/, never
 // copied) into workspace/also/<org>/<name>, its commit recorded; run
-// again, nothing done.
+// again, nothing done. --new, with --also: a new repository (created by a
+// person, no commit yet, or to be, in place of the one there now), its
+// copy the repository as it is, with its commits or empty, its base git's
+// empty tree either way, what the new repository holds (lib/repos.js's
+// EMPTY_TREE; docs/execution/layers.md, "Bases"); a repository with no
+// commit, without --new, stops it.
 // Not a package of the task, nor a module one carries (updated within the
 // package).
 // Set up at any time, its base recorded; when, the task leader's (the
 // sequence).
-//   bare <cpi>/scripts/setup.js <org>/<name> [--also]
+//   bare <cpi>/scripts/setup.js <org>/<name> [--also [--new]]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
 import { run, inLayer, fail } from './lib/run.js'
 import { bases, setBase, ALSO, packages } from './lib/layer.js'
 import { CPI } from './lib/info.js'
+import { EMPTY_TREE, mainOf } from './lib/repos.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const also = process.argv.includes('--also')
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/setup.js <org>/<name> [--also]'); process.exit(2) }
+const fresh = process.argv.includes('--new')
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || (fresh && !also)) { console.error('bare <cpi>/scripts/setup.js <org>/<name> [--also [--new]]'); process.exit(2) }
 inLayer()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
@@ -43,7 +51,8 @@ if (base) {
   run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', `https://github.com/${name}`, base])
   run('git', ['-C', `${tmp}/p`, 'checkout', '-q', 'FETCH_HEAD'])
 } else run('git', ['clone', '-q', '--depth', '1', `https://github.com/${name}`, `${tmp}/p`])
-const commit = run('git', ['-C', `${tmp}/p`, 'rev-parse', 'HEAD'])
+const commit = fresh ? EMPTY_TREE : mainOf(`${tmp}/p`)
+if (commit === EMPTY_TREE && !fresh) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
 if (base) {
   run('rm', ['-rf', `${dir}/modules/node_modules`])
   run('cp', ['-a', `${tmp}/p/modules/node_modules`, `${dir}/modules/`])

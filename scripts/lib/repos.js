@@ -5,17 +5,26 @@
 //   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
 //     tree (a cloud session's checkout is not)
 //   root(): the tree's root, from CPI's place
+//   EMPTY_TREE: git's empty tree; a repository with no commit (a new one,
+//     before its first) taken as at it: its main, and its base
+//     (docs/execution/layers.md, "Bases")
+//   mainOf(at, ref = 'HEAD') -> the ref's commit; the empty tree where it
+//     has none (main unborn: an empty clone)
 //   copyOf(repo) -> its copy, cloned if not there; clean, on main, synced
-//     with origin/main (fetched, fast-forwarded); a copy with local changes
-//     or commits not on GitHub stops it, named (never reset)
+//     with origin/main (fetched, pruned, fast-forwarded); a repository
+//     with no commit, its copy an empty clone; a copy with local changes
+//     or commits not on GitHub stops it, named (never reset): a copy of a
+//     repository whose name a new, empty one took (its origin/main pruned)
+//     among them, to be moved aside first
 //   pushCopy(at): pushed to main; a refused push fetched and merged, then
 //     pushed again, never forced
-//   resetCopy(at): back to origin/main (after a dry run)
-// A run that stops leaves each copy it was handed back at origin/main.
+//   resetCopy(at): back to origin/main (after a dry run); with no commit on
+//     GitHub, empty again, main unborn
+// A run that stops leaves each copy it was handed back so.
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, fail } from './run.js'
+import { run, read, fail } from './run.js'
 import { cpi } from './sources.js'
 
 export function isLocal () {
@@ -33,13 +42,25 @@ export function root () {
 
 const g = (at, ...args) => run('git', ['-C', at, ...args])
 
+export const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904'
+export function mainOf (at, ref = 'HEAD') {
+  const r = read('git', ['-C', at, 'rev-parse', '--verify', '-q', `${ref}^{commit}`])
+  return r.status === 0 ? String(r.stdout).trim() : EMPTY_TREE
+}
+
+// A copy back to origin/main, its tracked files and main; with no
+// origin/main (no commit on GitHub), to the empty tree, main unborn.
+const back = (at, git) => mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE
+  ? git('reset', '-q', '--hard', 'origin/main')
+  : (git('read-tree', '-u', '--reset', EMPTY_TREE), git('update-ref', '-d', 'refs/heads/main'))
+
 // The copies handed out: a run that stops (any exit but 0) leaves none of
-// its writes in them, each back to origin/main (copyOf took them clean and
-// synced, so what is there is the run's own).
+// its writes in them, each back (copyOf took them clean and synced, so
+// what is there is the run's own).
 const handed = new Set()
 process.on('exit', code => {
   if (code === 0) return
-  for (const at of handed) spawnSync('git', ['-C', at, 'reset', '-q', '--hard', 'origin/main'])
+  for (const at of handed) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
 })
 
 export function copyOf (repo) {
@@ -51,9 +72,12 @@ export function copyOf (repo) {
   const stop = why => fail(`${repo} (${at}): ${why}`)
   if (g(at, 'status', '--porcelain')) stop('local changes; not touched')
   if (g(at, 'symbolic-ref', '--short', 'HEAD') !== 'main') stop('not on main; not touched')
-  g(at, 'fetch', '-q', 'origin', 'main')
-  if (g(at, 'rev-list', '--count', 'origin/main..HEAD') !== '0') stop('commits not on GitHub; not touched')
-  g(at, 'merge', '-q', '--ff-only', 'origin/main')
+  // origin fetched, pruned: no origin/main on a repository with no commit,
+  // a stale one (the name taken by a new repository) dropped.
+  g(at, 'fetch', '-q', '--prune', 'origin')
+  const origin = mainOf(at, 'refs/remotes/origin/main')
+  if (mainOf(at) !== EMPTY_TREE && (origin === EMPTY_TREE || g(at, 'rev-list', '--count', `${origin}..HEAD`) !== '0')) stop('commits not on GitHub; not touched')
+  if (origin !== EMPTY_TREE) g(at, 'merge', '-q', '--ff-only', origin)
   handed.add(at)
   return at
 }
@@ -66,4 +90,4 @@ export function pushCopy (at) {
   if (!push()) fail(`${at}: the push refused, after a merge too`)
 }
 
-export const resetCopy = at => g(at, 'reset', '-q', '--hard', 'origin/main')
+export const resetCopy = at => back(at, (...args) => g(at, ...args))

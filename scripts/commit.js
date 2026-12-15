@@ -18,7 +18,8 @@
 // what is new committed with the note given, its message, and pushed;
 // without a note, refused. A commit line next naming
 // no line above it: refused, said so. Each additional repository checked
-// info only, its copy against its base (lib/info.js; CPI's code allowed).
+// info only, its copy against its base (lib/info.js; CPI's and the own
+// third-party repositories' code allowed).
 // A refused push is a second writer (one writer at a time): stopped,
 // nothing merged, never forced. A failure: nothing appended, no commit,
 // the why said. Run from the layer's root.

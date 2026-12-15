@@ -13,8 +13,8 @@ additional repository of the task that changes it (`setup.js
 splectrum/engineering-cpi --also`), copied in as is but its `.git` and
 its `sources/`, never copied, its base in `workspace/bases.json`,
 pushed at 12 like any other, its `main` at its base (`push.js`, with
-`--also-only` when the task has no package); its code may change, the
-one additional repository that may carry code (CPI has no build, no
+`--also-only` when the task has no package); its code may change, as an
+own third-party repository's ("The workspace"; CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
 mid-task goes into the task's copy, landing with it.
 
@@ -48,13 +48,16 @@ own `CLAUDE.md` says where to look in it.
 `workspace/`: the packages the task works on, each copied in as is at
 `<org>/<name>` (`setup.js`), code in each and in the modules it is
 principal of (`base-docs-hdlc`, "Validation"); the additional
-repositories, info only
-(CPI its code too, "`main`"), at
+repositories, info only, but CPI ("`main`") and the own third-party
+repositories, every GitHub entry of the root (its lockfile,
+`sources/code/package-lock.json`, read by `scripts/lib/info.js`), their
+code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
 a module's copy is its repository as is (`base-docs-package`,
 "Modules").
 
-- **Changes in `workspace/` only**, never in `sources/`.
+- **Changes in `workspace/` only**, never in `sources/` but its
+  `sources/npm/` cache (a third-party change's fetch, below).
 - **CPI's copy's links** (6, the task leader, by hand): in
   `also/splectrum/engineering-cpi`, its `sources` and
   `scripts/node_modules`, links to CPI's own, for its scripts' tests;
@@ -67,8 +70,20 @@ a module's copy is its repository as is (`base-docs-package`,
   and 10 and by `integrate.js` at 13, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, `package.json`, links to `sources/code/`'s
-  `node_modules` and lockfile) and `build/`, its output, each a
+  `node_modules` and lockfile, but where the package carries a
+  third-party change, below) and `build/`, its output, each a
   package's, written again for the next.
+- **A third-party change** (`scripts/lib/prerelease.js`): an entry of a
+  package's `modules/third-party.json` edited (its `version`,
+  `resolved`; an npm entry's `integrity` npm's; a GitHub entry none, its
+  commit its id), or not in the root's lockfile: that package's root
+  `node_modules/` a real folder, `sources/code/`'s copied in, its
+  module name links absolute to `sources/code/`'s clones, the changed
+  entries fetched over theirs (`scripts/lib/third-party.js`, staged in
+  `build/.third-party.tmp`), its lockfile written with them; the builder
+  records them. A changed entry's dependency not in the root, or the
+  same entry carried differently by two of the task's packages, stops
+  it, named.
 - **Tombstones**: a file deleted from a module the package built does not
   carry, an empty file at `tombstones/<org>/<module>/<path>`, committed;
   the pre-release removes it after copying the module's clone. A carried
@@ -98,8 +113,9 @@ base recorded; when, the task leader's.
   (`scripts/lib/info.js`), the repository read where it is (cloud, its
   clone in `sources/code/`, CPI its own checkout; local, its own copy),
   the base fetched there when missing. The additional repositories'
-  changes info only, checked by `commit.js` at each point, `test.js`
-  and `push.js`; CPI's code allowed.
+  changes info only, checked by `commit.js` at each point, `test.js`,
+  `push.js` and `update-base.js`; CPI's and the own third-party
+  repositories' code allowed ("The workspace").
 - **The push** (12, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
@@ -115,6 +131,16 @@ base recorded; when, the task leader's.
   rerun, whose `push.js` is given that commit; a package's, a plan
   reset, back through 10 and 11. A module a package carries: `update.js`
   (7).
+- **A new repository** (created by a person, no commit yet, or to be,
+  in place of the one there now: `setup.js --also --new`): its copy the
+  repository as it is, with its commits or empty; its base git's empty
+  tree either way, what the new repository holds
+  (`4b825dc642cb6eb9a060e54bf8d69288fbee4904`), never fetched; its
+  change the whole copy, the same diff, applied and committed its
+  first, root commit; at 12 the repository with no commit taken as at
+  its base, local's copy an empty clone (a copy of the one there before
+  moved aside first, else it stops: commits not on GitHub), a dry run
+  leaving it empty again; a rerun finds the change there (`main`'s tree the copy's).
 
 ## Cloud and local
 
@@ -161,6 +187,8 @@ the planning list's (`docs/planning/cycle.md`):
   working folder, no state.
 - `build/`: a build from `code/`, compared with the release
   (`base-package-builder`'s `bundle/diff`, through `scripts/action.js`).
-- `npm/`: the third-party code the root is built from, cached: npm's
-  tarballs, each checked against its integrity whenever used; GitHub
-  entries in `github/<org>/<repo>`, by commit (`scripts/sources.js`).
+- `npm/`: the third-party code the root is built from, a task's
+  third-party change too, cached: npm's tarballs, each checked against
+  its integrity whenever used; GitHub entries in `github/<org>/<repo>`,
+  by commit (`scripts/lib/third-party.js`; `scripts/sources.js`, a
+  task's `scripts/lib/prerelease.js`).

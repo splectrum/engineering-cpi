@@ -1,6 +1,7 @@
-// The root's third-party code (sources/code/node_modules/), from the
-// packages' modules/third-party.json, never from a package's copy (the
-// repositories carry none):
+// The root's third-party code (sources/code/node_modules/; a task's changed
+// entries, the workspace's: lib/prerelease.js), from the packages'
+// modules/third-party.json, never from a package's copy (the repositories
+// carry none):
 //   an npm entry   its tarball, cached in sources/npm/<name>/<file> (the
 //                  registry's path without /-/; an alias by its real
 //                  tarball), checked against its integrity (sha512)
@@ -24,8 +25,16 @@
 //                  its addon.x64|arm64), the bundle's <m> the same version; put
 //                  at prebuilds/linux-<arch>/<file>, its sha256 checked. One
 //                  not found stops it, named
-//   thirdParty(entries, { code, sources }) -> { fetched, cached, github, addons }
+//   thirdParty(entries, { code, sources, stage }) -> { fetched, cached, github, addons }
 //     entries: [{ name, version, resolved, integrity }]
+//     code: the root whose node_modules/ they go into (sources/code, or a
+//     task's workspace: lib/prerelease.js); sources: the cache's (npm/) and
+//     the release's; stage: the staging folder, on code's filesystem (a
+//     rename into node_modules/), emptied before and removed after;
+//     <sources>/.third-party.tmp by default
+//   githubOf(resolved) -> a GitHub entry's { repo: '<org>/<repo>', commit },
+//     else null: the one parse of a GitHub entry's resolved, shared (lib/info.js:
+//     the own third-party repositories, the root lockfile's GitHub entries)
 import { existsSync, readdirSync, readFileSync, mkdirSync, rmSync, renameSync, copyFileSync, statSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
 import { spawnSync } from 'bare-subprocess'
@@ -36,6 +45,11 @@ const TOP = ['docs', 'doc', 'website', 'benchmark', 'benchmarks', 'bench', 'exam
   'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'npm-shrinkwrap.json', 'azure-pipelines.yml', '.travis.yml', 'appveyor.yml', '.gitlab-ci.yml']
 const ANY = ['test', 'tests', '__tests__', '.bin']
 const ALWAYS = /^(package\.json|readme(\..*)?|licen[cs]e(\..*)?|notice(\..*)?)$/i
+
+export function githubOf (resolved) {
+  const gh = /^git\+(?:ssh:\/\/git@|https:\/\/)github\.com[/:](.+?)(?:\.git)?#([0-9a-f]{40})$/.exec(resolved || '')
+  return gh && { repo: gh[1], commit: gh[2] }
+}
 
 const hashOf = (algo, file) => run(`${algo}sum`, [file]).split(' ')[0]
 const integrityOf = file => 'sha512-' + Buffer.from(hashOf('sha512', file), 'hex').toString('base64')
@@ -114,13 +128,13 @@ function addonsOf (release) {
   return found
 }
 
-export function thirdParty (entries, { code, sources }) {
+export function thirdParty (entries, { code, sources, stage = `${sources}/.third-party.tmp` }) {
   const fail = why => { throw new Error(why) }
   const nm = `${code}/node_modules`
   const npm = `${sources}/npm`
   const addons = `${sources}/release/addons`
-  // inside sources/: a rename into node_modules/ stays on one filesystem
-  const tmp = `${sources}/.third-party.tmp`
+  // beside node_modules/: a rename into it stays on one filesystem
+  const tmp = stage
   rmSync(tmp, { recursive: true, force: true })
   mkdirSync(tmp, { recursive: true })
   try { return place(entries, { nm, npm, addons, tmp, sources, fail }) } finally { rmSync(tmp, { recursive: true, force: true }) }
@@ -132,20 +146,20 @@ function place (entries, { nm, npm, addons, tmp, sources, fail }) {
   for (const e of entries) {
     const to = `${nm}/${e.name}`
     mkdirSync(to.slice(0, to.lastIndexOf('/')), { recursive: true })
-    const gh = /^git\+(?:ssh:\/\/git@|https:\/\/)github\.com[/:](.+?)(?:\.git)?#([0-9a-f]{40})$/.exec(e.resolved || '')
+    const gh = githubOf(e.resolved)
     let files = []
     if (gh) {
-      const repo = `${npm}/github/${gh[1]}`
+      const repo = `${npm}/github/${gh.repo}`
       if (!existsSync(repo)) run('git', ['init', '-q', '--bare', repo])
-      const have = spawnSync('git', ['-C', repo, 'cat-file', '-e', `${gh[2]}^{commit}`]).status === 0
-      if (!have) { run('git', ['-C', repo, 'fetch', '-q', '--depth', '1', `https://github.com/${gh[1]}`, gh[2]]); out.fetched++ } else out.cached++
+      const have = spawnSync('git', ['-C', repo, 'cat-file', '-e', `${gh.commit}^{commit}`]).status === 0
+      if (!have) { run('git', ['-C', repo, 'fetch', '-q', '--depth', '1', `https://github.com/${gh.repo}`, gh.commit]); out.fetched++ } else out.cached++
       const at = `${tmp}/gh-${out.github.length}`
       mkdirSync(at, { recursive: true })
-      run('git', ['-C', repo, 'archive', '-o', `${at}.tar`, gh[2]])
+      run('git', ['-C', repo, 'archive', '-o', `${at}.tar`, gh.commit])
       run('tar', ['-xf', `${at}.tar`, '-C', at])
       files = packFiles(at)
       renameSync(at, to)
-      out.github.push(`${e.name}@${gh[2].slice(0, 7)}`)
+      out.github.push(`${e.name}@${gh.commit.slice(0, 7)}`)
     } else {
       const url = /^https:\/\/registry\.npmjs\.org\/(.+)$/.exec(e.resolved || '') || fail(`${e.name}@${e.version}: not from npm nor GitHub (${e.resolved})`)
       if (!e.integrity?.startsWith('sha512-')) fail(`${e.name}@${e.version}: no sha512 integrity`)

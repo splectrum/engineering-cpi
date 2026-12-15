@@ -15,9 +15,12 @@
 //     on: stop)
 //   the package: its main its base, or this task's signoff.package there
 //     already (a rerun)
-//   each additional repository changed: its change info only (lib/info.js;
-//     CPI, splectrum/engineering-cpi, its code too), its main its base, or
-//     the change there already (a rerun)
+//   each additional repository changed: its change info only (lib/info.js's
+//     additionalCode; CPI, splectrum/engineering-cpi, and the own third-party
+//     repositories, their code too), its main its base, or the change there
+//     already (a rerun); a repository with no commit on GitHub (a new one,
+//     setup.js --also --new) as at its base, git's empty tree
+//     (lib/repos.js's EMPTY_TREE), local's copy an empty clone
 // A main moved on from its base stops it, named: the copy brought up to
 // date first (update-base.js; a module, update.js).
 // Then: each changed module, its copy written over its repository as is
@@ -26,13 +29,16 @@
 // committed, pushed; the package's change applied as a diff, then its
 // signoff.package naming its pushed commit; each additional repository's
 // change applied as a diff (modules/node_modules/ left out: not in the
-// copy), committed, pushed. A change's diff: from its base, fetched into
-// the layer from local's copy (objects only), to the copy at the
-// signed-off commit.
+// copy), committed (`<label>: info, ...`, but one whose code may change),
+// pushed. A change's diff: from its base, fetched into
+// the layer from local's copy (objects only; the empty tree never), to the
+// copy at the signed-off commit; from the empty tree, the whole copy,
+// applied and committed the repository's first, root commit; a rerun
+// finds it there (main's tree the copy's).
 // Each repository written in local's own copy (lib/repos.js: synced with
 // GitHub, the change applied, committed, pushed), never a scratch clone nor
 // sources/. Run from the layer's root; --dry-run: everything but the push,
-// each copy then back to origin/main.
+// each copy then back to origin/main (with no commit on GitHub, empty again).
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 //   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
 import process from 'bare-process'
@@ -41,8 +47,8 @@ import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer, fail } from './lib/run.js'
 import { writeSignoff } from './lib/signoff.js'
 import { bases, carried, additional } from './lib/layer.js'
-import { codeOf, codeAgainst, changesAgainst, baseRepo, CPI } from './lib/info.js'
-import { copyOf, pushCopy, resetCopy } from './lib/repos.js'
+import { codeOf, changesAgainst, baseRepo, additionalCode, carriesCode } from './lib/info.js'
+import { copyOf, pushCopy, resetCopy, mainOf } from './lib/repos.js'
 import { same, differing } from './lib/modules.js'
 
 const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
@@ -74,13 +80,14 @@ function extract (path, to) {
   return to
 }
 // A repository's change: the diff from its base (fetched into the layer
-// from local's copy, objects only) to its copy at the signed-off commit,
+// from local's copy, objects only; the empty tree, held by every
+// repository, never) to its copy at the signed-off commit,
 // modules/node_modules/ left out, written straight to its file (never read
 // through a pipe: lib/run.js); whether already there (a rerun); applied.
 function patchOf (repo, at, sub) {
   const b = base[repo]
   baseRepo(repo, b)
-  if (spawnSync('git', ['cat-file', '-e', `${b}^{commit}`]).status !== 0) run('git', ['fetch', '-q', '--no-tags', at, b])
+  if (spawnSync('git', ['cat-file', '-e', `${b}^{tree}`]).status !== 0) run('git', ['fetch', '-q', '--no-tags', at, b])
   const patch = `${tmp}/${slug(repo)}.patch`
   const fd = openSync(patch, 'w')
   let d
@@ -144,20 +151,22 @@ for (const m of name ? carried(name, signedFull) : []) {
   if (main !== base[m]) fail(`${m}: its main ${main} moved on from its base ${base[m]} (update.js)`)
   modules.push({ module: m, copy, at })
 }
-// Each additional repository changed from its base: info only (CPI's code
-// allowed); its main its base, or the change there already (a rerun).
+// Each additional repository changed from its base: info only (lib/info.js's
+// additionalCode: CPI's and the own third-party repositories' code allowed);
+// its main its base (with no commit, the empty tree), or the change there
+// already (a rerun).
 const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
   const sub = `workspace/also/${r}`
   if (!changed(r, sub)) continue
-  let code
-  try { code = r === CPI ? [] : codeAgainst(baseRepo(r, base[r]), base[r], sub, signedFull) } catch (err) { fail(err.message) }
+  let code, coded
+  try { code = additionalCode([r], base, { at: signedFull }).flatMap(x => x.code); coded = carriesCode(r) } catch (err) { fail(err.message) }
   if (code.length) fail(`${r}: code in an additional repository (info only): ${code.join(', ')}`)
-  alsoAt.push({ repo: r, at: clone(r), sub })
+  alsoAt.push({ repo: r, at: clone(r), sub, coded })
 }
 for (const { repo, at, sub } of alsoAt) {
-  const main = run('git', ['-C', at, 'rev-parse', 'HEAD'])
+  const main = mainOf(at)
   if (main !== base[repo] && !already(repo, at, sub)) moved(repo, main)
 }
 // The package: its main its base, or this task's signoff.package there
@@ -182,10 +191,10 @@ for (const { module, copy, at } of modules) {
   console.error(`${module}: ${dry ? 'would push' : 'pushed'} ${commit}`)
   out.modules.push({ module, commit })
 }
-for (const { repo, at, sub } of alsoAt) {
+for (const { repo, at, sub, coded } of alsoAt) {
   if (applyDiff(repo, at, sub)) { out.also.push({ repo, already: true }); continue }
   run('git', ['-C', at, 'add', '-A'])
-  run('git', ['-C', at, 'commit', '-q', '-m', repo === CPI ? msg : `${label}: info, from engineering-cpi task/${label} at ${signedFull}`])
+  run('git', ['-C', at, 'commit', '-q', '-m', coded ? msg : `${label}: info, from engineering-cpi task/${label} at ${signedFull}`])
   if (!dry) pushCopy(at)
   const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   console.error(`${repo}: ${dry ? 'would push' : 'pushed'} ${commit}`)

@@ -25,9 +25,9 @@ What you read, whole, before you change anything:
 How you work:
 - Only in the layer's `workspace/`: the packages and their module copies,
   the additional repositories (info only; CPI's,
-  `also/splectrum/engineering-cpi`, its code too, where the plan says:
-  `docs/execution/layers.md`, "`main`"). Never `sources/`
-  (`docs/execution/layers.md`, "The workspace").
+  `also/splectrum/engineering-cpi`, and the own third-party
+  repositories', their code too, where the plan says). Never `sources/`
+  (both: `docs/execution/layers.md`, "The workspace").
 - Nothing beyond the items you are given, and nothing the plan does not
   say. A detail the plan leaves open but the rules or the code settle:
   follow them, and say so in your report. A detail neither settles, or

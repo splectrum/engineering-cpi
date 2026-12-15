@@ -2,17 +2,18 @@
 // task, its pre-release (lib/prerelease.js: workspace/build/ seeded from
 // sources/release/ with its list's packages, then base-package-builder's
 // package-test.js over the workspace as its root: lib/prerelease.js's
-// workspaceRoot, the task's module changes kept), its full set run from the
-// bundle; the list the package's; what the builder writes into the package
-// (its module copies, modules/README.md, third-party.json, test-reports/)
+// workspaceRoot, the task's module changes kept, its third-party change
+// built in), its full set run from the bundle; the list the package's;
+// what the builder writes into the package (its module copies,
+// modules/README.md, third-party.json, test-reports/)
 // is pushed with it, so local's integrate.js finds the workspace as its
 // main. Its totals, from the report (test-reports/full.json). A task's
 // packages each so, a run each, in the plan's order (workspace/build/ and
 // the root written again by each run). Run from the layer's root, on
 // haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh.
 // Before it, each additional repository info only, its copy against its
-// base (lib/info.js, as commit.js checks it; CPI's code allowed); code
-// there stops it. And each module the package carries that another of the
+// base (lib/info.js, as commit.js checks it; CPI's and the own third-party
+// repositories' code allowed); code there stops it. And each module the package carries that another of the
 // task's packages carries too: their copies equal (lib/modules.js's same), so the
 // root's copy, the package's, is every package's; a difference stops it,
 // the modules named. Also run at step 8, the baseline.

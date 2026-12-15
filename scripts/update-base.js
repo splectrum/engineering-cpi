@@ -8,8 +8,9 @@
 // (modules/node_modules/ left out) applied to the copy, checked first: a
 // conflict stops it, nothing written; then its base in
 // workspace/bases.json its main; then the info check again, an additional
-// repository's (but CPI's) change against the new base info only, else
-// said, exit 1. Nothing committed (the next commit line, commit.js).
+// repository's change against the new base info only (lib/info.js's
+// additionalCode: CPI's and the own third-party repositories' code
+// allowed), else said, exit 1. Nothing committed (the next commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
 //   bare <cpi>/scripts/update-base.js <org>/<name>
@@ -18,7 +19,7 @@ import { existsSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer, fail } from './lib/run.js'
 import { bases, setBase, ALSO } from './lib/layer.js'
-import { baseRepo, codeAgainst, CPI } from './lib/info.js'
+import { baseRepo, additionalCode } from './lib/info.js'
 
 const name = process.argv[2]
 if (!name || process.argv.length !== 3 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/update-base.js <org>/<name>'); process.exit(2) }
@@ -56,6 +57,7 @@ run('rm', ['-rf', tmp])
 setBase(name, main)
 
 // The info check again, against the new base.
-const code = also && name !== CPI ? codeAgainst(at, main, sub) : []
+let code = []
+try { if (also) code = additionalCode([name], { [name]: main }, { repoOf: () => at }).flatMap(x => x.code) } catch (err) { fail(err.message) }
 console.log(JSON.stringify({ repo: name, from: base, to: main, moved: true, files: files.length, code }))
 if (code.length) fail(`${name}: code in an additional repository (info only): ${code.join(', ')}`)
