@@ -12,7 +12,7 @@ The permanent state: the backlog (`backlog/`), the template
 additional repository of the task that changes it (`setup.js
 splectrum/engineering-cpi --also`), copied in as is but its `.git` and
 its `sources/`, never copied, its base in `workspace/bases.json`,
-pushed at 12 like any other, its `main` at its base (`push.js`, with
+pushed at push like any other, its `main` at its base (`push.js`, with
 `--also-only` when the task has no package); its code may change, as an
 own third-party repository's ("The workspace"; CPI has no build, no
 release): the info checks pass it ("Bases"). A backlog line found
@@ -25,21 +25,21 @@ a task taken up, its `wip/` block, its line and the lines it pulls in
 beneath it; a line pulled in; the block closed (`cpi/wip/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
 `sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
-its base moved at 12 and is brought up to date first, as for any
+its base moved at push and is brought up to date first, as for any
 repository (`update-base.js`, "Bases"); a patch onto a moved `main`
 never.
 
 ## `task/<label>`
 
 A task's layer: a fresh branch made from `main`'s `model-task/`, its
-step log (`steps.jsonl`) empty, and pushed (`open.js`, step 2), the
-task's work in it, its research in `research/` (4: `steps.md`, "The
+step log (`steps.jsonl`) empty, and pushed (`open.js`, at open), the
+task's work in it, its research in `research/` (plan: `steps.md`, "The
 template and the task's copy"), checked out at a fixed path, not a
 scratchpad; a fresh container has no checkout of it: restored at the
 task's resumption by the task leader, from CPI's checkout, `git
 worktree add <path> task/<label>`, the same path;
-transient, deleted by the task's last line, Close (`close.js`), after
-16's commit line, before its `wip/` block is closed on `main`
+transient, deleted by the task's last line, close (`close.js`), after
+digest's commit line, before its `wip/` block is closed on `main`
 (`cpi/wip/close`, the planning list's: `docs/planning/cycle.md`). Its
 own `CLAUDE.md` says where to look in it.
 
@@ -58,16 +58,17 @@ a module's copy is its repository as is (`base-docs-package`,
 
 - **Changes in `workspace/` only**, never in `sources/` but its
   `sources/npm/` cache (a third-party change's fetch, below).
-- **CPI's copy's links** (6, the task leader, by hand): in
+- **CPI's copy's links** (setup, the task leader, by hand): in
   `also/splectrum/engineering-cpi`, its `sources` and
   `scripts/node_modules`, links to CPI's own, for its scripts' tests;
   ignored as links (the template's `.gitignore`).
-- **A build only from the layer's repositories** (8, 10, 13): the
+- **A build only from the layer's repositories** (baseline,
+  package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
   packages carry: its copies equal (`test.js` checks), its principal's
-  package pushed first (12). Written by `test.js` at 8
-  and 10 and by `integrate.js` at 13, ignored: the root (every module of
+  package pushed first (push). Written by `test.js` at baseline
+  and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, `package.json`, links to `sources/code/`'s
   `node_modules` and lockfile, but where the package carries a
@@ -91,9 +92,9 @@ a module's copy is its repository as is (`base-docs-package`,
 - **An issue found in a module** goes into its `pending`, a known issue
   (`base-docs-package`, "package.json"): in a package's copy if a
   package of the task carries it, else an additional repository.
-- **The reviews from 6** read a documentation package the task changes
+- **The reviews from setup** read a documentation package the task changes
   from the layer's copy (`workspace/also/`), until it reaches its `main`
-  at 12.
+  at push.
 - **A module's own `.gitignore`** applies here too: a file a module
   tracks that its `.gitignore` matches is not committed in the layer,
   and `push.js` would delete it from the module's repository; a known
@@ -116,7 +117,7 @@ base recorded; when, the task leader's.
   changes info only, checked by `commit.js` at each point, `test.js`,
   `push.js` and `update-base.js`; CPI's and the own third-party
   repositories' code allowed ("The workspace").
-- **The push** (12, `push.js`): each repository's change, from its base
+- **The push** (push, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
 - **A base moved on**: a repository's `main` moved from its base,
@@ -124,20 +125,20 @@ base recorded; when, the task leader's.
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
-  again; committed at the next commit line. Found at 12, a failure, the
+  again; committed at the next commit line. Found at push, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
-  repository's change, info, a rerun of 12 after `update-base.js`, its
-  route `commit, 12`, the commit line committing the change before the
+  repository's change, info, a rerun of push after `update-base.js`, its
+  route `commit, push`, the commit line committing the change before the
   rerun, whose `push.js` is given that commit; a package's, a plan
-  reset, back through 10 and 11. A module a package carries: `update.js`
-  (7).
+  reset, back through package-test and closing-review. A module a
+  package carries: `update.js` (update).
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the
   repository as it is, with its commits or empty; its base git's empty
   tree either way, what the new repository holds
   (`4b825dc642cb6eb9a060e54bf8d69288fbee4904`), never fetched; its
   change the whole copy, the same diff, applied and committed its
-  first, root commit; at 12 the repository with no commit taken as at
+  first, root commit; at push the repository with no commit taken as at
   its base, local's copy an empty clone (a copy of the one there before
   moved aside first, else it stops: commits not on GitHub), a dry run
   leaving it empty again; a rerun finds the change there (`main`'s tree the copy's).
@@ -147,7 +148,7 @@ base recorded; when, the task leader's.
 A task runs on two sides, cloud and local; which steps each runs, and
 the handover between them: `steps.md`, "The sides". What each can do:
 
-- **Cloud**: its git proxy refuses a branch deletion (Close is
+- **Cloud**: its git proxy refuses a branch deletion (close is
   local's); its `gh` lists no organisation (`sources-list.js` is
   local's).
 - **Local writes a repository only in its own copy**, outside CPI, one

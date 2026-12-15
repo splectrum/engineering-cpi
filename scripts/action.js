@@ -13,7 +13,8 @@
 //           <why>"), then thrown on; in a task layer (steps.md in the folder
 //           it is run from) also a JSON line appended to its log.jsonl,
 //           { time, task_step, level, event, line }, task_step the step as
-//           given, a string ('9.2'), null for cpi/next run without one, a
+//           given, a string, the step log's step ('baseline', 'evaluate
+//           push'), null for cpi/next run without one, a
 //           step's also ms; outside one, standard error only
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
@@ -21,9 +22,12 @@
 //           own time, from the script's start to its answer; written
 //           whatever the level kept; a refusal's entry its level info and
 //           its step none when those were what it refused
-//   --step=<n>, --step=<n>.<m>  the task step its entries carry (the
-//           list's, 4 or 9.2); refused in a layer without it, but for
-//           cpi/next (the dispatcher, run between steps: no step its own)
+//   --step=<label>  the task step its entries carry, the line's label with
+//           its pointer where it has one, as the step log names it (plan,
+//           baseline, 'evaluate push'), its form the module's STEP
+//           (base-engineering-cpi, from sources/code/: lib/sources.js);
+//           refused in a layer without it, but for cpi/next (the
+//           dispatcher, run between steps: no step its own)
 //   --log=<level>  the level kept, for the file and standard error alike:
 //           info by default; error and warn always, and the boundary's
 //           answered entry
@@ -36,22 +40,25 @@
 // Its exit code the answer's: 0 ok, 1 not, 2 refused (the bundle's
 // dispatcher's refusals among them). Its own refusals, the structure with
 // refused true, before the bundle is called: its usage (--step or --log without =<value>,
-// an unknown --log level, a --step not a step, <n> or <n>.<m>, among it), no such
+// an unknown --log level, a --step not a step, <label>[ <pointer>], among it), no such
 // bundle, not a bundle, --step missing in a layer (but for cpi/next), bundle/run (a program,
 // run from the command line, not through this). A failure's rendering its
 // message, nothing more. A throw (run() throwing: a bundle built before the
 // handler mapping, its dispatcher throwing for a target it has not):
 // its message, exit 1.
-//   bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>[.<m>]] [--log=<level>] [--json] [--dry-run]
+//   bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<label>] [--log=<level>] [--json] [--dry-run]
 import process from 'bare-process'
 import { existsSync, statSync, readFileSync, appendFileSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
+import { engineering } from './lib/sources.js'
 
 // The run's own time: from here, the script's start, to its answer.
 const started = Date.now()
-const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<n>[.<m>]] [--log=<level>] [--json] [--dry-run]'
-// A task step: the list's, <n> or <n>.<m>.
-const STEP = /^\d+(?:\.\d+)?$/
+const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<label>] [--log=<level>] [--json] [--dry-run]'
+// A task step: a line's label with its pointer where it has one, as the
+// step log names it: base-engineering-cpi's module's STEP, from its clone
+// in sources/code/ (lib/sources.js, engineering), as commit.js reads it.
+const { STEP } = await import(`${engineering}/index.js`)
 // The levels, the most kept first: error and warn always.
 const LEVELS = ['error', 'warn', 'info', 'verbose', 'debug']
 
@@ -144,9 +151,9 @@ const exec = new Proxy({ log, step }, {
 
 // The wrapper's own refusals, before the bundle is called.
 if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
-if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<n>[.<m>], --log=<level>; the usage, ${USAGE}.`))
+if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<label>, --log=<level>; the usage, ${USAGE}.`))
 if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
-if (own.step !== null && !STEP.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step, <n> or <n>.<m>.`))
+if (own.step !== null && !STEP.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step, <label>[ <pointer>].`))
 if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
 if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
 // catch: a file that does not read as a bundle: refused, said
@@ -154,7 +161,7 @@ try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bun
 // cpi/next, the dispatcher, runs between steps: no step its own, its
 // entries' task_step null.
 const STEPLESS = ['cpi/next']
-if (layer && own.step === null && !STEPLESS.includes(target)) done(refusal('Refused: --step=<n>[.<m>] missing: in a task layer (steps.md here) its log.jsonl entries carry the task step (but cpi/next\'s).'))
+if (layer && own.step === null && !STEPLESS.includes(target)) done(refusal('Refused: --step=<label> missing: in a task layer (steps.md here) its log.jsonl entries carry the task step (but cpi/next\'s).'))
 
 // A standalone run: HAICC_BUILD set before the bundle is imported.
 process.env.HAICC_BUILD = '1'

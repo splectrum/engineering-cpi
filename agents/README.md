@@ -23,6 +23,6 @@ to this folder.
 - `digester.md`: a task digested from its transcript and its logs, by the task leader with its context and by a fresh agent without.
 - `distiller.md`: one self-contained unit made simpler, shorter, consistent within itself.
 - `hydrator.md`: a defined set of distilled documentation written out in prose.
-- `implementer.md`: a settled plan carried out (step 9) from the plan and the rules alone; a conflict back to design, never worked around.
-- `researcher.md`: a task's legwork before its design (step 4), the pieces brought together, the boundaries named; no design.
+- `implementer.md`: a settled plan carried out (its items' lines) from the plan and the rules alone; a conflict back to design, never worked around.
+- `researcher.md`: a task's legwork before its design (at plan), the pieces brought together, the boundaries named; no design.
 - `reviewer.md`: a step's plan read cold, against the task and the documentation packages read whole; where they disagree.

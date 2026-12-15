@@ -17,10 +17,11 @@
 // copy back after, its commit `info`, the own third-party one's not; main
 // moved on, stopped, update-base.js named; its usage.
 // update-base.js: main moved on, the copy brought up and its base updated;
-// 12's failure (a fixture list, 11, its commit line and 12, and its log,
-// 11's commit by commit.js, the info check passing), its evaluation and its
-// route (commit, 12) put in: the route's commit line committing
-// update-base.js's change by commit.js, `Step 12:`, and push.js going on
+// push's failure (a fixture list, closing-review, its commit line and
+// push, and its log, closing-review's commit by commit.js, the info check
+// passing), its evaluation and its route (commit, push) added: the route's
+// commit line committing update-base.js's change by commit.js, `Step push,
+// evaluate push:`, and push.js going on
 // with that commit; a conflicting main stopping it, nothing written; the
 // own third-party one's main moved on, brought up, its code passing. The
 // scripts run from local's tree, a scratch CPI (test/cpi.js).
@@ -135,9 +136,9 @@ try {
   git(root, 'init', '-q', '-b', 'task/x', layer)
   identity(layer)
   const sub = `workspace/also/${repo}`
-  const TWELVE = '- 12. [A local] Push: `--dry-run` first, then the run (`push.js`)\n'
-  const COMMIT = n => `- [A ${n === '12' ? 'local' : 'cloud'}] Commit: ${n}'s point, the layer committed and pushed (\`commit.js\`)\n`
-  const LIST = `# Steps\n\n- 11. [C cloud] Closing review: the change whole (the reviewer)\n${COMMIT('11')}${TWELVE}`
+  const PUSH = '- 12. [A local] push: `--dry-run` first, then the run (`push.js`)\n'
+  const COMMIT = side => `- [A ${side}] commit: the layer committed and pushed (\`commit.js\`)\n`
+  const LIST = `# Steps\n\n- 11. [C cloud] closing-review: the change whole (the reviewer)\n${COMMIT('cloud')}${PUSH}`
   const ownSub = `workspace/also/${own}`
   write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base, [own]: ownBase }, null, 2) + '\n' })
   write(`${layer}/${sub}`, BASE)
@@ -184,12 +185,12 @@ try {
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n' })
   // The own third-party repository's code changed: allowed.
   write(`${layer}/${ownSub}`, { 'index.js': 'export default 2\n', 'lib/more.js': 'export const x = 1\n' })
-  append(`${layer}/steps.jsonl`, { event: 'signed-off', step: '11', by: 'reviewer', note: 'info only' })
+  append(`${layer}/steps.jsonl`, { event: 'signed-off', step: 'closing-review', by: 'reviewer', note: 'info only' })
   process.chdir(here)
   let r = bare(layer, 'commit.js')
-  if (r.status !== 0) fail(`commit.js after 11, info only: exit ${r.status}, ${r.err}`)
+  if (r.status !== 0) fail(`commit.js after closing-review, info only: exit ${r.status}, ${r.err}`)
   const signed = git(layer, 'rev-parse', 'HEAD')
-  eq('11 committed', git(layer, 'log', '-1', '--format=%s'), 'Step 11: info only')
+  eq('closing-review committed', git(layer, 'log', '-1', '--format=%s'), 'Step closing-review: info only')
   process.chdir(layer)
   eq('the signed-off change: info only', [codeAgainst(copy, base, sub, signed), changesAgainst(copy, base, sub, signed).map(c => c.path)], [[], ['README.md', 'docs/new.md']])
   process.chdir(here)
@@ -234,19 +235,19 @@ try {
   r = bare(layer, 'update-base.js', repo)
   eq('update-base.js again: at its base', [r.status, r.json?.moved], [0, false])
 
-  // 12 failed; its evaluation and its route (commit, 12) put in, the
+  // push failed; its evaluation and its route (commit, push) added, the
   // evaluation's done route; the route's commit line commits
-  // update-base.js's change, 12's failure closed; push.js goes on with
-  // that commit.
+  // update-base.js's change, push's failure and its evaluation closed;
+  // push.js goes on with that commit.
   const failure = 'push: main moved on; update-base.js'
-  append(`${layer}/steps.jsonl`, { event: 'failed', step: '12', by: 'task-leader', note: failure })
-  write(layer, { 'steps.md': `${LIST}- [C local] Evaluate failure: 12's failure; resume, route or halt (the task leader with the collaborator)\n${COMMIT('12')}${TWELVE}` })
-  append(`${layer}/steps.jsonl`, { event: 'done', line: 4, by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
+  append(`${layer}/steps.jsonl`, { event: 'failed', step: 'push', by: 'task-leader', note: failure })
+  write(layer, { 'steps.md': `${LIST}- [C local] evaluate push: push's failure; resume, route or halt (the task leader with the collaborator)\n${COMMIT('local')}${PUSH}` })
+  append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
   r = bare(layer, 'commit.js')
   if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)
-  else eq('12 failed, committed with the copy brought up', [r.json.closes, r.json.signedOff, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], ['12', false, true, '', [`Step 12: ${failure}`, 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
-  const twelve = git(layer, 'rev-parse', 'HEAD')
-  r = bare(layer, 'push.js', '--also-only', twelve, '--dry-run')
+  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.signedOff, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], false, true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  const routed = git(layer, 'rev-parse', 'HEAD')
+  r = bare(layer, 'push.js', '--also-only', routed, '--dry-run')
   if (r.status !== 0) fail(`push.js after update-base.js: exit ${r.status}, ${r.err}`)
   else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false], [own, false]])
 

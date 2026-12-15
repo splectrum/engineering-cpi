@@ -118,7 +118,7 @@ try {
   const ok = (what, r) => { if (r.status !== 0) fail(`${what}: exit ${r.status}, ${r.err || r.out}`); return r }
   const layer = `${root}/layer`
   git(root, 'init', '-q', '-b', 'task/x', layer)
-  write(layer, { 'steps.md': '# Steps\n\n- 6. [C cloud] Workspace setup: the packages (`setup.js`)\n', 'steps.jsonl': '', '.gitignore': read(new URL('../../model-task/.gitignore', import.meta.url).pathname) })
+  write(layer, { 'steps.md': '# Steps\n\n- 6. [C cloud] setup: the packages (`setup.js`)\n', 'steps.jsonl': '', '.gitignore': read(new URL('../../model-task/.gitignore', import.meta.url).pathname) })
   git(layer, 'add', '-A')
   git(layer, 'commit', '-q', '-m', 'open')
   const bases = () => json(`${layer}/workspace/bases.json`)
@@ -199,7 +199,7 @@ try {
   rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
   rmSync(`${b}/test-reports`, { recursive: true, force: true })
   git(layer, 'add', '-A')
-  git(layer, 'commit', '-q', '-m', 'Step 11: signed off')
+  git(layer, 'commit', '-q', '-m', 'Step closing-review: signed off')
   const signed = git(layer, 'rev-parse', 'HEAD')
 
   // push.js: base-b first refused, the shared module not its principal.

@@ -1,13 +1,13 @@
 // A workspace package's pre-release into workspace/build/, the same in the
-// cloud's package testing (test.js, step 10) and local's integration
-// (integrate.js, step 13): build/ seeded from sources/release/ with the
+// cloud's package testing (test.js, package-test) and local's integration
+// (integrate.js, integrate): build/ seeded from sources/release/ with the
 // bundles, entries and addons of the packages given (base-boot-boot's
 // added: a test set boots with it), then base-package-builder's
 // package-test.js over the workspace package, the workspace its root and
 // the builder the root's (a package's copy alone, not its clone: a task's
 // change to the builder the one run; its imports by name sources/code/'s,
 // through the root's node_modules). A build is only ever from the layer's
-// repositories, never from sources/code/ alone (steps 8, 10, 13). It
+// repositories, never from sources/code/ alone (baseline, package-test, integrate). It
 // writes into the package what the builder generates (its module copies,
 // modules/README.md, third-party.json, test-reports/), so what is pushed is
 // what is released. Its line returned, parsed (ok false: a unit failed);
@@ -97,7 +97,7 @@ export function workspaceRoot (name) {
     if (existsSync(`${work}/${g}`)) run('rm', ['-rf', `${work}/${g}`])
     else console.error(`tombstones/${g}: no such file, nothing removed`)
   }
-  writeFileSync(`${work}/package.json`, JSON.stringify({ ...top, name: 'cpi-workspace-root', description: 'Written by engineering-cpi\'s scripts/lib/prerelease.js: the root step 10\'s pre-release builds from.', workspaces }, null, 2) + '\n')
+  writeFileSync(`${work}/package.json`, JSON.stringify({ ...top, name: 'cpi-workspace-root', description: 'Written by engineering-cpi\'s scripts/lib/prerelease.js: the root package-test\'s and integrate\'s pre-release builds from.', workspaces }, null, 2) + '\n')
   run('rm', ['-rf', `${work}/node_modules`, `${work}/package-lock.json`])
   const changed = changesOf(name, readJson(`${code}/package-lock.json`))
   if (changed.length) changedRoot(name, changed, { code, work })

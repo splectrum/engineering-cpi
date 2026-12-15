@@ -1,4 +1,4 @@
-// Package testing (the model task's step 10), cloud: a package of the
+// Package testing (the model task's package-test), cloud: a package of the
 // task, its pre-release (lib/prerelease.js: workspace/build/ seeded from
 // sources/release/ with its list's packages, then base-package-builder's
 // package-test.js over the workspace as its root: lib/prerelease.js's
@@ -16,7 +16,7 @@
 // repositories' code allowed); code there stops it. And each module the package carries that another of the
 // task's packages carries too: their copies equal (lib/modules.js's same), so the
 // root's copy, the package's, is every package's; a difference stops it,
-// the modules named. Also run at step 8, the baseline.
+// the modules named. Also run at baseline.
 //   bare <cpi>/scripts/test.js <org>/<package>
 import process from 'bare-process'
 import { inLayer, fail } from './lib/run.js'

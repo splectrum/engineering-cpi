@@ -1,4 +1,4 @@
-// Module update (step 7): each module copy in a workspace package
+// Module update (update): each module copy in a workspace package
 // compared with its repository's main as is (lib/modules.js's same:
 // CPI's own walk and filter, what is not the repository's left out); a
 // moved-on one replaced whole by its repository, as is but its .git; each
@@ -8,7 +8,7 @@
 // update: a new task first. A package without modules/ (a new package's
 // repository, empty but its LICENSE): nothing. A task's packages each so,
 // a run each, in the plan's order: a module two of them carry recorded
-// once, its base its repository's (step 7 bringing each copy to it).
+// once, its base its repository's (update bringing each copy to it).
 // --bases, a package made in the task (a clone of the builder package,
 // its own layer added): its modules' bases recorded, nothing compared or
 // replaced: a module without one, its repository's main (its new

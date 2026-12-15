@@ -5,11 +5,11 @@ A task's digest, how it is done; why: it is among a task's outputs
 
 ## When
 
-16, cloud, after local's run (12-15) and before Close, the layer's
+digest, cloud, after local's run (push to ripple) and before close, the layer's
 deletion: from the session's transcript and the layer's logs, read
 while the layer is there (`layers.md`, "The logs"). Done, its `done`
 line in the step log once the records are committed ("The two
-digests"); Close after its commit line (`steps.md`, "The sides").
+digests"); close after its commit line (`steps.md`, "The sides").
 
 ## The two digests
 
@@ -19,7 +19,7 @@ other's; both from the digester's brief, `agents/digester.md`. The two
 compared by the task leader, each finding saying who found it; the
 findings kept, not confirmed finding by finding. The task leader then
 makes the measure's proposals (`steps.md`, "Autonomy by step"),
-commits the records ("What persists") and appends 16's `done`, `by`
+commits the records ("What persists") and appends digest's `done`, `by`
 `digester` (`steps.md`, "The log"); the digester appends no line. The
 digests' list of what the log should have said, handed on: the task
 leader brings it into a backlog line at the next grooming
@@ -32,10 +32,12 @@ runs in agents, each cycle self-contained.
 
 The findings and the session-digests on `digest-<yyyy-mm>`, the measure
 on `digests`: their records, branches and types the `digests` README's.
-What of the logs persists, in them: a finding's step
-(`finding.step`); a segment's steps and the steps gone back to
+What of the logs persists, in them, a step by its label (the step log's
+`step`): a finding's step (`finding.step`); a segment's steps and the steps gone back to
 (`session-digest.steps`, `stepsAgain`); the measure by step
-(`measure.byStep`, `stepsUnassisted`) and the defaults it proposes
+(`measure.byStep`, `stepsUnassisted`; a `byStep` entry's `step` its
+label, its pointer aside, its `group` its number's first part where it
+has one, a task's items under 9) and the defaults it proposes
 promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
 step"); each step's time, tool runs and failures, read beside them
 (`measure.byStep`'s `timeMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
@@ -45,6 +47,8 @@ own (its `answered` entry's `ms`), a step another script ran its time
 its span alone; the runs with no step (`task_step` null: `cpi/next`'s,
 and `action.js`'s own refusals before a step was taken, no such bundle
 among them only without a valid `--step`) not kept;
-measured at 16, so 16 and the steps after it partial or none; each
-field's doc its definition. Both committed at 16, before Close, by
+measured at digest, so digest and the steps after it partial or none;
+each field's doc its definition (`types/measure.avsc`: `step`'s
+description, `group`); past records left as they are. Both committed at digest,
+before close, by
 the task leader ("The two digests").

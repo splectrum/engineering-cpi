@@ -1,28 +1,31 @@
 // A commit line (docs/execution/steps.md, "Commit points"): the layer's
-// only commits but open.js's, each a line of its list, `- [A <side>]
-// Commit: <line>'s point, the layer committed and pushed (`commit.js`)`
-// (the template's, added or removed by the task leader; a route's,
-// cpi/list/route: base-engineering-cpi). The list and
-// the log walked (base-engineering-cpi's module, lib/sources.js), placed,
-// nothing judged (the list's validity, and its sequence, the task
-// leader's): the next line a commit line, its done appended by the task
-// leader, its signedOff the walk's (whether the line it closes ended on its
-// signed-off), its note the one given, else the closed line's ending
-// entry's; then one commit, the lines since the last with it, `Step
-// <line>: <note>`, <line> the line it closes (4, 9.2), and pushed. Run
-// again without a note, its done the position's ending entry (a rerun
-// after a failed push; a checkpoint after it placing nothing): nothing
-// appended, what is new committed and pushed. With a note there, or no
-// commit line next to close (a numbered line, a sign-off awaited, a
-// failure or a halt the position's, the list's end): nothing appended,
-// what is new committed with the note given, its message, and pushed;
-// without a note, refused. A commit line next naming
-// no line above it: refused, said so. Each additional repository checked
-// info only, its copy against its base (lib/info.js; CPI's and the own
-// third-party repositories' code allowed).
+// only commits but open.js's, each a line of its list labelled commit,
+// `- [A <side>] commit: the layer committed and pushed (`commit.js`)` (the
+// template's, added or removed by the task leader; a route's, printed by
+// cpi/list/route: base-engineering-cpi). It commits what came before it:
+// each line back to the commit line above. The list and the log walked
+// (base-engineering-cpi's module, lib/sources.js), placed, nothing judged
+// (the list's validity, and its sequence, the task leader's): the next line
+// a commit line, its done appended by the task leader, `step: 'commit'`,
+// its signedOff the walk's (at least one line closed signing off, and each
+// that does ended on its signed-off), its note the one given, else the last
+// closed line's ending entry's (nothing before it to close, no note to
+// take: a note needed, refused without); then one commit, the lines since
+// the last with it, `Step <labels>: <note>`, <labels> the lines closed,
+// by commas, each once, and pushed. Run again without a note, its done
+// the position's ending entry (a rerun after a failed push; a checkpoint
+// after it placing nothing):
+// nothing appended, what is new committed and pushed. With a note there,
+// or no commit line next (another line, a sign-off awaited, a failure or a
+// halt the position's, the list's end): nothing appended, what is new
+// committed with the note given, its message, and pushed; without a note,
+// refused. Each additional repository checked info only, its copy against
+// its base (lib/info.js; CPI's and the own third-party repositories' code
+// allowed).
 // A refused push is a second writer (one writer at a time): stopped,
 // nothing merged, never forced. A failure: nothing appended, no commit,
-// the why said. Run from the layer's root.
+// the why said. Run from the layer's root. Its answer a JSON line, {
+// closes, signedOff, committed, head }, closes the labels closed (or null).
 //   bare <cpi>/scripts/commit.js ["<note>"]
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
@@ -55,15 +58,14 @@ if (given === null && w.position && isCommit(w.position) && ending?.event === 'd
   note = ending.note
 } else {
   const c = closing(list, w)
-  const next = w.open || w.failed || w.halted ? null : list[w.index + 1]
-  if (!c && next && isCommit(next)) fail(`${named(next)}: a commit line naming no line above it (\`<line>'s point\`), nothing to close`)
   if (c) {
     closed = c.closed
-    note = given ?? c.ending.note
-    entry = { event: 'done', line: c.line.position, by: 'task-leader', signedOff: c.signedOff, note }
+    note = given ?? c.ending?.note
+    if (!note) fail('commit: nothing before it to close, no note to take; a note needed, none given')
+    entry = { event: 'done', step: 'commit', by: 'task-leader', signedOff: c.signedOff, note }
   } else {
     // No commit line next: what is new committed with the note given.
-    if (given === null) fail(`not a commit line next: ${w.next ? `${named(w.next)}, ${w.next.title}${w.open ? ', its sign-off awaited' : ''}` : 'the list\'s end'}; what is new committed with a note given, none given`)
+    if (given === null) fail(`not a commit line next: ${w.next ? `${named(w.next)}${w.open ? ', its sign-off awaited' : ''}` : 'the list\'s end'}; what is new committed with a note given, none given`)
     note = given
   }
 }
@@ -75,10 +77,12 @@ if (code.length) fail(`code in an additional repository (info only): ${JSON.stri
 if (entry) append(LOG, entry)
 git('add', '-A')
 const committed = Boolean(git('status', '--porcelain'))
-if (committed) git('commit', '-q', '-m', closed ? `Step ${named(closed)}: ${note}` : note)
+// the labels closed, in order, each once
+const labels = closed ? [...new Set(closed.map(named))] : null
+if (committed) git('commit', '-q', '-m', labels?.length ? `Step ${labels.join(', ')}: ${note}` : note)
 // Pushed whenever the layer is ahead of its remote (a rerun after a failed
 // push included); a refused push a second writer: stopped, nothing merged.
 const branch = git('symbolic-ref', '--short', 'HEAD')
 const pushed = spawnSync('git', ['push', '-q', 'origin', `HEAD:${branch}`], { stdio: ['ignore', 'ignore', 'pipe'] })
 if (pushed.status !== 0) fail(`the push of ${branch} refused: diverged: one writer at a time; stopped, nothing merged (${String(pushed.stderr).trim()})`)
-console.log(JSON.stringify({ line: entry ? entry.line : closed ? w.position.position : null, closes: closed ? named(closed) : null, signedOff: entry ? entry.signedOff : closed ? ending.signedOff : null, committed, head: git('rev-parse', 'HEAD') }))
+console.log(JSON.stringify({ closes: labels, signedOff: entry ? entry.signedOff : closed ? ending.signedOff : null, committed, head: git('rev-parse', 'HEAD') }))

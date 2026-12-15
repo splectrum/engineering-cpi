@@ -1,4 +1,4 @@
-// Release (the model task's step 14), local, after integrate.js, on haicc's
+// Release (the model task's release), local, after integrate.js, on haicc's
 // Bare, with gh. An organisation's packages are released together: the
 // latest release of its documentation package (base-docs-<platform>;
 // haiccing's base-docs-haicc), which `haicc sources download` reads, carries
@@ -8,7 +8,7 @@
 //   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]
 //     from the layer's root: a package of the task, its build tested in
 //     workspace/build/ released (its integrate.js run just before: the
-//     build its own); a task's packages each so, in 12's order, each
+//     build its own); a task's packages each so, in push's order, each
 //     release on the one before (sources.sh first, the latest release). Refused without signoff.integration for the signed-off
 //     commit, or with a report not current and passed (base-package-
 //     builder's lib/report.js). The organisation's release

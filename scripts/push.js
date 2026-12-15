@@ -1,4 +1,4 @@
-// Push (step 12), local: the signed-off change of a package of the task
+// Push (push), local: the signed-off change of a package of the task
 // and of the additional repositories, each into its repository, each
 // against its base in workspace/bases.json (lib/layer.js): the copy at the
 // signed-off commit against its repository at that commit. With
@@ -11,7 +11,7 @@
 //   each module the package carries: its copy at the signed-off commit
 //     against its repository's main, as is (lib/modules.js: CPI's own
 //     walk and filter); the same, skipped;
-//     else its main must be its base (the commit step 7 brought in; moved
+//     else its main must be its base (the commit update brought in; moved
 //     on: stop)
 //   the package: its main its base, or this task's signoff.package there
 //     already (a rerun)
@@ -132,7 +132,7 @@ function changed (repo, sub) {
 // The checks, before anything is pushed.
 // Each module the package carries: already its repository's main (a rerun,
 // or not changed), or unchanged from its base (its repository moved on
-// since step 7: integrate.js says so), skipped; else changed: code only in
+// since update: integrate.js says so), skipped; else changed: code only in
 // the package's principal modules, info in any; its main its base.
 const principal = name ? JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || [] : []
 const modules = []

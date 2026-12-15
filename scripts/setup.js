@@ -1,4 +1,4 @@
-// Workspace setup (step 6): a package of the task cloned into the layer's
+// Workspace setup (setup): a package of the task cloned into the layer's
 // workspace/<org>/<package>, as is but its .git; its commit recorded in
 // workspace/bases.json (lib/layer.js), its base; nothing committed (the
 // next commit line, commit.js). A task's packages each set up so, a run

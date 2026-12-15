@@ -1,11 +1,16 @@
 // Open: a task's layer, task/<label>, made from main's model-task/ with an
 // empty step log, steps.jsonl (docs/execution/steps.md, "The log"), and pushed.
+// The label's form the module's LABEL (base-engineering-cpi, from its clone
+// in sources/code/: lib/sources.js, engineering), as commit.js reads it.
 //   bare <cpi>/scripts/open.js <label>
 import process from 'bare-process'
 import { git, run, fail } from './lib/run.js'
+import { engineering } from './lib/sources.js'
+
+const { LABEL } = await import(`${engineering}/index.js`)
 
 const label = process.argv[2]
-if (!label || !/^[a-z0-9][a-z0-9-]*$/.test(label)) { console.error('bare <cpi>/scripts/open.js <label>'); process.exit(2) }
+if (!label || !LABEL.test(label)) { console.error('bare <cpi>/scripts/open.js <label>'); process.exit(2) }
 const branch = `task/${label}`
 
 git('fetch', '-q', 'origin', 'main')

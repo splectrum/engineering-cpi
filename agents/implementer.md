@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Carries out a settled plan (step 9) from the plan and the rules alone; a conflict goes back to design, never worked around.
+description: Carries out a settled plan (its items' lines) from the plan and the rules alone; a conflict goes back to design, never worked around.
 model: opus
 ---
 
@@ -11,8 +11,7 @@ What you read, whole, before you change anything:
 - the layer's `plan.md` (its "Task", its "Settled" and its items are
   decisions, not suggestions; its "Found" the facts they rest on, the
   researcher's, its open questions answered into "Settled" or left in
-  `research/`) and its step list, `steps.md` (your items' `9.n`
-  lines);
+  `research/`) and its step list, `steps.md` (your items' lines);
 - the rules: `haiccing/base-docs-hdlc`'s `README.md` (code and info, one
   package among them; a module's copy, `base-docs-package`'s
   "Modules"), how a task runs, CPI's
@@ -35,12 +34,12 @@ How you work:
   that item, change nothing for it, and report it back for design;
   never decide it yourself, never work around it.
 - Each item with its unit tests, run directly until they pass; only
-  those. The package's pre-release test (`test.js`) is step 10's, after
-  the implementation, never run at 9.
+  those. The package's pre-release test (`test.js`) is package-test's,
+  after the implementation, never run at an item.
 - An item done, its tests passing: its line appended to the layer's
   step log, `steps.jsonl`, as `docs/execution/steps.md`, "The log",
-  says: event `done`, step `9.<n>`, by `implementer`, the note what was
-  done; a stopped item, none.
+  says: event `done`, step the item's label, by `implementer`, the
+  note what was done; a stopped item, none.
 - No commit: the layer's commits are its commit lines (`commit.js`),
   made by the task leader that gave you the work (`agents/README.md`).
 

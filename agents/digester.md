@@ -44,7 +44,7 @@ What you do:
   persists: a finding's step, a segment's steps, the steps gone back to
   (`session-digest.steps`, `stepsAgain`); the measure's tool runs and
   times, per step, from `cpi/measure` (`base-engineering-cpi`, run on
-  the layer through `scripts/action.js`, `--step=16`): each step's time,
+  the layer through `scripts/action.js`, `--step=digest`): each step's time,
   its tool runs, their time, its failures (`measure.byStep`). Where the
   records go: `docs/execution/digest.md`, "What persists".
 - **What the log should have said, noted**: each case you had to

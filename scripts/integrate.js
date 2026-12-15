@@ -1,11 +1,11 @@
-// Integration tests (the model task's step 13), local, after the push: a
+// Integration tests (the model task's integrate), local, after the push: a
 // changed package of the task pre-released from the task's workspace into
 // workspace/build/, and the packages whose minimal install includes it, but
 // itself, deployed from there and their runtime tests (deployed) run; all
 // passing, the release sign-off, signoff.integration, written into the
 // package's repository and pushed. A task's packages each so, a run each,
-// in 12's order; workspace/build/ rebuilt by each run, the package's own
-// build: run again just before its publish.js (step 14). Run from the layer's root, on haicc's Bare
+// in push's order; workspace/build/ rebuilt by each run, the package's own
+// build: run again just before its publish.js (release). Run from the layer's root, on haicc's Bare
 // (sources/haicc/bare/bin/bare). --dry-run first: the packages it will deploy,
 // each with whether it has a deployed set, how many will run; nothing run or
 // written (sources/ brought up to date first). An empty set is not by accident: the run says so and signs off.
@@ -13,13 +13,13 @@
 //   workspace/build/ seeded from sources/release/ with the bundles, entries
 //                    and addons of every package in the lists of those it
 //                    deploys and of the changed one; then the pre-release
-//                    (lib/prerelease.js, the workspace its root, as step 10
+//                    (lib/prerelease.js, the workspace its root, as package-test
 //                    ran it: a build only from the layer's repositories)
 //   the workspace package, pre-released, compared with its main in code/
 //   (lib/modules.js's differing: node_modules, .git, a top-level record or
 //   log left out, a link's text and an exec bit compared; test-reports/ and
 //   package.json's signoff left out here): a difference stops it, the files
-//   named; step 10 pushed what the pre-release writes, so none is expected
+//   named; package-test pushed what the pre-release writes, so none is expected
 //   movedOn: each carried module whose repository's main in code/ differs
 //   from the package's copy, as is (moved on since the push: said, not
 //   built in; a module this task pushed is its copy)
