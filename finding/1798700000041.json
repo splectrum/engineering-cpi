@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "efbd6b56-d9bc-4d29-9926-5a7a2f3ae814/slip/1",
+ "offset": 1798700000041,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "efbd6b56-d9bc-4d29-9926-5a7a2f3ae814",
+  "timestamp": "2026-12-15T09:17:42.798Z",
+  "task": "git-engines-twin",
+  "step": "9.5",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "A design point inside 9.5 (a conflicted merge's unreferenced objects accepted, mergeTree's dir dropped) decided by the task leader alone and written in Settled, the collaborator told after; no log entry of its own, seen only at 9.5's checkpoint; the log should have had the decision as an entry",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

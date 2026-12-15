@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "165a3474-1c03-4c89-bc8a-5140341b5a28/slip/1",
+ "offset": 1798700000042,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "165a3474-1c03-4c89-bc8a-5140341b5a28",
+  "timestamp": "2026-12-15T09:19:32.154Z",
+  "task": "git-engines-twin",
+  "step": "9.5",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "After the cleanup the README still counted nine edited files and the new Settled entry sat in the review section; found by 9.5's review",
+  "concerns": "haiccing/base-docs-hdlc/README.md"
+ }
+}

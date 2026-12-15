@@ -1,0 +1,42 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/24",
+ "offset": 1798700000000,
+ "timestamp": "2026-12-15T09:50:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "start": "2026-12-15T06:59:24.152Z",
+  "end": "2026-12-15T09:33:11.530Z",
+  "tasks": [
+   "git-engines",
+   "git-engines-twin"
+  ],
+  "steps": [
+   "16",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.4",
+   "9.2",
+   "9.3",
+   "10",
+   "11",
+   "9.5"
+  ],
+  "stepsAgain": [
+   "4",
+   "5",
+   "10",
+   "11"
+  ],
+  "lastEvent": "e6c429c6-2a29-422c-bec8-c4f6f0a9996e",
+  "summary": "Local having handed back git-engines, Claude ran its 16: two digests apart, merged, the records committed and pushed, 16's done and its commit line run together with no checkpoint, no proposal; local's commit.js run before 13-15 were logged read from its commit message. The human relayed local's Close and started the twin: git-engines' research carried in, a researcher's legwork correcting Claude's earlier case for the hardening (p2p-git has no pack code); the human chose four parsing fixes, 4 approved. The opening review found two of the four apply to nothing p2p-git does; the human narrowed to two, the plan reworked and re-reviewed, 5's done logged before its sign-off this time, approved. 6 set up the new repository from the empty tree, 7 and 8 skipped. 9.1 the cut, its test made to check each step; 9.2's implementer stopped on the cut not running alone under Bare (buffer lost with readable-stream), the human adding buffer as 9.4, run before 9.2; 9.2 the pages; 9.3 the two fixes, the tag part of f21142c1 left out by the human. 11 failed on working-tree code the plan said was gone; the human chose the strip, route back through 9.5; the evaluation's done went on the wrong line and Claude repaired the walk. 9.5 took the working tree out, the task leader accepting a conflicted merge's unreferenced objects at the implementer's stop; 11 again, signed off, approved, and the handover note given for local's 12."
+ }
+}

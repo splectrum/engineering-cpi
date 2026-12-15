@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "abf4b19e-e9c3-43f9-ab29-0e20902538cc/question/1",
+ "offset": 1798700000032,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "abf4b19e-e9c3-43f9-ab29-0e20902538cc",
+  "timestamp": "2026-12-15T08:51:55.381Z",
+  "task": "git-engines-twin",
+  "step": "9.3",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked whether f21142c1's tag part (GitAnnotatedTag.js) should be ported too",
+  "concerns": null
+ }
+}

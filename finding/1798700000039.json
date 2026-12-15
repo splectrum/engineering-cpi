@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a08063e3-d402-4ada-956e-8d4eb2b0cdc8/slip/1",
+ "offset": 1798700000039,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "a08063e3-d402-4ada-956e-8d4eb2b0cdc8",
+  "timestamp": "2026-12-15T09:09:01.290Z",
+  "task": "git-engines-twin",
+  "step": "line 22",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The evaluation's done logged with line 25 (9.5's commit line) instead of 22 (the evaluation): the walk passed 22-25 and said 10 next; caught by the task leader at once, repaired by 9.5 and its commit put in again after 25 and a commit with a note; the log should have said done, line 22, outcome route",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

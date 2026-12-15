@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b232d1c8-d11f-4bed-8470-9b80df9daaf9/slip/1",
+ "offset": 1798700000017,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "b232d1c8-d11f-4bed-8470-9b80df9daaf9",
+  "timestamp": "2026-12-15T08:24:25.278Z",
+  "task": "git-engines-twin",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Documentation/Stronger in fewer words",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the rework Restated still said \"four of upstream's parsing fixes\": the statement not rewritten with the decision; found by the reviewer before its sign-off, fixed by the task leader"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6435d97e-2a33-43c0-bbe2-323ee560c263/decision/1",
+ "offset": 1798700000015,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "6435d97e-2a33-43c0-bbe2-323ee560c263",
+  "timestamp": "2026-12-15T08:22:22.794Z",
+  "task": "git-engines-twin",
+  "step": "5",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, port only the two\": the human narrowed the hardening",
+  "concerns": null
+ }
+}

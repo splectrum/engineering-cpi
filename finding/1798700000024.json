@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "26e0dd60-8e8e-4728-896b-d24542498dc5/question/1",
+ "offset": 1798700000024,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "26e0dd60-8e8e-4728-896b-d24542498dc5",
+  "timestamp": "2026-12-15T08:36:08.339Z",
+  "task": "git-engines-twin",
+  "step": "9.2",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked how to provide buffer: a dependency as a new item 9.4, a dev dependency, or porting the embedded SHA-1",
+  "concerns": null
+ }
+}

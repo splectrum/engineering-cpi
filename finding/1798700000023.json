@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "26e0dd60-8e8e-4728-896b-d24542498dc5/slip/1",
+ "offset": 1798700000023,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "26e0dd60-8e8e-4728-896b-d24542498dc5",
+  "timestamp": "2026-12-15T08:36:08.339Z",
+  "task": "git-engines-twin",
+  "step": "9.2",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The cut (9.1, signed off) dropped readable-stream and with it buffer, which sha.js needs under Bare: p2p-git failed from a real npm install; 9.1's tests and review ran on the linked root, which had buffer through npm's isomorphic-git; found by 9.2's implementer's stop",
+  "concerns": "haiccing/base-docs-hdlc/README.md"
+ }
+}

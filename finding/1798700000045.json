@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "45521c0b-5817-4e43-bf87-cda758cfbd2a/slip/1",
+ "offset": 1798700000045,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "45521c0b-5817-4e43-bf87-cda758cfbd2a",
+  "timestamp": "2026-12-15T09:28:19.944Z",
+  "task": "git-engines-twin",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Restated did not name 9.5's strip nor its decision, and Settled's hardening entry was unmarked; found by the second closing review, fixed in place",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "48317997-8030-421a-bc35-6ecb1b44e6ee/slip/1",
+ "offset": 1798700000020,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "48317997-8030-421a-bc35-6ecb1b44e6ee",
+  "timestamp": "2026-12-15T08:32:03.311Z",
+  "task": "git-engines-twin",
+  "step": "9.1",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "9.1's test/plumbing.mjs checked no expected answer and its branch step wrote nothing (HEAD unborn): a test running nothing by accident; found by 9.1's review",
+  "concerns": "haiccing/base-docs-hdlc/README.md"
+ }
+}

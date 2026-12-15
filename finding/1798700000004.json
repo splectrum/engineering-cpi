@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "cc85f470-3e7f-4a9a-bc0a-cdf3f46f7d70/slip/1",
+ "offset": 1798700000004,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "cc85f470-3e7f-4a9a-bc0a-cdf3f46f7d70",
+  "timestamp": "2026-12-15T07:08:32.678Z",
+  "task": "git-engines",
+  "step": "16",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "git-engines' 16 (C) logged done and its commit line run, the layer handed to local for Close, with no checkpoint asked of the collaborator: the log should have held a checkpoint on 16 before its commit line; the next go-ahead came only with the twin's start",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

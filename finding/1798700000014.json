@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9157e77d-6e62-4102-b1f4-eac93998d5e4/question/1",
+ "offset": 1798700000014,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "9157e77d-6e62-4102-b1f4-eac93998d5e4",
+  "timestamp": "2026-12-15T08:21:35.001Z",
+  "task": "git-engines-twin",
+  "step": "5",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked to port only b75230ae and 22a57b79",
+  "concerns": null
+ }
+}

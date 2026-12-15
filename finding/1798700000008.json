@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ca747ae7-5de3-41f4-bcf1-1be9fe36c8ee/slip/1",
+ "offset": 1798700000008,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "ca747ae7-5de3-41f4-bcf1-1be9fe36c8ee",
+  "timestamp": "2026-12-15T07:23:58.625Z",
+  "task": "git-engines-twin",
+  "step": "4",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude's case for the hardening at git-engines' 4 (p2p-git reads packs from peers) was wrong: the strip had removed the pack code; found by the twin's researcher, said by Claude: six of the candidate commits touched removed code only",
+  "concerns": "engineering-cpi/agents/researcher.md"
+ }
+}

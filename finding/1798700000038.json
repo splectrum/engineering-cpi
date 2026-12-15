@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "761002d6-fe71-4c65-8288-e21b32ea8758/decision/1",
+ "offset": 1798700000038,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "761002d6-fe71-4c65-8288-e21b32ea8758",
+  "timestamp": "2026-12-15T09:08:41.877Z",
+  "task": "git-engines-twin",
+  "step": "line 22",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, strip the working tree, route back through 9.5\": the evaluation's outcome route, the human's",
+  "concerns": null
+ }
+}

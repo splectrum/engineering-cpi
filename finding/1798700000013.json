@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9157e77d-6e62-4102-b1f4-eac93998d5e4/slip/1",
+ "offset": 1798700000013,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "9157e77d-6e62-4102-b1f4-eac93998d5e4",
+  "timestamp": "2026-12-15T08:21:35.001Z",
+  "task": "git-engines-twin",
+  "step": "5",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The plan approved at 4 ported four fixes of which two did not apply: a7603250 fixed a packed path p2p-git lacks (its case passing before), 4f66eb2c was three commits whose write side re-checked a boundary; found by the opening review, blocking",
+  "concerns": "haiccing/base-docs-hdlc/README.md"
+ }
+}

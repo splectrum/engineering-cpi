@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8af0ea9a-a2e5-44bf-bfb7-f914dbf7b75e/question/1",
+ "offset": 1798700000018,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "8af0ea9a-a2e5-44bf-bfb7-f914dbf7b75e",
+  "timestamp": "2026-12-15T08:24:37.542Z",
+  "task": "git-engines-twin",
+  "step": "5",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 5's checkpoint",
+  "concerns": null
+ }
+}

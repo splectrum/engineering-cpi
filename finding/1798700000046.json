@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "02ec4219-47b7-44c5-bd40-b9d5ea384faf/question/1",
+ "offset": 1798700000046,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "02ec4219-47b7-44c5-bd40-b9d5ea384faf",
+  "timestamp": "2026-12-15T09:28:33.483Z",
+  "task": "git-engines-twin",
+  "step": "11",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 11's checkpoint and the handover",
+  "concerns": null
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "50b1c5ab-a761-4449-ba32-7addf3f42c33/slip/1",
+ "offset": 1798700000036,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "50b1c5ab-a761-4449-ba32-7addf3f42c33",
+  "timestamp": "2026-12-15T08:58:42.611Z",
+  "task": "git-engines-twin",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The plan and the README asserted no working tree, but the cut kept merge writing conflicted files into dir (a peer's '..' entry escaping dir under Node, a TextDecoder crash under Bare) and updateIndex reading dir; no item's review caught it; found by the closing review, 11 failed",
+  "concerns": "haiccing/base-docs-hdlc/README.md"
+ }
+}

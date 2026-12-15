@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2d0c84e0-fb50-484e-87e7-272802be96a5/decision/1",
+ "offset": 1798700000034,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "2d0c84e0-fb50-484e-87e7-272802be96a5",
+  "timestamp": "2026-12-15T08:52:45.324Z",
+  "task": "git-engines-twin",
+  "step": "9.3",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"leave the tag part out\": the human kept the hardening at two fixes",
+  "concerns": null
+ }
+}

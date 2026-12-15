@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ca747ae7-5de3-41f4-bcf1-1be9fe36c8ee/question/1",
+ "offset": 1798700000009,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "ca747ae7-5de3-41f4-bcf1-1be9fe36c8ee",
+  "timestamp": "2026-12-15T07:23:58.625Z",
+  "task": "git-engines-twin",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked which hardening: four parsing fixes, the full port of 45 commits, or none; a design question on scope the plan left open",
+  "concerns": null
+ }
+}

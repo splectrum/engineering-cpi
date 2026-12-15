@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0abef65b-35c8-4db8-9bb2-dfab26ebda74/relay/1",
+ "offset": 1798700000002,
+ "timestamp": "2026-12-15T10:00:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 24,
+  "event": "0abef65b-35c8-4db8-9bb2-dfab26ebda74",
+  "timestamp": "2026-12-15T06:59:24.152Z",
+  "task": "git-engines",
+  "step": "16",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human carried local's handback (12-15 run by the AI colleague in the local session) into this session",
+  "concerns": null
+ }
+}
