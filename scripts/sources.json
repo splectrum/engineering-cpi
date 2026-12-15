@@ -3,7 +3,6 @@
     "bare-for-pear/avsc",
     "bare-for-pear/avsc-rpc",
     "bare-for-pear/git",
-    "bare-for-pear/isomorphic-git",
     "bare-for-pear/rpc-server",
     "haiccing/base-app-haicc",
     "haiccing/base-boot-boot",
