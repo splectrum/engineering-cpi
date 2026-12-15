@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8e1a3b46-0551-4c0e-84cf-fb55e6fe2174/slip/1",
+ "offset": 1798800000023,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "8e1a3b46-0551-4c0e-84cf-fb55e6fe2174",
+  "timestamp": "2026-12-15T10:45:34.049Z",
+  "task": "git-engines-triplet",
+  "step": "11",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Settled claimed d7d154d \"fetchable from p2p-git-history\", but the tools fetch a GitHub entry from its record's URL, the new p2p-git; the plan counted 30 other carriers, not 32 (two in splectral); the 9.1 implementer's shadowing note recorded nowhere; found by the closing review, closed in place",
+  "concerns": "engineering-cpi/scripts/lib/third-party.js"
+ }
+}

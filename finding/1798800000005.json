@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "94390398-6ddc-438a-bcf2-7d51c8df2f6b/relay/1",
+ "offset": 1798800000005,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "94390398-6ddc-438a-bcf2-7d51c8df2f6b",
+  "timestamp": "2026-12-15T10:09:38.524Z",
+  "task": "git-engines-twin",
+  "step": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human relayed local's Close of the twin: \"local has closed the twin\"; Claude confirmed the branch gone and removed the checkout",
+  "concerns": null
+ }
+}

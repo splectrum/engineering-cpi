@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ef2c902f-e852-4413-8041-d29715e0f350/slip/1",
+ "offset": 1798800000006,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "ef2c902f-e852-4413-8041-d29715e0f350",
+  "timestamp": "2026-12-15T10:09:46.539Z",
+  "task": "git-engines-triplet",
+  "step": "4",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The researcher reported base-runtime-minimal's deployed unit failing with and without the change, a failure of its own probe's setup, not the package's; found by the plan review's own run and 8's baseline (315/315)",
+  "concerns": "engineering-cpi/agents/researcher.md"
+ }
+}

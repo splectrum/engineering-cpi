@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d5b83b1b-3249-4f6f-b6eb-12fded25bcff/question/1",
+ "offset": 1798800000016,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "d5b83b1b-3249-4f6f-b6eb-12fded25bcff",
+  "timestamp": "2026-12-15T10:20:52.700Z",
+  "task": "git-engines-triplet",
+  "step": "5",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 5's checkpoint: \"Do you approve the triplet's step 5?\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

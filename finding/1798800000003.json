@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "126d236c-f2c3-4dd4-b2dd-fe7388877bfd/question/1",
+ "offset": 1798800000003,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "126d236c-f2c3-4dd4-b2dd-fe7388877bfd",
+  "timestamp": "2026-12-15T09:51:56.382Z",
+  "task": "git-engines-twin",
+  "step": "16",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 16's checkpoint before committing the digest records and handing over: \"Do you approve the twin's digest?\"; the lesson of git-engines' 16, handed over unasked, applied",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

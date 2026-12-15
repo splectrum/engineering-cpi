@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2f663eaa-04d0-47fa-bf1e-309722d0891b/slip/1",
+ "offset": 1798800000018,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "2f663eaa-04d0-47fa-bf1e-309722d0891b",
+  "timestamp": "2026-12-15T10:28:45.721Z",
+  "task": "git-engines-triplet",
+  "step": "9.1",
+  "concerns": "engineering-cpi/docs/planning/README.md",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The 9.1 implementer's note (a package's own build output shadows the workspace root for a module's tests) taken up by Claude, \"I'll carry the note to main's grooming\", but written nowhere in the layer; found by the closing review (point 3), added to the grooming list"
+ }
+}

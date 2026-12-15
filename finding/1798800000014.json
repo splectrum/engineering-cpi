@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "05bd977c-8db6-4d97-901d-2e4c1fee308f/approval/1",
+ "offset": 1798800000014,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "05bd977c-8db6-4d97-901d-2e4c1fee308f",
+  "timestamp": "2026-12-15T10:19:39.837Z",
+  "task": "git-engines-triplet",
+  "step": "4",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved the reworked plan, item 9.2 included: \"yes, approved, go on to the review\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

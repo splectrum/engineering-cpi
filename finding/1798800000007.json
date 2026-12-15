@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4cc273a8-e08b-4896-ba90-62c086b0e3f2/question/1",
+ "offset": 1798800000007,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "4cc273a8-e08b-4896-ba90-62c086b0e3f2",
+  "timestamp": "2026-12-15T10:10:02.606Z",
+  "task": "git-engines-triplet",
+  "step": "4",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked whether to leave mycelium-git's package.json as it is, its principal base-package-runtime dormant and push.js refusing a carried module's code change from another package: a departure from the line's \"mycelium-git's isomorphic-git from 1.44.8 to 1.45.6\"",
+  "concerns": "base-docs-hdlc/README.md"
+ }
+}

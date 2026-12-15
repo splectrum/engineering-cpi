@@ -1,0 +1,37 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/25",
+ "offset": 1798800000000,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "start": "2026-12-15T09:43:38.533Z",
+  "end": "2026-12-15T12:57:24.500Z",
+  "tasks": [
+   "git-engines-twin",
+   "git-engines-triplet"
+  ],
+  "steps": [
+   "16",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.2",
+   "10",
+   "11"
+  ],
+  "stepsAgain": [
+   "4",
+   "5"
+  ],
+  "lastEvent": "0b3ee7eb-132d-49b9-b916-1d3a7f1be5ae",
+  "summary": "Local having handed back the twin, Claude ran its 16: two digests apart, merged, and this time brought to the human for the checkpoint before 16's done, its checkpoint and its commit line; no proposal. The human relayed local's Close of the twin. The triplet, the pins: the researcher's legwork confirmed the five carriers and the new records on a scratch root; the human decided mycelium-git's package.json stays as it is, a departure from the backlog line, 4 approved. The opening review found the pages misattributed to the collaborator, the departure unrecorded and 11's line generic; Claude routed back to 4 and added item 9.2, the module's pages and pending (info), before asking, approved after; the re-review's wording fixed in place, 5 signed off and approved. 6-8 ran clean, the baseline passing (the researcher's deployed failure its own setup's). 9.1 the pins and 9.2 the pages, each done, signed off with no finding and approved; 10 all pass with the builder's rewritten records. The closing review checked the whole git-engines line across the three tasks, each departure with who decided it, and found five points closed in place, the other carriers' d7d154d not fetchable by the tools among them; 11 signed off, approved, and the handover note for local's 12-15 given."
+ }
+}

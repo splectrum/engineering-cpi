@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4011fa12-cba7-4879-b18e-407a19c33eeb/question/1",
+ "offset": 1798800000026,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "4011fa12-cba7-4879-b18e-407a19c33eeb",
+  "timestamp": "2026-12-15T10:46:08.026Z",
+  "task": "git-engines-triplet",
+  "step": "11",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 11's checkpoint, the whole git-engines line checked across the three tasks with its departures",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

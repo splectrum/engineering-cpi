@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "865c4fd0-15d0-49a8-811b-e6d1466424cc/question/1",
+ "offset": 1798800000019,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "865c4fd0-15d0-49a8-811b-e6d1466424cc",
+  "timestamp": "2026-12-15T10:29:44.826Z",
+  "task": "git-engines-triplet",
+  "step": "9.1",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.1's checkpoint (the pins, signed off with no findings)",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

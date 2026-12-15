@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2536acf7-9c18-4a4e-932e-8e9e7e96f3b2/slip/1",
+ "offset": 1798800000015,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "2536acf7-9c18-4a4e-932e-8e9e7e96f3b2",
+  "timestamp": "2026-12-15T10:20:31.072Z",
+  "task": "git-engines-triplet",
+  "step": "5",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The rework left three wording points (Settled's \"no module changes\" though mycelium-git changes in info, p2p-git-upstream-fixes called the backlog's, 9.2's check and its pending wording unnamed); found by the re-review, fixed in place by the task leader",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

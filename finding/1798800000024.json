@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8e1a3b46-0551-4c0e-84cf-fb55e6fe2174/slip/2",
+ "offset": 1798800000024,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "8e1a3b46-0551-4c0e-84cf-fb55e6fe2174",
+  "timestamp": "2026-12-15T10:45:34.049Z",
+  "task": "git-engines-triplet",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/layers.md",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Settled said d7d154d stays \"fetchable from p2p-git-history\" though the tools fetch a GitHub entry from its record's URL, the new p2p-git (\"not our ref\"): the other carriers' next build or activation stops; found by the closing review (point 1, medium, outside the task), Settled corrected and the case put on the grooming list"
+ }
+}

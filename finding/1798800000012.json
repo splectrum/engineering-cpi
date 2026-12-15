@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d2bb8b73-d213-4c7f-9c67-b392cb7d5d2d/slip/1",
+ "offset": 1798800000012,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "d2bb8b73-d213-4c7f-9c67-b392cb7d5d2d",
+  "timestamp": "2026-12-15T10:18:25.464Z",
+  "task": "git-engines-triplet",
+  "step": "5",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the opening review's points the task leader logged 5's done, put in the route 4, commit, 5 (cpi/list/route) and reworked the plan, item 9.2 its own decision, before the collaborator was asked: a plan reset is \"decided with the collaborator\"; the human approved only after, at the route's 4 checkpoint; no one reacted; the log holds no entry of who decided the route"
+ }
+}

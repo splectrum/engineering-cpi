@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4efa8c69-6214-4263-86dd-08306103e0af/approval/1",
+ "offset": 1798800000004,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "4efa8c69-6214-4263-86dd-08306103e0af",
+  "timestamp": "2026-12-15T09:52:58.964Z",
+  "task": "git-engines-twin",
+  "step": "16",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved the twin's digest, 16's checkpoint: \"yes, approved, go on to the triplet\"",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "20ecdf46-37e8-4a5f-8d88-d3855ecff926/question/1",
+ "offset": 1798800000021,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "20ecdf46-37e8-4a5f-8d88-d3855ecff926",
+  "timestamp": "2026-12-15T10:32:19.447Z",
+  "task": "git-engines-triplet",
+  "step": "9.2",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.2's checkpoint (mycelium-git's pages and pending, signed off with no findings)",
+  "concerns": "engineering-cpi/docs/execution/steps.md"
+ }
+}

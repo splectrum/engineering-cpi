@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a960cab2-f756-498e-b08c-282b8e08eec0/slip/1",
+ "offset": 1798800000011,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "a960cab2-f756-498e-b08c-282b8e08eec0",
+  "timestamp": "2026-12-15T10:18:16.908Z",
+  "task": "git-engines-triplet",
+  "step": "5",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The plan approved at 4 left the departure (mycelium-git's package.json) with no lasting record (no pending, no backlog line), credited the pages to the collaborator who had decided package.json only, and kept 11's template line though the task pulls in no line; found by the plan review (3 medium, 4 light points)",
+  "concerns": "engineering-cpi/docs/execution/layers.md"
+ }
+}

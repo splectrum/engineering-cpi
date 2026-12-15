@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0b3ee7eb-132d-49b9-b916-1d3a7f1be5ae/relay/1",
+ "offset": 1798800000028,
+ "timestamp": "2026-12-15T13:45:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 25,
+  "event": "0b3ee7eb-132d-49b9-b916-1d3a7f1be5ae",
+  "timestamp": "2026-12-15T12:57:24.500Z",
+  "task": "git-engines-triplet",
+  "step": "12",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude's handover note for 12-15, for the human to carry to the local AI colleague",
+  "concerns": null
+ }
+}
