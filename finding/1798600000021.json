@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d46421a4-8c90-4a65-a2d9-551d498369bd/question/1",
+ "offset": 1798600000021,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "d46421a4-8c90-4a65-a2d9-551d498369bd",
+  "timestamp": "2026-12-14T20:55:26.416Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/layers.md#task/<label>",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude read the reading back and raised a rule it bent: wip/ naming each open layer; \"are you fine with `wip/` showing only `git-engines`\""
+ }
+}

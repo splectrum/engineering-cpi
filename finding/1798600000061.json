@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0a9d47a8-02ea-4805-9d7b-5193b75d4625/approval/1",
+ "offset": 1798600000061,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "0a9d47a8-02ea-4805-9d7b-5193b75d4625",
+  "timestamp": "2026-12-15T06:48:03.946Z",
+  "task": "git-engines",
+  "step": "9.4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "9.4's checkpoint: \"yes, approved, go on to the closing review\""
+ }
+}

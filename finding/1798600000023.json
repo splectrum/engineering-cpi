@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2b54a47f-2e36-4874-8232-889c9a458c08/decision/1",
+ "offset": 1798600000023,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "2b54a47f-2e36-4874-8232-889c9a458c08",
+  "timestamp": "2026-12-14T20:57:34.781Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/layers.md#task/<label>",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"it is like having a plan in three part within one task, but now do the full life cycle for each part\"; Claude opened the twin's and triplet's layers"
+ }
+}

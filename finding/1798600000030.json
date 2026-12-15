@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "03ad8183-e2bd-43f4-a55b-d9ee2afabd41/question/1",
+ "offset": 1798600000030,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "03ad8183-e2bd-43f4-a55b-d9ee2afabd41",
+  "timestamp": "2026-12-14T21:22:33.884Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 4's checkpoint on the plan (four items: two CPI, the cut, the pages)"
+ }
+}

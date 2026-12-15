@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "324114cf-d42c-4429-90bd-02e9f5e2289b/question/1",
+ "offset": 1798600000013,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "324114cf-d42c-4429-90bd-02e9f5e2289b",
+  "timestamp": "2026-12-14T20:48:16.216Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked whether the hardening fixes go into this task or a backlog line"
+ }
+}

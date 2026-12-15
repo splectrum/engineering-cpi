@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "77018d82-0f35-4fd8-9166-dbcb74c4f6d6/correction/1",
+ "offset": 1798600000020,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "77018d82-0f35-4fd8-9166-dbcb74c4f6d6",
+  "timestamp": "2026-12-14T20:55:16.631Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/cycle.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"we wouldn't return to main, spin locally\""
+ }
+}

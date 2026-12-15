@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "56a0f1a1-e485-43e0-accc-a2681f949537/question/1",
+ "offset": 1798600000063,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "56a0f1a1-e485-43e0-accc-a2681f949537",
+  "timestamp": "2026-12-15T06:51:58.515Z",
+  "task": "git-engines",
+  "step": "11",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 11's checkpoint and who runs 12 on local"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e2787e1e-5c38-45d1-a294-fed2dc7d7e8b/question/1",
+ "offset": 1798600000015,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "e2787e1e-5c38-45d1-a294-fed2dc7d7e8b",
+  "timestamp": "2026-12-14T20:51:24.815Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed a triplet with the twin and triplet lines landing in the backlog through CPI's copy: \"Is that the split you want?\""
+ }
+}

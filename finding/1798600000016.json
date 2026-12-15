@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d721df43-38cd-4fc6-a2e9-64f3c0e3c44b/decision/1",
+ "offset": 1798600000016,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "d721df43-38cd-4fc6-a2e9-64f3c0e3c44b",
+  "timestamp": "2026-12-14T20:52:57.358Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/cycle.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected the split's planning round-trip: \"in one go that you can keep the original task in WIP. No need to return to cpi-plan and back\""
+ }
+}

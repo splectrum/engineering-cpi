@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7f325f95-422f-4db6-9ce6-93a21320aab7/context-lost/1",
+ "offset": 1798600000006,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "7f325f95-422f-4db6-9ce6-93a21320aab7",
+  "timestamp": "2026-12-14T20:18:46.170Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After the clear Claude described git-engines as its backlog line has it, p2p-git merged up to upstream v1.45.6 first; the human restated a decision settled only in the earlier conversation: \"We discussed earlier and decided to cut the ties with the upstream (of course we still acknowledge the origin)\"; written then into the take-up's commit message (9221ce4), the backlog line still naming the merge; before any layer, no step log"
+ }
+}

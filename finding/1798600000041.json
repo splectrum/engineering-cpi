@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bada4882-a5b8-4153-ba58-cc268fc0a462/slip/1",
+ "offset": 1798600000041,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "bada4882-a5b8-4153-ba58-cc268fc0a462",
+  "timestamp": "2026-12-15T05:55:05.864Z",
+  "task": "git-engines",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/A diverse team",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The re-review's four open points, each \"a decision to write into the plan\" (the reviewer), closed by the task leader alone in plan.md (GitHub entries pinned by commit without integrity; sources/npm a checked cache, staging in the workspace; every GitHub entry of the root ours; CPI checkouts pulled before the twin) and sent for sign-off: \"I'm closing them in the plan, then asking the reviewer for the sign-off\"; the collaborator saw them only at the checkpoint; the log does not say the review points were fixed in place (only the reviewer's note)"
+ }
+}

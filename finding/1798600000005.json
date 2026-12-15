@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "5ec2c44e-69c5-4f2e-bec1-51172106bba8/question/1",
+ "offset": 1798600000005,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "5ec2c44e-69c5-4f2e-bec1-51172106bba8",
+  "timestamp": "2026-12-14T20:12:44.246Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked to take up git-engines, push main and open its layer; the stop hook asked to push main, Claude held the push for the human's word; whether CPI's planning list documents pushing main cannot be told"
+ }
+}

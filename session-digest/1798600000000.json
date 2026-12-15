@@ -1,0 +1,38 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/23",
+ "offset": 1798600000000,
+ "timestamp": "2026-12-15T07:10:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "start": "2026-12-14T20:09:18.872Z",
+  "end": "2026-12-15T06:53:35.269Z",
+  "tasks": [
+   "git-engines"
+  ],
+  "steps": [
+   "2",
+   "4",
+   "5",
+   "6",
+   "7",
+   "8",
+   "9.1",
+   "9.2",
+   "9.3",
+   "9.4",
+   "10",
+   "11"
+  ],
+  "stepsAgain": [
+   "4",
+   "5"
+  ],
+  "lastEvent": "1d7ecb41-f028-4bb9-9a23-eecb363db299",
+  "summary": "After the clear, on main: the last task closed and nothing waiting; the human set list-labels aside for development work and chose git-engines, groomed to the top, taken up and pushed, the sources updated; the cut ties with upstream restated by the human, settled before only in the conversation. The layer opened, a researcher did 4's legwork (the merge to v1.45.6 breaking p2p-git); in a long design exchange the human chose no merge, the hardening fixes ported by diff, the work split into a triplet run in one go in one session, the twin's and triplet's layers opened outside wip/, correcting Claude's reading that they would go back through main; Claude chose a new repository for the cut, the human leaving it to him; a CPI gap found (no third-party change in a task) and taken in with the human's go-ahead; 4 approved overnight. The opening review sent 4 back: CPI's tools in effect only at 12, join.js LGPL; the human held the split to where a commit must exist: git-engines the tools task first, the cut and hardening the twin, the pins the triplet, upstream's MIT join.js; the re-review's four points closed by Claude alone, 5 signed off with no done before it, approved. 6 set up CPI and base-docs-hdlc, 7 and 8 skipped. Four items, each implemented, reviewed cold, redone in place where the review found points, signed off and approved: 9.1 base-docs-hdlc's rule widened to the own third-party repositories; 9.2 CPI's info check and push.js applying it; 9.3 a new repository's first commit by the empty tree, the task leader setting the implementer's stop on a repository with commits right and the reviewer finding a stale origin/main; 9.4 a third-party change in a task, redesigned by the task leader after the implementer's stop. 10 skipped; 11 signed off with no done before it, a backlog line added, approved; the handover to local committed, a cloud tool-log line written after it and discarded, the handover note left for the human to carry to local's AI colleague."
+ }
+}

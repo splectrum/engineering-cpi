@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ce3657ca-72c2-45ca-8b04-471fb06f2845/question/1",
+ "offset": 1798600000001,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "ce3657ca-72c2-45ca-8b04-471fb06f2845",
+  "timestamp": "2026-12-14T20:09:38.750Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After the clear, Claude asked whether to groom first or take up the backlog's first, list-labels: \"Do you want to groom the backlog first, or shall I take up `list-labels`\""
+ }
+}

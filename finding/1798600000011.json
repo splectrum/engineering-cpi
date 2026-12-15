@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "419a7fb7-a29c-42fb-8981-6ad354bd8078/question/1",
+ "offset": 1798600000011,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "419a7fb7-a29c-42fb-8981-6ad354bd8078",
+  "timestamp": "2026-12-14T20:32:01.332Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked (a) no merge or (b) the line's merge to v1.45.6, recommending (a): \"Which do you want, (a) or (b)?\""
+ }
+}

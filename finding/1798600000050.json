@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "81236d5f-c1b1-4147-b175-bd4179620f62/slip/2",
+ "offset": 1798600000050,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "81236d5f-c1b1-4147-b175-bd4179620f62",
+  "timestamp": "2026-12-15T06:08:03.192Z",
+  "task": "git-engines",
+  "step": "9.2",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Validated at the boundary, not inside",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "ownThirdParty guarded `|| {}` against a lockfile sources.js always writes: a boundary's guarantee re-verified, found by 9.2's review"
+ }
+}

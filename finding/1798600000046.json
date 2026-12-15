@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f5616d37-c0ec-44a8-ac7e-fb21e04e69cc/question/1",
+ "offset": 1798600000046,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "f5616d37-c0ec-44a8-ac7e-fb21e04e69cc",
+  "timestamp": "2026-12-15T06:00:07.134Z",
+  "task": "git-engines",
+  "step": "9.1",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.1's checkpoint and whether to run 9.2-9.4 in a row"
+ }
+}

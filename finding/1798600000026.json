@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a1d8a823-e326-41c4-9379-d090faeea57c/question/1",
+ "offset": 1798600000026,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "a1d8a823-e326-41c4-9379-d090faeea57c",
+  "timestamp": "2026-12-14T20:59:33.396Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/scripts/lib/prerelease.js",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude found no script brings a new third-party version or commit into a build and asked to add a CPI item"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7434421a-590f-4d45-b728-874bb1b9d086/decision/1",
+ "offset": 1798600000004,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "7434421a-590f-4d45-b728-874bb1b9d086",
+  "timestamp": "2026-12-14T20:11:09.991Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human chose git-engines; Claude groomed it to the backlog's top"
+ }
+}

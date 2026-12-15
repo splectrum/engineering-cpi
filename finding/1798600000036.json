@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f5cd2f2c-5986-48a6-a90f-3aa361ef2ee4/question/1",
+ "offset": 1798600000036,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "f5cd2f2c-5986-48a6-a90f-3aa361ef2ee4",
+  "timestamp": "2026-12-15T05:50:30.793Z",
+  "task": "git-engines",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for three tasks and MIT join.js"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "971c5da5-029a-4504-880a-34fdfd81eb81/decision/1",
+ "offset": 1798600000037,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "971c5da5-029a-4504-880a-34fdfd81eb81",
+  "timestamp": "2026-12-15T05:51:32.020Z",
+  "task": "git-engines",
+  "step": "5",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"yes, you must split into multiple tasks for a reaso[n]\": three tasks split where a commit must exist first; MIT join.js (read as covering both); logged as two decided checkpoints"
+ }
+}

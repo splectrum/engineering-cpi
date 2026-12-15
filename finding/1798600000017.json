@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "781b9e4a-7645-4856-9c14-a877da8c03ee/question/1",
+ "offset": 1798600000017,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "781b9e4a-7645-4856-9c14-a877da8c03ee",
+  "timestamp": "2026-12-14T20:53:20.577Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Products/New repositories are created by a person",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked (i) a forced push of p2p-git's main or (ii) a new repository, recommending (ii)"
+ }
+}

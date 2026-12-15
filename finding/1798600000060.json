@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "73fec130-671a-489f-9c87-d6e9e673288a/question/1",
+ "offset": 1798600000060,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "73fec130-671a-489f-9c87-d6e9e673288a",
+  "timestamp": "2026-12-15T06:47:07.809Z",
+  "task": "git-engines",
+  "step": "9.4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.4's checkpoint"
+ }
+}

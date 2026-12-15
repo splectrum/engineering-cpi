@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5f865d6b-f0c0-4a6e-b5dd-1cd36c1f47a7/slip/1",
+ "offset": 1798600000045,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "5f865d6b-f0c0-4a6e-b5dd-1cd36c1f47a7",
+  "timestamp": "2026-12-15T05:59:49.781Z",
+  "task": "git-engines",
+  "step": "9.1",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "Item 2's list missed update-base.js's own CPI-only check and agents/implementer.md: the plan's ripples, found by 9.1's review"
+ }
+}

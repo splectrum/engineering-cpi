@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "51afe9eb-3544-4596-a617-de1f8471d392/decision/1",
+ "offset": 1798600000012,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "51afe9eb-3544-4596-a617-de1f8471d392",
+  "timestamp": "2026-12-14T20:47:55.960Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/wip/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human favoured no merge and asked the merges' value, naming the git exchange as the way to missing capabilities: \"if we should need missing capabilities we can unlock them that way\""
+ }
+}

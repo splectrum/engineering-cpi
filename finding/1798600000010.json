@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "23917214-43d3-4d4d-b480-a8c52881dc60/decision/1",
+ "offset": 1798600000010,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "23917214-43d3-4d4d-b480-a8c52881dc60",
+  "timestamp": "2026-12-14T20:23:59.401Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/layers.md#task/<label>",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human had the stale /home/user/task clone (task/cpi-next, its branch gone) deleted; Claude had left it and checked the layer out at /home/user/task-git-engines"
+ }
+}

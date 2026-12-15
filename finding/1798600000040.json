@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "baf1fc58-8080-4602-b0e6-09b949055192/slip/1",
+ "offset": 1798600000040,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "baf1fc58-8080-4602-b0e6-09b949055192",
+  "timestamp": "2026-12-15T05:54:59.253Z",
+  "task": "git-engines",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The reworked plan left four gaps the re-review found: a GitHub entry's integrity with no source, the fetch's staging in sources/, the organisation list with no home, the tools reaching the twin; fixed in place"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "de453f34-b757-4c1b-8d35-5d53bfdecbef/decision/1",
+ "offset": 1798600000014,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "de453f34-b757-4c1b-8d35-5d53bfdecbef",
+  "timestamp": "2026-12-14T20:51:01.440Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "\"If you prefer narrower task, please do. Consider doing a twin or triplet like we did with the previous task.\""
+ }
+}

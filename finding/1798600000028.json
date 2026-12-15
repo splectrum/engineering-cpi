@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "db302623-ade4-4487-a316-0f4a7bc0c7fe/question/1",
+ "offset": 1798600000028,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "db302623-ade4-4487-a316-0f4a7bc0c7fe",
+  "timestamp": "2026-12-14T21:20:46.033Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude reordered the twin and triplet (the pins last, once) and asked: \"Is this order OK with you?\""
+ }
+}

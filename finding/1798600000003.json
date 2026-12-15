@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "674cc6cb-f8f7-4c26-b557-ff7b62a0090b/question/1",
+ "offset": 1798600000003,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "674cc6cb-f8f7-4c26-b557-ff7b62a0090b",
+  "timestamp": "2026-12-14T20:10:43.223Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude asked which development line goes first, four offered (git-engines recommended first)"
+ }
+}

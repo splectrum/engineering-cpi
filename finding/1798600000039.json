@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "83cd9ab8-186e-4ee2-b727-82e95b7e49f3/slip/1",
+ "offset": 1798600000039,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "83cd9ab8-186e-4ee2-b727-82e95b7e49f3",
+  "timestamp": "2026-12-15T05:53:09.321Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The route's 4 logged two checkpoint entries (two decisions), where a C step's checkpoint is once; the log should have said one checkpoint, the decisions in its note"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a34c2f6b-2ffa-4ef5-9c3b-610a26c27d9a/correction/1",
+ "offset": 1798600000022,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "a34c2f6b-2ffa-4ef5-9c3b-610a26c27d9a",
+  "timestamp": "2026-12-14T20:56:11.608Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The dispatcher",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "\"why does cpi/next need to see wip in main?\"; Claude conceded: only to find the work again after a break, the other layers named in git-engines' plan"
+ }
+}

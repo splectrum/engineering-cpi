@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7ee1bc76-1b35-436e-be1a-f983aed73ecd/question/1",
+ "offset": 1798600000019,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "7ee1bc76-1b35-436e-be1a-f983aed73ecd",
+  "timestamp": "2026-12-14T20:54:45.719Z",
+  "task": "git-engines",
+  "step": "4",
+  "concerns": "engineering-cpi/docs/planning/cycle.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude proposed writing the twin and triplet lines into the backlog and taking them up on main"
+ }
+}

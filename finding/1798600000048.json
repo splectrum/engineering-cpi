@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "06a7c819-57fc-4973-9f62-20646c3df466/decision/1",
+ "offset": 1798600000048,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "06a7c819-57fc-4973-9f62-20646c3df466",
+  "timestamp": "2026-12-15T06:00:36.507Z",
+  "task": "git-engines",
+  "step": "9.1",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Long stretches of planning, then a batch built",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human had 9.2-9.4 run in a row, stopping only at each checkpoint"
+ }
+}

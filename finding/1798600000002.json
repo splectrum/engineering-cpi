@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "34725fc7-6cca-4841-94ad-4037d9e8dd47/decision/1",
+ "offset": 1798600000002,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "34725fc7-6cca-4841-94ad-4037d9e8dd47",
+  "timestamp": "2026-12-14T20:10:35.917Z",
+  "task": "git-engines",
+  "step": "2",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human left list-labels on the backlog for development work: \"we have been spending a lot of time on cpi. Can we do some development work?\""
+ }
+}

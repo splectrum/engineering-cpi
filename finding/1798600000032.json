@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "dec8a085-f88c-45bd-89c8-74b0a9feb29c/slip/1",
+ "offset": 1798600000032,
+ "timestamp": "2026-12-15T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 23,
+  "event": "dec8a085-f88c-45bd-89c8-74b0a9feb29c",
+  "timestamp": "2026-12-15T05:38:52.652Z",
+  "task": "git-engines",
+  "step": "5",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The plan approved at 4 had CPI's tool changes (9.1, 9.2) reach main only at 12, while the cut's commit lines and local's push.js needed them: the task leader's design, caught by the opening plan review"
+ }
+}
