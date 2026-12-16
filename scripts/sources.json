@@ -45,6 +45,8 @@
     "haiccing/package-docs-mrepo",
     "pear-full-square/base-boot-boot",
     "pear-full-square/base-engineering-cpi",
+    "pear-full-square/base-engineering-cpi-plan",
+    "pear-full-square/base-engineering-cpi-task",
     "pear-full-square/base-package-builder",
     "pear-full-square/base-package-unpack",
     "pear-full-square/base-request-read-only",
