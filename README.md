@@ -14,6 +14,8 @@ there too. CPI's own documentation: [docs/](docs/).
 - [agents/](agents/): the task leader, the collaborator and the agents'
   profiles.
 - [scripts/](scripts/): the scripts a task's steps run.
+- `orgs.json`: the organisations CPI's sources come from, each with its
+  role: packages, modules, third-party forks.
 - [docs/](docs/): how CPI plans and executes its tasks.
 - `sources/`, ignored: working folders (`docs/execution/layers.md`).
 - The branches `main`, `task/<label>`: `docs/execution/layers.md`;

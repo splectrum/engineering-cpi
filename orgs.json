@@ -1,0 +1,6 @@
+{
+  "haiccing": { "role": "packages" },
+  "splectral": { "role": "packages" },
+  "pear-full-square": { "role": "modules" },
+  "bare-for-pear": { "role": "third-party" }
+}
