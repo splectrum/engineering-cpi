@@ -3,12 +3,9 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "bare-bundle": "1.11.0",
-    "bare-fs": "4.8.4",
-    "bare-process": "4.5.1",
-    "bare-subprocess": "6.2.2"
-  },
-  "overrides": {
-    "bare-type": "1.4.0"
+    "bare-bundle": "latest",
+    "bare-fs": "latest",
+    "bare-process": "latest",
+    "bare-subprocess": "latest"
   }
 }

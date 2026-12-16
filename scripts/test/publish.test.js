@@ -1,162 +1,233 @@
-// publish.js <org> and its --drop, on a scratch CPI of its own: these
-// scripts copied, a stand-in sources.sh (exit 0), its own
-// sources/release/haiccing/ (a manifest of three packages, their bundles
-// and addons; never the real one, nor test/cpi.js's links to it), a
+// publish.js on a scratch CPI of its own, in a scratch local tree
+// (<root>/tree/splectrum/engineering-cpi: these scripts copied, its own
+// sources/release/haiccing/, a manifest of three packages, their bundles
+// and addons, as the organisation's release was downloaded; its builder
+// test/cpi.js's BUILDER, linked; never the real sources/), GitHub's URLs
+// read as a folder of bare repositories (git's url.<base>.insteadOf), a
 // stand-in gh first on PATH, each call's arguments recorded, release view
-// answering from the tags it made, release create keeping a copy of each
-// file it is given. Usage refused (--drop with a package, without a value,
-// a value not a bare name, twice), nothing run. The drop's dry run: the
-// tag the new manifest's, the bundle naming the dropped package listed,
-// nothing created, gh only asked whether the tag is there. The drop: gh's
-// create given the tag and the files, the manifest without the entry, its
-// bundle not carried, its own addon not, a shared one and the others' kept;
-// run again, the tag there, nothing made. The manifest without the entry
-// (as downloaded once the drop is released): nothing done, said so, gh not
-// called. <org> alone, its tag the manifest file's. Every temporary folder
-// removed. Exit 0 passed, 1 not, each failure a line.
-//   bare test/publish.test.js   (from scripts/)
+// answering from the releases it made (repository and tag), release create
+// keeping a copy of each file it is given; nothing published.
+// Usage refused (none, an organisation alone, --drop, --split with a
+// package, two), gh not called. --split's dry run: each package, its tag
+// r-<its entry's commit, 7>, there or not, what it would add, gh only
+// asked; one already there, complete, and an old one, its bundle only;
+// one sources.json does not list (its packages, as sources.js gives
+// haicc's download; no sources/haicc/packages) left out, said.
+// --split: a release each but those there, on its own repository, target
+// its commit, latest, its assets its bundle, its entry (as in the
+// manifest) and an addons.tar of its own addons only; the old one given
+// its entry and addons (upload); run again, nothing made nor added. A package of the task (a scratch layer, task/x, its workspace and
+// build/; its repository's main, local's own copy, signed off for package
+// and integration): its dry run, the plan, nothing made; a report not
+// current, refused; its release on its own repository, r-<signed-off
+// commit, 7>, its entry with that commit, its bundle and addons; again,
+// there. No sources.sh run (a stand-in recording a call). Every temporary
+// folder removed. Exit 0 passed, 1 not, each failure a line.
+//   bare test/publish.test.js   (from scripts/; CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
-import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, readdirSync } from 'bare-fs'
+import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, readdirSync, symlinkSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { SCRIPTS } from './cpi.js'
+import { SCRIPTS, BUILDER } from './cpi.js'
 
 const failures = []
 const fail = why => failures.push(why)
 const eq = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${what}: ${JSON.stringify(got)}, not ${JSON.stringify(want)}`) }
 
 const root = mkdtempSync(`${process.env.TMPDIR || '/tmp'}/publish-test-`)
-const sh = (cmd, args) => {
-  const r = spawnSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'] })
+const tmp = `${root}/tmp`
+const env = {
+  ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])),
+  PATH: `${root}/bin:${process.env.PATH}`,
+  GH_LOG: `${root}/gh.log`,
+  GH_TAGS: `${root}/gh.tags`,
+  GH_MADE: `${root}/made`,
+  TMPDIR: tmp,
+  GIT_CONFIG_COUNT: '1',
+  GIT_CONFIG_KEY_0: `url.file://${root}/origins/.insteadOf`,
+  GIT_CONFIG_VALUE_0: 'https://github.com/',
+  GIT_AUTHOR_NAME: 'test',
+  GIT_AUTHOR_EMAIL: 'test@example.invalid',
+  GIT_COMMITTER_NAME: 'test',
+  GIT_COMMITTER_EMAIL: 'test@example.invalid'
+}
+const sh = (cmd, args, cwd = root) => {
+  const r = spawnSync(cmd, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
   if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr).trim()}`)
   return String(r.stdout).trim()
 }
+const git = (cwd, ...args) => sh('git', args, cwd)
 const sha256 = f => sh('sha256sum', [f]).split(' ')[0]
-const text = manifest => JSON.stringify(manifest, null, 2) + '\n'
-const shaOfText = t => { writeFileSync(`${root}/sha`, t); return sha256(`${root}/sha`) }
+const write = (dir, files) => { for (const [p, t] of Object.entries(files)) { mkdirSync(`${dir}/${p}`.slice(0, `${dir}/${p}`.lastIndexOf('/')), { recursive: true }); writeFileSync(`${dir}/${p}`, t) } }
+const json = e => JSON.stringify(e, null, 2) + '\n'
 
 try {
-  // The stand-in gh: its calls recorded, a line each; release view: the
-  // tags it made; release create: the tag made, each file given copied.
-  const bin = `${root}/bin`
-  mkdirSync(bin)
-  writeFileSync(`${bin}/gh`, [
-    '#!/bin/sh',
-    'echo "$*" >> "$GH_LOG"',
-    'case "$1 $2" in',
-    '  "release view") [ -f "$GH_TAGS" ] && grep -qx "$3" "$GH_TAGS"; exit $? ;;',
-    '  "release create") d="$GH_MADE/$3"; mkdir -p "$d"; for a; do [ -f "$a" ] && cp "$a" "$d/"; done; echo "$3" >> "$GH_TAGS"; exit 0 ;;',
-    'esac',
-    'exit 1',
-    ''
-  ].join('\n'))
-  sh('chmod', ['+x', `${bin}/gh`])
-  const log = `${root}/gh.log`
-  const made = `${root}/made`
-  const tmp = `${root}/tmp`
+  // The stand-in gh: its calls recorded; release view: the releases it made
+  // (<repo> <tag>); release create: the release made, each file copied.
+  write(root, {
+    'bin/gh': [
+      '#!/bin/sh',
+      'echo "$*" >> "$GH_LOG"',
+      'case "$1 $2" in',
+      '  "release view") [ -f "$GH_TAGS" ] && grep -qx "$5 $3" "$GH_TAGS" || exit 1; [ "${6:-}" = --json ] && ls "$GH_MADE/$5/$3"; exit 0 ;;',
+      '  "release upload") d="$GH_MADE/$5/$3"; for a; do [ -f "$a" ] && cp "$a" "$d/"; done; exit 0 ;;',
+      '  "release create") d="$GH_MADE/$5/$3"; mkdir -p "$d"; for a; do [ -f "$a" ] && cp "$a" "$d/"; done; echo "$5 $3" >> "$GH_TAGS"; exit 0 ;;',
+      'esac',
+      'exit 1',
+      ''
+    ].join('\n')
+  })
+  sh('chmod', ['+x', `${root}/bin/gh`])
   mkdirSync(tmp)
-  const env = {
-    ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])),
-    PATH: `${bin}:${process.env.PATH}`,
-    GH_LOG: log,
-    GH_TAGS: `${root}/gh.tags`,
-    GH_MADE: made,
-    TMPDIR: tmp
-  }
-  const calls = () => existsSync(log) ? readFileSync(log, 'utf8').split('\n').filter(Boolean) : []
+  const calls = () => existsSync(env.GH_LOG) ? readFileSync(env.GH_LOG, 'utf8').split('\n').filter(Boolean) : []
+  const made = (repo, tag) => `${env.GH_MADE}/${repo}/${tag}`
 
-  // The scratch CPI: these scripts, sources.sh a stand-in; its release.
-  const cpi = `${root}/cpi`
-  mkdirSync(cpi)
+  // The scratch CPI in local's tree; sources.sh a stand-in recording a call.
+  const cpi = `${root}/tree/splectrum/engineering-cpi`
+  mkdirSync(cpi, { recursive: true })
+  // local's CPI a git checkout (lib/repos.js's isLocal)
+  git(cpi, 'init', '-q')
   sh('cp', ['-a', SCRIPTS, `${cpi}/scripts`])
-  writeFileSync(`${cpi}/scripts/sources.sh`, 'exit 0\n')
+  writeFileSync(`${cpi}/scripts/sources.sh`, `echo called >> "${root}/sources-sh-called"\n`)
+  mkdirSync(`${cpi}/sources/code/pear-full-square`, { recursive: true })
+  symlinkSync(BUILDER, `${cpi}/sources/code/pear-full-square/base-package-builder`)
+  // Its release, as the organisation's was downloaded: three packages.
   const release = `${cpi}/sources/release`
-  mkdirSync(`${release}/haiccing`, { recursive: true })
-  mkdirSync(`${release}/addons`)
-  const addon = content => {
+  const addon = (dir, content) => {
     writeFileSync(`${root}/addon`, content)
     const a = sha256(`${root}/addon`)
-    writeFileSync(`${release}/addons/${a}`, content)
+    write(dir, { [`addons/${a}`]: content })
     return a
   }
-  const shared = addon('shared addon\n')
-  const twosOwn = addon('base-two\'s own addon\n')
-  const threesOwn = addon('base-three\'s own addon\n')
-  const entry = (pkg, bytes, addons) => {
+  const shared = addon(release, 'shared addon\n')
+  const twosOwn = addon(release, 'base-two\'s own addon\n')
+  const C = n => String(n).repeat(40)
+  const entry = (dir, pkg, bytes, addons, commit) => {
     const file = `haiccing/${pkg}.bundle`
-    writeFileSync(`${release}/${file}`, bytes)
-    return { file, sha256: sha256(`${release}/${file}`), addons }
+    write(dir, { [file]: bytes })
+    return { file, id: `${pkg}-id`, sha256: sha256(`${dir}/${file}`), content: `${pkg}-content`, bytes: bytes.length, main: '/main.js', entries: ['run'], docs: false, addons, commit, bare: 'v1.40.0' }
   }
   const manifest = {
     packages: {
-      'haiccing/base-one': entry('base-one', 'bundle one, naming haiccing/base-three only\n', [shared]),
-      'haiccing/base-three': entry('base-three', 'bundle three: deploys haiccing/base-two\n', [shared, threesOwn]),
-      'haiccing/base-two': entry('base-two', 'bundle two, haiccing/base-two itself\n', [shared, twosOwn])
+      'haiccing/base-one': entry(release, 'base-one', 'bundle one\n', [shared], C(1)),
+      'haiccing/base-four': entry(release, 'base-four', 'bundle four\n', [twosOwn], C(4)),
+      'haiccing/base-three': entry(release, 'base-three', 'bundle three\n', [], C(3)),
+      'haiccing/base-two': entry(release, 'base-two', 'bundle two\n', [shared, twosOwn], C(2)),
+      'haiccing/base-zero': entry(release, 'base-zero', 'bundle zero\n', [], C(9))
     },
     depends: []
   }
-  writeFileSync(`${release}/haiccing/manifest.json`, text(manifest))
-  const without = { packages: { 'haiccing/base-one': manifest.packages['haiccing/base-one'], 'haiccing/base-three': manifest.packages['haiccing/base-three'] }, depends: [] }
-  const tag = `haiccing-${shaOfText(text(without)).slice(0, 7)}`
+  writeFileSync(`${release}/haiccing/manifest.json`, json(manifest))
+  // the list: sources.json's packages (their clones' package.json a
+  // package's), as local's sources/ the old scripts filled: no
+  // sources/haicc/packages; base-zero not listed, base-docs-x a listed
+  // repository that is no package
+  writeFileSync(`${cpi}/scripts/sources.json`, JSON.stringify({ code: ['haiccing/base-docs-x', 'haiccing/base-four', 'haiccing/base-one', 'haiccing/base-three', 'haiccing/base-two'] }, null, 2) + '\n')
+  for (const p of ['base-four', 'base-one', 'base-three', 'base-two', 'base-zero']) write(`${cpi}/sources/code/haiccing/${p}`, { 'package.json': json({ name: p, signoff: {} }) })
+  write(`${cpi}/sources/code/haiccing/base-docs-x`, { 'package.json': json({ name: 'base-docs-x' }) })
+  // base-three's release there already, complete; base-four's, an old one,
+  // its bundle only
+  writeFileSync(env.GH_TAGS, `haiccing/base-three r-${C(3).slice(0, 7)}\nhaiccing/base-four r-${C(4).slice(0, 7)}\n`)
+  write(`${env.GH_MADE}/haiccing/base-three/r-${C(3).slice(0, 7)}`, { 'base-three.bundle': 'bundle three\n', 'base-three.json': '{}\n', 'addons.tar': '' })
+  write(`${env.GH_MADE}/haiccing/base-four/r-${C(4).slice(0, 7)}`, { 'base-four.bundle': 'bundle four\n' })
 
-  const publish = (...args) => {
-    const r = spawnSync(process.execPath, [`${cpi}/scripts/publish.js`, ...args], { cwd: root, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  const publish = (cwd, ...args) => {
+    const r = spawnSync(process.execPath, [`${cpi}/scripts/publish.js`, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
-    let json = null
-    try { json = JSON.parse(out) } catch {}
-    return { status: r.status, json, out, err: String(r.stderr).trim() }
+    let j = null
+    try { j = JSON.parse(out) } catch {}
+    return { status: r.status, json: j, out, err: String(r.stderr).trim() }
   }
-  const leftover = what => eq(`${what}: temporary folders removed`, readdirSync(tmp), [])
+  const leftover = what => eq(`${what}: temporary folders removed`, readdirSync(tmp).filter(n => n.startsWith('cpi-') || n.startsWith('tmp.')), [])
 
   // Usage: refused, nothing run.
-  for (const args of [['haiccing/base-two', '--drop=base-two'], ['haiccing', '--drop'], ['haiccing', '--drop='], ['haiccing', '--drop=haiccing/base-two'], ['haiccing', '--drop', 'base-two'], ['haiccing', '--drop=base-two', '--drop=base-one']]) {
-    const r = publish(...args)
-    eq(`usage ${args.join(' ')}: exit`, r.status, 2)
-    eq(`usage ${args.join(' ')}: said`, r.err.includes('--drop=<package>'), true)
+  for (const args of [[], ['haiccing'], ['haiccing', '--drop=base-two'], ['haiccing/base-two', '--split'], ['haiccing', 'base-two', '--split'], ['haiccing', '--split', '--other']]) {
+    const r = publish(root, ...args)
+    eq(`usage ${args.join(' ')}: exit, said`, [r.status, r.err.includes('--split')], [2, true])
   }
   eq('usage: gh not called', calls(), [])
 
-  // The drop's dry run: nothing created.
-  const dry = publish('haiccing', '--drop=base-two', '--dry-run')
-  eq('dry run: exit', dry.status, 0)
-  eq('dry run: answer', dry.json, { org: 'haiccing', dry: true, repo: 'haiccing/base-docs-haicc', tag, packages: 2, drop: 'haiccing/base-two', namedBy: ['haiccing/base-three'], there: false, done: false })
-  eq('dry run: gh asked only', calls(), [`release view ${tag} -R haiccing/base-docs-haicc`])
-  eq('dry run: nothing created', existsSync(made), false)
-  eq('dry run: the release on disk unchanged', readFileSync(`${release}/haiccing/manifest.json`, 'utf8'), text(manifest))
-  leftover('dry run')
+  // --split's dry run: each package, there or not; gh only asked.
+  const view = n => `release view r-${manifest.packages[n].commit.slice(0, 7)} -R ${n} --json assets --jq .assets[].name`
+  const names = Object.keys(manifest.packages).filter(n => n !== 'haiccing/base-zero')
+  let r = publish(root, 'haiccing', '--split', '--dry-run')
+  const madeNow = () => sh('sh', ['-c', `cd "${env.GH_MADE}" && find . -type f | sort`])
+  eq('split dry run: answer', r.json, { org: 'haiccing', split: true, dry: true, packages: names.map(n => ({ package: n, tag: `r-${manifest.packages[n].commit.slice(0, 7)}`, there: n === 'haiccing/base-three', ...(n === 'haiccing/base-four' ? { add: ['base-four.json', 'addons.tar'] } : {}) })), left: ['haiccing/base-zero'], done: false })
+  eq('split dry run: the one not listed said', r.err.includes('haiccing/base-zero: not listed, left out'), true)
+  eq('split dry run: no sources/haicc/packages read (none there)', existsSync(`${cpi}/sources/haicc/packages`), false)
+  eq('split dry run: gh only asked', calls(), names.map(view))
+  eq('split dry run: nothing made', madeNow().split('\n').length, 4)
 
-  // The drop: created, the manifest without the entry.
-  const run = publish('haiccing', '--drop=base-two')
-  eq('drop: exit', run.status, 0)
-  eq('drop: answer', run.json, { org: 'haiccing', dry: false, repo: 'haiccing/base-docs-haicc', tag, packages: 2, drop: 'haiccing/base-two', namedBy: ['haiccing/base-three'], there: false, done: true })
-  const create = calls().filter(c => c.startsWith('release create'))
-  eq('drop: one create', create.length, 1)
-  eq('drop: create, tag and repo', (create[0] || '').startsWith(`release create ${tag} -R haiccing/base-docs-haicc --target main --latest --title ${tag} --notes haiccing's packages, haiccing/base-two dropped`), true)
-  eq('drop: files given', existsSync(`${made}/${tag}`) ? readdirSync(`${made}/${tag}`).sort() : null, ['addons.tar', 'base-one.bundle', 'base-three.bundle', 'manifest.json'])
-  if (existsSync(`${made}/${tag}/manifest.json`)) {
-    eq('drop: the manifest without the entry', readFileSync(`${made}/${tag}/manifest.json`, 'utf8'), text(without))
-    eq('drop: its sha256 the tag\'s', sha256(`${made}/${tag}/manifest.json`).slice(0, 7), tag.slice('haiccing-'.length))
-    eq('drop: the bundles as released', ['base-one', 'base-three'].map(p => sha256(`${made}/${tag}/${p}.bundle`)), [manifest.packages['haiccing/base-one'].sha256, manifest.packages['haiccing/base-three'].sha256])
-    eq('drop: the addons, its own not carried', sh('tar', ['-tf', `${made}/${tag}/addons.tar`]).split('\n').filter(f => !f.endsWith('/')).sort(), [`addons/${shared}`, `addons/${threesOwn}`].sort())
+  // --split: a release each but the one there.
+  r = publish(root, 'haiccing', '--split')
+  eq('split: exit, the one not listed said', [r.status, r.err], [0, 'haiccing/base-zero: not listed, left out'])
+  const creates = calls().filter(c => c.startsWith('release create'))
+  eq('split: two made, on their own repositories, target their commit, latest', creates.map(c => c.split(' --notes')[0]),
+    ['haiccing/base-one', 'haiccing/base-two'].map(n => { const t = `r-${manifest.packages[n].commit.slice(0, 7)}`; return `release create ${t} -R ${n} --target ${manifest.packages[n].commit} --latest --title ${t}` }))
+  for (const [n, own] of [['haiccing/base-one', [shared]], ['haiccing/base-two', [shared, twosOwn]]]) {
+    const pkg = n.split('/')[1]
+    const at = made(n, `r-${manifest.packages[n].commit.slice(0, 7)}`)
+    eq(`split ${n}: its assets`, existsSync(at) ? readdirSync(at).sort() : null, ['addons.tar', `${pkg}.bundle`, `${pkg}.json`])
+    if (existsSync(at)) {
+      eq(`split ${n}: its entry as in the manifest`, readFileSync(`${at}/${pkg}.json`, 'utf8'), json(manifest.packages[n]))
+      eq(`split ${n}: its bundle`, sha256(`${at}/${pkg}.bundle`), manifest.packages[n].sha256)
+      eq(`split ${n}: its own addons only`, sh('tar', ['-tf', `${at}/addons.tar`]).split('\n').filter(f => !f.endsWith('/')).sort(), own.map(a => `addons/${a}`).sort())
+    }
   }
-  leftover('drop')
+  // base-four's old release: its entry and its addons added, nothing made
+  const four = made('haiccing/base-four', `r-${C(4).slice(0, 7)}`)
+  eq('split: an old release, its missing assets added', [calls().filter(c => c.startsWith('release upload')).map(c => c.split(' ').slice(0, 5).join(' ')), readdirSync(four).sort()], [[`release upload r-${C(4).slice(0, 7)} -R haiccing/base-four`], ['addons.tar', 'base-four.bundle', 'base-four.json']])
+  eq('split: its entry, its own addons', [readFileSync(`${four}/base-four.json`, 'utf8'), sh('tar', ['-tf', `${four}/addons.tar`]).split('\n').filter(f => !f.endsWith('/'))], [json(manifest.packages['haiccing/base-four']), [`addons/${twosOwn}`]])
+  leftover('split')
+  r = publish(root, 'haiccing', '--split')
+  eq('split again: all there, nothing made nor added', [r.json?.packages?.map(p => p.there), calls().filter(c => c.startsWith('release create')).length, calls().filter(c => c.startsWith('release upload')).length], [[true, true, true, true], 2, 1])
 
-  // Run again, the release there: nothing made.
-  const again = publish('haiccing', '--drop=base-two')
-  eq('again: answer', again.json && [again.json.there, again.json.done], [true, true])
-  eq('again: no second create', calls().filter(c => c.startsWith('release create')).length, 1)
-
-  // Once downloaded, the manifest without it: nothing done, said so.
-  writeFileSync(`${release}/haiccing/manifest.json`, text(without))
+  // A package of the task: its repository (main signed off), the layer.
+  const S = { package: null, integration: null }
+  const origin = `${root}/origins/haiccing/base-one`
+  const work = `${root}/work/base-one`
+  git(root, 'init', '-q', '--bare', '-b', 'main', origin)
+  git(root, 'init', '-q', '-b', 'main', work)
+  write(work, { 'package.json': json({ name: 'base-one', signoff: S }) })
+  git(work, 'add', '-A'); git(work, 'commit', '-q', '-m', 'the change')
+  const signed = git(work, 'rev-parse', 'HEAD')
+  write(work, { 'package.json': json({ name: 'base-one', signoff: { package: { commit: signed }, integration: { commit: signed } } }) })
+  git(work, 'commit', '-q', '-am', 'signoff')
+  git(work, 'push', '-q', origin, 'main')
+  const layer = `${root}/layer`
+  git(root, 'init', '-q', '-b', 'task/x', layer)
+  const build = `${layer}/workspace/build`
+  const built = entry(build, 'base-one', 'bundle one, built\n', [], 'f'.repeat(40))
+  const ownAddon = addon(build, 'base-one\'s new addon\n')
+  built.addons = [ownAddon]
+  write(layer, {
+    'steps.md': '# Steps\n',
+    'workspace/haiccing/base-one/package.json': json({ name: 'base-one', signoff: S }),
+    'workspace/haiccing/base-one/modules/README.md': '# modules/\n',
+    'workspace/haiccing/base-one/test-reports/full.json': JSON.stringify({ ok: true, content: built.content, units: [] }),
+    'workspace/build/haiccing/manifest.json': json({ packages: { 'haiccing/base-one': built }, depends: [] })
+  })
+  const t1 = `r-${signed.slice(0, 7)}`
   const before = calls().length
-  const rerun = publish('haiccing', '--drop=base-two')
-  eq('rerun: exit', rerun.status, 0)
-  eq('rerun: said', rerun.json && [rerun.json.drop, rerun.json.inManifest, rerun.json.done], ['haiccing/base-two', false, false])
-  eq('rerun: gh not called', calls().length, before)
-  leftover('rerun')
-
-  // <org> alone: its tag the manifest file's, as before.
-  const org = publish('haiccing', '--dry-run')
-  eq('org: answer', org.json, { org: 'haiccing', dry: true, repo: 'haiccing/base-docs-haicc', tag: `haiccing-${sha256(`${release}/haiccing/manifest.json`).slice(0, 7)}`, packages: 2, there: true, done: true })
+  r = publish(layer, 'haiccing/base-one', '--dry-run')
+  eq('a package, dry run: the plan', r.json, { package: 'haiccing/base-one', commit: signed, dry: true, repo: 'haiccing/base-one', tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], there: false, done: false })
+  eq('a package, dry run: gh only asked', calls().slice(before), [`release view ${t1} -R haiccing/base-one`])
+  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full.json`, JSON.stringify({ ok: true, content: 'another', units: [] }))
+  r = publish(layer, 'haiccing/base-one')
+  eq('a report not current: refused, named', [r.status, r.err.includes('its report is stale')], [1, true])
+  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))
+  r = publish(layer, 'haiccing/base-one')
+  eq('a package: released', [r.status, r.err, r.json?.done], [0, '', true])
+  const at = made('haiccing/base-one', t1)
+  eq('a package: its release, its assets', existsSync(at) ? readdirSync(at).sort() : null, ['addons.tar', 'base-one.bundle', 'base-one.json'])
+  if (existsSync(at)) {
+    eq('a package: its entry, the signed-off commit', readFileSync(`${at}/base-one.json`, 'utf8'), json({ ...built, commit: signed }))
+    eq('a package: its bundle the build\'s, its addons', [sha256(`${at}/base-one.bundle`), sh('tar', ['-tf', `${at}/addons.tar`]).split('\n').filter(f => !f.endsWith('/'))], [built.sha256, [`addons/${ownAddon}`]])
+  }
+  eq('a package: target its commit, latest', (calls().find(c => c.startsWith(`release create ${t1} -R haiccing/base-one`)) || '').includes(`--target ${signed} --latest`), true)
+  r = publish(layer, 'haiccing/base-one')
+  eq('a package again: there, nothing made', [r.json?.there, calls().filter(c => c.startsWith('release create')).length], [true, 3])
+  eq('no sources.sh', existsSync(`${root}/sources-sh-called`), false)
+  leftover('a package')
 } catch (err) {
   fail(err.message)
 } finally {

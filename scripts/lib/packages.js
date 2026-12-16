@@ -5,6 +5,11 @@
 //     docs, template or signoff (haiccing/base-docs-package, "package.json")
 //   listOf(root, pkg) -> [package...]: a package's list, its
 //     mrepo/packages/.layer.json's packages; none without one
+//   isPackage(package.json) -> whether it carries a package's fields
+//   listedPackages(code, listed) -> [<org>/<package>...], sorted: the
+//     repositories listed (sources.json's code) whose clone in code/ has a
+//     package.json carrying a package's fields; the list haicc's download
+//     takes (sources.js) and publish.js --split
 //   isActive(dir) -> whether: its package.json's status `active`
 //   packagesHere(root, keep) -> [<org>/<package>...]: the active packages of
 //     the root's organisations, each folder's sorted (keep: (org, package,
@@ -16,7 +21,7 @@
 import { readdirSync, existsSync, statSync, readFileSync } from 'bare-fs'
 import { readJson } from './sources.js'
 
-const isPackage = pj => 'docs' in pj || 'template' in pj || 'signoff' in pj
+export const isPackage = pj => 'docs' in pj || 'template' in pj || 'signoff' in pj
 
 export const orgsOf = root => readdirSync(root).sort()
   .filter(o => o !== 'node_modules' && statSync(`${root}/${o}`).isDirectory())
@@ -26,6 +31,8 @@ export function listOf (root, pkg) {
   const f = `${root}/${pkg}/mrepo/packages/.layer.json`
   return existsSync(f) ? readJson(f).packages ?? [] : []
 }
+
+export const listedPackages = (code, listed) => listed.filter(r => existsSync(`${code}/${r}/package.json`) && isPackage(readJson(`${code}/${r}/package.json`))).sort()
 
 export const isActive = dir => existsSync(`${dir}/package.json`) && readJson(`${dir}/package.json`).status === 'active'
 

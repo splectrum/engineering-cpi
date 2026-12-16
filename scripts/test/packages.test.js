@@ -20,7 +20,8 @@
 // base-a, its moved-on module replaced, its base its main. base-b made in
 // the task (a clone of base-a's module, its principal added): update.js
 // --bases, its principal at its main, the shared module's base kept, run
-// again nothing. test.js: each package, a run each, its report's totals;
+// again nothing. test.js (the scratch CPI's third-party list empty): each
+// package, a run each, its report's totals;
 // base-b's copy of the shared module made different, refused, both named
 // (the new repository's info check against the empty tree passing).
 // push.js: base-b before base-a refused (code in a module not its
@@ -32,7 +33,10 @@
 // root commit, its tree the copy's); base-b's dry run then: the shared
 // module already its main, skipped, its principal and the package pushed
 // in the dry run, the additional repositories there already; every copy
-// back after it. lib/repos.js on base-docs-empty (a child script, a
+// back after it. integrate.js base-a after its push, no sources.sh: its
+// main the pushed commit, from local's own copy; a workspace change not
+// pushed stopped, named, nothing signed off; undone, signoff.integration
+// naming the pushed commit; again, done already. lib/repos.js on base-docs-empty (a child script, a
 // commit in its empty clone): a run stopping, the copy empty again; one
 // ending, a commit left, then copyOf stopped, commits not on GitHub.
 // Exit 0 passed, 1 not, each failure a line.
@@ -40,7 +44,7 @@
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { scratchCpi } from './cpi.js'
+import { scratchCpi, SCRIPTS } from './cpi.js'
 
 const failures = []
 const fail = why => failures.push(why)
@@ -73,7 +77,8 @@ const LICENSE = 'MIT\n'
 const BUILDER = {
   'package.json': JSON.stringify({ name: 'base-package-builder', type: 'module', dependencies: {} }, null, 2) + '\n',
   'README.md': '# base-package-builder\n\nA stand-in.\n',
-  'package-test.js': "import { writeFileSync, mkdirSync } from 'bare-fs'\nconst pkg = Bare.argv[2]\nmkdirSync(`${pkg}/test-reports`, { recursive: true })\nwriteFileSync(`${pkg}/test-reports/full.json`, JSON.stringify({ ok: true, units: [{ unit: 'stand-in', ok: true, tests: { passed: 1, total: 1 }, asserts: { passed: 2, total: 2 } }] }))\nconsole.log(JSON.stringify({ package: pkg, report: 'full', ok: true, content: 'stand-in' }))\n",
+  // its bare-fs these scripts' own (the root's third-party code none)
+  'package-test.js': `import { writeFileSync, mkdirSync } from '${SCRIPTS}/node_modules/bare-fs/index.js'\n` + "const pkg = Bare.argv[2]\nmkdirSync(`${pkg}/test-reports`, { recursive: true })\nwriteFileSync(`${pkg}/test-reports/full.json`, JSON.stringify({ ok: true, units: [{ unit: 'stand-in', ok: true, tests: { passed: 1, total: 1 }, asserts: { passed: 2, total: 2 } }] }))\nconsole.log(JSON.stringify({ package: pkg, report: 'full', ok: true, content: 'stand-in' }))\n",
   LICENSE
 }
 const pkgJson = (name, modules, principal) => JSON.stringify({ name, description: name, modules, principal, status: 'active', pending: [], signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n'
@@ -106,8 +111,12 @@ try {
   git(root, 'init', '-q', '--bare', '-b', 'main', `${root}/origins/haiccing/base-docs-empty`)
   const unborn = at => spawnSync('git', ['-C', at, 'rev-parse', '--verify', '-q', 'HEAD'], { env }).status !== 0
 
-  // Local's tree, CPI a scratch one in it; the layer.
+  // Local's tree, CPI a scratch one in it, its third-party list empty (no
+  // network: test.js's root without third-party code); the layer.
   const cpi = scratchCpi(`${root}/tree/splectrum/engineering-cpi`)
+  // local's CPI a git checkout (lib/repos.js's isLocal)
+  git(cpi, 'init', '-q')
+  writeFileSync(`${cpi}/scripts/third-party.json`, JSON.stringify({ dependencies: {} }, null, 2) + '\n')
   const bare = (cwd, name, ...args) => {
     const r = spawnSync(process.execPath, [`${cpi}/scripts/${name}`, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
@@ -226,6 +235,25 @@ try {
   const newMain = head(NEW)
   eq('the new one: its first, root commit, its tree the copy\'s', [newMain, git(root, '--git-dir', `${root}/origins/${NEW}`, 'rev-list', '--parents', 'main'), git(root, '--git-dir', `${root}/origins/${NEW}`, 'rev-parse', 'main^{tree}'), git(root, '--git-dir', `${root}/origins/${NEW}`, 'log', '-1', '--format=%s', 'main')], [r.json?.also?.[0]?.commit, newMain, git(layer, 'rev-parse', `${signed}:workspace/also/${NEW}`), `x: info, from engineering-cpi task/x at ${signed}`])
   eq('the shared module\'s main the copy', git(root, '--git-dir', `${root}/origins/pear-full-square/base-package-builder`, 'show', 'main:index.js'), 'export const changed = true')
+  // integrate.js base-a: no sources.sh (a stand-in recording a call); its
+  // main the commit push pushed, read from local's own copy. A workspace
+  // change not pushed: stopped, named, nothing signed off; undone: the
+  // compare passing, signoff.integration naming that commit pushed; again,
+  // done already.
+  writeFileSync(`${cpi}/scripts/sources.sh`, `echo called >> "${root}/sources-sh-called"\n`)
+  const aMain = head('haiccing/base-a')
+  const aSigned = JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.package.commit
+  write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a, not pushed\n' })
+  r = bare(layer, 'integrate.js', 'haiccing/base-a')
+  if (r.status !== 1) fail(`integrate.js, a change not pushed: exit ${r.status}, not 1 (${r.err})`)
+  else has('integrate.js, a change not pushed, named', r.err, 'haiccing/base-a: the workspace differs from its main: README.md')
+  eq('integrate.js, a change not pushed: nothing signed off', head('haiccing/base-a'), aMain)
+  write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a\n\nChanged.\n' })
+  r = ok('integrate.js base-a', bare(layer, 'integrate.js', 'haiccing/base-a'))
+  eq('integrate.js base-a: its main the pushed commit, signed off', [r.json?.commit, r.json?.ok, JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.integration?.commit], [aSigned, true, aSigned])
+  eq('integrate.js again: done already', ok('integrate.js base-a again', bare(layer, 'integrate.js', 'haiccing/base-a')).json?.already, true)
+  eq('integrate.js: no sources.sh', existsSync(`${root}/sources-sh-called`), false)
+  rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
   // base-b's dry run: the shared module already its main, skipped; its
   // principal pushed, the package; the additional repository there already.
   const mains = ['pear-full-square/mod-b', 'haiccing/base-b'].map(head)

@@ -2,8 +2,11 @@
 // module from sources/code/ (lib/sources.js, engineering); for the tests it
 // is taken from CPI_MODULE when set (a module copy, a task layer's, before
 // its repository has it), else from sources/code/'s clone. sources/ itself
-// is never changed: a scratch CPI is made instead.
+// is never changed: a scratch CPI is made instead. The builder module
+// likewise: from CPI_BUILDER when set (a task layer's copy), else
+// sources/code/'s clone.
 //   MODULE        the module's folder
+//   BUILDER       the builder module's folder
 //   moduleOf()    the module, imported (its index.js)
 //   scratchCpi(at)  a scratch CPI at at: these scripts copied to
 //                 <at>/scripts, its sources/ a stand-in, each of the real
@@ -18,6 +21,7 @@ import { spawnSync } from 'bare-subprocess'
 export const SCRIPTS = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
 const SOURCES = new URL('../../sources', import.meta.url).pathname
 export const MODULE = process.env.CPI_MODULE || `${SOURCES}/code/pear-full-square/base-engineering-cpi`
+export const BUILDER = process.env.CPI_BUILDER || `${SOURCES}/code/pear-full-square/base-package-builder`
 
 export const moduleOf = () => import(`${MODULE}/index.js`)
 

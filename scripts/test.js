@@ -2,8 +2,10 @@
 // task, its pre-release (lib/prerelease.js: workspace/build/ seeded from
 // sources/release/ with its list's packages, then base-package-builder's
 // package-test.js over the workspace as its root: lib/prerelease.js's
-// workspaceRoot, the task's module changes kept, its third-party change
-// built in), its full set run from the bundle; the list the package's;
+// workspaceRoot, the task's module changes kept, the task's builder, the
+// third-party code planning's root's as its sources update left it, the
+// task's own copies laid over it), its full set run from the bundle; the
+// list the package's;
 // what the builder writes into the package (its module copies,
 // modules/README.md, third-party.json, test-reports/)
 // is pushed with it, so local's integrate.js finds the workspace as its

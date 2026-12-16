@@ -4,9 +4,10 @@
 // moved-on one replaced whole by its repository, as is but its .git; each
 // module's commit recorded in workspace/bases.json (lib/layer.js), the one
 // its copy now is; the package's movedOn removed.
-// A moved-on module with other dependencies or test files stops the
-// update: a new task first. A package without modules/ (a new package's
-// repository, empty but its LICENSE): nothing. A task's packages each so,
+// A moved-on module with other test files stops the update: a new task
+// first (its dependencies not compared: the third-party code is CPI's
+// list's, each at its latest, lib/third-party.js). A package without
+// modules/ (a new package's repository, empty but its LICENSE): nothing. A task's packages each so,
 // a run each, in the plan's order: a module two of them carry recorded
 // once, its base its repository's (update bringing each copy to it).
 // --bases, a package made in the task (a clone of the builder package,
@@ -31,7 +32,6 @@ inLayer()
 const pkg = `workspace/${name}`
 
 const tests = d => run('sh', ['-c', `cd "${d}" && { find test -type f 2>/dev/null || true; } | sort`])
-const deps = d => JSON.stringify(readJson(`${d}/package.json`).dependencies ?? {})
 
 // The package's modules, <org>/<name>; none without modules/.
 const modules = carried(name)
@@ -57,10 +57,10 @@ for (const module of modules) {
   const commit = run('git', ['-C', repo, 'rev-parse', 'HEAD'])
   commits[module] = commit
   if (same(copy, repo)) continue
-  if (deps(copy) !== deps(repo) || tests(copy) !== tests(repo)) { stopped.push({ module, commit }); continue }
+  if (tests(copy) !== tests(repo)) { stopped.push({ module, commit }); continue }
   moved.push({ module, commit })
 }
-if (stopped.length) { run('rm', ['-rf', tmp]); console.log(JSON.stringify({ package: name, stopped, why: 'other dependencies or test files: a new task first' })); process.exit(3) }
+if (stopped.length) { run('rm', ['-rf', tmp]); console.log(JSON.stringify({ package: name, stopped, why: 'other test files: a new task first' })); process.exit(3) }
 
 for (const { module } of moved) {
   const copy = `${pkg}/modules/${module}`

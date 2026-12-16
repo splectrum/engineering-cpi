@@ -161,8 +161,8 @@ module README, "List and log", "The walk places, it does not judge" and
 
 `cpi/next`, `base-engineering-cpi`'s entry, reading only, run by the
 task leader from the layer's root through `scripts/action.js` on the
-package's bundle, in the release `sources.sh` downloads (`layers.md`,
-"`sources/`"):
+package's bundle, in the release set the planning list composes
+(`layers.md`, "`sources/`"):
 `bare <cpi>/scripts/action.js <cpi>/sources/release/haiccing/base-engineering-cpi.bundle cpi/next`,
 no `--step` (run between steps, its tool-log entries' `task_step`
 null); at each transition, after the side in hand has fetched the
@@ -203,9 +203,12 @@ An action run in a step through `scripts/action.js` carries
 update and baseline deal with what has moved on before the
 implementation: each package's moved-on modules brought in as is, its
 baseline tested; what fails there is a task of its own, done first; this
-one waits. A task regenerates its own packages only: another package's
-copies come to their modules at its next task's update; the ripple notes
-the packages carrying a changed module, nothing more.
+one waits. The third-party code and `sources/` as the planning list's
+sources update left them, never brought up to date in a task
+(`layers.md`, "The workspace", "`sources/`"). A task regenerates its
+own packages only: another package's copies come to their modules at
+its next task's update; the ripple notes the packages carrying a
+changed module, nothing more.
 
 ## Commit points
 

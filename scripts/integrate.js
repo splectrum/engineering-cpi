@@ -8,14 +8,19 @@
 // build: run again just before its publish.js (release). Run from the layer's root, on haicc's Bare
 // (sources/haicc/bare/bin/bare). --dry-run first: the packages it will deploy,
 // each with whether it has a deployed set, how many will run; nothing run or
-// written (sources/ brought up to date first). An empty set is not by accident: the run says so and signs off.
-//   code/            fetched first (sources.sh)
+// written. An empty set is not by accident: the run says so and signs off.
+// sources/ as it is, never brought up to date here (the sources update the
+// planning list's: docs/planning/cycle.md).
+//   its main         the commit push pushed, read from the package's
+//                    repository itself: local's own copy (lib/repos.js's
+//                    copyOf, synced with GitHub), the one push.js pushed
+//                    from; not sources/code/
 //   workspace/build/ seeded from sources/release/ with the bundles, entries
 //                    and addons of every package in the lists of those it
 //                    deploys and of the changed one; then the pre-release
 //                    (lib/prerelease.js, the workspace its root, as package-test
 //                    ran it: a build only from the layer's repositories)
-//   the workspace package, pre-released, compared with its main in code/
+//   the workspace package, pre-released, compared with its main
 //   (lib/modules.js's differing: node_modules, .git, a top-level record or
 //   log left out, a link's text and an exec bit compared; test-reports/ and
 //   package.json's signoff left out here): a difference stops it, the files
@@ -26,14 +31,14 @@
 //   each deployed set's last line kept in the result
 // A package with no bundle (no modules/: base-linux-haicc, an installer):
 // no pre-release; its workspace compared with its main as is.
-// haiccing's packages only: the release is haiccing's (base-docs-haicc).
+// haiccing's packages only.
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
-import { spawnSync } from 'bare-subprocess'
 import { run, read, inLayer, fail } from './lib/run.js'
-import { cpi, sources, readJson } from './lib/sources.js'
+import { sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
+import { copyOf } from './lib/repos.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
 import { bases } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
@@ -48,14 +53,12 @@ const code = `${sources}/code`
 const work = `${process.cwd()}/workspace`
 const build = `${work}/build`
 
-// code/ brought up to date, the release with it
-// (its status only: stdout not read, sources.js's line not ours to print)
-const s = spawnSync('sh', [`${cpi}/scripts/sources.sh`], { stdio: ['ignore', 'ignore', 'inherit'] })
-if (s.status !== 0) fail(`${name}: sources.sh failed`)
 if (!existsSync(`${work}/${name}/package.json`)) fail(`${name}: not in the workspace (setup.js)`)
 
-// The signed-off commit, the package's main in code/; done already for it?
-const pj = readJson(`${code}/${name}/package.json`)
+// The package's main, the commit push pushed: local's own copy, synced with
+// GitHub. The signed-off commit there; done already for it?
+const main = copyOf(name)
+const pj = readJson(`${main}/package.json`)
 const commit = pj.signoff?.package?.commit
 if (!commit) fail(`${name}: no signoff.package on its main`)
 if (pj.signoff?.integration?.commit === commit) { console.log(JSON.stringify({ package: name, commit, already: true })); process.exit(0) }
@@ -79,10 +82,10 @@ if (bundled) {
 
 // The workspace package, as pre-released, against its main
 const ws = `${work}/${name}`
-const diffs = differing(`${code}/${name}`, ws)
+const diffs = differing(main, ws)
   .filter(f => f !== 'package.json' && !f.split('/').includes('test-reports'))
 const plain = f => { const j = readJson(f); delete j.signoff; return JSON.stringify(j) }
-if (plain(`${code}/${name}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
+if (plain(`${main}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
 if (diffs.length) fail(`${name}: the workspace differs from its main: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in

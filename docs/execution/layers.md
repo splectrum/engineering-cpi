@@ -49,15 +49,14 @@ own `CLAUDE.md` says where to look in it.
 `<org>/<name>` (`setup.js`), code in each and in the modules it is
 principal of (`base-docs-hdlc`, "Validation"); the additional
 repositories, info only, but CPI ("`main`") and the own third-party
-repositories, every GitHub entry of the root (its lockfile,
-`sources/code/package-lock.json`, read by `scripts/lib/info.js`), their
+repositories, every GitHub entry of CPI's one list
+(`scripts/third-party.json`, read by `scripts/lib/info.js`), their
 code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
 a module's copy is its repository as is (`base-docs-package`,
 "Modules").
 
-- **Changes in `workspace/` only**, never in `sources/` but its
-  `sources/npm/` cache (a third-party change's fetch, below).
+- **Changes in `workspace/` only**, never in `sources/`.
 - **CPI's copy's links** (setup, the task leader, by hand): in
   `also/splectrum/engineering-cpi`, its `sources` and
   `scripts/node_modules`, links to CPI's own, for its scripts' tests;
@@ -70,21 +69,17 @@ a module's copy is its repository as is (`base-docs-package`,
   package pushed first (push). Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
-  carries its copy alone, `package.json`, links to `sources/code/`'s
-  `node_modules` and lockfile, but where the package carries a
-  third-party change, below) and `build/`, its output, each a
-  package's, written again for the next.
-- **A third-party change** (`scripts/lib/prerelease.js`): an entry of a
-  package's `modules/third-party.json` edited (its `version`,
-  `resolved`; an npm entry's `integrity` npm's; a GitHub entry none, its
-  commit its id), or not in the root's lockfile: that package's root
-  `node_modules/` a real folder, `sources/code/`'s copied in, its
-  module name links absolute to `sources/code/`'s clones, the changed
-  entries fetched over theirs (`scripts/lib/third-party.js`, staged in
-  `build/.third-party.tmp`), its lockfile written with them; the builder
-  records them. A changed entry's dependency not in the root, or the
-  same entry carried differently by two of the task's packages, stops
-  it, named.
+  carries its copy alone, the builder the task's copy where a package of
+  the task carries it, `package.json`, the third-party code below) and
+  `build/`, its output, each a package's, written again for the next.
+- **The third-party code planning's** (`scripts/lib/prerelease.js`):
+  the root's `node_modules` a link to `sources/code/`'s, as the planning
+  list's sources update left it; no npm, nothing fetched in a task.
+  Where the layer has its own copy of an own third-party repository
+  (`also/<org>/<repo>`): a real folder, `sources/code/`'s copied in,
+  its module name links absolute to `sources/code/`'s clones, that copy
+  placed packed over the root's (`scripts/lib/third-party.js`,
+  `packedCopy`), its dependencies the root's.
 - **Tombstones**: a file deleted from a module the package built does not
   carry, an empty file at `tombstones/<org>/<module>/<path>`, committed;
   the pre-release removes it after copying the module's clone. A carried
@@ -166,20 +161,28 @@ extracts (`digest.md`).
 
 ## `sources/`
 
-CPI's `sources/`, ignored: working folders, not state, brought up to
-date (`scripts/sources.sh`) at a session's start (`scripts/session.sh`,
-its output `session.log`, its last line the outcome) and before a task,
-the planning list's (`docs/planning/cycle.md`):
+CPI's `sources/`, ignored: working folders, not state, filled where
+absent at a session's start (`scripts/sources.sh`, through
+`scripts/session.sh`, its output `session.log`, its last line the
+outcome), brought up to date only by the planning list's sources
+update, before a task (`scripts/sources.sh --refresh`;
+`docs/planning/cycle.md`), never in a task:
 
 - `code/`: every repository of `scripts/sources.json` cloned read-only
   at `<org>/<repo>`, never committed from cloud; the root the builder
   (`--root=sources/code`) and CPI's Platform State Report
   (`scripts/platform-state.js`) read, written over it by
-  `scripts/sources.js`: its `package.json` the modules, the
-  third-party code's aliases, `assemble.omit` and `assemble.platforms`
-  (haicc's pins', `haicc/pins`).
-- `release/`: the latest published release, as `haicc` downloads it
-  (`haicc/`, its own folder; `bin/haicc`); never written by a task;
+  `scripts/sources.js`: its `package.json` the modules, its
+  `dependencies` CPI's one list (`scripts/third-party.json`), each at
+  its latest, `assemble.omit` and `assemble.platforms` (haicc's pins',
+  `haicc/pins`); its `node_modules/` npm's install of the list, no
+  lockfile kept.
+- `release/`: the set the planning list composes, a link to haicc's own
+  sources folder (`haicc/`; `bin/haicc`): each package of
+  `scripts/sources.json` from its own latest release, through haicc's
+  download (`haicc/packages`), one without a release skipped, said;
+  the organisation's manifest composed from their entries; never
+  written by a task;
   haicc's list of source folders pruned after a task by the planning
   list (`scripts/sources-prune.sh`; `docs/planning/cycle.md`).
 - `platform-state/`: the Platform State Report's records, plain JSON
@@ -188,8 +191,7 @@ the planning list's (`docs/planning/cycle.md`):
   working folder, no state.
 - `build/`: a build from `code/`, compared with the release
   (`base-package-builder`'s `bundle/diff`, through `scripts/action.js`).
-- `npm/`: the third-party code the root is built from, a task's
-  third-party change too, cached: npm's tarballs, each checked against
-  its integrity whenever used; GitHub entries in `github/<org>/<repo>`,
-  by commit (`scripts/lib/third-party.js`; `scripts/sources.js`, a
-  task's `scripts/lib/prerelease.js`).
+- `npm/`: npm's cache of the root's third-party code, a tarball
+  checked by npm at its fetch; a GitHub entry's repository in
+  `github/<org>/<repo>`, its default branch (`scripts/lib/third-party.js`;
+  `scripts/sources.js`).

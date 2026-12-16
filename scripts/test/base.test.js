@@ -6,11 +6,11 @@
 // lib/info.js: the copy at its base told unchanged (a symlink in it, its
 // link text); changed in info and in
 // code, both told, in the working tree and at a commit; the own third-party
-// repositories, a stand-in root lockfile's GitHub entries (lib/third-party.js's
-// parse: ssh and https, an npm entry and a short commit none), no lockfile
-// refused; CPI's and theirs code allowed, no base asked for; a repository
+// repositories, a stand-in list's GitHub entries (CPI's
+// scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
+// alias and a spec with a commit none); CPI's and theirs code allowed, no base asked for; a repository
 // with no base refused. A second additional repository, an own third-party
-// one (the scratch CPI's root lockfile a stand-in naming it), its code
+// one (the scratch CPI's list a stand-in naming it), its code
 // changed throughout: commit.js, push.js and update-base.js passing it.
 // push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
@@ -24,7 +24,9 @@
 // evaluate push:`, and push.js going on
 // with that commit; a conflicting main stopping it, nothing written; the
 // own third-party one's main moved on, brought up, its code passing. The
-// scripts run from local's tree, a scratch CPI (test/cpi.js).
+// scripts run from local's tree, a scratch CPI (test/cpi.js), a git
+// checkout; without .git, a copy at that place (a task layer's) is not
+// local's tree.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/base.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
@@ -64,6 +66,12 @@ try {
   // Local's tree: these scripts as CPI's, the repository's own copy.
   const tree = `${root}/tree`
   const scripts = `${scratchCpi(`${tree}/splectrum/engineering-cpi`)}/scripts`
+  // Local's tree only where CPI is a git checkout: a copy at
+  // <x>/splectrum/engineering-cpi without .git (a task layer's) is not.
+  const local = () => String(spawnSync(process.execPath, ['-e', `import('${scripts}/lib/repos.js').then(m => console.log(m.isLocal()))`], { stdio: ['ignore', 'pipe', 'pipe'] }).stdout).trim()
+  eq('a copy at <x>/splectrum/engineering-cpi without .git: not local\'s tree', local(), 'false')
+  sh(`${tree}/splectrum/engineering-cpi`, 'git', ['init', '-q'])
+  eq('with .git: local\'s tree', local(), 'true')
   const bare = (cwd, name, ...args) => {
     const r = spawnSync(process.execPath, [`${scripts}/${name}`, ...args], { cwd, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
@@ -72,19 +80,18 @@ try {
     return { status: r.status, out, err: String(r.stderr).trim(), json }
   }
 
-  // The root lockfile, a stand-in (the scratch CPI's, and lib/info.js's
-  // given): two GitHub entries, ssh and https; an npm one; a short commit.
+  // CPI's list, a stand-in (the scratch CPI's, and lib/info.js's given):
+  // three GitHub entries, two naming one repository; an npm one; an alias;
+  // a spec with a commit.
   const own = 'pear-full-square/p2p-z'
-  const C40 = 'd7d154d043dbc293eacde2b6bb1feba1e8ca9588'
-  const lock = `${tree}/splectrum/engineering-cpi/sources/code/package-lock.json`
-  rmSync(lock)
-  writeFileSync(lock, JSON.stringify({ name: 'cpi-sources-code', lockfileVersion: 3, packages: {
-    '': { name: 'cpi-sources-code' },
-    'node_modules/p2p-z': { version: '1.0.0', resolved: `git+ssh://git@github.com/${own}.git#${C40}`, integrity: null },
-    'node_modules/p2p-z-again': { version: '1.0.0', resolved: `git+ssh://git@github.com/${own}.git#${C40}`, integrity: null },
-    'node_modules/avsc-z': { version: '5.8.0', resolved: `git+https://github.com/bare-for-pear/avsc-z.git#${C40}`, integrity: null },
-    'node_modules/short-z': { version: '1.0.0', resolved: 'git+ssh://git@github.com/bare-for-pear/short-z.git#d7d154d', integrity: null },
-    'node_modules/npm-z': { version: '1.0.0', resolved: 'https://registry.npmjs.org/npm-z/-/npm-z-1.0.0.tgz', integrity: 'sha512-x' }
+  const list = `${tree}/splectrum/engineering-cpi/scripts/third-party.json`
+  writeFileSync(list, JSON.stringify({ dependencies: {
+    'p2p-z': `github:${own}`,
+    'p2p-z-again': `github:${own}`,
+    'avsc-z': 'github:bare-for-pear/avsc-z',
+    'short-z': 'github:bare-for-pear/short-z#d7d154d',
+    'npm-z': 'latest',
+    'fs-z': 'npm:bare-node-fs@latest'
   } }, null, 2) + '\n')
 
   // The own third-party repository, pear-full-square/p2p-z: its origin, its
@@ -165,18 +172,16 @@ try {
   git(layer, 'commit', '-q', '-m', 'code')
   const coded = git(layer, 'rev-parse', 'HEAD')
   eq('at a commit', codeAgainst(copy, base, sub, coded), ['index.js', 'lib/more.js', 'package.json'])
-  // The own third-party repositories: the root lockfile's GitHub entries.
-  eq('ownThirdParty: the GitHub entries', ownThirdParty(lock), ['bare-for-pear/avsc-z', own])
-  eq('carriesCode', [CPI, own, 'bare-for-pear/avsc-z', 'bare-for-pear/short-z', 'npm-z', repo].map(r => carriesCode(r, lock)), [true, true, true, false, false, false])
-  throws('ownThirdParty: no lockfile', () => ownThirdParty(`${root}/none.json`), 'sources.sh')
-  eq('carriesCode: CPI, no lockfile read', carriesCode(CPI, `${root}/none.json`), true)
+  // The own third-party repositories: the list's GitHub entries.
+  eq('ownThirdParty: the GitHub entries', ownThirdParty(list), ['bare-for-pear/avsc-z', own])
+  eq('carriesCode', [CPI, own, 'bare-for-pear/avsc-z', 'bare-for-pear/short-z', 'npm-z', repo].map(r => carriesCode(r, list)), [true, true, true, false, false, false])
+  eq('carriesCode: CPI, no list read', carriesCode(CPI, `${root}/none.json`), true)
   // CPI's and the own third-party repositories' code allowed: not reported,
   // no base asked for.
   write(`${layer}/workspace/also/${CPI}`, { 'scripts/x.js': '// code\n' })
   const bases = { [repo]: base }
-  eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, lock }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
-  throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, lock }), 'no base')
-  throws('additionalCode: no lockfile', () => additionalCode([repo], bases, { repoOf: () => copy, lock: `${root}/none.json` }), 'sources.sh')
+  eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, list }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
+  throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, list }), 'no base')
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
   // The signed-off change: info only.

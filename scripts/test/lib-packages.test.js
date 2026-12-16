@@ -5,12 +5,14 @@
 // folder), nor node_modules/ nor a file; a package's list, none without
 // one; whether a folder is active; the active packages, each
 // organisation's sorted, a dormant one and a module left out, a keep given;
-// the platforms, a sources folder's haicc pins', in their order.
+// the platforms, a sources folder's haicc pins', in their order; the listed
+// packages (any status, sorted; a module, third-party code, one not cloned,
+// one not listed left out).
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/lib-packages.test.js   (from scripts/)
 import process from 'bare-process'
 import { writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
-import { orgsOf, listOf, isActive, packagesHere, platformsOf } from '../lib/packages.js'
+import { orgsOf, listOf, isActive, packagesHere, platformsOf, listedPackages } from '../lib/packages.js'
 
 const failures = []
 const fail = why => failures.push(why)
@@ -33,7 +35,7 @@ try {
     'bare-for-pear/avsc/package.json': { name: 'avsc', version: '1.0.0' },
     'node_modules/base-m/package.json': { name: 'base-m', signoff: {} },
     'package.json': { name: 'root', workspaces: [] },
-    'sources/haicc/pins': "# pins: a stand-in\nBARE_VERSION=1.36.0\nBARE_PLATFORMS='linux-x64 darwin-arm64'\nBARE_linux_x64_FILE=x.tgz\n"
+    'sources/haicc/pins': "# pins: a stand-in\nBARE_PLATFORMS='linux-x64 darwin-arm64'\nBARE_linux_x64_FILE=x.tgz\n"
   })
   mkdirSync(`${root}/other`)
 
@@ -46,6 +48,7 @@ try {
   eq('the active packages, an organisation\'s', packagesHere(root, o => o === 'haiccing'), ['haiccing/base-a', 'haiccing/base-b'])
   eq('the platforms, the pins\', in their order', platformsOf(`${root}/sources`), ['linux-x64', 'darwin-arm64'])
   eq('the active packages, by their package.json', packagesHere(root, (o, p, pj) => pj.docs === true), ['splectral/splectral-docs'])
+  eq('the listed packages: any status, sorted; a module, third-party code, one not cloned, one not listed left out', listedPackages(root, ['myctral/myctral-x', 'haiccing/base-c', 'pear-full-square/base-m', 'bare-for-pear/avsc', 'haiccing/base-gone', 'haiccing/base-a']), ['haiccing/base-a', 'haiccing/base-c', 'myctral/myctral-x'])
 } catch (err) {
   fail(err.message)
 } finally {

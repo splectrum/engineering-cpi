@@ -33,7 +33,7 @@ try {
   const code = `${cpi}/sources/code`
   const signoff = { package: { date: '2026-12-01', commit: 'a'.repeat(40) }, integration: null, regression: null }
   write(`${cpi}/sources`, {
-    'haicc/pins': "# pins: a stand-in\nBARE_VERSION=1.36.0\nBARE_PLATFORMS='linux-x64 darwin-arm64'\n",
+    'haicc/pins': "# pins: a stand-in\nBARE_PLATFORMS='linux-x64 darwin-arm64'\n",
     'code/package.json': { name: 'cpi-sources-code', workspaces: ['pear-full-square/m', 'pear-full-square/n', 'pear-full-square/o', 'pear-full-square/p'] },
     // the modules
     'code/pear-full-square/m/package.json': { name: 'm', description: 'Module m.', status: 'active', pending: ['a change to make'] },

@@ -11,7 +11,11 @@ collaborator; not logged, its commits on `main` its record
 ## Before a task
 
 - **The sources update**: CPI's `sources/` brought up to date
-  (`scripts/sources.sh`; `docs/execution/layers.md`, "`sources/`").
+  (`scripts/sources.sh --refresh`, the planning list's alone, never a
+  task's; `docs/execution/layers.md`, "`sources/`").
+- **The tools refreshed**, when grooming chooses it: CPI's
+  `scripts/node_modules/` removed, `scripts/session.sh` installing its
+  third-party code at its latest at the next session's start.
 - **Grooming**: the backlog groomed ([README.md](README.md));
   committed on `main`.
 - **The next chosen**: the backlog's next ([README.md](README.md)).

@@ -3,7 +3,10 @@
 // what local writes to a repository is written there: synced with GitHub,
 // the change applied, committed, pushed. Not sources/ (read-only).
 //   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
-//     tree (a cloud session's checkout is not)
+//     tree, and a git checkout (a cloud session's checkout is not at such
+//     a place; a task layer's copy, workspace/also/splectrum/
+//     engineering-cpi, has the place's shape but no .git: setup.js copies
+//     without it)
 //   root(): the tree's root, from CPI's place
 //   EMPTY_TREE: git's empty tree; a repository with no commit (a new one,
 //     before its first) taken as at it: its main, and its base
@@ -29,7 +32,7 @@ import { cpi } from './sources.js'
 
 export function isLocal () {
   const r = realpathSync(`${cpi}/../..`)
-  return existsSync(`${r}/splectrum/engineering-cpi`) && realpathSync(`${r}/splectrum/engineering-cpi`) === realpathSync(cpi)
+  return existsSync(`${cpi}/.git`) && existsSync(`${r}/splectrum/engineering-cpi`) && realpathSync(`${r}/splectrum/engineering-cpi`) === realpathSync(cpi)
 }
 
 export function root () {
