@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "36250cf5-755a-40c7-bbc4-913ff894f8a3/correction/1",
+ "offset": 1799000100054,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "36250cf5-755a-40c7-bbc4-913ff894f8a3",
+  "timestamp": "2026-12-15T21:07:15.422Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"I don't understand why a static manifest stored in a package is needed form something that can be created dynamically, fit for the context.\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "fe328a99-bcb1-4ccb-833c-3a09b0322c4c/correction/1",
+ "offset": 1799000100050,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "fe328a99-bcb1-4ccb-833c-3a09b0322c4c",
+  "timestamp": "2026-12-15T21:05:08.904Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human corrected Claude's reasons: \"integrate compares, doesn't need refresh / publish: packages release independently?\""
+ }
+}

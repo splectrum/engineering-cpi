@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2efa6e13-bf6a-461a-8a63-fdf6065fc63e/decision/1",
+ "offset": 1799000100033,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "2efa6e13-bf6a-461a-8a63-fdf6065fc63e",
+  "timestamp": "2026-12-15T20:12:04.676Z",
+  "task": "third-party-current",
+  "step": "records-without-versions",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"yes, read the real package from the installed copy\"; plan.md Settled, logged as a checkpoint (decided) before the item's done"
+ }
+}

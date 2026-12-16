@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4b3dda67-aa14-4ad5-a593-a21992b5a86b/question/1",
+ "offset": 1799000100006,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "4b3dda67-aa14-4ad5-a593-a21992b5a86b",
+  "timestamp": "2026-12-15T18:33:00.433Z",
+  "task": "third-party-current",
+  "step": "plan",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude brought the researcher's findings and asked first on the principle pins-to-records named: \"The first point: the principle ... Questions for you: 1. The split: do you agree with records and pins as described?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "69b0a013-ed27-4f93-a96e-a3116d6c5aa4/relay/1",
+ "offset": 1799000100086,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "69b0a013-ed27-4f93-a96e-a3116d6c5aa4",
+  "timestamp": "2026-12-16T08:59:32.995Z",
+  "task": "third-party-current",
+  "step": "release",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human relayed \"local done\"; the layer had not come back: by its log local's release was still running (done 09:05:56, its commit 09:06:02), and Claude found the branch at its handover commit f644a5c"
+ }
+}

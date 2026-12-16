@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b94463e1-e92a-44ed-bc49-06d8269c3606/decision/1",
+ "offset": 1799000100063,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "b94463e1-e92a-44ed-bc49-06d8269c3606",
+  "timestamp": "2026-12-16T05:44:41.247Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"2. a listed package without a release should be skipped and reported upon. Make a note of that. Drop it for now here.\""
+ }
+}

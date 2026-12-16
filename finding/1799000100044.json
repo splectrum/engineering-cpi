@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3ca10fb7-8643-47ce-9b32-f67e2f4bb48a/correction/1",
+ "offset": 1799000100044,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "3ca10fb7-8643-47ce-9b32-f67e2f4bb48a",
+  "timestamp": "2026-12-15T21:01:27.218Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude had settled itself, \"under your rule\", that session.sh installs CPI's tools fresh every session; the human: \"not fresh every task session, maybe every cpi-plan session. as it is part of cpi-plan the choice is at backlog grooming time.\""
+ }
+}

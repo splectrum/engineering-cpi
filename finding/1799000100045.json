@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "05ed81d2-a6c2-4aac-9f26-3f0a02bdc291/question/1",
+ "offset": 1799000100045,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "05ed81d2-a6c2-4aac-9f26-3f0a02bdc291",
+  "timestamp": "2026-12-15T21:01:56.336Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked: \"Should the central root also be refreshed only at grooming, apart from what step 13 needs? Without an answer, I'll keep it as it is.\""
+ }
+}

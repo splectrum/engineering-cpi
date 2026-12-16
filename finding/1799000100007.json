@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "40b11e94-f277-48d1-ba17-779c9a6c45cf/decision/1",
+ "offset": 1799000100007,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "40b11e94-f277-48d1-ba17-779c9a6c45cf",
+  "timestamp": "2026-12-15T19:08:28.803Z",
+  "task": "third-party-current",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the task's direction: \"ok, I propose we don't fix but always run latest. We are in pre-production development. Put an item on the backlog to create an asset on the linux package that fixes a specific set ... So, remove all pins and lockins from third party please\"; backlog third-party-fixed-set (ad75689), plan.md Settled"
+ }
+}

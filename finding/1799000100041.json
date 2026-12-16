@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "64f6aa55-fdf0-4308-9564-025dff5d4c8d/correction/1",
+ "offset": 1799000100041,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "64f6aa55-fdf0-4308-9564-025dff5d4c8d",
+  "timestamp": "2026-12-15T20:38:16.689Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human redirected Claude's option (a): \"we pick up these third party modules and stuff from our central sources. Isn't it a matter of pointing it that way?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7e3abf1e-737a-4482-98d5-71d76e4d54b5/slip/1",
+ "offset": 1799000100022,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "7e3abf1e-737a-4482-98d5-71d76e4d54b5",
+  "timestamp": "2026-12-15T19:30:59.388Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`checkpoint`",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: the task leader closed the third re-review's four points itself (\"all mechanical, none needs your decision\") and logged plan's fourth-round checkpoint approved with the collaborator's \"ok, continue\" (note: \"ok, continue (the fourth round closing the review points in the task leader hands)\"), words given at 19:30:27 before that review came back (19:30:33) and before the round existed; the reviewer then read it as \"the fourth round's checkpoint is the collaborator's approval\". The log should have held no collaborator checkpoint for that round (its approval plan-review's, 19:34:07)"
+ }
+}

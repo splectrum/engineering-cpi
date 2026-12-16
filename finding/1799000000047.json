@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "aee3f2c1-924c-4151-8362-203b84972414/slip/1",
+ "offset": 1799000000047,
+ "timestamp": "2026-12-16T09:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "aee3f2c1-924c-4151-8362-203b84972414",
+  "timestamp": "2026-12-15T21:08:21.944Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "agents/researcher.md",
+  "written": null,
+  "by": [
+   "task-leader"
+  ],
+  "what": "the researcher's brief contradicted itself (\"append your done ... wait: do NOT append\"); its run left without its done at plan, unlike the profile's. The log should have: the researcher's run"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "7d0401cd-9f8b-4d29-b35f-99859c6cd2fc/approval/1",
+ "offset": 1799000100059,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "7d0401cd-9f8b-4d29-b35f-99859c6cd2fc",
+  "timestamp": "2026-12-16T05:20:22.954Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human, the next morning: \"yes, go ahead\"; logged as a checkpoint (approved) mid-item"
+ }
+}

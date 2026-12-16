@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "48d0e5d2-9927-454d-9c1a-ae374a74745c/question/1",
+ "offset": 1799000100019,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "48d0e5d2-9927-454d-9c1a-ae374a74745c",
+  "timestamp": "2026-12-15T19:26:53.004Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the second review (A-H), Claude asked two points: the eleven unowned modules changed directly as patches (\"You named four ... Do you approve all eleven, this way?\") and 4f66eb2c's write side as an exception to \"Validated at the boundary, not inside\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e0e3c2a7-76ad-49b1-8748-0115e98e8847/correction/1",
+ "offset": 1799000100046,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "e0e3c2a7-76ad-49b1-8748-0115e98e8847",
+  "timestamp": "2026-12-15T21:02:43.796Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"sources is the concern of planning, not of tasks\", overturning the task leader's own \"Taken current at every sources.sh\" (plan's second round, \"the root may move between 8, 10 and 13, accepted\"). Written null: cycle.md puts the sources update before a task, while integrate.js and publish.js ran sources.sh inside one as documented"
+ }
+}

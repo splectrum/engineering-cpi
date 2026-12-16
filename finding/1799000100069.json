@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4c616cb8-9ae4-4bf0-9784-5175173ed448/question/1",
+ "offset": 1799000100069,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "4c616cb8-9ae4-4bf0-9784-5175173ed448",
+  "timestamp": "2026-12-16T06:38:51.395Z",
+  "task": "third-party-current",
+  "step": "evaluate package-test",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Package-test failed (the layer copy's isLocal() true); Claude asked the evaluation: \"Route through cpi-latest and run package-test again?\""
+ }
+}

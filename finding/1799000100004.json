@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4563ad7c-6125-425d-b8c0-68e9945fab6b/question/1",
+ "offset": 1799000100004,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "4563ad7c-6125-425d-b8c0-68e9945fab6b",
+  "timestamp": "2026-12-15T18:20:14.217Z",
+  "task": "third-party-current",
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Fired",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked to fire: \"Shall I open the task's branch with open.js third-party-current and start it at step 0?\". Step null: before the layer was opened"
+ }
+}

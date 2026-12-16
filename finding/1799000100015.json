@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6333220f-eb35-4edd-a293-a7a61db5425e/question/1",
+ "offset": 1799000100015,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "6333220f-eb35-4edd-a293-a7a61db5425e",
+  "timestamp": "2026-12-15T19:21:03.061Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the opening review (12 points, no sign-off), Claude asked the one touching the rules text: \"Should I bring those two passages into line with 'no pins, the latest always run' in this task?\" (base-docs-hdlc's \"carried by commit\" and \"Execution is repeatable exactly\")"
+ }
+}

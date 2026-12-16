@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "24b6adf9-e4b7-47ed-9747-dd37285bd67d/question/1",
+ "offset": 1799000100065,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "24b6adf9-e4b7-47ed-9747-dd37285bd67d",
+  "timestamp": "2026-12-16T06:17:43.197Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.5's checkpoint after the cold review and five re-reviews"
+ }
+}

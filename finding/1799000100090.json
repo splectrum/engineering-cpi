@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4263d5e5-9151-498e-ac0d-3476151ebfcc/question/1",
+ "offset": 1799000100090,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "4263d5e5-9151-498e-ac0d-3476151ebfcc",
+  "timestamp": "2026-12-16T09:11:33.117Z",
+  "task": "third-party-current",
+  "step": "digest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked to start the digest: \"Shall I go ahead with the digest?\""
+ }
+}

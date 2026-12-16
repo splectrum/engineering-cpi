@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9e7865c2-4ad2-427c-8c8e-f948446cd293/correction/1",
+ "offset": 1799000100048,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "9e7865c2-4ad2-427c-8c8e-f948446cd293",
+  "timestamp": "2026-12-15T21:03:45.113Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human questioned the proposal keeping sources.sh at 13 and 14: \"why run sources three times?\""
+ }
+}

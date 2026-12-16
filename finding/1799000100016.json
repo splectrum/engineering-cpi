@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "07b61a95-5119-4e75-affe-e760b6fb6885/decision/1",
+ "offset": 1799000100016,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "07b61a95-5119-4e75-affe-e760b6fb6885",
+  "timestamp": "2026-12-15T19:21:35.040Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"yes, bring base-docs-hdlc in line with no pins\"; logged in plan's second-round checkpoint (decided)"
+ }
+}

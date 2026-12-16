@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8cd9b6e8-95f8-49b5-9c46-26bb5da422a6/approval/1",
+ "offset": 1799000100066,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "8cd9b6e8-95f8-49b5-9c46-26bb5da422a6",
+  "timestamp": "2026-12-16T06:20:48.101Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved 9.5: \"yes, commit and go to pages\""
+ }
+}

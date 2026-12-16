@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d468dc68-af5f-457c-a7f2-442f27a438b2/slip/1",
+ "offset": 1799000100003,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "d468dc68-af5f-457c-a7f2-442f27a438b2",
+  "timestamp": "2026-12-15T18:19:54.202Z",
+  "task": "third-party-current",
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: third-party-current taken up (cpi/wip/take) and fired with no sources update first: no sources.sh in the span before take or open, only a fetch of main (the same as list-labels in segment 26). Step null: before the layer was opened"
+ }
+}

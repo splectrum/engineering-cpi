@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ec2b5640-8568-4903-b72d-5c8b4578524e/correction/1",
+ "offset": 1799000000026,
+ "timestamp": "2026-12-16T09:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "ec2b5640-8568-4903-b72d-5c8b4578524e",
+  "timestamp": "2026-12-15T21:08:20.835Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "\"you do poor work, creating needless new items and refusing to apply rules\": the task leader had made the release change an item 7 instead of taking an in-scope finding in at 9.5's review, in place; withdrawn"
+ }
+}

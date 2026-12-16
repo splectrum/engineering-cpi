@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d163bd28-8297-42f3-a436-d47590be9f77/question/1",
+ "offset": 1799000100067,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "d163bd28-8297-42f3-a436-d47590be9f77",
+  "timestamp": "2026-12-16T06:35:48.590Z",
+  "task": "third-party-current",
+  "step": "pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.6's checkpoint after a cold review of four points and a re-review"
+ }
+}

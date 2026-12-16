@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "745cd4cc-211a-4f40-abfc-fcadabda9347/correction/1",
+ "offset": 1799000100061,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "745cd4cc-211a-4f40-abfc-fcadabda9347",
+  "timestamp": "2026-12-16T05:41:37.351Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/plan.md#Settled/Sources the planning list's, never a task's",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human on the workspace root rebuilt from npm at every test.js and integrate.js, and a one-off refresh inside the task: \"1. why do you need to rebuild it?\"; against Settled \"no shifting ground in a task\" (the collaborator's, the evening before). Claude: \"You don't.\""
+ }
+}

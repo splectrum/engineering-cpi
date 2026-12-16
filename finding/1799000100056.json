@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bde68aa1-5059-419c-a853-8b946fa4f913/correction/1",
+ "offset": 1799000100056,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "bde68aa1-5059-419c-a853-8b946fa4f913",
+  "timestamp": "2026-12-15T21:07:43.020Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes and I asked you to change it and you don't want to do it.\"; an in-scope finding deferred to the backlog, against the rule (deferred only on the collaborator's decision); repeated (segment 26: \"lazy rather than eager\"). Claude took it in, first as item 7, a plan reset, then within a minute in place at 9.5's review"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9474be34-53a6-43a4-ab4c-187290043169/question/1",
+ "offset": 1799000100023,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "9474be34-53a6-43a4-ab4c-187290043169",
+  "timestamp": "2026-12-15T19:32:04.188Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for plan-review's checkpoint after the reviewer's sign-off in four rounds: \"Do you approve the plan, so I can commit it and go on to step 6, setup?\""
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "145e79b9-9255-4174-a1c4-7e15ef91a69d/decision/1",
+ "offset": 1799000100057,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "145e79b9-9255-4174-a1c4-7e15ef91a69d",
+  "timestamp": "2026-12-15T21:09:52.942Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided where a set belongs: \"the 'static' resources you want are the responsibility of the context, in this case cpi-plan, the backlog management protocol.\""
+ }
+}

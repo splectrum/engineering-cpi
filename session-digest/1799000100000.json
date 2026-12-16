@@ -1,0 +1,53 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/27",
+ "offset": 1799000100000,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "start": "2026-12-15T18:17:06.796Z",
+  "end": "2026-12-16T09:14:45.124Z",
+  "tasks": [
+   "third-party-current"
+  ],
+  "steps": [
+   "open",
+   "plan",
+   "commit",
+   "plan-review",
+   "setup",
+   "update",
+   "baseline",
+   "evaluate baseline",
+   "p2p-git-upstream-fixes",
+   "bare-latest",
+   "records-without-versions",
+   "modules-latest",
+   "cpi-latest",
+   "pages",
+   "package-test",
+   "evaluate package-test",
+   "closing-review",
+   "evaluate closing-review",
+   "push",
+   "integrate",
+   "release",
+   "ripple"
+  ],
+  "stepsAgain": [
+   "plan",
+   "plan-review",
+   "cpi-latest",
+   "package-test",
+   "records-without-versions",
+   "pages",
+   "closing-review"
+  ],
+  "lastEvent": "8d28d5e3-42ed-40d5-a6e3-435233985762",
+  "summary": "third-party-current from its taking to digest. At plan the human turned the task: no versions, no pins, the latest always run (a fixed set deferred to the linux package), and corrected the task leader for writing versions back in; plan-review took four rounds. The items ran mostly clean (p2p-git's nine upstream fixes, Bare at latest, records without versions, every module latest, the pages); cpi-latest became the task's centre: the human, by questions, moved it to one central list at latest, sources the planning list's and never a task's, packages released independently with the set composed by its context, and corrected the task leader twice for deferring an in-scope change to the backlog and then making it a needless new item. A cold review and five re-reviews closed it; package-test failed once (the layer copy taken for local's tree) and the closing review once (avsc's licence, the dropped base-component-node's consequence), each routed. Local pushed, integrated and released, the organisation release split into each package's own; the task leader wrote to the layer's tool log after the handover."
+ }
+}

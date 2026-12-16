@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c3e7a1c8-7b0a-4a41-b823-295516cae2bf/question/1",
+ "offset": 1799000100013,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "c3e7a1c8-7b0a-4a41-b823-295516cae2bf",
+  "timestamp": "2026-12-15T19:14:25.310Z",
+  "task": "third-party-current",
+  "step": "plan",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for plan's checkpoint: \"Shall I record plan as done with your approval, commit, and move to step 5\""
+ }
+}

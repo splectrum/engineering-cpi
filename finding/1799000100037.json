@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "621661cb-975a-45c1-8c55-d38789f793a6/slip/1",
+ "offset": 1799000100037,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "621661cb-975a-45c1-8c55-d38789f793a6",
+  "timestamp": "2026-12-15T20:22:47.085Z",
+  "task": "third-party-current",
+  "step": "modules-latest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`checkpoint`",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: the task leader's own decision at 9.4's implementer report (the third-party page's link from resolved) logged as a checkpoint, decided, its note \"the task leader: ...\"; again at cpi-latest (20:59:53, session.sh fresh every session, \"the task leader, under the collaborator latest always run\", which the collaborator overturned at 21:01): a checkpoint is the collaborator's. The log should have carried these in the item's done notes, not as checkpoints"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "39ef5c78-f6f2-4c6a-96e5-2594cacac8ab/slip/1",
+ "offset": 1799000100082,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "39ef5c78-f6f2-4c6a-96e5-2594cacac8ab",
+  "timestamp": "2026-12-16T07:15:16.975Z",
+  "task": "third-party-current",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: the closing review's second run signed off (07:15:05) with no done of its own on that line, package-test's done before it and the first run logged only failed; a sign-off ends a line \"after its done\" (as in segment 26). The log should have held a done for closing-review's second run, by the task leader, before the reviewer's signed-off"
+ }
+}

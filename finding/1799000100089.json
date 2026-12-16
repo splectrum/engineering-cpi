@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3f86a40b-7eee-46bb-b65b-f28dc22561f2/relay/1",
+ "offset": 1799000100089,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "3f86a40b-7eee-46bb-b65b-f28dc22561f2",
+  "timestamp": "2026-12-16T09:11:01.034Z",
+  "task": "third-party-current",
+  "step": "digest",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"check if local has finished\"; local's layer (01ba194) had come back, Claude pulled it and reported 12-15"
+ }
+}

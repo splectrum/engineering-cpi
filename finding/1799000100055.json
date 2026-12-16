@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d264ac53-969a-4cd3-8444-385a187893fa/question/1",
+ "offset": 1799000100055,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "d264ac53-969a-4cd3-8444-385a187893fa",
+  "timestamp": "2026-12-15T21:07:27.993Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude conceded the static manifest is not needed but proposed deferring it: \"It's a change of its own, bigger than this task, so I'd put it on the backlog as release-per-package ... Shall I add release-per-package to the backlog and settle this task that way?\""
+ }
+}

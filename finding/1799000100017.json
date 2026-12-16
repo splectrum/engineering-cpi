@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "fb0774f8-8b36-4f91-8ad4-a52c2dc2ae29/question/1",
+ "offset": 1799000100017,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "fb0774f8-8b36-4f91-8ad4-a52c2dc2ae29",
+  "timestamp": "2026-12-15T19:22:37.684Z",
+  "task": "third-party-current",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for plan's second round: \"Two of my proposals in Settled still need your yes: 1. Step 10 uses the new tools ... 2. Latest for direct dependencies only\""
+ }
+}

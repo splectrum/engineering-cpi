@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e443f56d-18a0-4a6f-aa95-6d2f070a318c/slip/1",
+ "offset": 1799000100064,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "e443f56d-18a0-4a6f-aa95-6d2f070a318c",
+  "timestamp": "2026-12-16T05:44:52.346Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The task leader's plan.md edit for the four new Settled entries matched nothing and wrote nothing, unchecked, while its brief to the implementer and the log's checkpoint (05:45:00) said the decisions were in plan.md Settled; caught by the implementer (\"The Settled entries you named are not in plan.md yet\"), the task leader owning it (\"My earlier plan.md edit had silently missed\")"
+ }
+}

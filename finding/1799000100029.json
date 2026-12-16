@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "75962aae-d9d5-4f07-8789-57bb8977a13d/approval/1",
+ "offset": 1799000100029,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "75962aae-d9d5-4f07-8789-57bb8977a13d",
+  "timestamp": "2026-12-15T19:57:35.058Z",
+  "task": "third-party-current",
+  "step": "p2p-git-upstream-fixes",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human approved 9.1: \"yes, commit and go to bare-latest\""
+ }
+}

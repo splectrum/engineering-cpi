@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a2b7bf9c-b443-4fac-97a9-cba059262065/question/1",
+ "offset": 1799000100028,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "a2b7bf9c-b443-4fac-97a9-cba059262065",
+  "timestamp": "2026-12-15T19:55:41.669Z",
+  "task": "third-party-current",
+  "step": "p2p-git-upstream-fixes",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.1's checkpoint after a sign-off with no points"
+ }
+}

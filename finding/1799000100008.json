@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a876d511-d231-42b3-ab9b-c90cf921bbaf/correction/1",
+ "offset": 1799000100008,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "a876d511-d231-42b3-ab9b-c90cf921bbaf",
+  "timestamp": "2026-12-15T19:10:13.823Z",
+  "task": "third-party-current",
+  "step": "plan",
+  "concerns": "engineering-cpi/plan.md#Settled/No versions, no pins: the latest always run",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude's backlog line third-party-fixed-set (ad75689) said \"each entry's version or commit, taken from a release's records\" and its proposed rewording of \"Ids, not versions\" kept \"pinned\", a minute after the human's \"remove all pins\" was written in plan.md Settled; the human: \"no versions, no pins. You keep adding them where I don't want them. It is an obsession.\" Line fixed (5fe4d16), the rewording dropped; repeated (segment 26's carriers-repin correction)"
+ }
+}

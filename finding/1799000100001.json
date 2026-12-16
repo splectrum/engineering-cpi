@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9592e553-f648-49fc-9e35-2d662c90118f/slip/1",
+ "offset": 1799000100001,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "9592e553-f648-49fc-9e35-2d662c90118f",
+  "timestamp": "2026-12-15T18:17:31.733Z",
+  "task": "third-party-current",
+  "step": null,
+  "concerns": "engineering-cpi/agents/task-leader.md#/Run the steps through the dispatcher",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Asked \"what is the next task?\", Claude answered from the backlog without the dispatcher: \"I didn't confirm this with the dispatcher, cpi/next. It runs on the Bare runtime, which isn't installed in this container\", the session's Bare being at sources/haicc/bare/bin/bare; caught by Claude itself two minutes later (\"I ran cpi/next this time, using the Bare runtime the session installed\"). Step null: before the layer was opened"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ea741247-3b2d-4dfe-8434-f5e5a352a668/decision/1",
+ "offset": 1799000100043,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "ea741247-3b2d-4dfe-8434-f5e5a352a668",
+  "timestamp": "2026-12-15T20:39:39.841Z",
+  "task": "third-party-current",
+  "step": "cpi-latest",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"yes, one central list at latest\"; Settled \"One central list at latest\", scripts/third-party.json"
+ }
+}

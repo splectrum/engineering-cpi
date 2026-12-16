@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "beda88be-e5db-470e-ae28-36a3a117dedb/decision/1",
+ "offset": 1799000100012,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "beda88be-e5db-470e-ae28-36a3a117dedb",
+  "timestamp": "2026-12-15T19:13:38.673Z",
+  "task": "third-party-current",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"make the change to the module directly for those that have no 'owner'\""
+ }
+}

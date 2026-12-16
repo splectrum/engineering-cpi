@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "80a9079e-46f3-417e-88bd-91240f7a4343/question/1",
+ "offset": 1799000100035,
+ "timestamp": "2026-12-16T09:40:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 27,
+  "event": "80a9079e-46f3-417e-88bd-91240f7a4343",
+  "timestamp": "2026-12-15T20:17:35.160Z",
+  "task": "third-party-current",
+  "step": "records-without-versions",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for 9.3's checkpoint after a sign-off with no points"
+ }
+}
