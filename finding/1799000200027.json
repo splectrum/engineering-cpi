@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b66f0f79-00dc-4543-8215-8cb9baefb8f3/correction/1",
+ "offset": 1799000200027,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "b66f0f79-00dc-4543-8215-8cb9baefb8f3",
+  "timestamp": "2026-12-16T11:46:43.746Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "haiccing/base-docs-package/README.md#Handler mapping",
+  "written": null,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"you seem to be very bad at keeping documentation. I think we agreed a handler folder at package level with a json file that contains the mapping as entries (protoco, action, build, runtime, input schema, output shema)\"; written null: the folder and per-action records are documented (Handler mapping), the one file of entries with schemas is not (Claude found it nowhere)"
+ }
+}

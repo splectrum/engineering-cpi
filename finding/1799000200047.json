@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "28f3cd51-bd3f-4c32-bc51-8526f223ce2e/question/1",
+ "offset": 1799000200047,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "28f3cd51-bd3f-4c32-bc51-8526f223ce2e",
+  "timestamp": "2026-12-16T12:36:38.665Z",
+  "task": "cpi-plan",
+  "step": "dry-run",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On item 1's cold review (six points), Claude asked: \"Do you want point 1 as I recommend, with the dispatcher carrying the dry run down, and points 2 to 6 fixed as above?\""
+ }
+}

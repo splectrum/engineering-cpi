@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5276a4f9-a2b1-44fa-a2e9-b742f6fdd131/question/1",
+ "offset": 1799000200064,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "5276a4f9-a2b1-44fa-a2e9-b742f6fdd131",
+  "timestamp": "2026-12-16T14:36:26.984Z",
+  "task": "cpi-plan",
+  "step": "log",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 3's implementer raised a design point; Claude proposed cpi-task/next saying the next line from the placed entries with the unplaced reported beside it, and asked for the decision"
+ }
+}

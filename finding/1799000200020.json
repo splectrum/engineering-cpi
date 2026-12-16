@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "38d2ef37-7f74-4252-8fcc-43e5cc2c63f7/slip/1",
+ "offset": 1799000200020,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "38d2ef37-7f74-4252-8fcc-43e5cc2c63f7",
+  "timestamp": "2026-12-16T11:09:26.059Z",
+  "task": "cpi-plan",
+  "step": "plan",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`checkpoint`",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: plan's checkpoint logged approved for a plan the collaborator had not seen: the go-ahead (\"go ahead with the task\", 11:09:20) came before Claude wrote \"Restated\", the nine items, the step list and the backlog line guard-code-rule on main (\"Recording the design as you approved it ... then writing the items and the list\"); the checkpoint follows the step's done; the plan was shown only after commit. written null: whether a go-ahead on proposals stands for the step's checkpoint the rules do not say"
+ }
+}

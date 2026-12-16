@@ -1,0 +1,68 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/28",
+ "offset": 1799000200000,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "start": "2026-12-16T09:59:26.682Z",
+  "end": "2026-12-16T18:49:19.804Z",
+  "tasks": [
+   "cpi-plan"
+  ],
+  "steps": [
+   "open",
+   "plan",
+   "commit",
+   "plan-review",
+   "setup",
+   "update",
+   "baseline",
+   "evaluate baseline",
+   "evaluate update",
+   "pako-import",
+   "dry-run",
+   "protocols",
+   "evaluate protocols",
+   "log",
+   "orgs",
+   "scripts-lib",
+   "evaluate scripts-lib",
+   "backlog",
+   "plan-handlers",
+   "layer-handlers",
+   "workspace-handlers",
+   "release-handlers",
+   "pages",
+   "package-test",
+   "closing-review",
+   "evaluate closing-review",
+   "test-cleanup",
+   "push",
+   "evaluate push",
+   "integrate",
+   "evaluate integrate",
+   "release",
+   "ripple"
+  ],
+  "stepsAgain": [
+   "plan",
+   "plan-review",
+   "setup",
+   "update",
+   "baseline",
+   "protocols",
+   "scripts-lib",
+   "package-test",
+   "closing-review",
+   "push",
+   "integrate"
+  ],
+  "lastEvent": "132c1492-2d12-446c-85bf-b50c6eb05571",
+  "summary": "cpi-plan from \"what's next\" after a /clear to the start of its digest. Before the task the sources update ran first, then a grooming in which the human reshaped the backlog: log-by-hand forward only, the past cases dropped, after correcting a write-time order check as against the happy path; the guards Claude had written found on the human's question; two protocols in one package, not two packages; four lines pulled into cpi-plan. At plan the human decided complete separation (CPI's scripts unchanged, their functions added as handlers) and a static organisations list. Plan-review took six rounds and a second pass after a reset: the human refused the plan signed off after three, correcting it to the documented handler mapping and recalling a runtime handler design settled only in an earlier conversation, and decided --dry-run for the protocol actions, which brought base-package-builder and base-docs-package in. Baseline failed on pako 3 against mycelium-git; the human routed it in against Claude's recommendation, then, update stopping on base-package-runtime, had mycelium-git changed directly in the task's copies. At protocols the implementer stopped on the method-folder rule; the human corrected Claude's flat folders to a module per protocol with two-level actions, a plan reset through plan-review. The thirteen items ran with cold reviews, their design points approved one by one with the human mid-item, each checkpointed after its sign-off; scripts-lib stopped once and was routed; the closing review failed on tests leaving /tmp folders, fixed here as item 13. Three failures were logged only after the human had decided their evaluation. Local pushed (mycelium-git by hand, a route on CPI's moved base), integrated (a route) and released; the human relayed that local had finished."
+ }
+}

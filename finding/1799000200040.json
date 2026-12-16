@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "89b62d23-5eb0-49c9-bbf3-a01ac03698d3/question/1",
+ "offset": 1799000200040,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "89b62d23-5eb0-49c9-bbf3-a01ac03698d3",
+  "timestamp": "2026-12-16T12:10:52.072Z",
+  "task": "cpi-plan",
+  "step": "evaluate baseline",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Baseline failed (pako 3.0.3 without a default export against mycelium-git's default import); Claude logged the failure, committed, and asked: \"Which do you want: route into this task, or halt and fix first?\", recommending halt (\"I'd take option 2\")"
+ }
+}

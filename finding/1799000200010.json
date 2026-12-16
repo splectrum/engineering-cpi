@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "505c00bd-aacc-45cd-9513-da33652bb979/decision/1",
+ "offset": 1799000200010,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "505c00bd-aacc-45cd-9513-da33652bb979",
+  "timestamp": "2026-12-16T10:27:59.946Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the task's shape: \"we are not going to create two packages. We are going to create two protocols in one package which is ok because they share the same overall concern.\"; cpi-base-task and cpi-base-plan dropped from the cpi-plan line. Step null: before the layer was opened"
+ }
+}

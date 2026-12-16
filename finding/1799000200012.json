@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e7eb4881-0a02-4d58-a5d1-52dcba985d03/approval/1",
+ "offset": 1799000200012,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "e7eb4881-0a02-4d58-a5d1-52dcba985d03",
+  "timestamp": "2026-12-16T10:30:01.777Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Fired",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes please. And the next task will then cover 1-4?\"; the grooming committed on main, cpi/wip/take cpi-plan run and open.js cpi-plan run (a9157a6). Step null: given before open.js ran"
+ }
+}

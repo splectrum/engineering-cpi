@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "0575029c-805f-475f-92c6-d4000ec12c89/correction/1",
+ "offset": 1799000200005,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "0575029c-805f-475f-92c6-d4000ec12c89",
+  "timestamp": "2026-12-16T10:23:15.104Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Happy path, exceptions apart",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human corrected the proposed write-time order check: \"do you think the time of writing the log entry is the moment it should check that. That is not happy path, you are not following the rules\"; Claude conceded it broke \"Validated at the boundary, not inside\" and \"Happy path, exceptions apart\". Step null: before the layer was opened"
+ }
+}

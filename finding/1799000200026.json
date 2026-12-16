@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d3d44ca1-7a86-471a-906a-f1efbd8c2712/correction/1",
+ "offset": 1799000200026,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "d3d44ca1-7a86-471a-906a-f1efbd8c2712",
+  "timestamp": "2026-12-16T11:43:54.713Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "haiccing/base-docs-package/README.md#Handler mapping",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Not approving the plan, the human asked \"are you using the handler mapping?\" and then: \"there should be a central handler mapping, format already decided and documented. protocol actions invoked from the package are in <protocol>/<acction> <args> format, the same as in haicc\"; the plan had invented --line and --check outside the documented mapping and had handlers calling each other's functions"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b3a17e93-05a0-4dc0-983f-b0f0da135150/decision/1",
+ "offset": 1799000200008,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "b3a17e93-05a0-4dc0-983f-b0f0da135150",
+  "timestamp": "2026-12-16T10:26:07.228Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the bundle: \"so, can we take 2 in with 3 and 4?\" (after \"could we do 2, 3 and 4 together, does that make sense?\"); log-by-hand, org-roles-from-sources and scripts-into-packages pulled into cpi-plan. Step null: before the layer was opened"
+ }
+}

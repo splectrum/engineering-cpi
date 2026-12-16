@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "462cf48b-dde6-4bdd-b501-0b2428ace966/question/1",
+ "offset": 1799000200068,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "462cf48b-dde6-4bdd-b501-0b2428ace966",
+  "timestamp": "2026-12-16T14:49:25.663Z",
+  "task": "cpi-plan",
+  "step": "orgs",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On item 4's cold review, Claude asked: \"Do you approve 1 and 3 as proposed?\" (orgs.json in CPI's README layout; orgs.json the one source of organisations)"
+ }
+}

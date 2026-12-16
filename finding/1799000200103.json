@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1e2bbeef-2a9a-4174-b43b-21ade5859804/decision/1",
+ "offset": 1799000200103,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "1e2bbeef-2a9a-4174-b43b-21ade5859804",
+  "timestamp": "2026-12-16T18:03:44.142Z",
+  "task": "cpi-plan",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"Fix it here\"; logged as closing-review failed and its evaluation's done, outcome route: a plan reset, item 13 test-cleanup; placed by the walk at closing-review, its failed line logged after"
+ }
+}

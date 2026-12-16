@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "22176337-9966-47c6-af1c-ab7aa4c115c4/slip/1",
+ "offset": 1799000200112,
+ "timestamp": "2026-12-16T16:01:59.785Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "22176337-9966-47c6-af1c-ab7aa4c115c4",
+  "timestamp": "2026-12-16T16:01:59.785Z",
+  "task": "cpi-plan",
+  "step": "plan-handlers",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "the same at item 7: Settled's dry-run wording fixed in place by the task leader, no done of its own, named in the checkpoint's note"
+ }
+}

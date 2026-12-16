@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "01898cf2-821a-4463-8580-52c744308047/slip/1",
+ "offset": 1799000200108,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "01898cf2-821a-4463-8580-52c744308047",
+  "timestamp": "2026-12-16T18:19:32.841Z",
+  "task": "cpi-plan",
+  "step": "push",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude's cpi/next on cloud wrote a tool-log line after the handover to local: \"The `cpi/next` I just ran wrote a tool-log line after the handover commit, which the rules count as a slip; discarding that uncommitted line\"; caught and undone by Claude itself; the line is not in log.jsonl"
+ }
+}

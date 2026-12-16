@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "13e0e190-7f6e-4baa-b43a-92dc085cd825/relay/1",
+ "offset": 1799000200109,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "13e0e190-7f6e-4baa-b43a-92dc085cd825",
+  "timestamp": "2026-12-16T18:46:35.704Z",
+  "task": "cpi-plan",
+  "step": "digest",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human carried local's state to cloud: \"local finished\"; push (routed once, CPI's base), integrate (routed once) and release done on local, its session not in this transcript"
+ }
+}

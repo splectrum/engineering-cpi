@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bc815b3d-4f52-46b4-89c0-991d71c02d87/question/1",
+ "offset": 1799000200079,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "bc815b3d-4f52-46b4-89c0-991d71c02d87",
+  "timestamp": "2026-12-16T15:20:41.899Z",
+  "task": "cpi-plan",
+  "step": "scripts-lib",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for item 5's checkpoint, after re-running CPI's script tests itself"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "39880018-e0bd-487e-98f3-d90de1f145df/question/1",
+ "offset": 1799000200062,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "39880018-e0bd-487e-98f3-d90de1f145df",
+  "timestamp": "2026-12-16T14:29:44.880Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for item 2's checkpoint: \"Do you approve item 2, with that left to item 3, so I can log your checkpoint and commit?\""
+ }
+}

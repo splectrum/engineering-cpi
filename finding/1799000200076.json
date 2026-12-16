@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ab68ebbe-d55f-435a-8d05-4099e4aff3e3/decision/1",
+ "offset": 1799000200076,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "ab68ebbe-d55f-435a-8d05-4099e4aff3e3",
+  "timestamp": "2026-12-16T15:12:00.322Z",
+  "task": "cpi-plan",
+  "step": "scripts-lib",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"clean the folders manually\"; 647 /tmp/cpi-layer-* folders removed. The leaking tests, in this task's own module, were fixed at item 8 on its reviewer's point, and mycelium-git's at item 13 after the closing review"
+ }
+}

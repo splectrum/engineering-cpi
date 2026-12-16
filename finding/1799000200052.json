@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c437baaa-e6bf-41bb-87ed-09e854fb2f7b/slip/1",
+ "offset": 1799000200052,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "c437baaa-e6bf-41bb-87ed-09e854fb2f7b",
+  "timestamp": "2026-12-16T12:51:59.627Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: item 2's stop (12:51:59) not logged as failed until 14:12:30, after the collaborator had decided its evaluation (a module each protocol, two-level names): the log said nothing of the failure for 80 minutes, the evaluation's decision made with no failed line before it"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d9c5118f-6e14-4c76-866d-d987de9e6173/question/1",
+ "offset": 1799000200049,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "d9c5118f-6e14-4c76-866d-d987de9e6173",
+  "timestamp": "2026-12-16T12:45:24.714Z",
+  "task": "cpi-plan",
+  "step": "dry-run",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for item 1's checkpoint: \"Do you approve item 1, with that point left as is, so I can log your checkpoint and commit?\" (the non-string word in exec.run left unchecked)"
+ }
+}

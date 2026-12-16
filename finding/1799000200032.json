@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d0ac0323-3b5e-410b-812b-c2b2360211e3/question/1",
+ "offset": 1799000200032,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "d0ac0323-3b5e-410b-812b-c2b2360211e3",
+  "timestamp": "2026-12-16T11:54:06.954Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude laid out the widening (builder, docs, a new item dry-run) and asked: \"Shall I put that into the plan, together with the handler-mapping corrections from my last message, and send it back to the review\""
+ }
+}

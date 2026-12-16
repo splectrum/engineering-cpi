@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0ac61e82-618f-4ae2-a5e3-b7f020403c2f/question/1",
+ "offset": 1799000200018,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "0ac61e82-618f-4ae2-a5e3-b7f020403c2f",
+  "timestamp": "2026-12-16T11:00:15.727Z",
+  "task": "cpi-plan",
+  "step": "plan",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude put its proposals for the 39 open questions (cpi kept beside the new protocols, names, commits, add, the scripts as handlers, guards, the log, orgs, guard-rule's code rule back to the backlog) and asked: \"Which of these do you want changed, and do you want this task kept whole or split?\""
+ }
+}

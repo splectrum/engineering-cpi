@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c19a618f-92e6-4c8f-9eb6-f1657f6ecffa/approval/1",
+ "offset": 1799000200022,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "c19a618f-92e6-4c8f-9eb6-f1657f6ecffa",
+  "timestamp": "2026-12-16T11:37:51.674Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes\" to the 16 closures; logged as plan's second-round checkpoint (approved); placed by the walk at plan-review"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2c1d516e-e3cb-4ddd-920f-6135f55addf4/question/1",
+ "offset": 1799000200045,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "2c1d516e-e3cb-4ddd-920f-6135f55addf4",
+  "timestamp": "2026-12-16T12:23:53.942Z",
+  "task": "cpi-plan",
+  "step": "pako-import",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for item 12's checkpoint after the sign-off: \"Do you approve item 12, so I can log your checkpoint, commit, and run baseline again for both packages?\""
+ }
+}

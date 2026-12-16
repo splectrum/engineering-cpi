@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "133edf09-8112-4a73-b3da-82f07801b398/question/1",
+ "offset": 1799000200001,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "133edf09-8112-4a73-b3da-82f07801b398",
+  "timestamp": "2026-12-16T10:00:02.476Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After /clear and \"what's next\", Claude laid out the planning list's \"Before a task\" and asked: \"Should I run the sources update and the grooming, then take up `cpi-plan` and open its layer? Or do you want a different line next?\". Step null: before the layer was opened"
+ }
+}

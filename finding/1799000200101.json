@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "69c5e8fc-1253-4757-8349-219e3151a84c/question/1",
+ "offset": 1799000200101,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "69c5e8fc-1253-4757-8349-219e3151a84c",
+  "timestamp": "2026-12-16T18:00:32.681Z",
+  "task": "cpi-plan",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The closing review's one blocking point (item 12's new mycelium-git test, and the older ones, leaving /tmp folders); Claude asked: \"Should the `/tmp` cleanup be fixed in this task or deferred to `runtime-package`?\""
+ }
+}

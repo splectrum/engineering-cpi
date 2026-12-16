@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "01c5c091-86c6-4868-8890-ebc4bb19e2c4/slip/1",
+ "offset": 1799000200111,
+ "timestamp": "2026-12-16T14:45:06.791Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "01c5c091-86c6-4868-8890-ebc4bb19e2c4",
+  "timestamp": "2026-12-16T14:45:06.791Z",
+  "task": "cpi-plan",
+  "step": "log",
+  "concerns": "splectrum/engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "the task leader fixed plan.md's text in place at item 3's review (second round 4, item 3) with no done of its own; named only in the checkpoint's note. The log should have held a done by task-leader for the in-place fix before the reviewer's sign-off"
+ }
+}

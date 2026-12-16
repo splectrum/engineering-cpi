@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "eff2e036-239d-4837-82fb-bc55e37c5cc1/approval/1",
+ "offset": 1799000200088,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "eff2e036-239d-4837-82fb-bc55e37c5cc1",
+  "timestamp": "2026-12-16T16:17:28.715Z",
+  "task": "cpi-plan",
+  "step": "layer-handlers",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes\"; recorded in Settled \"At item 8's review\"; not logged (mid-item)"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "dd6d0ead-35e6-4141-81ff-8029213db892/question/1",
+ "offset": 1799000200023,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "dd6d0ead-35e6-4141-81ff-8029213db892",
+  "timestamp": "2026-12-16T11:40:01.575Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the re-review's A-C, Claude asked: \"Shall I apply these three, commit, and ask the reviewer for its sign-off?\""
+ }
+}

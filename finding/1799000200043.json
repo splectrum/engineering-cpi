@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2015b5dc-3c17-42f8-ad28-00a34fa528e9/question/1",
+ "offset": 1799000200043,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "2015b5dc-3c17-42f8-ad28-00a34fa528e9",
+  "timestamp": "2026-12-16T12:14:01.778Z",
+  "task": "cpi-plan",
+  "step": "evaluate update",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "update.js base-package-runtime stopped (mycelium-xpath's moved-on tests); Claude asked between halting for a base-package-runtime task first (\"I recommend option 1\") and fixing mycelium-git directly in the carried copies, \"a departure that only you can approve\""
+ }
+}

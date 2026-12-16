@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8a4dcccb-c07b-4a34-b54a-20439a79fdd6/decision/1",
+ "offset": 1799000200041,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "8a4dcccb-c07b-4a34-b54a-20439a79fdd6",
+  "timestamp": "2026-12-16T12:12:48.635Z",
+  "task": "cpi-plan",
+  "step": "evaluate baseline",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "After asking \"are those modules still version pinned?\" (no: latest), the human decided against Claude's recommendation: \"route it in\"; logged as the evaluation's done, outcome route; written true: the evaluation's outcome its own"
+ }
+}

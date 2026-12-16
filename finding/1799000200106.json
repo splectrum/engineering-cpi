@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "0517858e-49f9-4c6b-9a52-131abe9ed5c9/question/1",
+ "offset": 1799000200106,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "0517858e-49f9-4c6b-9a52-131abe9ed5c9",
+  "timestamp": "2026-12-16T18:19:03.592Z",
+  "task": "cpi-plan",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for closing-review's checkpoint: \"Do you approve closing-review, so I can commit and hand over to local?\""
+ }
+}

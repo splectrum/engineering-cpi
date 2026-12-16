@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "30f1db66-1926-4419-b472-27d063cf8203/correction/1",
+ "offset": 1799000200054,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "30f1db66-1926-4419-b472-27d063cf8203",
+  "timestamp": "2026-12-16T14:11:09.681Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": "haiccing/base-docs-package/README.md#Handler mapping",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"and the format is protocol/action , only two level. not three\"; the plan kept list/route, wip/take three-level names after the human had given the <protocol>/<action> form at plan-review (11:43) and Settled's fourth round had written it"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9be87524-bc40-498c-893c-a0011befa7f9/decision/1",
+ "offset": 1799000200056,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "9be87524-bc40-498c-893c-a0011befa7f9",
+  "timestamp": "2026-12-16T14:12:10.669Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"good, and the modules could be base-engineering-cpi-plan and -task\"; logged as plan's seventh-round checkpoint (decided) after the failure and its evaluation (route)"
+ }
+}

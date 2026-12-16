@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "cfddc6e9-0958-42a6-8c9c-ba503d6cb077/question/1",
+ "offset": 1799000200025,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "cfddc6e9-0958-42a6-8c9c-ba503d6cb077",
+  "timestamp": "2026-12-16T11:41:28.386Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After the reviewer's sign-off in three rounds, Claude asked: \"Do you approve the plan as settled, so I can log your checkpoint on plan-review, commit, and go on to setup?\""
+ }
+}

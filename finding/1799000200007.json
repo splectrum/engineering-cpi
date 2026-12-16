@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "9d54d12f-4960-4d97-8e6e-1febe0bdace4/correction/1",
+ "offset": 1799000200007,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "9d54d12f-4960-4d97-8e6e-1febe0bdace4",
+  "timestamp": "2026-12-16T10:24:09.984Z",
+  "task": "cpi-plan",
+  "step": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Validated at the boundary, not inside",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"Have you put other guards in that shouldn't be there?\"; Claude listed guards in CPI's scripts and the module (close.js, commit.js, publish.js, integrate.js, the info-only check in four places, ...), written earlier against the rule; they went into the task (guard-rule pulled in). Step null: before the layer was opened"
+ }
+}

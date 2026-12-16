@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "64e27f3e-2e61-4e51-b8c1-da5161437029/slip/1",
+ "offset": 1799000200042,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "64e27f3e-2e61-4e51-b8c1-da5161437029",
+  "timestamp": "2026-12-16T12:13:27.477Z",
+  "task": "cpi-plan",
+  "step": "update",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Module update and baseline first",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "Claude routed base-package-runtime in without its update line: \"I left `update` out of the route. `base-package-runtime`'s carried modules are behind their sources\"; caught by Claude itself, the line added below the position and said in the log"
+ }
+}

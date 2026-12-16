@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "a11baefd-5d7f-4f82-9d4b-89073d6b2f7d/approval/1",
+ "offset": 1799000200063,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "a11baefd-5d7f-4f82-9d4b-89073d6b2f7d",
+  "timestamp": "2026-12-16T14:29:51.572Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes\"; logged as protocols' checkpoint (approved, the error wording left to item 3)"
+ }
+}

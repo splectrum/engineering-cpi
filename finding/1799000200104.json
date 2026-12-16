@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "bbb68790-37db-41b5-9094-954b8062e08f/question/1",
+ "offset": 1799000200104,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "bbb68790-37db-41b5-9094-954b8062e08f",
+  "timestamp": "2026-12-16T18:09:53.820Z",
+  "task": "cpi-plan",
+  "step": "test-cleanup",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked for item 13's checkpoint"
+ }
+}

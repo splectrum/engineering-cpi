@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "243fd772-db2c-4255-89df-167c1f2db1db/correction/1",
+ "offset": 1799000200029,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "243fd772-db2c-4255-89df-167c1f2db1db",
+  "timestamp": "2026-12-16T11:50:14.302Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/backlog/README.md",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"sorry, it was discussed and decided. There is even a task to implement it across all packages on the backlog.\"; Claude had proposed writing the design into base-docs-vision as if open, where the backlog lines handler-mapping-everywhere and runtime-mapping already held it"
+ }
+}

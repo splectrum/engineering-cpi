@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "199c68bc-21ca-493c-b6c9-9b3f1921cbac/correction/1",
+ "offset": 1799000200110,
+ "timestamp": "2026-12-16T11:42:00.481Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "199c68bc-21ca-493c-b6c9-9b3f1921cbac",
+  "timestamp": "2026-12-16T11:42:00.481Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "haiccing/base-docs-package/README.md#Handler mapping",
+  "written": true,
+  "by": [
+   "task-leader"
+  ],
+  "what": "at plan-review's checkpoint, after the reviewer's sign-off: the plan did not state the documented handler mapping; the human asking whether it was used"
+ }
+}

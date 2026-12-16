@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bc9c93a0-5853-4467-841f-1e5ae4c0e45b/context-lost/1",
+ "offset": 1799000200028,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "bc9c93a0-5853-4467-841f-1e5ae4c0e45b",
+  "timestamp": "2026-12-16T11:48:27.506Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"we discussed how the runtime would create the runtime package handler structure transferring all runtime flagged handlers from the main package plus list and the also the non-runtime handlers of the main package.\"; Claude: \"That design isn't written down anywhere I can find\": a decision settled only in an earlier conversation"
+ }
+}

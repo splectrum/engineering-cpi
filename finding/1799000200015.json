@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4dece7b8-329a-4558-8fe4-8c573cb594dd/decision/1",
+ "offset": 1799000200015,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "4dece7b8-329a-4558-8fe4-8c573cb594dd",
+  "timestamp": "2026-12-16T10:57:28.534Z",
+  "task": "cpi-plan",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided the design after the researcher's findings: \"scripts remain in place and are in splectrum/engineering-cpi. The scripts will be added to haiccing/engineering-cpi. So there is complete separation ... You can put a static list in cpi main.\"; recorded in plan.md Settled (complete separation; orgs as a static list)"
+ }
+}

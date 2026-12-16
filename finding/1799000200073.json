@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "da8ea285-11e4-4cad-9b0a-39a5f9f6cbaf/slip/1",
+ "offset": 1799000200073,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "da8ea285-11e4-4cad-9b0a-39a5f9f6cbaf",
+  "timestamp": "2026-12-16T14:54:18.823Z",
+  "task": "cpi-plan",
+  "step": "scripts-lib",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Uncaught: item 5's stop (14:54) logged as failed only after the collaborator's decision (15:01:13), as Claude planned: \"How I'd log it: the stop as a failure, then an evaluation recording your decision\""
+ }
+}

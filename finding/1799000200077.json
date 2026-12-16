@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d029ad68-dfa7-49b9-9e6c-32e3db02b606/question/1",
+ "offset": 1799000200077,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "d029ad68-dfa7-49b9-9e6c-32e3db02b606",
+  "timestamp": "2026-12-16T15:15:50.199Z",
+  "task": "cpi-plan",
+  "step": "scripts-lib",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On item 5's cold review, Claude asked: \"Points 3 and 4 are straightforward fixes. Do you approve 1 and 2 as proposed?\" (pushCopy's refusal on a path of its own; the builder's output through exec.log)"
+ }
+}

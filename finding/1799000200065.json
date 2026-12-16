@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bff5d44c-b535-4f78-8aa4-58f84a1648e8/approval/1",
+ "offset": 1799000200065,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "bff5d44c-b535-4f78-8aa4-58f84a1648e8",
+  "timestamp": "2026-12-16T14:38:14.052Z",
+  "task": "cpi-plan",
+  "step": "log",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes, the log should append only\"; recorded in Settled \"At item 3\"; not logged (mid-item)"
+ }
+}

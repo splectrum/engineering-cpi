@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ff05ebdd-ba37-4f8b-b218-4f01732990eb/decision/1",
+ "offset": 1799000200031,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "ff05ebdd-ba37-4f8b-b218-4f01732990eb",
+  "timestamp": "2026-12-16T11:53:53.358Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided: \"implement the same flag for the protocol actions.\"; a record's dryRun, the builder's dispatcher changed, base-package-builder and base-docs-package brought into the task"
+ }
+}

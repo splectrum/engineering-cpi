@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "93f40cac-c4ff-45de-8e2b-c5f25883b19f/question/1",
+ "offset": 1799000200013,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "93f40cac-c4ff-45de-8e2b-c5f25883b19f",
+  "timestamp": "2026-12-16T10:30:51.110Z",
+  "task": "cpi-plan",
+  "step": "open",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked: \"Shall I log `open` and start plan with the researcher?\"; the layer opened, its log still empty"
+ }
+}

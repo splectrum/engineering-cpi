@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a5b30d04-e7e0-4109-a09d-66852bb0bfe0/question/1",
+ "offset": 1799000200058,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "a5b30d04-e7e0-4109-a09d-66852bb0bfe0",
+  "timestamp": "2026-12-16T14:15:41.298Z",
+  "task": "cpi-plan",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the plan-review's 5 points after the reset, Claude proposed the closures and asked for approval"
+ }
+}

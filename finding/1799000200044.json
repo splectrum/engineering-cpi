@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ec162163-24ba-44b4-b42f-7e11179fa432/decision/1",
+ "offset": 1799000200044,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "ec162163-24ba-44b4-b42f-7e11179fa432",
+  "timestamp": "2026-12-16T12:18:32.062Z",
+  "task": "cpi-plan",
+  "step": "evaluate update",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Work/Localised, then the ripples",
+  "written": false,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human decided against the recommendation: \"do 2.: update here so the task carries on. we tackle the runtime package next combining it with the handler mapping.\"; mycelium-git changed outside its principal package, a known conflict recorded in Settled; logged as the evaluation's done, outcome resume"
+ }
+}

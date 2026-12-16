@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "31a27879-9c5b-430c-b7f0-a349aae81157/question/1",
+ "offset": 1799000200016,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "31a27879-9c5b-430c-b7f0-a349aae81157",
+  "timestamp": "2026-12-16T10:57:54.890Z",
+  "task": "cpi-plan",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked three confirmations: the package's name (\"You wrote `haiccing/engineering-cpi`... Is that the one you mean\"), the orgs list with roles, and a backlog line for the switch-over"
+ }
+}

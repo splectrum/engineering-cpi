@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c4bce474-0a8e-447c-991d-c091024fae77/correction/1",
+ "offset": 1799000200053,
+ "timestamp": "2026-12-16T18:55:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 28,
+  "event": "c4bce474-0a8e-447c-991d-c091024fae77",
+  "timestamp": "2026-12-16T14:10:16.124Z",
+  "task": "cpi-plan",
+  "step": "protocols",
+  "concerns": "haiccing/base-docs-vision/README.md#Type system/One exposing package",
+  "written": true,
+  "by": [
+   "task-leader",
+   "fresh-agent"
+  ],
+  "what": "The human rejected Claude's recommended flat method folders: \"why flat method folders, why don't you put the code in a module?\"; Claude: \"Because I was working inside the one module and didn't look past it ... it fits what's documented\" (One exposing package)"
+ }
+}
