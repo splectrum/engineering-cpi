@@ -47,7 +47,7 @@ own `CLAUDE.md` says where to look in it.
 
 - **CPI's changes in a task**: a task's changes to CPI's own pages, profiles and scripts are made in a layer of their own, `main-update/<label>`.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
-- **Committed with the task**: committed and pushed alongside the task's layer.
+- **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
 
 ## The workspace

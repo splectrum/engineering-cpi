@@ -6,9 +6,9 @@ Follow the rules. This layer is one task's. Where to look:
   log, `steps.jsonl` (what was done), its plan, `plan.md`, and its
   research, `research/` (the detail of `plan.md`'s "Found"); run by its
   task leader (`engineering-cpi`'s `agents/README.md`, its brief
-  `agents/task-leader.md`), the next line through the dispatcher,
+  `agents/task-leader.md`), the next line,
   `cpi/task/next` (`engineering-cpi`'s `docs/execution/steps.md`, "The
-  dispatcher").
+  next line").
 - Its packages and additional repositories: `workspace/`; what it
   changes is made there only, never in `sources/` (`engineering-cpi`'s
   `docs/execution/layers.md`, "The workspace").

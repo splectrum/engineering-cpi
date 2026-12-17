@@ -16,7 +16,7 @@ grooming (agile's), before a task:
   label once ("Pulling in");
   the first the next.
 - **The next chosen**: the backlog's first (`cpi/plan/next` on `main`:
-  `docs/execution/steps.md`, "The dispatcher").
+  `docs/execution/steps.md`, "The next line").
 - **A task taking in several lines**: a line of its own under a new
   label, the next, its closing clause naming them
   ("Pulling in"); each kept as

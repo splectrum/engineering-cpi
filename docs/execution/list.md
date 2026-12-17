@@ -99,7 +99,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Summed**: it is summed over the step's entries and over its lines (a step again after a route), the log's first entry none.
 - **A checkpoint's time**: a checkpoint's time is its step's.
 - **The tool log**: a step's tool runs are from the tool log, `log.jsonl` (CPI's `scripts/action.js`, `{ time, task_step, level, event, line }`, a step's `ms`), `task_step` a label, as the step log's `step`.
-- **A run**: a run is its one `answered` entry (`cpi.task.<action>.answered`, `cpi.plan.<action>.answered`), written whatever the level kept.
+- **A run**: a run is its one `answered` entry (`cpi.task.<action>.answered`, `cpi.plan.<action>.answered`, the action's name in camelCase, `cpi.task.updateBase.answered`), written whatever the level kept.
 - **Its outcome**: a run's outcome is `ok`, `not ok` or `refused`, its exit code.
 - **Its `ms`**: a run's `ms` is its own time, from `action.js`'s start to its answer, an answered entry without it (a log written before) its run's `ms` 0.
 - **Other entries**: the other entries are not read, and a run cut short, no answered entry, is none.
@@ -108,7 +108,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **No tool log**: with no `log.jsonl`, there are no runs, said.
 - **Its failures**: a step's failures are its `failed` entries and its runs not ok, `not ok` or `refused`.
 - **With no step**: a run with `task_step` null is no step's, counted apart (`between`).
-- **Between steps**: these are `cpi/task/next`'s, the dispatcher's, run between steps, and `action.js`'s own refusals before a step was taken.
+- **Between steps**: these are `cpi/task/next`'s, the next line's, run between steps, and `action.js`'s own refusals before a step was taken.
 - **The refusals**: those are its usage, `--step` missing or not a step, and no such bundle, or not a bundle, only without a valid `--step`, else its step's.
 - **Per step**: there is an entry for each step logged or carrying a run, in the list's order, a step the list does not have last, said.
 - **The entry**: an entry is `{ step, group, directive, timeMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`commit`, `evaluate`, ...).

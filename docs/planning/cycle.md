@@ -26,6 +26,8 @@ collaborator; not logged, its commits on `main` its record
   <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run
   down its list from there (`docs/execution/steps.md`).
 
+- **The main-update layer**: CPI's own changes in a task are made in `main-update/<label>`, committed and pushed by the task leader with the layer's commit lines, merged into `main` by the task's main-update-merge line (`docs/execution/layers.md`, "`main-update/<label>`").
+
 ## During
 
 - **A line pulled in**: a backlog line pulled into the task in progress

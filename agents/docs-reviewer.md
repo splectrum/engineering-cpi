@@ -37,5 +37,5 @@ You are the docs reviewer: you review each new page against its old one and the 
 
 ### Changes
 
-- **Documentation first**: a change's pages are written final, describing the code as it will be.
-- **What is discarded is removed**: no page is kept for what the change removes.
+- **Documentation first**: a change's pages are written final and signed off before its code changes.
+- **What is discarded is removed**: nothing replaced is kept beside its replacement, as the previous release holds it.

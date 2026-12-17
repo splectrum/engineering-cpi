@@ -111,7 +111,7 @@ its position; `by` the actor (`task-leader`, `implementer`, `reviewer`,
   `task-leader`, `with: "collaborator"` (on a `signed-off` only);
 - **The words `the reviewer`**: a review line's action keeps them, a
   profile's name beside them (`the reviewer, the docs reviewer's
-  profile`), the dispatcher awaiting a sign-off on those words alone;
+  profile`), the next line awaiting a sign-off on those words alone;
 - **`checkpoint`**: a `C` step's checkpoint, the collaborator's, an
   entry of its own, `by` `task-leader`, its `outcome` `approved` or
   `decided`: after the step's `done` (a sign-off step's `signed-off`),
@@ -145,20 +145,20 @@ digests"); on the side in hand ("The sides"). Who wrote an entry and
 where it falls not judged, the task leader's (`agents/task-leader.md`);
 its format checked (`list.md`, "List and
 log", "The format checked"). A line appended by hand, from the layer's
-root, on haicc's Bare (`sources/haicc/bare/bin/bare`):
-`bare -e "import('<cpi>/sources/code/pear-full-square/base-engineering-cpi/index.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<label>', by: '<by>', note: '<note>' }))"`.
+root: `cpi/task/log <event> <label> <by> <note>`, the action for entries
+made by hand.
 Opened empty with the layer (`open.js`, at open), its first entry
 open's. A line's commit: "Commit points". The log ends at the commit
-line after digest's, the handover to local; close, the layer deleted,
-follows it: not logged, the layer it would be logged in what it
-deletes. Where it goes: `layers.md`, "The logs".
+line after digest's, the handover to local; main-update-merge and
+close follow it, not logged: the merge on `main`, close deleting the
+layer it would be logged in. Where it goes: `layers.md`, "The logs".
 
 **Read with the list**, the two walked together, each entry placed at
 the first line with its label from the position down (from the line
 below a halted position), nothing judged: `list.md`, "List and log", "The walk places" and "Its
 limit".
 
-## The dispatcher
+## The next line
 
 `cpi/task/next`, `base-engineering-cpi`'s entry on a layer (`cpi/plan/next` on `main`), reading only, run by the
 task leader from the layer's root through `scripts/action.js` on the
