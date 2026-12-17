@@ -2,15 +2,16 @@
 // base-engineering-cpi's module (test/cpi.js; the format:
 // docs/execution/steps.md, "The template and the task's copy"): every line
 // in the format, by its label, in order, numbered for order (2, 4-16), the
-// rest the planning list's (docs/planning/cycle.md); its commit lines, the
-// template's, after plan, plan-review, implementation, closing-review, the
-// last line on a side before a side change (ripple) and digest, each on
-// the side of the line before it, each of the same text but its side; a
-// last line, close, close.js, local, unnumbered; the directives and sides
-// the defaults (`N/A` the task's copy's only); the sign-off lines those
-// whose action names the reviewer; plan-review, implementation and
-// closing-review carrying their routes; plan's action the researcher
-// first, its profile in agents/ (researcher.md).
+// rest the planning list's (docs/planning/cycle.md), main-update and
+// main-update-merge unnumbered; its commit lines, the template's, after
+// plan, plan-review, items, closing-review, the last line on a side before
+// a side change (ripple) and digest, each on the side of the line before
+// it, each of the same text but its side; a last line, close, close.js,
+// local, unnumbered; the directives and sides the defaults (`N/A` the
+// task's copy's only); the sign-off lines those whose action names the
+// reviewer (plan-review, items, closing-review), each carrying its route;
+// plan's action the task leader with the collaborator; the items line
+// naming the researcher, its profile in agents/ (researcher.md).
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/template.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import { readFileSync } from 'bare-fs'
@@ -19,10 +20,10 @@ import { moduleOf } from './cpi.js'
 const { readList, routeOf, isCommit, named, signs } = await moduleOf()
 const file = new URL('../../model-task/steps.md', import.meta.url).pathname
 // the list's lines, in order, by label, each its number (none: '')
-const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['update', '7'], ['baseline', '8'], ['implementation', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['integrate', '13'], ['release', '14'], ['ripple', '15'], ['commit', ''], ['digest', '16'], ['commit', ''], ['close', '']]
-const C = ['plan', 'plan-review', 'implementation', 'closing-review', 'digest']
-const LOCAL = ['push', 'integrate', 'release', 'ripple', 'close']
-const SIGNS = ['plan-review', 'implementation', 'closing-review']
+const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['integrate', '13'], ['release', '14'], ['ripple', '15'], ['commit', ''], ['digest', '16'], ['commit', ''], ['main-update-merge', ''], ['close', '']]
+const C = ['plan', 'plan-review', 'items', 'closing-review', 'digest']
+const LOCAL = ['push', 'integrate', 'release', 'ripple', 'main-update-merge', 'close']
+const SIGNS = ['plan-review', 'items', 'closing-review']
 
 const failures = []
 const fail = why => failures.push(why)
@@ -57,7 +58,7 @@ const close = steps.at(-1)
 if (close && (close.number || close.label !== 'close' || close.directive !== 'A' || close.side !== 'local' || close.action !== '`close.js`')) fail(`the last line not close, unnumbered, [A local], \`close.js\`: ${close.text}`)
 
 const step = label => steps.find(s => s.label === label)
-const routes = { 'plan-review': 'plan,commit,plan-review', implementation: 'item n', 'closing-review': 'commit,item n,package-test,closing-review' }
+const routes = { 'plan-review': 'plan,commit,plan-review', items: 'item n', 'closing-review': 'commit,item n,package-test,closing-review' }
 for (const [label, route] of Object.entries(routes)) {
   let r = null
   try { r = step(label) && routeOf(step(label)) } catch (err) { fail(`${label}: ${err.message}`) }
@@ -65,7 +66,9 @@ for (const [label, route] of Object.entries(routes)) {
 }
 
 const plan = step('plan')
-if (plan && !/^the researcher, then /.test(plan.action)) fail(`plan: action "${plan.action}", not the researcher first`)
+if (plan && plan.action !== 'the task leader with the collaborator') fail(`plan: action "${plan.action}", not the task leader with the collaborator`)
+const items = step('items')
+if (items && !/\(the researcher, then /.test(items.what)) fail('items: its research line not the researcher first')
 const profile = new URL('../../agents/researcher.md', import.meta.url).pathname
 let text = ''
 try { text = readFileSync(profile, 'utf8') } catch (err) { fail(`agents/researcher.md: ${err.message}`) }

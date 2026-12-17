@@ -2,11 +2,11 @@
 // only commits but open.js's, each a line of its list labelled commit,
 // `- [A <side>] commit: the layer committed and pushed (`commit.js`)` (the
 // template's, added or removed by the task leader; a route's, printed by
-// cpi/list/route: base-engineering-cpi). It commits what came before it:
+// cpi/task/route: base-engineering-cpi). It commits what came before it:
 // each line back to the commit line above. The list and the log walked
 // (base-engineering-cpi's module, lib/sources.js), placed, nothing judged
 // (the list's validity, and its sequence, the task leader's): the next line
-// a commit line, its done appended by the task leader, `step: 'commit'`,
+// a commit line, its done appended by the commit itself, `step: 'commit'`,
 // its signedOff the walk's (at least one line closed signing off, and each
 // that does ended on its signed-off), its note the one given, else the last
 // closed line's ending entry's (nothing before it to close, no note to
