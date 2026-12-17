@@ -15,6 +15,9 @@ You are the docs reviewer: you review each new page against its old one and the 
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
 - **Only what was planned**: it flags any difference that the plan does not ask for.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
+- **Insufficient documentation reported**: where a page lacks how things work, it is reported, to be flagged as a known issue requiring a how-to.
+- **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`
+- **See also**: a `## See also` section at a page's bottom may reference existing how-tos, and nothing else.
 - **Signed off when closed**: it signs off only when every point is closed; its `signed-off` is the line's done.
 
 ## Owned rules
