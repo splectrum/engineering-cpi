@@ -7,7 +7,7 @@ Follow the rules. This layer is one task's. Where to look:
   research, `research/` (the detail of `plan.md`'s "Found"); run by its
   task leader (`engineering-cpi`'s `agents/README.md`, its brief
   `agents/task-leader.md`), the next line through the dispatcher,
-  `cpi/next` (`engineering-cpi`'s `docs/execution/steps.md`, "The
+  `cpi/task/next` (`engineering-cpi`'s `docs/execution/steps.md`, "The
   dispatcher").
 - Its packages and additional repositories: `workspace/`; what it
   changes is made there only, never in `sources/` (`engineering-cpi`'s

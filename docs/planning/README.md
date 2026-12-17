@@ -15,12 +15,12 @@ grooming (agile's), before a task:
 - **Lines written and ordered**: ``- `<label>`: <the request>``, a
   label once (`base-engineering-cpi`'s module README, "Pulling in");
   the first the next.
-- **The next chosen**: the backlog's first (`cpi/next` on `main`:
+- **The next chosen**: the backlog's first (`cpi/plan/next` on `main`:
   `docs/execution/steps.md`, "The dispatcher").
 - **A task taking in several lines**: a line of its own under a new
   label, the next, its closing clause naming them
   (`base-engineering-cpi`'s module README, "Pulling in"); each kept as
-  it is, all moved to `wip/` with it (`cpi/wip/take`); `cpi-next` its
+  it is, all moved to `wip/` with it (`cpi/plan/take`); `cpi-next` its
   example.
 
 The upkeep of `sources/` between tasks, a working folder no task

@@ -11,7 +11,7 @@ with the collaborator, after you (`model-task/steps.md`'s plan).
 
 What you read, whole, and no further:
 - the task's lines: its line in `wip/` and each line it pulls in, as
-  moved there when taken up (`cpi/wip/take`: `docs/planning/cycle.md`);
+  moved there when taken up (`cpi/plan/take`: `docs/planning/cycle.md`);
 - the rules: `haiccing/base-docs-hdlc`'s `README.md`, CPI's
   `docs/execution/`;
 - the documentation of the packages worked in, and of the documentation

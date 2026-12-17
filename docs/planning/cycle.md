@@ -20,7 +20,7 @@ collaborator; not logged, its commits on `main` its record
   committed on `main`.
 - **The next chosen**: the backlog's next ([README.md](README.md)).
 - **Taken up**: the task's line and each it pulls in moved to `wip/`
-  (`cpi/wip/take <label>`: `base-engineering-cpi`'s module README,
+  (`cpi/plan/take <label>`: `base-engineering-cpi`'s module README,
   "Pulling in"); committed on `main`.
 - **Fired**: its layer opened, its list the template's (`open.js
   <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run
@@ -29,15 +29,16 @@ collaborator; not logged, its commits on `main` its record
 ## During
 
 - **A line pulled in**: a backlog line pulled into the task in progress
-  (`cpi/wip/pull <label> <item>`: "Pulling in"); committed on `main`.
+  (`cpi/plan/pull <label> <item>`: "Pulling in"); committed on `main`.
 
 ## After, on the layer branch's removal
 
 Once the task's list has run to its end, its layer deleted (`close.js
 <label>`):
 
+- **The main-update layer merged**: `main-update/<label>` merged into `main`, before the layer's removal (`docs/execution/layers.md`, "`main-update/<label>`").
 - **Closed**: the task's `wip/` block removed, its line and every line
-  beneath it (`cpi/wip/close <label>`: "Pulling in"); committed on
+  beneath it (`cpi/plan/close <label>`: "Pulling in"); committed on
   `main`, its message the task's summary.
 - **The upkeep on `main`'s side**: the pending actions
   (`wip/README.md`, "Waiting"); haicc's list of source folders kept to

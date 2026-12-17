@@ -20,13 +20,16 @@ compared by the task leader, each finding saying who found it; the
 findings kept, not confirmed finding by finding. The task leader then
 makes the measure's proposals (`steps.md`, "Autonomy by step"),
 commits the records ("What persists") and appends digest's `done`, `by`
-`digester` (`steps.md`, "The log"); the digester appends no line. The
-digests' list of what the log should have said, handed on: the task
-leader brings it into a backlog line at the next grooming
-(`docs/planning/README.md`), its cases
-into "The log" by the task that takes it up.
+`digester` (`steps.md`, "The log"); the digester appends no line. 
 Sessions in parallel each digest their own. Once the cycle is proven, it
 runs in agents, each cycle self-contained.
+
+## The profiles in play
+
+- **Feedback on the profiles**: the digest reviews each profile in play, and the task leader's owned rules, as they determine how the team behaved.
+- **From the conversation**: where a profile was followed, where it was ignored, and where following it went wrong.
+- **A recommendation item**: the task leader puts one line at the top of the backlog, the profile changes and the log's missed cases with it.
+- **Discussed first**: the next grooming round discusses it before choosing the next task, the collaborator deciding.
 
 ## What persists
 
@@ -41,10 +44,10 @@ has one, a task's items under 9) and the defaults it proposes
 promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
 step"); each step's time, tool runs and failures, read beside them
 (`measure.byStep`'s `timeMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
-from `cpi/measure` (`base-engineering-cpi`) over the layer's list, step
+from `cpi/task/measure` (`base-engineering-cpi`) over the layer's list, step
 log and `log.jsonl`: the tool log `action.js`'s only, a run's time its
 own (its `answered` entry's `ms`), a step another script ran its time
-its span alone; the runs with no step (`task_step` null: `cpi/next`'s,
+its span alone; the runs with no step (`task_step` null: `cpi/task/next`'s,
 and `action.js`'s own refusals before a step was taken, no such bundle
 among them only without a valid `--step`) not kept;
 measured at digest, so digest and the steps after it partial or none;

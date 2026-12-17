@@ -18,13 +18,14 @@ resets"). Nothing ticked, nothing annotated: the list says what is to be
 done, never what was.
 
 The task's copy, `steps.md` in the layer (copied in at open), its list,
-the plan of execution just in time: set at plan with the plan, after the
-researcher's legwork (a fresh agent, `agents/researcher.md`: the pieces
-brought together, facts only, its summary `plan.md`'s "Found", its
-detail the layer's `research/`; each open question there answered into
-"Settled" at plan or plan-review, or kept in `research/`), each line's
-directive and side the task's own; implementation's line replaced by
-the plan's items, a line each, `- 9.<n>. [...] <label>: plan.md's item
+the plan of execution just in time: set at plan with the plan, its facts
+in `plan.md`'s "Found", its detail in the layer's `research/`; each
+open question answered into "Settled" at plan or plan-review; each line's
+directive and side the task's own; the items' line replaced by
+the plan's items, documentation items first, then the docs-review line,
+then the researcher's line only when research is still needed (a fresh
+agent, `agents/researcher.md`, from the requirements and the new
+documentation), then the implementation items, a line each, `- 9.<n>. [...] <label>: plan.md's item
 <n>; route: <label> (...)`, its label the item's `plan.md` title, its
 content in `plan.md`, its route its own label; no bare implementation
 line; its commit lines added or removed ("Commit points"). A task
@@ -69,7 +70,7 @@ side can do: `layers.md`, "Cloud and local".
 next line on the other side, the side in hand has run the commit line
 before it (one before each side change: "Commit points"), the layer
 committed and pushed, and stops; the other starts by fetching it (a
-fast-forward, `git pull --ff-only`), then `cpi/next`, and runs on until
+fast-forward, `git pull --ff-only`), then `cpi/task/next`, and runs on until
 the next line is back on the first side, then the same.
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
@@ -98,18 +99,20 @@ line's label with its pointer where it has one, a string (`plan`,
 its position; `by` the actor (`task-leader`, `implementer`, `reviewer`,
 `digester`, `researcher`; the side the list's), `event` one of:
 
-- **`done`**: the line done; the researcher's run at plan a `done` on
-  plan, `by` `researcher`, before plan's own (the legwork:
-  `model-task/steps.md`'s plan, `agents/researcher.md`); a commit line's
+- **`done`**: the line done; the researcher's run a `done` on its
+  research line, `by` `researcher`; a commit line's
   with its `signedOff` (`commit.js`, "Commit points"); a failure's
   evaluation's with its `outcome`, `resume`, `route` or `halt` ("A
   failure");
 - **`skipped`**: an `N/A` line, and only it;
-- **`signed-off`**: the sign-off ("An item done"), ending a line whose
-  action names `the reviewer` (plan-review, each plan item,
-  closing-review) after its `done`: `by` `reviewer`; or, a `C` step
-  settled with the collaborator, `by` `task-leader`, `with:
-  "collaborator"` (on a `signed-off` only);
+- **`signed-off`**: the sign-off ("An item done"), a review line's
+  done, no separate `done` before it, on a line whose action names
+  `the reviewer` (plan-review, each plan item, closing-review): `by`
+  `reviewer`; or, a `C` step settled with the collaborator, `by`
+  `task-leader`, `with: "collaborator"` (on a `signed-off` only);
+- **The words `the reviewer`**: a review line's action keeps them, a
+  profile's name beside them (`the reviewer, the docs reviewer's
+  profile`), the dispatcher awaiting a sign-off on those words alone;
 - **`checkpoint`**: a `C` step's checkpoint, the collaborator's, an
   entry of its own, `by` `task-leader`, its `outcome` `approved` or
   `decided`: after the step's `done` (a sign-off step's `signed-off`),
@@ -124,7 +127,7 @@ found, `digest-2026-12`):
 - **A `C` step's checkpoint**, an approval read from the transcript,
   judged documented or not (`finding.written`): `checkpoint`.
 - **A commit without a sign-off**, found only by a digest: `signedOff`.
-- **The researcher's run**, new: its own entry at plan.
+- **The researcher's run**: its own entry, on its research line.
 
 `with`, `checkpoint` and the researcher's run optional, a missing one
 the digester's to note (`agents/digester.md`); `signedOff` on a commit
@@ -159,11 +162,11 @@ module README, "List and log", "The walk places, it does not judge" and
 
 ## The dispatcher
 
-`cpi/next`, `base-engineering-cpi`'s entry, reading only, run by the
+`cpi/task/next`, `base-engineering-cpi`'s entry on a layer (`cpi/plan/next` on `main`), reading only, run by the
 task leader from the layer's root through `scripts/action.js` on the
 package's bundle, in the release set the planning list composes
 (`layers.md`, "`sources/`"):
-`bare <cpi>/scripts/action.js <cpi>/sources/release/haiccing/base-engineering-cpi.bundle cpi/next`,
+`bare <cpi>/scripts/action.js <cpi>/sources/release/haiccing/base-engineering-cpi.bundle cpi/task/next`,
 no `--step` (run between steps, its tool-log entries' `task_step`
 null); at each transition, after the side in hand has fetched the
 layer ("The sides"). The list and the log walked ("Read with the list"),
@@ -181,7 +184,7 @@ it says, each line by its label:
 - **a sign-off line done** (its action naming `the reviewer`): its
   sign-off awaited;
 - **a failure** the position's, no evaluation after it yet: the
-  failure to evaluate, its evaluation printed by `cpi/list/route
+  failure to evaluate, its evaluation printed by `cpi/task/route
   --evaluate` for the task leader to add ("A failure"); an evaluation's
   `halt` the position's: halted, until a new evaluation is added after
   it; an evaluation naming no line above it, said so;
@@ -262,7 +265,7 @@ line ("The log").
 A loop-back is a plan reset, a route, the task leader's, decided with
 the collaborator (a failure, or what a review finds): its item added to
 `plan.md`, the next number; its lines added by the task leader once the
-route is decided, directly after the position (`cpi/list/route` prints
+route is decided, directly after the position (`cpi/task/route` prints
 them, from the route the line carries or one given, `--route`; writing
 nothing), an `item <n>` among them the plan's item's line (`- 9.<n>.
 [...] <label>: plan.md's item <n>; route: <label> (...)`, its directive,
@@ -297,12 +300,12 @@ by the log; the walk goes on into the route's lines.
 ## A failure
 
 A step failing: its `failed` line, its note what failed, appended by
-whoever ran it; `cpi/next` then says its evaluation, not the next line,
+whoever ran it; `cpi/task/next` then says its evaluation, not the next line,
 the layer and the `wip/` block kept. Evaluated, an exception path apart
 from the list's happy path:
 
 1. **Its evaluation added**, directly after the line failed, by the task
-   leader (`cpi/list/route --evaluate` prints it): `- [C <side>]
+   leader (`cpi/task/route --evaluate` prints it): `- [C <side>]
    evaluate <label>: <label>'s failure; resume, route or halt (the task
    leader with the collaborator)`, its label `evaluate`, its pointer the
    failed line's label (the line it names the nearest above it with that
@@ -311,7 +314,7 @@ from the list's happy path:
 2. **Decided with the collaborator**, its `done`, `by` `task-leader`,
    with its `outcome`:
    - `resume`: on to the next line, a transient failure passed;
-   - `route`: first the route's lines added after it (`cpi/list/route`
+   - `route`: first the route's lines added after it (`cpi/task/route`
      prints them: a rerun, the failed line again; a plan reset's, "Plan
      resets"), a commit first among them where the failure's state is
      kept; then its `done` logged;

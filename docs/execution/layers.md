@@ -22,7 +22,7 @@ mid-task goes into the task's copy, landing with it.
 (`docs/planning/cycle.md`; the rule: `base-docs-hdlc`, "CPI's
 interface", "Its planning, outside that rule"): the backlog's grooming;
 a task taken up, its `wip/` block, its line and the lines it pulls in
-beneath it; a line pulled in; the block closed (`cpi/wip/`,
+beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
 `sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
@@ -40,8 +40,15 @@ task's resumption by the task leader, from CPI's checkout, `git
 worktree add <path> task/<label>`, the same path;
 transient, deleted by the task's last line, close (`close.js`), after
 digest's commit line, before its `wip/` block is closed on `main`
-(`cpi/wip/close`, the planning list's: `docs/planning/cycle.md`). Its
+(`cpi/plan/close`, the planning list's: `docs/planning/cycle.md`). Its
 own `CLAUDE.md` says where to look in it.
+
+## `main-update/<label>`
+
+- **CPI's changes in a task**: a task's changes to CPI's own pages, profiles and scripts are made in a layer of their own, `main-update/<label>`.
+- **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
+- **Committed with the task**: committed and pushed alongside the task's layer.
+- **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
 
 ## The workspace
 

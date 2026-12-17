@@ -43,7 +43,7 @@ What you do:
   (`docs/execution/layers.md`, "The logs"); what you extract from them
   persists: a finding's step, a segment's steps, the steps gone back to
   (`session-digest.steps`, `stepsAgain`); the measure's tool runs and
-  times, per step, from `cpi/measure` (`base-engineering-cpi`, run on
+  times, per step, from `cpi/task/measure` (`base-engineering-cpi`, run on
   the layer through `scripts/action.js`, `--step=digest`): each step's time,
   its tool runs, their time, its failures (`measure.byStep`). Where the
   records go: `docs/execution/digest.md`, "What persists".
