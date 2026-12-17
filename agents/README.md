@@ -6,8 +6,8 @@ to this folder.
 
 ## The task leader and the collaborator
 
-- **The task leader** leads the task: runs its steps through the
-  dispatcher, briefs and checks the agents, commits at its commit
+- **The task leader** leads the task: runs its steps by the next
+  line, briefs and checks the agents, commits at its commit
   lines, hands over between the sides, digests its own task
   (`docs/execution/digest.md`); today the session, Claude
   (`task-leader.md`).
