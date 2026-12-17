@@ -9,7 +9,7 @@ grooming (agile's), before a task:
   each (`base-docs-hdlc`, "CPI's interface", "Its input"); among them
   a line a task finds outside its scope (in its copy, landing with it:
   `docs/execution/layers.md`, "`main`"), the digests' notes of what the
-  log should have said (`docs/execution/digest.md`, "The two digests")
+  log should have said (`docs/execution/digest.md`, "The profiles in play", the recommendation item)
   and an accepted proposal (`docs/execution/steps.md`, "Autonomy by
   step").
 - **Lines written and ordered**: ``- `<label>`: <the request>``, a
@@ -31,7 +31,7 @@ changes (`docs/execution/layers.md`, "The workspace"):
 ## Pulling in
 
 - **The lines moved**: a task's lines move into and out of CPI's `wip/` from a CPI checkout's `backlog/README.md` and `wip/README.md` (`lib/wip.js`), `--at=<CPI checkout>`, the current folder by default.
-- **Committed**: `cpi/plan/take`, `pull`, `close` and `add` (a line written into the backlog) commit their own (`docs/execution/list.md`, "Commits").
+- **Committed**: `cpi/plan/take`, `pull`, `close` and `add` (a line written into the backlog) commit their own ("Commits", below).
 - **A refusal**: a refusal writes nothing.
 - **Again**: each again writes nothing, warned.
 - **Blank lines**: where lines left, a blank line on both sides is kept once.
@@ -50,3 +50,12 @@ changes (`docs/execution/layers.md`, "The workspace"):
 - **`cpi/plan/pull <label> <item>`**: a backlog line is pulled into a task in progress, moved beneath it after the lines there, the task's line unchanged.
 - **`cpi/plan/close <label>`**: after the task, the task's block is removed from `wip/`, its line and every line beneath it.
 - **Close refused**: a line beneath a task is refused, closed with its task, and one not in `wip/`, nothing is done.
+
+## Commits
+
+- **The plan's actions**: `cpi/plan/add`, `take`, `pull`, `close` and `sources-list` commit the pages they wrote alone, the message given, and push them to origin's `main` (`commitFiles`, `pushTo`).
+- **Again**: the plan's actions commit what a failed commit left with the message given (`commitLeft`), then push alone what is committed, not pushed (`pushAgain`).
+
+## Known issues
+
+- **Known issue**: some points of "Pulling in" run long, the design carrying too much in each.

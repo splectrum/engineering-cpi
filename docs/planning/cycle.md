@@ -20,7 +20,7 @@ collaborator; not logged, its commits on `main` its record
   committed on `main`.
 - **The next chosen**: the backlog's next ([README.md](README.md)).
 - **Taken up**: the task's line and each it pulls in moved to `wip/`
-  (`cpi/plan/take <label>`: [README.md](README.md),
+  (`cpi/plan/take <label>`: `README.md`,
   "Pulling in"); committed on `main`.
 - **Fired**: its layer opened, its list the template's (`open.js
   <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run
@@ -36,7 +36,6 @@ collaborator; not logged, its commits on `main` its record
 Once the task's list has run to its end, its layer deleted (`close.js
 <label>`):
 
-- **The main-update layer merged**: `main-update/<label>` merged into `main`, before the layer's removal (`docs/execution/layers.md`, "`main-update/<label>`").
 - **Closed**: the task's `wip/` block removed, its line and every line
   beneath it (`cpi/plan/close <label>`: "Pulling in"); committed on
   `main`, its message the task's summary.

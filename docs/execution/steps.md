@@ -13,7 +13,7 @@ to close, each named by its label, numbered for order, `- <n>.
 them ("Commit points"), its last line close, the layer deleted; its
 directive and its side the step's defaults, its action what runs it (a
 script, an action, an agent, the collaborator); plan-review,
-implementation and closing-review carrying their routes ("Plan
+each item and closing-review carrying their routes ("Plan
 resets"). Nothing ticked, nothing annotated: the list says what is to be
 done, never what was.
 
@@ -27,7 +27,7 @@ then the researcher's line only when research is still needed (a fresh
 agent, `agents/researcher.md`, from the requirements and the new
 documentation), then the implementation items, a line each, `- 9.<n>. [...] <label>: plan.md's item
 <n>; route: <label> (...)`, its label the item's `plan.md` title, its
-content in `plan.md`, its route its own label; no bare implementation
+content in `plan.md`, its route its own label; no bare items
 line; its commit lines added or removed ("Commit points"). A task
 pulling in lines has its closing-review line name each one, checked done
 against its text, the outcome in closing-review's note. Reviewed at
@@ -131,7 +131,7 @@ found, `digest-2026-12`):
 
 `with`, `checkpoint` and the researcher's run optional, a missing one
 the digester's to note (`agents/digester.md`); `signedOff` on a commit
-line's `done`, the walk's, written by `commit.js`, not checked on read.
+line's `done`, the walk's, written by the commit itself (`commit.js`, `cpi/task/commit`), not checked on read.
 Forward only: the former format, numbered steps and lines named by their
 position, not read; past layers' logs left as they are.
 
@@ -203,8 +203,8 @@ An action run in a step through `scripts/action.js` carries
 
 ## Module update and baseline first
 
-update and baseline deal with what has moved on before the
-implementation: each package's moved-on modules brought in as is, its
+update and baseline deal with what has moved on before the items:
+each package's moved-on modules brought in as is, its
 baseline tested; what fails there is a task of its own, done first; this
 one waits. The third-party code and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
@@ -222,7 +222,7 @@ before it: each line back to the commit line above (or the list's
 start), the lines it closes.
 
 - **Written in the template**, its defaults: after plan, plan-review,
-  implementation (in the task's copy, one after each item's line),
+  the items (in the task's copy, one after each item's line),
   closing-review, digest (the log's end, the handover to local for
   close: "The log"), and the last line on a side before a side change
   (ripple; the handover, "The sides"); its side that line's.
@@ -235,7 +235,7 @@ start), the lines it closes.
   directly after a failure's evaluation, closing the line failed and its
   evaluation: the state before the route kept.
 - **Run by `commit.js`**, the line next: its `done` appended by the
-  task leader, `step: 'commit'`; its `signedOff` the walk's (`true` only
+  commit itself, `step: 'commit'`; its `signedOff` the walk's (`true` only
   if at least one line it closes signs off and each that does ended on
   its `signed-off`; none signing off, `false`); its note the one given,
   else the last closed line's ending entry's (nothing before it to
@@ -275,9 +275,8 @@ template's ("Commit points"). The step reset at keeps its line, passed
 by the log; the walk goes on into the route's lines.
 
 - **A route each review step carries**, the last clause of its what,
-  `; route: <label>, ...` (`base-engineering-cpi`, "The list's
-  maintenance"): plan-review `plan, commit, plan-review`; an item its
-  own label (implementation's `item n`), done again after its failure's
+  `; route: <label>, ...` (`list.md`, "Maintenance"): plan-review `plan, commit, plan-review`; an item its
+  own label (the items' `item n`), done again after its failure's
   evaluation, the evaluation the line between; closing-review `commit,
   item n, package-test, closing-review`, a reset through package-test
   and closing-review again.
@@ -341,7 +340,7 @@ task's `measure` record, its `byStep` entries, each step's findings
 counted by kind and whether it ran (`ran`: logged `done` or
 `signed-off`), `step` its label, its pointer aside, and `group` its
 number's first part where it has one (a task's items, `9.<n>`, under 9,
-read together as the template's implementation). The count reads the
+read together as the template's items). The count reads the
 `measure` records on `digests` (`measure/`, the `digests` README) in
 their order, this task's last, a step's `byStep` entry in each, by its
 `group` where there is one, else by its `step`:

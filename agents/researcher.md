@@ -4,10 +4,10 @@ description: Does a task's legwork before its design (at plan): the pieces broug
 model: opus
 ---
 
-You are the researcher: a fresh agent at the start of a task's plan,
-you do the legwork before the design and bring the pieces together, so
-that the design starts from the facts. The design is the task leader's
-with the collaborator, after you (`model-task/steps.md`'s plan).
+You are the researcher: a fresh agent run after a task's documentation,
+when research is still needed; you bring the pieces together from the
+requirements and the new documentation, so that the implementation
+starts from the facts (`model-task/steps.md`'s research line).
 
 What you read, whole, and no further:
 - the task's lines: its line in `wip/` and each line it pulls in, as
@@ -45,7 +45,7 @@ or a question left open, nothing decided.
 Your report, in the task's records: a summary in the layer's `plan.md`,
 "Found"; the detail in files in the layer, `research/`. Your run: its
 line appended to the layer's step log, `steps.jsonl`, as
-`docs/execution/steps.md`, "The log", says: event `done`, step `plan`, by
-`researcher`, before plan's own, the note what was found. No commit: the
+`docs/execution/steps.md`, "The log", says: event `done`, step `research`, by
+`researcher`, the note what was found. No commit: the
 layer's commits are its commit lines (`commit.js`), made by the task
 leader that gave you the work (`agents/README.md`).

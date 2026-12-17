@@ -26,7 +26,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Not placed**: an entry naming no line at or below the position is not placed.
 - **`walk`'s throw**: `walk`, the scripts', throws on it, its one throw: `entry <k> (<event> <line>): names no line at or below the position, <line>; not placed`.
 - **`walkOver`**: `walkOver`, the protocols', keeps it apart, the walk going on over it, the log append only and the entry there for good ("The next line").
-- **Placing nothing**: a checkpoint and the researcher's run place nothing.
+- **Placing nothing**: a checkpoint places nothing.
 - **The position**: the position is the line last placed, its state its own: failed, a `failed`; halted, an evaluation's `halt`.
 - **A sign-off line**: a sign-off line (its action naming `the reviewer`) ends on its `signed-off`, its done, no separate `done` before it.
 - **The next line**: the next line is the list's line after the position.
@@ -43,14 +43,14 @@ A task's list and log: their format, how they are walked, the next line, the lis
 
 - **What it says**: the headline log says in the log what a digest would otherwise reconstruct from the transcript.
 - **Shape checked**: each entry's shape is checked (`checkEvent`), its place and who wrote it not judged.
-- **Optional**: `with`, `checkpoint` and the researcher's run are optional, a missing one the digester's to note.
+- **Optional**: `with` and `checkpoint` are optional, a missing one the digester's to note.
 - **Who signed off**: a `signed-off`'s `by` says who signed off, `with: "collaborator"` a sign-off settled with the collaborator (on a `signed-off` only, never a `done`).
 - **A checkpoint**: a `C` line's checkpoint is an entry of its own placing nothing, event `checkpoint`, its `outcome` `approved` or `decided` (by the task leader, its writer, not judged).
 - **The outcome sets**: each outcome set is its own, `resume`, `route` and `halt` a failure's evaluation's `done`'s, `approved` and `decided` a checkpoint's.
 - **A commit's sign-off**: a commit with or without a sign-off is said by `signedOff`, `true` or `false`, on a commit line's `done` only.
 - **What a commit closes**: a commit line closes each line before it, back to the commit line above (or the list's start).
 - **Its value**: `signedOff` is the walk's, `true` only if at least one closed line signs off and each that does ended on its `signed-off` (`closing`, for the commit line next, with the lines closed and the last one's ending entry), written by its writer, not checked on read.
-- **The researcher's run**: `researcher` is an actor, its run an entry placing nothing.
+- **The researcher's run**: `researcher` is an actor, its run a `done` on its research line.
 
 ## The next line
 
@@ -97,7 +97,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Its use**: the digester's at digest (CPI's `docs/execution/digest.md`, "What persists"), it answers where a task's time and failures go, per step, read beside the autonomy measure.
 - **Its time**: a step's time is from the step log's times, each entry's time since the entry before it, the step's it names.
 - **Summed**: it is summed over the step's entries and over its lines (a step again after a route), the log's first entry none.
-- **A checkpoint's time**: a checkpoint's or the researcher's run's time is its step's.
+- **A checkpoint's time**: a checkpoint's time is its step's.
 - **The tool log**: a step's tool runs are from the tool log, `log.jsonl` (CPI's `scripts/action.js`, `{ time, task_step, level, event, line }`, a step's `ms`), `task_step` a label, as the step log's `step`.
 - **A run**: a run is its one `answered` entry (`cpi.task.<action>.answered`, `cpi.plan.<action>.answered`), written whatever the level kept.
 - **Its outcome**: a run's outcome is `ok`, `not ok` or `refused`, its exit code.
@@ -118,8 +118,10 @@ A task's list and log: their format, how they are walked, the next line, the lis
 ## Commits
 
 - **A library call**: an action's commit is its own work, a library call (`lib/run.js`), no action of its own, no action calling another.
-- **The plan's actions**: `cpi/plan/add`, `take`, `pull`, `close` and `sources-list` commit the pages they wrote alone, the message given, and push them to origin's `main` (`commitFiles`, `pushTo`).
 - **The task's commit**: `cpi/task/commit` commits the layer's every change (`commitAll`) and appends its own `done`.
-- **Again**: the plan's actions commit what a failed commit left with the message given (`commitLeft`), then push alone what is committed, not pushed (`pushAgain`).
 - **A refused push**: a refused push is stopped, nothing forced, nothing merged.
 - **Local's copies**: local's own copies are apart (`lib/repos.js`, `pushCopy`), merged with `origin/main` and pushed again, never forced.
+
+## Known issues
+
+- **Known issue**: many points run long, the step logic carrying too much in each.
