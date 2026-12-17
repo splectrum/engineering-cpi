@@ -19,7 +19,9 @@ to this folder.
 
 ## The profiles
 
-- `task-leader.md`: a task led down its step list, its agents briefed and checked, its commits, its handovers, its digest.
+- `task-leader.md`: a task led with the collaborator; its role rules, and the owned rules every profile takes its own from.
+- `plan-reviewer.md`: a task's plan and step list reviewed cold, rule by rule, both sides reported.
+- `docs-reviewer.md`: each page checked against the plan and the rules, both sides reported.
 - `digester.md`: a task digested from its transcript and its logs, by the task leader with its context and by a fresh agent without.
 - `distiller.md`: one self-contained unit made simpler, shorter, consistent within itself.
 - `hydrator.md`: a defined set of distilled documentation written out in prose.
