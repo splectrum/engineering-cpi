@@ -26,7 +26,6 @@ collaborator; not logged, its commits on `main` its record
   <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run
   down its list from there (`docs/execution/steps.md`).
 
-
 ## During
 
 - **A line pulled in**: a backlog line pulled into the task in progress
