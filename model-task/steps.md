@@ -21,7 +21,7 @@ A task's step list, a line a step, named by its label: in the template each line
 - 14. [A local] release: each package, in push's order, its `integrate.js` run again just before; `--dry-run` first, then the run (`publish.js`)
 - 15. [A local] ripple: the packages carrying a changed module noted (the task leader)
 - [A local] commit: the layer committed and pushed (`commit.js`)
-- 16. [C cloud] digest: from the transcript and the logs, while the layer is there, before close; the two digests compared and their records committed by the task leader, then digest's `done` appended, `by` `digester` ; the profiles in play reviewed, a recommendation item at the top of the backlog (the task leader and a fresh digester, `digester.md`)
+- 16. [C cloud] digest: from the transcript and the logs, while the layer is there, before close; the two digests compared and their records committed by the task leader, then digest's `done` appended, `by` `digester`; the profiles in play reviewed, a recommendation item at the top of the backlog (the task leader and a fresh digester, `digester.md`)
 - [A cloud] commit: the layer committed and pushed (`commit.js`)
 - [A local] main-update-merge: `main-update/<label>` merged into `main`, by hand, before close (the task leader)
 - [A local] close: the layer branch deleted, `task/<label>`, once digest's commit line, its handover to local and the log's end, has run; not logged, the layer it would be logged in what it deletes (`close.js`)

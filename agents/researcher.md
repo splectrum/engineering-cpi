@@ -1,6 +1,6 @@
 ---
 name: researcher
-description: Does a task's legwork before its design (at plan): the pieces brought together, what exists, what each line touches, the boundaries, the constraints and conflicts, the open questions; no design.
+description: Does the research a task still needs after its documentation: the pieces brought together, what exists, what each line touches, the boundaries, the constraints and conflicts, the open questions; no design.
 model: opus
 ---
 

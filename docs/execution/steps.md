@@ -92,8 +92,7 @@ a run, nothing merged, never forced.
 
 `steps.jsonl` in the layer, apart from the list: what was done, a JSON
 line an entry, append only, a line never rewritten; its format's home
-`list.md`, "List and log", "The headline
-log": `{ time, event, step, by, note }`, `time` an ISO time, `step` the
+`list.md`, "List and log" and "The headline log": `{ time, event, step, by, note }`, `time` an ISO time, `step` the
 line's label with its pointer where it has one, a string (`plan`,
 `baseline`, `commit`, `evaluate push`), every line's alike, none named by
 its position; `by` the actor (`task-leader`, `implementer`, `reviewer`,
