@@ -20,7 +20,7 @@ collaborator; not logged, its commits on `main` its record
   committed on `main`.
 - **The next chosen**: the backlog's next ([README.md](README.md)).
 - **Taken up**: the task's line and each it pulls in moved to `wip/`
-  (`cpi/plan/take <label>`: `base-engineering-cpi`'s module README,
+  (`cpi/plan/take <label>`: [README.md](README.md),
   "Pulling in"); committed on `main`.
 - **Fired**: its layer opened, its list the template's (`open.js
   <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run

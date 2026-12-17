@@ -8,6 +8,9 @@ close, a page a concern:
 - [steps.md](steps.md): how the steps run: the template and the task's
   copy, the directives, the sides, the log, the dispatcher, the commit
   points, plan resets, a failure, autonomy by step.
+- [list.md](list.md): the list and the log: the line's format, the log's,
+  the walk, the next line, the list's maintenance, the steps measured,
+  the commits.
 - [digest.md](digest.md): a task's digest.
 
 The steps themselves: the template, `model-task/steps.md`. The task

@@ -40,8 +40,8 @@ plan-review with the plan.
   `<n>.<m>`, optional, for order and groups only (the plan's items
   `9.<n>`, under 9), never naming a line; the words read for meaning the
   labels `commit` and `evaluate` and the action's `the reviewer`; its
-  place its position among the list's lines: `base-engineering-cpi`'s
-  module README, "List and log", the format's home.
+  place its position among the list's lines: `list.md`, "List and
+  log", the format's home.
 - **Nothing at or above the position changed** from plan-review on:
   lines added directly after it, by the task leader, a route ("Plan
   resets"), a failure's evaluation ("A failure") or a commit line
@@ -92,7 +92,7 @@ a run, nothing merged, never forced.
 
 `steps.jsonl` in the layer, apart from the list: what was done, a JSON
 line an entry, append only, a line never rewritten; its format's home
-`base-engineering-cpi`'s module README, "List and log", "The headline
+`list.md`, "List and log", "The headline
 log": `{ time, event, step, by, note }`, `time` an ISO time, `step` the
 line's label with its pointer where it has one, a string (`plan`,
 `baseline`, `commit`, `evaluate push`), every line's alike, none named by
@@ -139,12 +139,12 @@ Appended by whoever did the step: the implementer an item's `done`, the
 researcher its run's, the reviewer each `signed-off` of its own, the
 task leader the rest (the steps it runs, the scripts' and the
 collaborator's, a skip, a checkpoint, a sign-off with the collaborator,
-a failure's evaluation; a commit line's, through `commit.js`); digest's
+a failure's evaluation); a commit line's by `cpi/task/commit` itself; digest's
 `done`, `by` `digester`, the task leader's too, once it has compared the
 two digests and committed their records (`digest.md`, "The two
 digests"); on the side in hand ("The sides"). Who wrote an entry and
 where it falls not judged, the task leader's (`agents/task-leader.md`);
-its format checked (`base-engineering-cpi`'s module README, "List and
+its format checked (`list.md`, "List and
 log", "The format checked"). A line appended by hand, from the layer's
 root, on haicc's Bare (`sources/haicc/bare/bin/bare`):
 `bare -e "import('<cpi>/sources/code/pear-full-square/base-engineering-cpi/index.js').then(m => m.append('steps.jsonl', { event: '<event>', step: '<label>', by: '<by>', note: '<note>' }))"`.
@@ -156,9 +156,8 @@ deletes. Where it goes: `layers.md`, "The logs".
 
 **Read with the list**, the two walked together, each entry placed at
 the first line with its label from the position down (from the line
-below a halted position), nothing judged: `base-engineering-cpi`'s
-module README, "List and log", "The walk places, it does not judge" and
-"Its limit, the task leader's to manage".
+below a halted position), nothing judged: `list.md`, "List and log", "The walk places" and "Its
+limit".
 
 ## The dispatcher
 
@@ -181,8 +180,8 @@ it says, each line by its label:
   failure"); a line on the other side, the handover ("The sides"); a
   `C` line, stopped for the collaborator; close, the last line, run and
   never logged ("The log");
-- **a sign-off line done** (its action naming `the reviewer`): its
-  sign-off awaited;
+- **a sign-off line next** (its action naming `the reviewer`): its
+  sign-off awaited, the sign-off its done;
 - **a failure** the position's, no evaluation after it yet: the
   failure to evaluate, its evaluation printed by `cpi/task/route
   --evaluate` for the task leader to add ("A failure"); an evaluation's
@@ -193,9 +192,10 @@ it says, each line by its label:
 On `main` (`wip/README.md` there), the tasks in progress, each its next
 line from its layer's remote branch as fetched; none, the backlog's
 first; one not read said. Its answer a sentence, its value attached
-(`--json`, the structure). A list or a log not of its format, or an
-entry naming no line at or below the position (not placed): a failure,
-the task leader's.
+(`--json`, the structure). A list or a log not of its format: a failure,
+the task leader's. An entry naming no line at or below the position
+(not placed) never stops it: the next line from the entries placed, the
+unplaced reported beside it, the digest's (`list.md`, "The walk places").
 
 An action run in a step through `scripts/action.js` carries
 `--step=<label>`, the step log's `step` for that line (`--step=baseline`,
@@ -294,8 +294,7 @@ by the log; the walk goes on into the route's lines.
 - **A review without a sign-off** that sends a step back (plan-review
   to plan): its route added directly after the position, no failure; an
   item sent back by its review no route, done again in place
-  (`base-engineering-cpi`'s module README, "Its limit, the task
-  leader's to manage").
+  (`list.md`, "List and log", "Its limit").
 
 ## A failure
 
