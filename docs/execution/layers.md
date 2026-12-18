@@ -73,8 +73,8 @@ a module's copy is its repository as is (`base-docs-package`,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
-  packages carry: its copies equal (`test.js` checks), its principal's
-  package pushed first (push). Written by `test.js` at baseline
+  packages carry: its copies equal (`test.js` checks), pushed with the
+  first package of the task that carries it (push). Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, the builder the task's copy where a package of
