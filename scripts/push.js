@@ -148,7 +148,8 @@ for (const m of name ? carried(name, signedFull) : []) {
 // allowed (lib/info.js's codeAllowed: CPI's, the own third-party
 // repositories' and the builder package's generic layer's); its main its
 // base (with no commit, the empty tree), or the change there already (a
-// rerun). Its commit `info` but where its code changed.
+// rerun). Its commit `info`, but CPI's and the own third-party repositories'
+// always as code, the builder package's when its generic layer's code changed.
 const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
