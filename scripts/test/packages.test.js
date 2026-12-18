@@ -6,13 +6,16 @@
 // package-test.js writing a passing report), its principal; haiccing/base-b,
 // a new package, empty but its LICENSE; pear-full-square/mod-b, its
 // principal to be, empty but its LICENSE; haiccing/base-docs-z, info;
+// haiccing/base-package-builder, the builder package, its generic layer's
+// code changed (test/run.js);
 // haiccing/base-docs-new, its old repository with commits, then a new one
 // in its place, no commit (as the twin's: renamed, created empty), local's
 // copy of the old one left in place, then moved aside;
 // haiccing/base-docs-empty, new, no commit.
 // setup.js: both packages set up, a run each, their bases recorded, the
 // ignore line once; the shared module refused as an additional repository,
-// the info one set up --also; --new without --also refused; an empty
+// the info one and the builder package set up --also; --new without
+// --also refused; an empty
 // repository without --new stopped, nothing set up; base-docs-new set up
 // --also --new from the old repository, its copy the old content, its base
 // git's empty tree, again nothing; base-docs-empty --also --new, its copy
@@ -23,14 +26,18 @@
 // again nothing. test.js (the scratch CPI's third-party list empty): each
 // package, a run each, its report's totals;
 // base-b's copy of the shared module made different, refused, both named
-// (the new repository's info check against the empty tree passing).
-// push.js: base-b before base-a refused (code in a module not its
-// principal); base-a's dry run, local's copy of the old repository in
-// place: stopped, named, untouched; moved aside, the dry run again, the
-// new repository's copy an empty clone,
+// (the new repository's info check against the empty tree passing, the
+// builder package's generic code too).
+// push.js: base-a's dry run, local's copy of the old repository in
+// place: stopped, named, untouched; moved aside; base-b's dry run first,
+// the shared module not its principal, its code pushed all the same (a PR
+// to its own repository), the builder package's generic code too; the
+// builder package's other code (index.js) refused, named; base-a's dry run
+// again, the new repository's copy an empty clone,
 // left empty again, its origin with no commit; base-a pushed (its module,
 // its change, the additional repositories with it, the new one's first,
-// root commit, its tree the copy's); base-b's dry run then: the shared
+// root commit, its tree the copy's, the builder package's commit not
+// info); base-b's dry run then: the shared
 // module already its main, skipped, its principal and the package pushed
 // in the dry run, the additional repositories there already; every copy
 // back after it. integrate.js base-a after its push, no sources.sh: its
@@ -103,6 +110,8 @@ try {
   origin('haiccing/base-a', { LICENSE, 'README.md': '# base-a\n', 'package.json': pkgJson('base-a', ['pear-full-square/base-package-builder'], ['pear-full-square/base-package-builder']), ...Object.fromEntries(Object.entries(BUILDER).map(([p, t]) => [`modules/pear-full-square/base-package-builder/${p}`, t])) })
   origin('haiccing/base-b', { LICENSE })
   origin('haiccing/base-docs-z', { LICENSE, 'README.md': '# base-docs-z\n' })
+  const PKG_BUILDER = 'haiccing/base-package-builder'
+  origin(PKG_BUILDER, { LICENSE, 'README.md': '# base-package-builder\n', 'index.js': 'export default 1\n', 'test/run.js': '// run\n' })
   // The new repositories, created with no commit.
   // base-docs-new's old repository, with commits; base-docs-empty, none.
   const NEW = 'haiccing/base-docs-new'
@@ -147,6 +156,7 @@ try {
   else has('setup.js --also, an empty repository, said', r.err, 'haiccing/base-docs-empty: no commit, a new repository (setup.js --also --new)')
   eq('nothing set up', [existsSync(`${layer}/workspace/also/haiccing/base-docs-empty`), bases()['haiccing/base-docs-empty']], [false, undefined])
   ok('setup.js --also base-docs-z', bare(layer, 'setup.js', 'haiccing/base-docs-z', '--also'))
+  ok('setup.js --also the builder package', bare(layer, 'setup.js', PKG_BUILDER, '--also'))
   r = ok('setup.js --also --new base-docs-new', bare(layer, 'setup.js', NEW, '--also', '--new'))
   eq('the new one: its copy the old content, its base the empty tree', [r.json?.commit, readdirSync(`${layer}/workspace/also/${NEW}`).sort(), read(`${layer}/workspace/also/${NEW}/README.md`), bases()[NEW]], [EMPTY_TREE, ['LICENSE', 'README.md'], '# base-docs-new, old\n', EMPTY_TREE])
   r = ok('setup.js --also --new again', bare(layer, 'setup.js', NEW, '--also', '--new'))
@@ -192,6 +202,7 @@ try {
   for (const p of ['haiccing/base-a', 'haiccing/base-b']) write(`${layer}/workspace/${p}/${shared}`, { 'index.js': 'export const changed = true\n' })
   write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a\n\nChanged.\n' })
   write(`${layer}/workspace/also/haiccing/base-docs-z`, { 'README.md': '# base-docs-z\n\nChanged.\n' })
+  write(`${layer}/workspace/also/${PKG_BUILDER}`, { 'test/run.js': '// run, changed\n' })
   write(`${layer}/workspace/also/${NEW}`, { 'README.md': '# base-docs-new\n', 'docs/page.md': '# A page\n' })
 
   // test.js: each package, a run each.
@@ -211,10 +222,6 @@ try {
   git(layer, 'commit', '-q', '-m', 'Step closing-review: signed off')
   const signed = git(layer, 'rev-parse', 'HEAD')
 
-  // push.js: base-b first refused, the shared module not its principal.
-  r = bare(layer, 'push.js', 'haiccing/base-b', signed, '--dry-run')
-  if (r.status !== 1) fail(`push.js base-b first: exit ${r.status}, not 1 (${r.err})`)
-  else has('push.js base-b first, refused', r.err, 'pear-full-square/base-package-builder: code changed in a module not the package\'s principal')
   // base-a's dry run: the new repository's first commit made in its empty
   // clone, then the clone empty again; its origin with no commit.
   // Local's copy of the old repository still in place: stopped, named,
@@ -224,16 +231,31 @@ try {
   else has('the old copy, stopped, named', r.err, `${NEW} (${newCopy}): commits not on GitHub; not touched`)
   eq('the old copy untouched', [git(newCopy, 'rev-parse', 'HEAD'), git(newCopy, 'status', '--porcelain'), read(`${newCopy}/README.md`), git(root, 'ls-remote', `${root}/origins/${NEW}`)], [oldMain, '', '# base-docs-new, old\n', ''])
   sh(root, 'mv', [newCopy, `${newCopy}-old`])
+  // base-b's dry run first: the shared module, not its principal, its code
+  // pushed all the same; the builder package's generic code too.
+  const before = ['pear-full-square/base-package-builder', 'pear-full-square/mod-b', 'haiccing/base-b', PKG_BUILDER].map(head)
+  r = ok('push.js base-b first --dry-run, a module not its principal', bare(layer, 'push.js', 'haiccing/base-b', signed, '--dry-run'))
+  eq('base-b first: both modules, the additional repositories', [r.json?.modules?.map(m => m.module), r.json?.also?.map(a => [a.repo, a.already])], [['pear-full-square/base-package-builder', 'pear-full-square/mod-b'], [[NEW, false], ['haiccing/base-docs-z', false], [PKG_BUILDER, false]]])
+  eq('base-b first: nothing pushed', ['pear-full-square/base-package-builder', 'pear-full-square/mod-b', 'haiccing/base-b', PKG_BUILDER].map(head), before)
+  // The builder package's other code: refused, named.
+  write(`${layer}/workspace/also/${PKG_BUILDER}`, { 'index.js': 'export default 2\n' })
+  git(layer, 'commit', '-q', '-am', 'the builder package\'s other code')
+  r = bare(layer, 'push.js', 'haiccing/base-a', git(layer, 'rev-parse', 'HEAD'), '--dry-run')
+  if (r.status !== 1) fail(`push.js, the builder package's other code: exit ${r.status}, not 1 (${r.err})`)
+  else has('the builder package\'s other code, refused', r.err, `${PKG_BUILDER}: code in an additional repository (info only): index.js`)
+  write(`${layer}/workspace/also/${PKG_BUILDER}`, { 'index.js': 'export default 1\n' })
+  git(layer, 'commit', '-q', '-am', 'undone')
   r = ok('push.js base-a --dry-run', bare(layer, 'push.js', 'haiccing/base-a', signed, '--dry-run'))
-  eq('base-a in the dry run', r.json?.also?.map(a => [a.repo, a.already]), [[NEW, false], ['haiccing/base-docs-z', false]])
+  eq('base-a in the dry run', r.json?.also?.map(a => [a.repo, a.already]), [[NEW, false], ['haiccing/base-docs-z', false], [PKG_BUILDER, false]])
   has('the new one, said', r.err, `${NEW}: would push`)
   eq('the new one\'s copy empty again, its origin with no commit', [unborn(newCopy), readdirSync(newCopy), git(newCopy, 'status', '--porcelain'), git(root, 'ls-remote', `${root}/origins/${NEW}`)], [true, ['.git'], '', ''])
   // base-a pushed: its module, its change, the additional repositories, the
   // new one's first, root commit, its tree the copy's.
   r = ok('push.js base-a', bare(layer, 'push.js', 'haiccing/base-a', signed))
-  eq('base-a pushed', [r.json?.modules?.map(m => m.module), r.json?.also?.map(a => [a.repo, a.already]), Boolean(r.json?.pushed?.signoff)], [['pear-full-square/base-package-builder'], [[NEW, false], ['haiccing/base-docs-z', false]], true])
+  eq('base-a pushed', [r.json?.modules?.map(m => m.module), r.json?.also?.map(a => [a.repo, a.already]), Boolean(r.json?.pushed?.signoff)], [['pear-full-square/base-package-builder'], [[NEW, false], ['haiccing/base-docs-z', false], [PKG_BUILDER, false]], true])
   const newMain = head(NEW)
   eq('the new one: its first, root commit, its tree the copy\'s', [newMain, git(root, '--git-dir', `${root}/origins/${NEW}`, 'rev-list', '--parents', 'main'), git(root, '--git-dir', `${root}/origins/${NEW}`, 'rev-parse', 'main^{tree}'), git(root, '--git-dir', `${root}/origins/${NEW}`, 'log', '-1', '--format=%s', 'main')], [r.json?.also?.[0]?.commit, newMain, git(layer, 'rev-parse', `${signed}:workspace/also/${NEW}`), `x: info, from engineering-cpi task/x at ${signed}`])
+  eq('the builder package: its generic code, its commit not info', [git(root, '--git-dir', `${root}/origins/${PKG_BUILDER}`, 'show', 'main:test/run.js'), git(root, '--git-dir', `${root}/origins/${PKG_BUILDER}`, 'log', '-1', '--format=%s', 'main')], ['// run, changed', `x: from engineering-cpi task/x at ${signed}`])
   eq('the shared module\'s main the copy', git(root, '--git-dir', `${root}/origins/pear-full-square/base-package-builder`, 'show', 'main:index.js'), 'export const changed = true')
   // integrate.js base-a: no sources.sh (a stand-in recording a call); its
   // main the commit push pushed, read from local's own copy. A workspace
@@ -258,7 +280,7 @@ try {
   // principal pushed, the package; the additional repository there already.
   const mains = ['pear-full-square/mod-b', 'haiccing/base-b'].map(head)
   r = ok('push.js base-b --dry-run', bare(layer, 'push.js', 'haiccing/base-b', signed, '--dry-run'))
-  eq('base-b in the dry run', [r.json?.modules?.map(m => m.module), r.json?.also, Boolean(r.json?.pushed?.signoff)], [['pear-full-square/mod-b'], [{ repo: NEW, already: true }, { repo: 'haiccing/base-docs-z', already: true }], true])
+  eq('base-b in the dry run', [r.json?.modules?.map(m => m.module), r.json?.also, Boolean(r.json?.pushed?.signoff)], [['pear-full-square/mod-b'], [{ repo: NEW, already: true }, { repo: 'haiccing/base-docs-z', already: true }, { repo: PKG_BUILDER, already: true }], true])
   eq('nothing pushed, each copy back', [['pear-full-square/mod-b', 'haiccing/base-b', NEW].map(head), ['pear-full-square/mod-b', 'haiccing/base-b', NEW].map(p => git(`${root}/tree/${p}`, 'status', '--porcelain'))], [[...mains, newMain], ['', '', '']])
 
   // lib/repos.js on a repository with no commit: a child script takes its

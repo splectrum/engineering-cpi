@@ -1,8 +1,9 @@
 // platform-state.js on a scratch CPI of its own: these scripts copied, its
 // own sources/ a stand-in (code/: the root, its workspaces the modules m, n,
 // o, p; haiccing/a active, haiccing/b active, splectral/s dormant;
-// pear-full-square holding modules only, no package; haicc/pins), never the
-// real one. The records written into its sources/platform-state/: state.json
+// pear-full-square holding modules only, no package; haicc/pins; the
+// builder's lib/generic.js, a stand-in, not a workspace: lib/info.js
+// imports it), never the real one. The records written into its sources/platform-state/: state.json
 // (the organisations, the root's folders holding packages; the platforms,
 // the pins'; the statuses carried; every package, whatever its status; every
 // module; the problems) and report.md; a package's carried modules its
@@ -34,6 +35,8 @@ try {
   const signoff = { package: { date: '2026-12-01', commit: 'a'.repeat(40) }, integration: null, regression: null }
   write(`${cpi}/sources`, {
     'haicc/pins': "# pins: a stand-in\nBARE_PLATFORMS='linux-x64 darwin-arm64'\n",
+    'code/pear-full-square/base-package-builder/package.json': { type: 'module' },
+    'code/pear-full-square/base-package-builder/lib/generic.js': 'export const onGeneric = () => false\n',
     'code/package.json': { name: 'cpi-sources-code', workspaces: ['pear-full-square/m', 'pear-full-square/n', 'pear-full-square/o', 'pear-full-square/p'] },
     // the modules
     'code/pear-full-square/m/package.json': { name: 'm', description: 'Module m.', status: 'active', pending: ['a change to make'] },

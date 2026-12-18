@@ -20,8 +20,8 @@
 // halt the position's, the list's end): nothing appended, what is new
 // committed with the note given, its message, and pushed; without a note,
 // refused. Each additional repository checked info only, its copy against
-// its base (lib/info.js; CPI's and the own third-party repositories' code
-// allowed).
+// its base (lib/info.js; CPI's, the own third-party repositories' and the
+// builder package's generic layer's code allowed).
 // A refused push is a second writer (one writer at a time): stopped,
 // nothing merged, never forced. A failure: nothing appended, no commit,
 // the why said. Run from the layer's root. Its answer a JSON line, {

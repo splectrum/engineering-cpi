@@ -9,8 +9,8 @@
 // conflict stops it, nothing written; then its base in
 // workspace/bases.json its main; then the info check again, an additional
 // repository's change against the new base info only (lib/info.js's
-// additionalCode: CPI's and the own third-party repositories' code
-// allowed), else said, exit 1. Nothing committed (the next commit line, commit.js).
+// additionalCode: CPI's, the own third-party repositories' and the builder
+// package's generic layer's code allowed), else said, exit 1. Nothing committed (the next commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
 //   bare <cpi>/scripts/update-base.js <org>/<name>

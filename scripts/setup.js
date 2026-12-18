@@ -6,8 +6,9 @@
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
-// "The flow"; CPI, splectrum/engineering-cpi, and the own third-party
-// repositories, their code too: lib/info.js), copied as is
+// "The flow"; CPI, splectrum/engineering-cpi, the own third-party
+// repositories and the builder package's generic layer, their code too:
+// lib/info.js), copied as is
 // but its .git and modules/node_modules/ (CPI also its sources/, never
 // copied) into workspace/also/<org>/<name>, its commit recorded; run
 // again, nothing done. --new, with --also: a new repository (created by a

@@ -9,7 +9,9 @@
 // repositories, a stand-in list's GitHub entries (CPI's
 // scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
 // alias and a spec with a commit none); CPI's and theirs code allowed, no base asked for; a repository
-// with no base refused. A second additional repository, an own third-party
+// with no base refused; the builder package (haiccing/base-package-builder,
+// a stand-in copy) its generic layer's code allowed (the builder's
+// lib/generic.js), its other code refused. A second additional repository, an own third-party
 // one (the scratch CPI's list a stand-in naming it), its code
 // changed throughout: commit.js, push.js and update-base.js passing it.
 // push.js --also-only
@@ -32,7 +34,7 @@
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, CPI } from '../lib/info.js'
+import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, codeAllowed, CPI, BUILDER } from '../lib/info.js'
 import { scratchCpi, moduleOf } from './cpi.js'
 
 const { append } = await moduleOf()
@@ -182,6 +184,19 @@ try {
   const bases = { [repo]: base }
   eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, list }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
   throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, list }), 'no base')
+  // The builder package: its generic layer's code allowed, its other code
+  // refused.
+  eq('codeAllowed: the builder package\'s generic layer only', [['test/run.js', 'test/generic/info/x.js', 'modules/pear-full-square/mrepo-base-info/index.js', 'LICENSE', 'index.js', 'test/specific/x/x.js', 'package.json'].map(p => codeAllowed(BUILDER, p, list)), codeAllowed(repo, 'test/run.js', list), codeAllowed(CPI, 'index.js', list)], [[true, true, true, true, false, false, false], false, true])
+  const builderSub = `${layer}/workspace/also/${BUILDER}`
+  sh(layer, 'cp', ['-a', `${layer}/${sub}`, builderSub])
+  write(builderSub, { 'test/run.js': '// generic\n', 'test/generic/info/x.js': '// generic\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// generic\n' })
+  eq('additionalCode: the builder package\'s other code refused', additionalCode([BUILDER], { [BUILDER]: base }, { repoOf: () => copy, list }), [{ repo: BUILDER, code: ['index.js', 'lib/more.js', 'package.json'] }])
+  sh(layer, 'rm', ['-rf', builderSub])
+  mkdirSync(builderSub, { recursive: true })
+  sh(layer, 'sh', ['-c', `git -C "${copy}" archive ${base} | tar -x -C "${builderSub}"`])
+  write(builderSub, { 'test/run.js': '// generic\n', 'test/generic/info/x.js': '// generic\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// generic\n' })
+  eq('additionalCode: the builder package\'s generic layer\'s code allowed', additionalCode([BUILDER], { [BUILDER]: base }, { repoOf: () => copy, list }), [])
+  rmSync(builderSub, { recursive: true, force: true })
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
   // The signed-off change: info only.

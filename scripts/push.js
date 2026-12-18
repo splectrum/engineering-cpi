@@ -3,11 +3,13 @@
 // against its base in workspace/bases.json (lib/layer.js): the copy at the
 // signed-off commit against its repository at that commit. With
 // --also-only, no package: the additional repositories alone. A task's
-// packages each so, a run each, in the plan's order, a changed module's
-// principal package before the others carrying it (their copies equal,
-// test.js: then already its repository's main, skipped); the additional
-// repositories pushed with the first, found there already by the others
-// (as at a rerun). Everything is checked before anything is pushed:
+// packages each so, a run each, in the plan's order; a changed module,
+// code or info, any module the package carries, pushed to its own
+// repository (a PR to it) with the first package carrying it, found there
+// already by the others (their copies equal, test.js: then already its
+// repository's main, skipped); the additional repositories pushed with the
+// first, found there already by the others (as at a rerun). Everything is
+// checked before anything is pushed:
 //   each module the package carries: its copy at the signed-off commit
 //     against its repository's main, as is (lib/modules.js: CPI's own
 //     walk and filter); the same, skipped;
@@ -17,7 +19,8 @@
 //     already (a rerun)
 //   each additional repository changed: its change info only (lib/info.js's
 //     additionalCode; CPI, splectrum/engineering-cpi, and the own third-party
-//     repositories, their code too), its main its base, or the change there
+//     repositories, their code too, the builder package's generic layer's
+//     code too), its main its base, or the change there
 //     already (a rerun); a repository with no commit on GitHub (a new one,
 //     setup.js --also --new) as at its base, git's empty tree
 //     (lib/repos.js's EMPTY_TREE), local's copy an empty clone
@@ -29,7 +32,7 @@
 // committed, pushed; the package's change applied as a diff, then its
 // signoff.package naming its pushed commit; each additional repository's
 // change applied as a diff (modules/node_modules/ left out: not in the
-// copy), committed (`<label>: info, ...`, but one whose code may change),
+// copy), committed (`<label>: info, ...`, but one whose code changed),
 // pushed. A change's diff: from its base, fetched into
 // the layer from local's copy (objects only; the empty tree never), to the
 // copy at the signed-off commit; from the empty tree, the whole copy,
@@ -42,14 +45,14 @@
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 //   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
 import process from 'bare-process'
-import { readFileSync, existsSync, lstatSync, openSync, closeSync } from 'bare-fs'
+import { openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer, fail } from './lib/run.js'
 import { writeSignoff } from './lib/signoff.js'
 import { bases, carried, additional } from './lib/layer.js'
-import { codeOf, changesAgainst, baseRepo, additionalCode, carriesCode } from './lib/info.js'
+import { changesAgainst, codeAgainst, baseRepo, carriesCode, codeAllowed } from './lib/info.js'
 import { copyOf, pushCopy, resetCopy, mainOf } from './lib/repos.js'
-import { same, differing } from './lib/modules.js'
+import { same } from './lib/modules.js'
 
 const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
 const args = process.argv.slice(2)
@@ -117,13 +120,6 @@ function cloneAt (r, at, commit) {
   run('sh', ['-c', `git -C "${at}" archive ${commit} | tar -x -C "${to}"`])
   return to
 }
-// Two folders' differences that are code (lib/modules.js's differing,
-// lib/info.js's codeOf), as is; a file's text, none for a link or a file
-// not there.
-function codeOfFolders (a, b) {
-  const text = (d, p) => existsSync(`${d}/${p}`) && lstatSync(`${d}/${p}`).isFile() ? readFileSync(`${d}/${p}`, 'utf8') : null
-  return differing(a, b).filter(p => codeOf(p, text(a, p), text(b, p)))
-}
 // A repository's copy at the signed-off commit changed from its base.
 function changed (repo, sub) {
   try { return changesAgainst(baseRepo(repo, base[repo]), base[repo], sub, signedFull).length > 0 } catch (err) { fail(err.message) }
@@ -132,9 +128,8 @@ function changed (repo, sub) {
 // The checks, before anything is pushed.
 // Each module the package carries: already its repository's main (a rerun,
 // or not changed), or unchanged from its base (its repository moved on
-// since update: integrate.js says so), skipped; else changed: code only in
-// the package's principal modules, info in any; its main its base.
-const principal = name ? JSON.parse(git('show', `${signedFull}:${dir}/package.json`)).principal || [] : []
+// since update: integrate.js says so), skipped; else changed, code or info:
+// its main its base.
 const modules = []
 // Each listed at the signed-off commit (lib/layer.js), as the additional
 // repositories below.
@@ -145,23 +140,26 @@ for (const m of name ? carried(name, signedFull) : []) {
   if (!base[m]) fail(`${m}: changed, no base in workspace/bases.json (update.js)`)
   const was = cloneAt(m, at, base[m])
   if (same(copy, was)) continue
-  const code = principal.includes(m) ? [] : codeOfFolders(was, copy)
-  if (code.length) fail(`${m}: code changed in a module not the package's principal (info only): ${code.join(', ')}`)
   const main = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   if (main !== base[m]) fail(`${m}: its main ${main} moved on from its base ${base[m]} (update.js)`)
   modules.push({ module: m, copy, at })
 }
-// Each additional repository changed from its base: info only (lib/info.js's
-// additionalCode: CPI's and the own third-party repositories' code allowed);
-// its main its base (with no commit, the empty tree), or the change there
-// already (a rerun).
+// Each additional repository changed from its base: info only, but the code
+// allowed (lib/info.js's codeAllowed: CPI's, the own third-party
+// repositories' and the builder package's generic layer's); its main its
+// base (with no commit, the empty tree), or the change there already (a
+// rerun). Its commit `info` but where its code changed.
 const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
   const sub = `workspace/also/${r}`
   if (!changed(r, sub)) continue
   let code, coded
-  try { code = additionalCode([r], base, { at: signedFull }).flatMap(x => x.code); coded = carriesCode(r) } catch (err) { fail(err.message) }
+  try {
+    const all = carriesCode(r) ? null : codeAgainst(baseRepo(r, base[r]), base[r], sub, signedFull)
+    code = all ? all.filter(p => !codeAllowed(r, p)) : []
+    coded = !all || all.length > 0
+  } catch (err) { fail(err.message) }
   if (code.length) fail(`${r}: code in an additional repository (info only): ${code.join(', ')}`)
   alsoAt.push({ repo: r, at: clone(r), sub, coded })
 }

@@ -9,12 +9,19 @@
 // their own), never reported: splectrum/engineering-cpi, CPI; and the own
 // third-party repositories, every GitHub entry of CPI's one list
 // (scripts/third-party.json, lib/third-party.js's LIST, its entries as
-// githubOf parses them).
+// githubOf parses them); and the builder package's generic layer, its
+// paths the builder's (its lib/generic.js's onGeneric, the builder's own
+// code in sources/code/, lib/sources.js), its other paths info only.
 //   CPI: 'splectrum/engineering-cpi'
+//   BUILDER: 'haiccing/base-package-builder'
 //   ownThirdParty(list = LIST) -> the own third-party repositories,
 //     <org>/<name>, sorted
 //   carriesCode(repo, list = LIST) -> whether the repository's code may
-//     change: CPI (the list not read), or an own third-party one
+//     change, every path of it: CPI (the list not read), or an own
+//     third-party one
+//   codeAllowed(repo, path, list = LIST) -> whether a path's code may
+//     change: the repository's code may (carriesCode), or the builder
+//     package's generic layer's path
 //   codeOf(path, before, after) -> whether the change is code
 //   baseRepo(repo, commit) -> a git repository holding the commit: cloud,
 //     sources/code/<repo> (CPI, its own checkout); local, its own copy
@@ -31,16 +38,16 @@
 //     its text, another's '' (its path decides)
 //   codeAgainst(repoAt, base, sub, at = null) -> the paths that are code
 //   additionalCode(repos, bases, { at, repoOf, list }) -> [{ repo, code }],
-//     the additional repositories' (workspace/also/<repo>) with code, each
-//     against its base; those whose code may change (carriesCode) left out
-//     first, their base never read; repoOf baseRepo unless given, list LIST;
-//     a repository with no base throws
+//     the additional repositories' (workspace/also/<repo>) with code not
+//     allowed (codeAllowed), each against its base; those whose code may
+//     change (carriesCode) left out first, their base never read; repoOf
+//     baseRepo unless given, list LIST; a repository with no base throws
 // Paths and contents compared by their blob ids, a symlink's its link
 // text, as git stores it; a file's mode not.
 import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { read } from './run.js'
-import { cpi, sources, readJson } from './sources.js'
+import { cpi, sources, readJson, builder } from './sources.js'
 import { isLocal, root, copyOf } from './repos.js'
 import { githubOf, LIST } from './third-party.js'
 
@@ -49,6 +56,9 @@ export function ownThirdParty (list = LIST) {
   return [...new Set(Object.values(readJson(list).dependencies || {}).map(s => githubOf(s)?.repo).filter(Boolean))].sort()
 }
 export const carriesCode = (repo, list = LIST) => repo === CPI || ownThirdParty(list).includes(repo)
+export const BUILDER = 'haiccing/base-package-builder'
+const { onGeneric } = await import(`${builder}/lib/generic.js`)
+export const codeAllowed = (repo, path, list = LIST) => (repo === BUILDER && onGeneric(path)) || carriesCode(repo, list)
 const INFO_KEYS = ['description', 'status', 'pending', 'signoff']
 const SKIP = p => p.startsWith('modules/node_modules/')
 
@@ -126,6 +136,6 @@ export const codeAgainst = (repoAt, base, sub, at = null) => changesAgainst(repo
 export function additionalCode (repos, bases, { at = null, repoOf = baseRepo, list = LIST } = {}) {
   return repos.filter(r => !carriesCode(r, list)).map(r => {
     if (!bases[r]) throw new Error(`${r}: no base in workspace/bases.json (setup.js --also)`)
-    return { repo: r, code: codeAgainst(repoOf(r, bases[r]), bases[r], `workspace/also/${r}`, at) }
+    return { repo: r, code: codeAgainst(repoOf(r, bases[r]), bases[r], `workspace/also/${r}`, at).filter(p => !codeAllowed(r, p, list)) }
   }).filter(x => x.code.length)
 }
