@@ -37,6 +37,6 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 
 - **Documentation first**: a change's pages are written final and signed off before its code changes.
 - **No deviation from a signed-off page**: code that cannot meet its page stops, and the page is changed and signed off again first.
-- **What is discarded is removed**: nothing replaced is kept beside its replacement, as the previous release holds it.
+- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison is the package against the bundle.
 - **One package's code a task**: a task changes the code of one package.
 - **PRs for carried modules**: a change to a carried module the package is not principal of is pushed to the module's own repository untested, a backlog task bringing the other packages up to it.
