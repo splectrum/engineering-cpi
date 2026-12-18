@@ -2,3 +2,6 @@
 {"time":"2026-12-18T18:53:11.857Z","event":"done","step":"plan","by":"task-leader","note":"plan made together: Found (research/facts.md), 30 Settled decisions, the task restated, 8 items, the step list set"}
 {"time":"2026-12-18T18:53:12.192Z","event":"checkpoint","step":"plan","by":"task-leader","outcome":"approved","note":"the plan approved by the collaborator"}
 {"time":"2026-12-18T18:53:12.570Z","event":"done","step":"commit","by":"task-leader","signedOff":false,"note":"plan made together: Found (research/facts.md), 30 Settled decisions, the task restated, 8 items, the step list set"}
+{"time":"2026-12-18T19:20:03.354Z","event":"signed-off","step":"plan-review","by":"reviewer","note":"Round 4: round 3 point closed (hdlc keeps the practice; the six named places exist in base-docs-hdlc README); every profile rule holds; no new point."}
+{"time":"2026-12-18T19:21:22.799Z","event":"checkpoint","step":"plan-review","by":"task-leader","outcome":"approved","note":"plan-review approved by the collaborator after four rounds, its decisions in Settled (plan-review)"}
+{"time":"2026-12-18T19:21:23.127Z","event":"done","step":"commit","by":"task-leader","signedOff":true,"note":"Round 4: round 3 point closed (hdlc keeps the practice; the six named places exist in base-docs-hdlc README); every profile rule holds; no new point."}
