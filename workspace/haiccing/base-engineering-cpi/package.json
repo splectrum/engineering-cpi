@@ -1,0 +1,33 @@
+{
+  "name": "base-engineering-cpi",
+  "description": "CPI's functionality as a package: a task's actions on its layer, and the planning list's on CPI's main.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "modules": [
+    "pear-full-square/base-package-builder",
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check",
+    "pear-full-square/base-engineering-cpi",
+    "pear-full-square/base-engineering-cpi-task",
+    "pear-full-square/base-engineering-cpi-plan"
+  ],
+  "principal": [
+    "pear-full-square/base-engineering-cpi",
+    "pear-full-square/base-engineering-cpi-task",
+    "pear-full-square/base-engineering-cpi-plan"
+  ],
+  "scripts": {
+    "test": "bare test/run.js"
+  },
+  "status": "active",
+  "pending": [
+    "Known issue: CPI's scripts and the handlers of cpi/task and cpi/plan carry the same functionality until CPI runs on the handlers alone: a fix made twice until then."
+  ],
+  "signoff": {
+    "package": { "date": "2026-12-18", "commit": "3f264e16f3191016e960eddc8d54da514761cd4c" },
+    "integration": { "date": "2026-12-18", "commit": "3f264e16f3191016e960eddc8d54da514761cd4c" },
+    "regression": null
+  }
+}

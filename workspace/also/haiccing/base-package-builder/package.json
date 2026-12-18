@@ -1,0 +1,27 @@
+{
+  "name": "base-package-builder",
+  "description": "The one-package tools, run with Bare: a package assembled, bundled and pre-released; its actions on bundles, validate, diff and compare.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "modules": [
+    "pear-full-square/base-package-builder",
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "principal": [
+    "pear-full-square/base-package-builder",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "scripts": {
+    "test": "bare test/run.js"
+  },
+  "status": "active",
+  "pending": [],
+  "signoff": {
+    "package": { "date": "2026-12-16", "commit": "ad28a946d2cf1f6a045aa80ab4d4e13b042e7478" },
+    "integration": { "date": "2026-12-16", "commit": "ad28a946d2cf1f6a045aa80ab4d4e13b042e7478" },
+    "regression": null
+  }
+}

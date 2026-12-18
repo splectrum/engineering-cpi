@@ -1,0 +1,20 @@
+{
+  "name": "pkgm-base-check",
+  "version": "0.1.0",
+  "description": "Module: the checks a package runs on itself, its code against the code rules, the integrity of its mrepo side and its own structure.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "brittle": "latest"
+  },
+  "status": "active",
+  "pending": [
+    "The pattern check is to run per package: a package's patterns against the how-tos it carries (its own, and its template's copied with the generic tests).",
+    "The test page check (checkTestPage) is to run in a package's own code test.",
+    "A list is to be checked against its organisation (a list names its own organisation's packages only) in a package's own mrepo test."
+  ]
+}

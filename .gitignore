@@ -4,3 +4,4 @@ workspace/node_modules
 workspace/pear-full-square/
 workspace/also/splectrum/engineering-cpi/sources
 workspace/also/splectrum/engineering-cpi/scripts/node_modules
+workspace/*/*/modules/node_modules/

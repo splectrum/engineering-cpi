@@ -1,0 +1,16 @@
+{
+  "name": "base-engineering-cpi-task",
+  "version": "0.1.0",
+  "description": "The handlers of the protocol cpi/task: a task's actions on its layer.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "brittle": "latest"
+  },
+  "status": "active",
+  "pending": []
+}

@@ -1,0 +1,906 @@
+{
+  "platforms": [
+    "linux-x64",
+    "linux-arm64"
+  ],
+  "omitted": [
+    "bare-cov"
+  ],
+  "modules": [
+    {
+      "name": "@hyperswarm/secret-stream",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "async-lock",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "available-typed-arrays",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "avsc",
+      "license": "MIT",
+      "resolved": "github:bare-for-pear/avsc"
+    },
+    {
+      "name": "b4a",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-abort",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-addon-resolve",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-ansi-escapes",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-assert",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-buffer",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-bundle",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-bundle-id",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-channel",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-crypto",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-debug-log",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-dns",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-encoding",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-env",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-events",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-format",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-fs",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-host-parser",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-hrtime",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-inspect",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-mime",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-module-lexer",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-module-resolve",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-module-traverse",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-os",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-pack",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-path",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-pipe",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-posix",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-process",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-semver",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-signals",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-stdio",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-stream",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-structured-clone",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-stylize",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-subprocess",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-tcp",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-thread",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-tty",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-type",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-url",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "bare-utils",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "base64-js",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "big-sparse-array",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "binary-stream-equals",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "brittle",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "buffer",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "call-bind",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "call-bind-apply-helpers",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "call-bound",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "child_process",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-child-process"
+    },
+    {
+      "name": "clean-git-ref",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "codecs",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "compact-encoding",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "corestore",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "crc-32",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "crypto",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-crypto"
+    },
+    {
+      "name": "debounceify",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "decompress-response",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "define-data-property",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "device-file",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "diff3",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "dunder-proto",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "error-stack-parser",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "es-define-property",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "es-errors",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "es-object-atoms",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "events-universal",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "fast-fifo",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "fd-lock",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "flat-tree",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "for-each",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "fs",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-fs"
+    },
+    {
+      "name": "fs-native-extensions",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "function-bind",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "generate-object-property",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "generate-string",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "get-intrinsic",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "get-proto",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "globbie",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "gopd",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "has-property-descriptors",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "has-symbols",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "has-tostringtag",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "hasown",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "hyperbee",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "hyperblobs",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "hypercore",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "hypercore-crypto",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "hypercore-errors",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "hypercore-id-encoding",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "hypercore-storage",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "hyperdrive",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "hyperschema",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "ieee754",
+      "license": "BSD-3-Clause",
+      "resolved": "npm"
+    },
+    {
+      "name": "ignore",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "index-encoder",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "inherits",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "is-callable",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "is-options",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "is-typed-array",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "isarray",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "isomorphic-git",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "math-intrinsics",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "mimic-response",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "minimist",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "minimisted",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "mirror-drive",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "mutexify",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "nanoassert",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "noise-curve-ed",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "noise-handshake",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "once",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "os",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-os"
+    },
+    {
+      "name": "p2p-git",
+      "license": "MIT",
+      "resolved": "github:pear-full-square/p2p-git"
+    },
+    {
+      "name": "pako",
+      "license": "(MIT AND Zlib)",
+      "resolved": "npm"
+    },
+    {
+      "name": "paparam",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "path",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-path"
+    },
+    {
+      "name": "picomatch",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "pify",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "possible-typed-array-names",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "process",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-process"
+    },
+    {
+      "name": "protocol-buffers-encodings",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "protomux",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "queue-tick",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "quickbit-native",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "quickbit-universal",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "rabin-native",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "rabin-stream",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "rache",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "random-array-iterator",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "ready-resource",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "refcounter",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "require-addon",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "resolve-reject-promise",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "resource-on-exit",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "rocksdb-native",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "safe-buffer",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "safety-catch",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "same-data",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "same-object",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "scope-lock",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "set-function-length",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "sha.js",
+      "license": "(MIT AND BSD-3-Clause)",
+      "resolved": "npm"
+    },
+    {
+      "name": "signal-promise",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "signed-varint",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "simdle-native",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "simdle-universal",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "simple-concat",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "simple-get",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "sodium-native",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "sodium-secretstream",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "sodium-universal",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "speedometer",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "stackframe",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "streamx",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "sub-encoder",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "teex",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "test-tmp",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "text-decoder",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "timeout-refresh",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "tmatch",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "to-buffer",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "typed-array-buffer",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "unix-path-resolve",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "unslab",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "url",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-url"
+    },
+    {
+      "name": "util",
+      "license": "Apache-2.0",
+      "resolved": "bare-node-util"
+    },
+    {
+      "name": "varint",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "which-runtime",
+      "license": "Apache-2.0",
+      "resolved": "npm"
+    },
+    {
+      "name": "which-typed-array",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "wrappy",
+      "license": "ISC",
+      "resolved": "npm"
+    },
+    {
+      "name": "xache",
+      "license": "MIT",
+      "resolved": "npm"
+    },
+    {
+      "name": "z32",
+      "license": "MIT",
+      "resolved": "npm"
+    }
+  ]
+}

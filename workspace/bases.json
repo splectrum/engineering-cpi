@@ -1,0 +1,18 @@
+{
+  "haiccing/base-engineering-cpi": "2f4d0282dc198b2fbc2be12f04ad60f4d40e1295",
+  "haiccing/base-package-builder": "c430306477fcfce35f232fd5a3afea5f0375db93",
+  "pear-full-square/base-engineering-cpi": "286b35693615aede645c0196a9d5e396d1b710d5",
+  "pear-full-square/base-engineering-cpi-plan": "729c14382b9401691eb363108d1d1394bdec6841",
+  "pear-full-square/base-engineering-cpi-task": "b2b14b5ae019a6872ebd140ba46925749b050eec",
+  "pear-full-square/base-package-builder": "356dad1536d319c118fcfe31fb1b8acd926633f3",
+  "pear-full-square/mrepo-base-info": "d3536a714476e13b4f12eaa980794942d3296029",
+  "pear-full-square/mrepo-base-request": "7ec7df7e758dc054709e3f902216f25d84347029",
+  "pear-full-square/mycelium-avro": "e17595e08c94c64b919876df2ed1223b5fd8b7a9",
+  "pear-full-square/mycelium-container-document": "014bf0f638d13704c584c044c3e7c7a6fa6f45d4",
+  "pear-full-square/mycelium-git": "d6b864f5231ee01a7ac09698c572bd170ca588f3",
+  "pear-full-square/mycelium-topic-folder": "d6ebef5a63ad5b30f2f9c5a0ad48f01f198e3117",
+  "pear-full-square/mycelium-uri": "49ccfc9e59c7eb42013b42fb2d1380f3453e24f6",
+  "pear-full-square/mycelium-value": "3f357f07a4725f6a3d683bb824f7863024475ccf",
+  "pear-full-square/mycelium-value-json": "c623478bc538eb97cfa4ce0a2837ca4949755dde",
+  "pear-full-square/pkgm-base-check": "6089b20c6ca5a739243e8db765adde56b30c7d10"
+}

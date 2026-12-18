@@ -11,7 +11,7 @@ and each line it pulls in, as moved to `wip/`, unchanged.
 Restated (plan): the task as the plan settles it, when it changed;
 `wip/`'s lines never restated.
 
-Restated (plan, plan-review, 2026-12-18): the processes between a package and its base, and its modules, as `bundle/` actions in the builder: a package's base and folders (owned, shared) declared in its `package.json`; a base push from a bundle (straight for owned folders, specified for a shared folder's agreed merges, otherwise a conflict and a merge), cascading to the base that owns the folder, after release from the release built in the task; the module push beside it, moved from CPI's scripts into the builder; their mirrors, the base and module update, from the base's released bundle; CPI's part step lines invoking them and its bookkeeping; worked in `haiccing/base-engineering-cpi`, the builder package given its settings and the first push applied to it; the documentation outside the builder cleaned of what belongs in the builder.
+Restated (plan, plan-review, 2026-12-18): the processes between a package and its base, and its modules, as `bundle/` actions in the builder: a package's base and the folders it owns declared in its `package.json`; a base push from a bundle of everything but the owned folders, a hidden base folder's merge in doubt a conflict with a merge task, repeated recursively down the base chain, after release from the release built in the task; the module push beside it, moved from CPI's scripts into the builder; their mirrors, the base and module update, from the base's released bundle; CPI's part step lines invoking them and its bookkeeping; worked in `haiccing/base-engineering-cpi`, the builder package given its settings and the first push applied to it; the documentation outside the builder cleaned of what belongs in the builder.
 
 ## Found
 
@@ -63,42 +63,58 @@ suggestions. "C" the collaborator, "TL" the task leader; all 2026-12-18.
 - **An in-situ release build**: the bundle pushed is the release built in the task, not one downloaded from GitHub (C, plan-review).
 - **Updates from bundles**: a package takes its base's folders and its modules from the base's released bundle (C, plan-review).
 
-### Ownership
+### Ownership and the push
 
 - **Its direct base stated**: a package states its direct base package only (C, plan).
-- **Declared in `package.json`**: a package declares its base and its folders in its `package.json`, the form TL's (C, plan).
-- **Ownership by folder**: a package fully owns a folder and everything beneath it (C, plan).
-- **Files go with their folder**: ownership is declared per folder, its files going with it (C, plan).
-- **Every path owned or shared**: every path of a package is owned or shared (C, plan).
-- **Shared folders**: a shared folder belongs to more than one package, not necessarily all (C, plan).
-- **Owned folders in shared structure**: an owned folder can sit inside a shared one, such as `test/` (C, plan).
-- **Shared files merged**: a shared folder's files are merged, such as `test/README.md` holding each level's own information (C, plan).
-- **`handlers/` and `protocols/` shared**: the builder puts some information in them and an empty mapping (C, plan).
-- **The overlay hides**: a folder a higher package owns hides the base's owned folder it overlays (C, plan).
-- **A hidden folder's drift the package's**: a hidden base folder drifting is the package's to resolve (C, plan).
-- **Modules apart**: the ownership rules don't apply to modules (C, plan).
-- **Formalised in the task**: owned and shared are detailed by analysing the builder's structure, at item 1 (C, plan).
-
-### The push
-
+- **Declared in `package.json`**: a package declares its base and the folders it owns in its `package.json`, the form TL's (C, plan; C, item 1).
+- **One rule**: a package declares the folders it owns, and they are excluded from a push to its base; everything else is pushed (C, item 1, replacing the owned and shared patterns and the three modes of plan).
+- **The root implicit**: a package owns its root's files implicitly, a special case (C, item 1; TL agreed).
+- **Named folders only**: the ownership rule applies to named folders (C, item 1).
+- **The builder declares its top folders**: the builder, the base of all, declares all its top folders as owned (C, item 1).
+- **Every named folder owned**: every named folder is declared owned, by the package or a base down its chain, or has a named ancestor so declared, ownership passing downward only; a folder with none is invalid (C, item 1, replacing TL's proposal of a top folder taken by the package).
+- **Specific changes owned**: a package owns the folder it makes package-specific file changes to (C, item 1).
+- **Generated output package-specific**: generated output folders hold package-specific content (C, item 1).
+- **A folder with its subfolders**: ownership is at the folder level and takes in its subfolders, unless a derived package claims a subfolder, and the subfolders within it (C, item 1).
+- **The push by folder**: a push takes each folder its base owns, with its subfolders, less those claimed below (C, item 1).
+- **Builder folder, package subfolder**: `handlers/` is the builder's, holding its documentation, and `handlers/mapping/` the top-level package's, holding the mapping and its information; `test/`, types and the others the same (C, item 1).
+- **The layout changed**: the layout change is made in this task, `mapping.json` into `handlers/mapping/`, the generated reports into a folder the package owns; the other packages moved at their next update (C, item 1; TL agreed).
+- **`mapping.json` kept**: the mapping file in `handlers/mapping/` stays `mapping.json` (C left it to TL, item 1).
+- **A generic runner**: `test/run.js` is a fixed generic runner of the builder's, no longer generated; it is already the same in every package, calling `bundle/test` through the package's `main.js` (C left the choice to TL, item 1).
+- **A report folder per set**: `test-reports/<set>/` holds a set's report, each claimed by the package, the builder keeping `test-reports/README.md` (C, item 1).
+- **The builder package to its rules**: the builder package itself follows what was decided, in this task: its mapping in `handlers/mapping/mapping.json`, its old per-action records removed; its actions' pages at `protocols/bundle/<action>/`, the information at `<protocol>/<action>` (`cpi-package-docs`); its documentation brought up to date (C, item 1; decided before, missed by TL).
+- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, a comparison the package against the bundle, no git history needed; written into the builder's page and, replacing "What is discarded is removed", into the five profiles' owned rules (C, item 1).
+- **Owned, not claimed**: a folder a package makes package-specific changes to it owns and must declare owned; "claim" is not a term (C, item 1 review).
+- **Out of order defined**: out of order is a package that is not fully updated (C, item 1 review).
+- **`base-docs-package` deprecated**: `base-docs-package` is deprecated and to be archived or deleted, all its documentation information residing in the builder (C, item 1 review).
+- **"This package's protocols"**: the phrase on `protocols/README.md` does not refer to the folder, no clash (C, item 1 review).
+- **Generated output overwritten**: an edit to generated output is overwritten at the next build, which comes before test and release (C, item 1 review).
+- **Links generated**: every page's `## Links` is generated at build from its subfolders' pages, title and summary, the rest by hand; pushed as it is, the base's build writing it again; "See also" later the same way (TL's proposal, C agreed, item 1 review).
+- **`docs-package-into-builder` pulled in**: `base-docs-package`'s pages and how-tos moved into the builder in item 4; the repository archived or deleted by a person at the end (C agreed, item 1 review).
+- **Hiding a base folder**: a folder a package owns may hide a base's folder, where a merge may be in play (C, item 1).
+- **In doubt, a conflict**: in doubt, a conflict is raised with a merge task, from derived to base (C, plan; C, item 1).
+- **The cascade**: a base that itself has a base repeats the operation on its own base, recursively (C, item 1).
 - **A push request**: our PR is a push request: the change written into local's copy of the target repository, committed and pushed to its `main` by CPI, as today (C, plan-review).
-- **A merge**: the reverse direction, derived to base on a conflict, is called a merge (C, plan-review).
+- **A merge**: the reverse direction, derived to base, is called a merge (C, plan-review).
+- **Modules apart**: the ownership rule doesn't apply to modules (C, plan).
+- **Modules alongside**: the module push is a mechanism of its own, beside the base push (C, plan).
+- **One completion**: the module push and the base push complete together (C, plan).
+- **The flag's process out of scope**: how a package comes to be out of order, and what the flag ties to, is a process issue, out of scope here; the documentation states out of order as a state, a package not fully updated (C, item 1 review).
+- **Module push requests**: a carried module's change goes by push request to the module's own repository, with code allowed in every module a package carries (`hdlc-pr-rule`) (C, grooming).
 - **`hdlc` keeps the practice**: `base-docs-hdlc` keeps the practice and loses what is implementation or the builder's concern; `hdlc-pr-rule`'s "brought to the PR rule" met so (C, plan-review).
 - **Where `hdlc` loses it, to start**: "Validation": "Code and info" (a carried module's info, what a build generates), "Development, in a task's packages" (the principal modules, the exceptions), "Several packages", "Not built"; "Products", "A repository each" (written over its `main`); "Localised, then the ripples", "In code" (the principal package, the other packages' copies) (TL's proposal, C agreed, plan-review).
-- **Three modes**: a straight push for owned folders, a specified push for a shared folder's merges agreed in the task's plan, otherwise a conflict raised and a merge from derived to base as a task of its own (C, plan).
-- **The push cascades**: a push goes to the base that owns the folder, down the chain (C, plan).
-- **Top down**: pushes run from the top package down (C, plan).
-- **Modules alongside**: the module push is a mechanism of its own, beside the base push (C, plan).
-- **One completion**: the module push and the base push complete together; until both have, the package is flagged out of order (C, plan).
-- **Out of order blocks updates**: an out-of-order package takes no new updates, its release not blocked (C, plan; TL's reading).
-- **Module push requests**: a carried module's change goes by push request to the module's own repository, with code allowed in every module a package carries (`hdlc-pr-rule`) (C, grooming).
+- **A hidden folder's drift the package's**: a hidden base folder drifting is the package's to resolve (C, plan).
 - **Package tests self-contained**: each package's tests are self-contained (C, plan).
+- **`test/` well defined**: the classification of `test/` stands (C, item 1).
+- **Structural components**: the builder recognises a package's structural components, `handlers/` and `protocols/` among them, later AVRO, types and git layers (C, item 1).
+- **Added as implemented**: not all components now, each added as it is implemented, by general rules for how to approach one (C, item 1).
+- **The builder owns them**: the builder owns the components' documentation and gets the functionality to create and manage them (C, item 1).
 
 ### The task's running
 
 - **Documentation items collaborative**: items 1-4 are `C` steps, written by TL with C, then reviewed (C, plan).
 - **The cleanup after the documentation**: the researcher scans the documentation outside the builder and CPI at its own line, after the documentation, its profile unchanged (C, plan).
 - **The facts by TL**: the facts at plan were gathered by TL (C, plan).
+- **The docs reviewer's profile**: `agents/docs-reviewer.md` signed off with its owned rule rewritten ("Build state in the package, runtime state in the bundle") before item 1's review (C, item 1).
 - **The plan reviewer's profile**: `agents/plan-reviewer.md` signed off as it is before plan-review (C, plan-review).
 - **Setup**: `haiccing/base-engineering-cpi`, with `haiccing/base-package-builder` set up `--also` (TL's proposal, plan).
 - **Documentation repositories later**: the documentation repositories item 4 needs are set up after the research with `setup.js --also`, which sets up an additional repository at any time (`layers.md`, "Bases") (TL's proposal, plan-review).
@@ -122,12 +138,12 @@ A plan reset adds its item at the end, the next number, and its line
 to the list, a route (`engineering-cpi`'s `docs/execution/steps.md`,
 "Plan resets").
 
-1. **builder-structure**: the builder's structure analysed and ownership formalised in its pages (the builder module's `README.md`, "Builder and package"; the builder package's `README.md`): `base` and `folders` (owned, shared) in `package.json`, every path owned or shared, the overlay, the three modes, the cascade, one completion and the out-of-order flag; the terms push request and merge; the module push request rule, code allowed in every module a package carries (`hdlc-pr-rule`); documentation, its tests none.
-2. **builder-actions**: the builder's `bundle/` action pages (`protocols/`, the handlers' pages): the base diff (`generic-layer-diff-action`, by declared folders), the base push, the base update, the module push and the module update, their names settled here; each its input (a bundle, the repositories' folders), its output (what was found, what was written), its dry run, its boundary checks (the out-of-order flag among them) and its exception paths (a conflict raised, the merge); documentation, its tests none.
+1. **builder-structure**: the builder's structure and its components formalised in its pages (the builder module's `README.md`, "Builder and package"; the builder package's `README.md`): the general rules for a structural component, the components there now (`test/`, `test-reports/`, `handlers/`, `protocols/`); `base` and the owned folders in `package.json`, the one rule, hiding, the conflict and merge task, the cascade, one completion and out of order as a state; push request and merge; the module push request rule, code allowed in every module a package carries (`hdlc-pr-rule`); documentation, its tests none.
+2. **builder-actions**: the builder's `bundle/` action pages (`protocols/`, at `protocols/bundle/<action>/` in the builder package, the existing `compare`, `diff`, `validate` among them; the handlers' pages): the base diff (`generic-layer-diff-action`, by the owned folders), the base push, the base update, the module push and the module update, their names settled here; each its input (a bundle, the repositories' folders), its output (what was found, what was written), its dry run, its boundary checks and its exception paths (a conflict raised, the merge); documentation, its tests none.
 3. **cpi-pages**: CPI's side brought to them: `cpi/task/push` and `cpi/task/update` pages narrowed to the bookkeeping, invoking the builder's actions; the template's step lines, `model-task/steps.md` (the base and module push after release, the updates), and `docs/execution/steps.md` and `layers.md`; the profiles naming PRs; CPI's pages through `main-update/builder-rollout`; documentation, its tests none.
-4. **docs-cleanup**: the researcher's findings applied: what the documentation outside the builder and CPI holds on PRs, bases and updates that belongs in the builder removed there, by the criterion that `base-docs-hdlc` keeps the practice and loses what is implementation or the builder's concern, the six places in Settled ("Where `hdlc` loses it, to start") first, the research completing them (`hdlc-pr-rule`); documentation, after the research line, its tests none.
-5. **builder-code**: the builder module's code to items 1 and 2: `lib/generic.js` generalised to the declared folders down the base chain, the five `bundle/` actions; its tests, `test/<unit>/` for each; the module's change to its own repository by step 12's push, the other packages taking it at their next task.
+4. **docs-cleanup**: the researcher's findings applied: what the documentation outside the builder and CPI holds on PRs, bases and updates that belongs in the builder removed there, by the criterion that `base-docs-hdlc` keeps the practice and loses what is implementation or the builder's concern, the six places in Settled ("Where `hdlc` loses it, to start") first, the research completing them (`hdlc-pr-rule`); `base-docs-package`'s pages and how-tos moved into the builder, the package then deprecated (`docs-package-into-builder`); the documentation packages' `test-reports/README.md` (docs review, item 1); documentation, after the research line, its tests none.
+5. **builder-code**: the builder module's code to items 1 and 2: `lib/generic.js` generalised to the declared folders down the base chain, the five `bundle/` actions, the `## Links` generator in the build; its tests, `test/<unit>/` for each; the module's change to its own repository by step 12's push, the other packages taking it at their next task.
 6. **cpi-code**: `base-engineering-cpi-task`'s push and update (and `scripts/push.js`, `scripts/update.js`) reduced to the bookkeeping, invoking the builder's actions; their tests.
-7. **builder-settings**: `base` and `folders` declared in `haiccing/base-package-builder`'s `package.json`, in its copy set up `--also` (its own declaration), and in `haiccing/base-engineering-cpi`'s; its test: the base diff's dry run reading both, every path owned or shared.
+7. **builder-settings**: `base` and the owned folders declared in `haiccing/base-package-builder`'s `package.json`, in its copy set up `--also` (its own declaration), its mapping moved into `handlers/mapping/mapping.json` from its per-action records, removed, and in `haiccing/base-engineering-cpi`'s; its test: the base diff's dry run reading both.
 8. **builder-push**: the first base push, after release, from `base-engineering-cpi`'s release built in the task to `haiccing/base-package-builder`, a push request: written into local's copy of the builder package, committed and pushed to its `main` by CPI, its dry run first; its test: the base diff after it showing nothing left.
 

@@ -1,0 +1,16 @@
+{
+  "name": "base-engineering-cpi-plan",
+  "version": "0.1.0",
+  "description": "The handlers of the protocol cpi/plan: the planning list's actions on CPI's main.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "brittle-bare test/*/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "brittle": "latest"
+  },
+  "status": "active",
+  "pending": []
+}
