@@ -56,10 +56,10 @@ own `CLAUDE.md` says where to look in it.
 `<org>/<name>` (`setup.js`), code in each and in every module it
 carries, a carried module's change a PR to its own repository; the
 additional repositories, info only, but CPI ("`main`"), the own
-third-party repositories and the generic layer of the builder package
-taking the task's PR (`haiccing/base-package-builder`), every GitHub entry of CPI's one list
-(`scripts/third-party.json`, read by `scripts/lib/info.js`), their
-code too, at
+third-party repositories, every GitHub entry of CPI's one list
+(`scripts/third-party.json`, read by `scripts/lib/info.js`), and the
+generic layer of the builder package taking the task's PR
+(`haiccing/base-package-builder`), their code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
 a module's copy is its repository as is (`base-docs-package`,
 "Modules").
