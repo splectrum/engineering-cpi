@@ -53,10 +53,11 @@ own `CLAUDE.md` says where to look in it.
 ## The workspace
 
 `workspace/`: the packages the task works on, each copied in as is at
-`<org>/<name>` (`setup.js`), code in each and in the modules it is
-principal of (`base-docs-hdlc`, "Validation"); the additional
-repositories, info only, but CPI ("`main`") and the own third-party
-repositories, every GitHub entry of CPI's one list
+`<org>/<name>` (`setup.js`), code in each and in every module it
+carries, a carried module's change a PR to its own repository; the
+additional repositories, info only, but CPI ("`main`"), the own
+third-party repositories and the builder package taking the task's
+generic layer (`haiccing/base-package-builder`), every GitHub entry of CPI's one list
 (`scripts/third-party.json`, read by `scripts/lib/info.js`), their
 code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
@@ -117,8 +118,8 @@ base recorded; when, the task leader's.
   clone in `sources/code/`, CPI its own checkout; local, its own copy),
   the base fetched there when missing. The additional repositories'
   changes info only, checked by `commit.js` at each point, `test.js`,
-  `push.js` and `update-base.js`; CPI's and the own third-party
-  repositories' code allowed ("The workspace").
+  `push.js` and `update-base.js`; CPI's, the own third-party
+  repositories' and the builder package's code allowed ("The workspace").
 - **The push** (push, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
