@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2ae990ca-5f38-456c-8e8e-a50d61206beb/question/1",
+ "offset": 1799100000019,
+ "timestamp": "2026-12-17T07:45:06.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "2ae990ca-5f38-456c-8e8e-a50d61206beb",
+  "timestamp": "2026-12-17T07:45:06.000Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"A or B?\" (the builder's dispatcher in the task or not) before the mapping's form was settled"
+ }
+}

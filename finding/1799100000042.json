@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "193e6c5e-d8ee-40d7-9bd5-8fa1993c07af/correction/1",
+ "offset": 1799100000042,
+ "timestamp": "2026-12-17T11:03:31.324Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "193e6c5e-d8ee-40d7-9bd5-8fa1993c07af",
+  "timestamp": "2026-12-17T11:03:31.324Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Drafting the step list Claude added a research line, against Settled's no-researcher decision of 08:52; the human: \"but this task doesn't have research, no?\""
+ }
+}

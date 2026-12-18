@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "643a9b0a-5983-4909-897a-82838638a5bd/correction/1",
+ "offset": 1799100000060,
+ "timestamp": "2026-12-17T11:53:51.932Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "643a9b0a-5983-4909-897a-82838638a5bd",
+  "timestamp": "2026-12-17T11:53:51.932Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-pages",
+  "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/Point by point",
+  "written": null,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "A message queued mid-turn: \"although you didn't show them to me, nor told me what is in it\"; the sign-off had been asked on profiles the human had not seen (Claude then attached them)"
+ }
+}

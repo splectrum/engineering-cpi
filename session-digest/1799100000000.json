@@ -1,0 +1,61 @@
+{
+ "topic": "/session-digest",
+ "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/29",
+ "offset": 1799100000000,
+ "timestamp": "2026-12-18T07:30:00.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/session-digest"
+ },
+ "value": {
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "start": "2026-12-16T19:29:05.049Z",
+  "end": "2026-12-18T06:52:42.816Z",
+  "tasks": [
+   "cpi-package-docs"
+  ],
+  "steps": [
+   "open",
+   "plan",
+   "commit",
+   "plan-review",
+   "setup",
+   "main-update",
+   "update",
+   "baseline",
+   "leader-profiles",
+   "package-pages",
+   "cpi-module-pages",
+   "task-module-pages",
+   "plan-module-pages",
+   "builder-pages",
+   "carried-pages",
+   "cpi-pages",
+   "docs-review",
+   "implementation-profiles",
+   "dispatcher",
+   "protocols",
+   "cpi-callers",
+   "transition",
+   "backlog-task",
+   "package-test",
+   "closing-review",
+   "evaluate",
+   "builder-pr",
+   "push",
+   "integrate",
+   "release",
+   "ripple",
+   "digest-profile"
+  ],
+  "stepsAgain": [
+   "closing-review",
+   "cpi-callers",
+   "cpi-pages",
+   "dispatcher",
+   "transition"
+  ],
+  "lastEvent": "d5510a9e-b8d5-4671-8975-98655388409b",
+  "summary": "cpi-package-docs from \"what's next?\" to the start of its digest. Before the task a backlog grooming made minimal-runtime next; the human found that the handler mapping design given at cpi-plan's plan-review, settled only in conversation, had been acted against, and that base-engineering-cpi's pages were not in the title-summary form; Claude's answer of writing a new rule was withdrawn as messy, and the human opened cpi-package-docs for the package's documentation, a refactor and the reviewers' instructions. Plan was a long discussion in which the human set documentation first with a final signed-off package before the implementation, multi-level protocols with one mapping file keyed on <protocol>/<action>, protocols/ pages, no action calling another, one package's code with PRs to carried modules, every carried module's pages in the task, no researcher, and profiles with role and owned rules set off just before their agents and judged at digest; repeated corrections were on pace, answer size and decisions left unwritten. Plan-review took four rounds with a new plan reviewer profile; the human ruled a sign-off is a done and refused a second approval. The leader-profiles step stalled on the docs reviewer's profile until the human told Claude to follow its own rules; profiles were signed off unseen. The documentation items ran with a new docs reviewer, the human reordering them (CPI's pages last), redesigning action pages (in and out only, data states with their data structure, known issues tagged in situ) and stopping a burst of agents; items 2-8 and a five-round gate were signed off. The implementer and reviewer profiles were set off; the reviewer held items 11 and 12 (dry-run untested, signed-off pages changed without a new sign-off), and the transition diff found module tests missing from the build, routed back to the dispatcher after the human narrowed the PRs to the builder module and package. The closing review failed on push.js's principal check and an unprepared builder PR, routed with a new item 16, then signed off. Local pushed 14 modules and the builder PR, integrated and released; the human relayed that local had finished; the digester's profile was set off and the digest started."
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "1e70a3be-2b8a-41e7-a119-e6da60a358f3/decision/1",
+ "offset": 1799100000079,
+ "timestamp": "2026-12-17T13:54:48.117Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "1e70a3be-2b8a-41e7-a119-e6da60a358f3",
+  "timestamp": "2026-12-17T13:54:48.117Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the dry-run conflict: \"dry-run is a global flag that should be implemented everywhere\"; (13:57) \"flags are not part of the mapping ... dry-run is one with a special global meaning\""
+ }
+}

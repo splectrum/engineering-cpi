@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "87660719-0fd3-468e-98b1-7846dcee9370/decision/1",
+ "offset": 1799100000016,
+ "timestamp": "2026-12-17T07:23:05.950Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "87660719-0fd3-468e-98b1-7846dcee9370",
+  "timestamp": "2026-12-17T07:23:05.950Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"we need to update the agent profiles - all of them - in this task. Maybe the digester can add a recommendation item to the top of the backlog\" (after 07:21: the profiles reviewed at digest)"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "2301e3bb-f306-4786-a83a-1a39dc3ca0a7/correction/1",
+ "offset": 1799100000007,
+ "timestamp": "2026-12-17T06:54:57.395Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "2301e3bb-f306-4786-a83a-1a39dc3ca0a7",
+  "timestamp": "2026-12-17T06:54:57.395Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human on that new rule: \"I don't think the solution is keep writing rules and then not follow or maintain them. It is messy.\"; the commit dropped"
+ }
+}

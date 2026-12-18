@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5972485b-8ea5-4a99-bddd-20c6570c8583/slip/1",
+ "offset": 1799100000116,
+ "timestamp": "2026-12-18T05:55:37.602Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "5972485b-8ea5-4a99-bddd-20c6570c8583",
+  "timestamp": "2026-12-18T05:55:37.602Z",
+  "task": "cpi-package-docs",
+  "step": "evaluate",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "closing-review's failed was logged after the collaborator had decided the route (05:55:21), and the route added (cpi-pages, cpi-callers, a new item 16, closing-review) left out the package-test the closing review's route carries (\"commit, item n, package-test, closing-review\") and the commit first among the route's lines; not said in the evaluation's note"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "6cf69ecf-2f67-45db-b05d-1704ae67ea0a/correction/1",
+ "offset": 1799100000035,
+ "timestamp": "2026-12-17T09:06:10.533Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "6cf69ecf-2f67-45db-b05d-1704ae67ea0a",
+  "timestamp": "2026-12-17T09:06:10.533Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human on the rules draft: \"you printed all at once again ...\", with its rule edits: protocols and handlers to the builder's docs only, links cascading downward only, decisions' precedence"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b1a0bf40-45be-4e9a-bda4-4f2ba9a42a88/correction/1",
+ "offset": 1799100000107,
+ "timestamp": "2026-12-17T20:06:16.013Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b1a0bf40-45be-4e9a-bda4-4f2ba9a42a88",
+  "timestamp": "2026-12-17T20:06:16.013Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": "engineering-cpi/agents/task-leader.md#Changes/PRs for carried modules",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude read the carried modules' pages as PRs to haiccing principals; the human: \"those are not PRs to the haiccing package, these are PRs to the pear-full-square modules\""
+ }
+}

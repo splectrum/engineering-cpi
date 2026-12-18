@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3675ec45-8dca-4912-a96a-9c88890a2c57/question/1",
+ "offset": 1799100000084,
+ "timestamp": "2026-12-17T14:03:07.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "3675ec45-8dca-4912-a96a-9c88890a2c57",
+  "timestamp": "2026-12-17T14:03:07.000Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-module-pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`A`, autonomous",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude stopped item 3 to ask how to sanitize the 181-line test page, having restored the old handlers' code it deleted (\"would have broken the module\"); unanswered 2.5 hours"
+ }
+}

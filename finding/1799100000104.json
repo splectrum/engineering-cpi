@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ce1252dd-bb17-426e-a535-e31b6244af2b/decision/1",
+ "offset": 1799100000104,
+ "timestamp": "2026-12-17T20:01:41.036Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "ce1252dd-bb17-426e-a535-e31b6244af2b",
+  "timestamp": "2026-12-17T20:01:41.036Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "On transition's untraced difference (module tests missing from the build), the human: \"A. Folders only I think ... put task on the backlog in the right order\""
+ }
+}

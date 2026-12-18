@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "b98e517f-2a86-46a4-8ed8-f98320e1f7e3/correction/1",
+ "offset": 1799100000020,
+ "timestamp": "2026-12-17T07:47:18.497Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b98e517f-2a86-46a4-8ed8-f98320e1f7e3",
+  "timestamp": "2026-12-17T07:47:18.497Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"you are running a bit too fast again. a package contains a handlers folder: how should the mapping be registered? Single file or folder structure?\""
+ }
+}

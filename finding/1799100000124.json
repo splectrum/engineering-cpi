@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d2bb72a8-b930-4181-8941-16de8bd0a49b/question/1",
+ "offset": 1799100000124,
+ "timestamp": "2026-12-18T06:52:08.321Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "d2bb72a8-b930-4181-8941-16de8bd0a49b",
+  "timestamp": "2026-12-17T11:46:26.935Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": "engineering-cpi/plan.md#Settled/Decisions written in the work item",
+  "written": false,
+  "by": [
+   "task-leader"
+  ],
+  "what": "The human asked why the reviewer did not catch the missing page kinds; Claude: the decision was never written into Settled."
+ }
+}

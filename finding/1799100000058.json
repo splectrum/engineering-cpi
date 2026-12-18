@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "1d12dbfa-c62d-4a7a-a131-882e308f5916/correction/1",
+ "offset": 1799100000058,
+ "timestamp": "2026-12-17T11:52:02.516Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "1d12dbfa-c62d-4a7a-a131-882e308f5916",
+  "timestamp": "2026-12-17T11:52:02.516Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/Questions for decisions",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"follow the rules you are supposed to follow\"; Claude set the three profiles off, committed main-update and logged 9.1's done"
+ }
+}

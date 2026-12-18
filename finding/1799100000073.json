@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "34a47eaa-e293-4fb1-98e7-f2ceed0a11c2/decision/1",
+ "offset": 1799100000073,
+ "timestamp": "2026-12-17T12:51:41.443Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "34a47eaa-e293-4fb1-98e7-f2ceed0a11c2",
+  "timestamp": "2026-12-17T12:51:41.443Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"Exceptions to the rules flagged as known issues in documentation should not be raised in review\" (after 12:47-12:49: lib/steps.js an exception, tagged in situ, title-summary form); added to the docs reviewer's profile, the plan reviewer's on 13:06"
+ }
+}

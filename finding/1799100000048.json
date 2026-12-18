@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "738761e5-f532-41d8-aa7c-19c53e5c0227/decision/1",
+ "offset": 1799100000048,
+ "timestamp": "2026-12-17T11:26:23.223Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "738761e5-f532-41d8-aa7c-19c53e5c0227",
+  "timestamp": "2026-12-17T11:26:23.223Z",
+  "task": "cpi-package-docs",
+  "step": "plan-review",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the plan reviewer's round 1, the human decided four points: the new package tested only, scripts updated for consistency not structure, docs for consistency (\"'is like' vs 'is'\"), \"we update what we decide to update\""
+ }
+}

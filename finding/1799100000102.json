@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b5e5b3d4-951b-4aa7-bc7b-78c0dc2fae39/slip/1",
+ "offset": 1799100000102,
+ "timestamp": "2026-12-17T19:28:54.758Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b5e5b3d4-951b-4aa7-bc7b-78c0dc2fae39",
+  "timestamp": "2026-12-17T19:28:54.758Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-callers",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The three signed-off pages changed during the implementation, signed off again by the collaborator, recorded only in plan.md's Review; no signed-off entry with the collaborator in the log"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b113450e-6c94-4b6f-a656-4753656202f1/question/1",
+ "offset": 1799100000111,
+ "timestamp": "2026-12-17T20:18:39.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b113450e-6c94-4b6f-a656-4753656202f1",
+  "timestamp": "2026-12-17T20:18:39.000Z",
+  "task": "cpi-package-docs",
+  "step": "dispatcher",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude, after repairing the route's missing lines, put the reviewer's point (unitsOf narrower than test/*/*.test.js) with its proposal to widen it"
+ }
+}

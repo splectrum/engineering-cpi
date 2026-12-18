@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "fae784f9-2ca3-4598-bf54-ebbf4c6d9a5a/decision/1",
+ "offset": 1799100000122,
+ "timestamp": "2026-12-18T06:36:04.540Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "fae784f9-2ca3-4598-bf54-ebbf4c6d9a5a",
+  "timestamp": "2026-12-18T06:36:04.540Z",
+  "task": "cpi-package-docs",
+  "step": "digest-profile",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the digester's profile draft: \"in what's new: judge what goes well or not with the agents against the profile we give them. Recommend updates to profiles, if any needed. Yes, go ahead\"; signed off with the change, checkpoint approved"
+ }
+}

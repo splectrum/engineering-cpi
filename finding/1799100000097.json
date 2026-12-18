@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "ecb07230-047a-41f8-87d3-d7a7b240c23e/decision/1",
+ "offset": 1799100000097,
+ "timestamp": "2026-12-17T19:00:50.557Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "ecb07230-047a-41f8-87d3-d7a7b240c23e",
+  "timestamp": "2026-12-17T19:00:50.557Z",
+  "task": "cpi-package-docs",
+  "step": "protocols",
+  "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On item 11's review (dry-run untested, the signed-off test pages listing it for 4 of 19 handlers), the human: \"yes, add the dry-run tests to the pages\""
+ }
+}

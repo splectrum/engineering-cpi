@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e9d293aa-f542-4c07-8439-b282d429a473/correction/1",
+ "offset": 1799100000071,
+ "timestamp": "2026-12-17T12:35:24.534Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "e9d293aa-f542-4c07-8439-b282d429a473",
+  "timestamp": "2026-12-17T12:35:24.534Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/No running ahead",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Queued mid-turn while Claude launched agent after agent (drafts, fixes, trims, three review rounds in 25 minutes): \"Why so much documentation? Can you commit ... so I can look at it?\" (12:35:10) and \"and stop running like a headless chicken\""
+ }
+}

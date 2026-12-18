@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5a80c40d-35c3-4016-968d-b3adf84b2892/question/1",
+ "offset": 1799100000117,
+ "timestamp": "2026-12-18T06:08:39.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "5a80c40d-35c3-4016-968d-b3adf84b2892",
+  "timestamp": "2026-12-18T06:08:39.000Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-callers",
+  "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Do you sign off the two changed lines?\" (layers.md and scripts/README, changed in the route)"
+ }
+}

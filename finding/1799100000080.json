@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b7bb92f1-f63d-4fb2-85f6-bc1caec78081/correction/1",
+ "offset": 1799100000080,
+ "timestamp": "2026-12-17T13:58:46.591Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b7bb92f1-f63d-4fb2-85f6-bc1caec78081",
+  "timestamp": "2026-12-17T13:58:46.591Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written in the work item",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Queued mid-turn after \"where did you record it?\" (13:58:10): \"I needs to be added to the package builder protocol action docs\"; added to item 6"
+ }
+}

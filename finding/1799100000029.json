@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b7f24331-9659-4af8-b697-8a9b75d8cf9b/question/1",
+ "offset": 1799100000029,
+ "timestamp": "2026-12-17T08:41:43.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b7f24331-9659-4af8-b697-8a9b75d8cf9b",
+  "timestamp": "2026-12-17T08:41:43.000Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Is a PR a branch, as I propose, or do you mean it to go to main?\""
+ }
+}

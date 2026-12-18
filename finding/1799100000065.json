@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "d0911e15-7d35-48ec-b47c-cb701a47a570/correction/1",
+ "offset": 1799100000065,
+ "timestamp": "2026-12-17T12:09:24.897Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "d0911e15-7d35-48ec-b47c-cb701a47a570",
+  "timestamp": "2026-12-17T12:09:24.897Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude planned to check the drafting agents' pages itself and show them; the human: \"have them reviewed - most important\" (the plan's docs reviewer per item)"
+ }
+}

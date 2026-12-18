@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7da559a8-4a2b-41ef-98b4-08e31c9f1718/question/1",
+ "offset": 1799100000081,
+ "timestamp": "2026-12-17T13:59:31.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "7da559a8-4a2b-41ef-98b4-08e31c9f1718",
+  "timestamp": "2026-12-17T13:59:31.000Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-module-pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`A`, autonomous",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 2 signed off, Claude asked \"Shall I go on with item 3?\" in A items"
+ }
+}

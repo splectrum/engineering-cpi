@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e0e15d56-4c64-4566-8f3b-e9a1aa742644/decision/1",
+ "offset": 1799100000049,
+ "timestamp": "2026-12-17T11:32:07.037Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "e0e15d56-4c64-4566-8f3b-e9a1aa742644",
+  "timestamp": "2026-12-17T11:32:07.037Z",
+  "task": "cpi-package-docs",
+  "step": "plan-review",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human on round 2's gap point: \"gap not an issue, this is not a running system\""
+ }
+}

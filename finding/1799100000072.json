@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "46a0a709-6782-4090-b8d5-906867f1f03d/decision/1",
+ "offset": 1799100000072,
+ "timestamp": "2026-12-17T12:41:32.574Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "46a0a709-6782-4090-b8d5-906867f1f03d",
+  "timestamp": "2026-12-17T12:41:32.574Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: an action page \"should just say what goes in and comes out. Data state and interpretation should go with the data structure\"; (12:44) an action is its happy path; the step logic with the scripts"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9f32be5f-57f2-4654-ab60-98caa4f1e855/decision/1",
+ "offset": 1799100000018,
+ "timestamp": "2026-12-17T07:39:46.121Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "9f32be5f-57f2-4654-ab60-98caa4f1e855",
+  "timestamp": "2026-12-17T07:39:46.121Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Against Claude's \"not a strong case today\", the human decided multi-level protocols: \"setting a base pattern that is extensible avoid having to rekey everywhere\"; cpi/task, cpi/plan"
+ }
+}

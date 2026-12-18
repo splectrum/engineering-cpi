@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4b74a661-319e-45d4-a2f7-eef9c8f6f16b/decision/1",
+ "offset": 1799100000106,
+ "timestamp": "2026-12-17T20:05:11.892Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "4b74a661-319e-45d4-a2f7-eef9c8f6f16b",
+  "timestamp": "2026-12-17T20:05:11.892Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"we only do a PR on the base builder package. You then add one task to the backlog about updating other packages ... reworked into the right task sequence by the plan protocol\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "73e3da27-07f7-4057-829a-638a3ceb3005/correction/1",
+ "offset": 1799100000040,
+ "timestamp": "2026-12-17T10:56:39.326Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "73e3da27-07f7-4057-829a-638a3ceb3005",
+  "timestamp": "2026-12-17T10:56:39.326Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human on the written plan: \"Item 12, transition: the diff against 72dd889, --> better say diff against latest bundle release\""
+ }
+}

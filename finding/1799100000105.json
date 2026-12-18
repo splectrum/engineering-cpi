@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "6880d35a-dbb7-47d1-8db2-bb6acf76fbf1/correction/1",
+ "offset": 1799100000105,
+ "timestamp": "2026-12-17T20:02:06.179Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "6880d35a-dbb7-47d1-8db2-bb6acf76fbf1",
+  "timestamp": "2026-12-17T20:02:06.179Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/No running ahead",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Claude began writing the decision into the plan with its own next steps; the human interrupted the tool call: \"is that ok? Don't run off without discussing.\""
+ }
+}

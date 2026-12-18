@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "bc5bf314-cfbc-42dd-a5b8-aa0489e796d8/correction/1",
+ "offset": 1799100000052,
+ "timestamp": "2026-12-17T11:41:08.481Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "bc5bf314-cfbc-42dd-a5b8-aa0489e796d8",
+  "timestamp": "2026-12-17T11:41:08.481Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Claude had run setup, main-update, update and baseline and reported them tersely; on \"What are the A steps?\" it explained directives; the human: \"can you tell me what you did rather than make me guess?\""
+ }
+}

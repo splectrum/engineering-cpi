@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3cbeba93-ef3d-4dbe-9340-467c7da989f7/question/1",
+ "offset": 1799100000091,
+ "timestamp": "2026-12-17T17:50:17.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "3cbeba93-ef3d-4dbe-9340-467c7da989f7",
+  "timestamp": "2026-12-17T17:50:17.000Z",
+  "task": "cpi-package-docs",
+  "step": "docs-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Should I run the docs reviewer on the whole documentation now, or would you like to look at it first?\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "85573e7c-0c3c-4745-bc31-e9b552533d05/question/1",
+ "offset": 1799100000057,
+ "timestamp": "2026-12-17T11:51:34.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "85573e7c-0c3c-4745-bc31-e9b552533d05",
+  "timestamp": "2026-12-17T11:51:34.000Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/Questions for decisions",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Is the docs reviewer's profile right now?\", the sixth time since 11:43, instead of doing the step"
+ }
+}

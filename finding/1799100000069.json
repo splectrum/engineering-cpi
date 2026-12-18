@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "b47d6155-9089-4373-b58e-0f8d1d5f6ac6/correction/1",
+ "offset": 1799100000069,
+ "timestamp": "2026-12-17T12:33:12.389Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "b47d6155-9089-4373-b58e-0f8d1d5f6ac6",
+  "timestamp": "2026-12-17T12:33:12.389Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "engineering-cpi/agents/task-leader.md#Changes/What is discarded is removed",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"why are the old handler pages still there? Didn't we agree to put the new in the package, remove the old\"; the 24 handler pages cut down by an agent"
+ }
+}

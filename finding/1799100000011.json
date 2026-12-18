@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7cd27d8b-238a-46ad-94ac-fd7a3aeb8388/question/1",
+ "offset": 1799100000011,
+ "timestamp": "2026-12-17T07:04:48.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "7cd27d8b-238a-46ad-94ac-fd7a3aeb8388",
+  "timestamp": "2026-12-17T07:04:48.000Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The template and the task's copy",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude asked \"Shall I start the researcher on plan's legwork?\" (the template's plan line); the human turned to discussing the task first; no researcher ran"
+ }
+}

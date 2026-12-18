@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "430e48ae-2bbe-4c0b-b7fe-84a7445f573b/decision/1",
+ "offset": 1799100000026,
+ "timestamp": "2026-12-17T08:28:01.301Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "430e48ae-2bbe-4c0b-b7fe-84a7445f573b",
+  "timestamp": "2026-12-17T08:28:01.301Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human settled Claude's four open proposals: reviewer reports package conflicts, log-cases folded, the task leader keeps a global rules file, the mapping keyed on the combined protocol action"
+ }
+}

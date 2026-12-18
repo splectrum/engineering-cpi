@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "64ff04bf-edb7-465e-84e5-8e4673469b99/correction/1",
+ "offset": 1799100000051,
+ "timestamp": "2026-12-17T11:36:50.126Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "64ff04bf-edb7-465e-84e5-8e4673469b99",
+  "timestamp": "2026-12-17T11:36:50.126Z",
+  "task": "cpi-package-docs",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Claude asked for plan-review's checkpoint (the C step's); the human: \"you shouldn't ask for approval now, I approved before it was reviewed and nothing changed\"; logged checkpoint approved with that note"
+ }
+}

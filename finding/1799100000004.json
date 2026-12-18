@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "3f99d0d1-eb98-4645-beae-ace183c47310/context-lost/1",
+ "offset": 1799100000004,
+ "timestamp": "2026-12-17T06:46:09.599Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "context-lost",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "3f99d0d1-eb98-4645-beae-ace183c47310",
+  "timestamp": "2026-12-17T06:46:09.599Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Grooming minimal-runtime and explaining cpi/wip/close from the code, Claude acted against the handler mapping design the human gave at cpi-plan's plan-review (one mapping file, <protocol>/<action> as in haicc), settled only in that conversation: \"I asked you repeatedly to implement the <protocol>/<action> pattern ... But you ignored it.\""
+ }
+}

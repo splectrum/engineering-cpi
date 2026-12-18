@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "80093749-d848-4173-9f5d-1461ad7b3d7d/correction/1",
+ "offset": 1799100000045,
+ "timestamp": "2026-12-17T11:15:34.395Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "80093749-d848-4173-9f5d-1461ad7b3d7d",
+  "timestamp": "2026-12-17T11:15:34.395Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Reviewing the rules list, the human: \"collaboration: remember that decisions are joint - important\" (Claude had narrowed it out at 09:11); \"Decisions are joint\" added first"
+ }
+}

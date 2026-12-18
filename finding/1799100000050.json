@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4823f649-49ba-46d3-ad1b-abc1c43ea638/decision/1",
+ "offset": 1799100000050,
+ "timestamp": "2026-12-17T11:35:51.856Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "4823f649-49ba-46d3-ad1b-abc1c43ea638",
+  "timestamp": "2026-12-17T11:35:51.856Z",
+  "task": "cpi-package-docs",
+  "step": "plan-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude named a log slip (plan-review's signed-off with no done before it); the human: \"in my eyes sign-off is a type of done\"; written into Settled and later steps.md"
+ }
+}

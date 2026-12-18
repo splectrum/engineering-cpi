@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "48fe58d9-5804-4a28-855f-e3ef00235c36/decision/1",
+ "offset": 1799100000032,
+ "timestamp": "2026-12-17T08:50:41.953Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "48fe58d9-5804-4a28-855f-e3ef00235c36",
+  "timestamp": "2026-12-17T08:50:41.953Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Against Claude's weighing of the doubled scope, the human kept every carried module's documentation in the task: \"isn't postponing them only creating more work items?\""
+ }
+}

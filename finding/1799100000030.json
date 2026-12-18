@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d73142d6-b0d8-4847-9b21-91d320b5c1f1/decision/1",
+ "offset": 1799100000030,
+ "timestamp": "2026-12-17T08:42:14.989Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "d73142d6-b0d8-4847-9b21-91d320b5c1f1",
+  "timestamp": "2026-12-17T08:42:14.989Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"no, no branch\"; then (08:44) \"because we fully test in the package it is already a settled change. Happy path\""
+ }
+}

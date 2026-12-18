@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "00257861-0fbd-489d-a673-84cbbb426ccb/correction/1",
+ "offset": 1799100000055,
+ "timestamp": "2026-12-17T11:47:08.601Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "00257861-0fbd-489d-a673-84cbbb426ccb",
+  "timestamp": "2026-12-17T11:47:08.601Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written at once",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"exactly: we discuss and decide and you do nothing - this is the clearest example where it has been going wrong\"; the rule then became \"Written in the work item\" (11:47:50)"
+ }
+}

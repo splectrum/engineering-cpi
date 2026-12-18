@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5225e607-ef8c-46c1-ad57-4cd83f766928/slip/1",
+ "offset": 1799100000094,
+ "timestamp": "2026-12-17T18:05:20.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "5225e607-ef8c-46c1-ad57-4cd83f766928",
+  "timestamp": "2026-12-17T18:05:20.000Z",
+  "task": "cpi-package-docs",
+  "step": "docs-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The docs-review gate's fixes, made in place by the task leader across items 2-8 and CPI's pages over rounds 1-4 (on Claude's own decision that the gate fixes in place), have no done of their own; the log shows only the reviewer's round-5 sign-off. The log should have held a done by task-leader for the in-place fixes"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "3f2c826c-52ac-4e40-bfa0-6769a904317d/slip/1",
+ "offset": 1799100000103,
+ "timestamp": "2026-12-17T19:33:11.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "3f2c826c-52ac-4e40-bfa0-6769a904317d",
+  "timestamp": "2026-12-17T19:33:11.000Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Transition's first run found an untraced difference (module tests and 670 third-party files missing from the build, against the builder's pages), yet the implementer logged it done (19:32:51) and no failed, evaluation or route entry followed; the collaborator's route decision (20:15) is in no entry; the route's lines were added by hand at 20:18 after the implementer's dispatcher done had been refused as unplaced (that part self-reported by the task leader). The log should have said: transition failed, or its review held, the route decided with the collaborator, then its lines"
+ }
+}

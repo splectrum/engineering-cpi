@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "11fedddf-c338-4314-8e95-a8624f80067c/correction/1",
+ "offset": 1799100000013,
+ "timestamp": "2026-12-17T07:12:23.260Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "11fedddf-c338-4314-8e95-a8624f80067c",
+  "timestamp": "2026-12-17T07:12:23.260Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"can you answer point per point - you flood me with text\""
+ }
+}

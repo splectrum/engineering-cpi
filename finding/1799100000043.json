@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "e81f85ae-62b8-47b6-9e72-50da964a671c/correction/1",
+ "offset": 1799100000043,
+ "timestamp": "2026-12-17T11:04:37.560Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "e81f85ae-62b8-47b6-9e72-50da964a671c",
+  "timestamp": "2026-12-17T11:04:37.560Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"so you removed it from our list, but they remain in template?\"; the template's change added to item 2"
+ }
+}

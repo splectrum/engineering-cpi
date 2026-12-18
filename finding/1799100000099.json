@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "824d7244-8a53-491a-a4f2-2b2e4dc8fcd5/slip/1",
+ "offset": 1799100000099,
+ "timestamp": "2026-12-17T19:03:25.774Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "824d7244-8a53-491a-a4f2-2b2e4dc8fcd5",
+  "timestamp": "2026-12-17T19:03:25.774Z",
+  "task": "cpi-package-docs",
+  "step": "protocols",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The changed dry-run test pages, signed-off pages changed at item 11, reviewed by the docs reviewer and signed off by the collaborator (\"Sign off test pages\"), recorded only in plan.md's Review; no signed-off entry, by task-leader with collaborator. The log should have held it"
+ }
+}

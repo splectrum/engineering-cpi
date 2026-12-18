@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4951fbb9-6b9f-49d0-9194-dfab070858c3/decision/1",
+ "offset": 1799100000115,
+ "timestamp": "2026-12-18T05:55:21.955Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "4951fbb9-6b9f-49d0-9194-dfab070858c3",
+  "timestamp": "2026-12-18T05:55:21.955Z",
+  "task": "cpi-package-docs",
+  "step": "closing-review",
+  "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "On the closing review's two blocking points: \"yes, fix push.js by route and add the builder PR item\"; closing-review's failed and its evaluation (route) logged after it (05:55:37-38)"
+ }
+}

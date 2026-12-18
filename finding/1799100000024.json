@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "152b9b0e-73f7-4859-8b79-822cea329567/correction/1",
+ "offset": 1799100000024,
+ "timestamp": "2026-12-17T08:17:15.144Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "152b9b0e-73f7-4859-8b79-822cea329567",
+  "timestamp": "2026-12-17T08:17:15.144Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude read \"release to GitHub until switchover\" as releasing during the work; the human: \"no, release only goes to github when task is done and all signed off\""
+ }
+}

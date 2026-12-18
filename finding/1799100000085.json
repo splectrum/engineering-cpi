@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "92dba60c-ede5-41b3-8ea2-9026a26a75e9/correction/1",
+ "offset": 1799100000085,
+ "timestamp": "2026-12-17T16:32:03.460Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "92dba60c-ede5-41b3-8ea2-9026a26a75e9",
+  "timestamp": "2026-12-17T16:32:03.460Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-module-pages",
+  "concerns": null,
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"you shouldn't have stopped, broken module ok as we are doing documentation\" (deleting early allowed at 13:45); \"give the tests a folder\" (16:33)"
+ }
+}

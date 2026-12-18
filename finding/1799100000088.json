@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2a6e51e1-0299-443f-af49-c0928b8bc002/approval/1",
+ "offset": 1799100000088,
+ "timestamp": "2026-12-17T17:23:48.542Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "2a6e51e1-0299-443f-af49-c0928b8bc002",
+  "timestamp": "2026-12-17T17:23:48.542Z",
+  "task": "cpi-package-docs",
+  "step": "builder-pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`A`, autonomous",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "After \"Shall I go on with item 6?\" (17:17), the human: \"stick a known issue to it if the reviewer raises it ... go on with item 6\""
+ }
+}

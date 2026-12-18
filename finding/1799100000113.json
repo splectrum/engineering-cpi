@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "5951b654-cd67-4df0-951e-4abe3480f822/slip/1",
+ "offset": 1799100000113,
+ "timestamp": "2026-12-18T05:38:24.787Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "5951b654-cd67-4df0-951e-4abe3480f822",
+  "timestamp": "2026-12-18T05:38:24.787Z",
+  "task": "cpi-package-docs",
+  "step": "dispatcher",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Transition's first run was never reviewed: its line has a done (19:32:51) and no signed-off, and the commit line closing it with the dispatcher route logged signedOff false (05:38:26); no one reacted. The reviewer's sign-off on transition's first line is missing"
+ }
+}

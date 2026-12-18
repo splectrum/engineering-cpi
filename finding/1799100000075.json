@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "8a0b3e68-9f6a-49ee-bd54-ad6e32f74b98/correction/1",
+ "offset": 1799100000075,
+ "timestamp": "2026-12-17T13:32:57.320Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "8a0b3e68-9f6a-49ee-bd54-ad6e32f74b98",
+  "timestamp": "2026-12-17T13:32:57.320Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "haiccing/base-docs-hdlc/README.md#Single concern/Happy path, exceptions apart",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"You shouldn't have put constraints in the push action, it comes home to bite you each time - creating useless work\" (push's principal-module check, from earlier tasks); with it the happy path output and the concepts' place left to Claude"
+ }
+}

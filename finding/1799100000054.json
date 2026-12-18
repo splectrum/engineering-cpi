@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "c9e4e904-5ba1-40fb-8350-394e4b4f5e55/correction/1",
+ "offset": 1799100000054,
+ "timestamp": "2026-12-17T11:45:38.491Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "c9e4e904-5ba1-40fb-8350-394e4b4f5e55",
+  "timestamp": "2026-12-17T11:45:38.491Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"sorry you keep it confusing: new is what didn't exist before ... and then there is loads of documentation that needs 'sanitizing' ... The plan makes that distinction, no?\"; it did not, the distinction discussed but never written"
+ }
+}

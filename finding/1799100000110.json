@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "c41bbdd7-a7d6-4979-96ee-2e598f66fd7f/decision/1",
+ "offset": 1799100000110,
+ "timestamp": "2026-12-17T20:15:08.210Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "c41bbdd7-a7d6-4979-96ee-2e598f66fd7f",
+  "timestamp": "2026-12-17T20:15:08.210Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"start the route back to item 10\"; no route lines were added before the implementer ran, no entry logs the decision"
+ }
+}

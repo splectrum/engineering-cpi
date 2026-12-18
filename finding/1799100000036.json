@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "e245173d-3693-48f5-af4b-c1b0ee16adec/decision/1",
+ "offset": 1799100000036,
+ "timestamp": "2026-12-17T09:09:40.144Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "e245173d-3693-48f5-af4b-c1b0ee16adec",
+  "timestamp": "2026-12-17T09:09:40.144Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: the global rules in the task leader's profile (09:08), split in \"role rules\" and \"owned rules\""
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "dc083303-184e-4175-bc86-24ed3dc2f4af/correction/1",
+ "offset": 1799100000109,
+ "timestamp": "2026-12-17T20:10:13.170Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "dc083303-184e-4175-bc86-24ed3dc2f4af",
+  "timestamp": "2026-12-17T20:10:13.170Z",
+  "task": "cpi-package-docs",
+  "step": "transition",
+  "concerns": "engineering-cpi/model-task/steps.md",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude proposed a sign-off on the template's baseline; the human: \"the task template already does this initial package update. I know. so template should be ok, no change needed / update the rest of the plan (simplify)\""
+ }
+}

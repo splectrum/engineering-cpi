@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "4e848990-b2b0-4f3c-944a-fc1f5ca39d76/decision/1",
+ "offset": 1799100000002,
+ "timestamp": "2026-12-17T06:33:33.524Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "4e848990-b2b0-4f3c-944a-fc1f5ca39d76",
+  "timestamp": "2026-12-17T06:33:33.524Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human decided the first backlog item's package: \"Yes minimal, old as is\" (base-runtime-minimal; base-package-runtime left as is); written into the backlog as minimal-runtime"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "8882ce2f-e59e-462e-8856-02b6f6d4e9e2/correction/1",
+ "offset": 1799100000070,
+ "timestamp": "2026-12-17T12:33:55.958Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "8882ce2f-e59e-462e-8856-02b6f6d4e9e2",
+  "timestamp": "2026-12-17T12:33:55.958Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Claude answered statistics of old against new; the human: \"I was asking for the statistics of what has been done, the new docs\""
+ }
+}

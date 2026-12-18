@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "4237ef27-32ba-4520-98bd-71c8d225fda0/slip/1",
+ "offset": 1799100000119,
+ "timestamp": "2026-12-18T06:10:09.948Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "4237ef27-32ba-4520-98bd-71c8d225fda0",
+  "timestamp": "2026-12-18T06:10:09.948Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-callers",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The two CPI page lines changed in cpi-callers' route, signed off by the collaborator (\"Sign off the two lines\"), recorded only in plan.md's Review; no signed-off entry with the collaborator"
+ }
+}

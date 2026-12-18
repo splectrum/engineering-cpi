@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "7da559a8-4a2b-41ef-98b4-08e31c9f1718/slip/1",
+ "offset": 1799100000082,
+ "timestamp": "2026-12-17T13:59:31.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "7da559a8-4a2b-41ef-98b4-08e31c9f1718",
+  "timestamp": "2026-12-17T13:59:31.000Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The collaborator's decisions inside the A documentation items (package-pages: action pages in and out, known issues, dry-run a global flag, flags; later items' known-issue and test-folder decisions) written in plan.md's Settled only: an A step has no checkpoint, so no log entry records any of them. The log should have held them (a decision entry, or the item's note naming them)"
+ }
+}

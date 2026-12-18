@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9c6b3fff-4276-4fa1-a8b1-acdf133ea14c/correction/1",
+ "offset": 1799100000006,
+ "timestamp": "2026-12-17T06:51:57.515Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "9c6b3fff-4276-4fa1-a8b1-acdf133ea14c",
+  "timestamp": "2026-12-17T06:51:57.515Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"we decide in discussion and I assume you are able to put it in a full text and don't expect me to read it all again\"; Claude answered by writing a new rule into agents/README.md and committing it"
+ }
+}

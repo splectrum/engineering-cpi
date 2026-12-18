@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "f2b3bd5c-f8cb-49ff-9eab-7d795baa96f4/correction/1",
+ "offset": 1799100000061,
+ "timestamp": "2026-12-17T11:58:03.128Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "f2b3bd5c-f8cb-49ff-9eab-7d795baa96f4",
+  "timestamp": "2026-12-17T11:58:03.128Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-pages",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Claude had started 9.2 (then cpi-pages, CPI's renames) without saying so (\"are you telling me you have started\", 11:55); the human: \"I thought you would have done them last as they are not the main documentation job\"; renames reverted, items reordered, CPI's pages last. The step's label then cpi-pages, package-pages after the reorder"
+ }
+}

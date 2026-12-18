@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "ee7676e8-ce96-45b7-9adc-278aa3915d3b/decision/1",
+ "offset": 1799100000028,
+ "timestamp": "2026-12-17T08:39:48.375Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "decision",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "ee7676e8-ce96-45b7-9adc-278aa3915d3b",
+  "timestamp": "2026-12-17T08:39:48.375Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": false,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "The human: \"We keep the code changes in a single package, with PRs where appropriate for affected non-principal modules\"; pushed untested, the next task builds (08:41)"
+ }
+}

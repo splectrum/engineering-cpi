@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "2f81150e-c4cd-4010-abb2-c7fb9d373477/approval/1",
+ "offset": 1799100000059,
+ "timestamp": "2026-12-17T11:53:26.485Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "2f81150e-c4cd-4010-abb2-c7fb9d373477",
+  "timestamp": "2026-12-17T11:53:26.485Z",
+  "task": "cpi-package-docs",
+  "step": "leader-profiles",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human: \"yes\" to signing off the three profiles; logged signed-off with the collaborator and checkpoint approved (11:53:32)"
+ }
+}

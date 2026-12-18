@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "008a43b8-1c79-4f0c-939d-785ab549b9fd/correction/1",
+ "offset": 1799100000014,
+ "timestamp": "2026-12-17T07:13:46.594Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "008a43b8-1c79-4f0c-939d-785ab549b9fd",
+  "timestamp": "2026-12-17T07:13:46.594Z",
+  "task": "cpi-package-docs",
+  "step": "plan",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "After Claude's one-line answer: \"you are not fair here: or you list it all at once in detail or one item with next to no text\""
+ }
+}

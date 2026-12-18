@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "48f984c4-b15e-4a31-9ded-bb70ee3ce778/correction/1",
+ "offset": 1799100000008,
+ "timestamp": "2026-12-17T06:56:05.517Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "48f984c4-b15e-4a31-9ded-bb70ee3ce778",
+  "timestamp": "2026-12-17T06:56:05.517Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Found by the human, of cpi-plan's pages: \"is it documented in the title - summary format with no prose?\"; Claude counted 58 of 62 pages with prose blocks, against base-docs-hdlc's rule; \"why was the rule not followed?\" (06:56:46) led to the admission that no review held pages to it"
+ }
+}

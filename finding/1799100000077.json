@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "a2475e38-a4c7-4063-9c43-c6e0e5c13c02/question/1",
+ "offset": 1799100000077,
+ "timestamp": "2026-12-17T13:41:05.000Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "question",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "a2475e38-a4c7-4063-9c43-c6e0e5c13c02",
+  "timestamp": "2026-12-17T13:41:05.000Z",
+  "task": "cpi-package-docs",
+  "step": "package-pages",
+  "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`A`, autonomous",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "In an A item, Claude asked \"Shall I go on with the rest of item 2?\""
+ }
+}

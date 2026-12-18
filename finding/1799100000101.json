@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "195eb0d1-ef02-44fd-96e0-70198922b04f/approval/1",
+ "offset": 1799100000101,
+ "timestamp": "2026-12-17T19:28:51.676Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "approval",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "195eb0d1-ef02-44fd-96e0-70198922b04f",
+  "timestamp": "2026-12-17T19:28:51.676Z",
+  "task": "cpi-package-docs",
+  "step": "cpi-callers",
+  "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The reviewer held item 12: the task leader had changed three signed-off pages (the template's items line, lib/README, a backlog test page) without a new sign-off; the human: \"Sign off the three pages\""
+ }
+}

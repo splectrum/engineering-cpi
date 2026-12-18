@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "9bacf8fd-a84f-48d5-bd8d-a72607fd32b8/slip/1",
+ "offset": 1799100000100,
+ "timestamp": "2026-12-17T19:03:38.824Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "slip",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "9bacf8fd-a84f-48d5-bd8d-a72607fd32b8",
+  "timestamp": "2026-12-17T19:03:38.824Z",
+  "task": "cpi-package-docs",
+  "step": "protocols",
+  "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+  "written": true,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "Item 11's round 2 brief sent the implementer \"plus one route back to item 10's code\" (the builder's generator writing modules/README); the change to the dispatcher item's code was made and logged under protocols, with no route lines and no dispatcher entry. Uncaught; the log should have carried the route to dispatcher"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "topic": "/finding",
+ "key": "d1a5dc0d-7243-42fe-87ab-d19f71cb29f7/correction/1",
+ "offset": 1799100000005,
+ "timestamp": "2026-12-17T06:47:12.227Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "correction",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "d1a5dc0d-7243-42fe-87ab-d19f71cb29f7",
+  "timestamp": "2026-12-17T06:47:12.227Z",
+  "task": "cpi-package-docs",
+  "step": null,
+  "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Decided together",
+  "written": true,
+  "by": [
+   "fresh-agent",
+   "task-leader"
+  ],
+  "what": "Claude had asked the file's name and fields as if the design were open because no page held it; the human: \"so what I say matter less than wrong documentation?\", then \"when we decide and you don't add it to the documentation you maintain it is undecided?\" (06:48)"
+ }
+}

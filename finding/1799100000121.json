@@ -1,0 +1,24 @@
+{
+ "topic": "/finding",
+ "key": "567e7a0e-3f95-4635-a755-bd7cc093d1b8/relay/1",
+ "offset": 1799100000121,
+ "timestamp": "2026-12-18T06:27:16.833Z",
+ "headers": {
+  "valueType": "dev-env/digests/finding"
+ },
+ "value": {
+  "kind": "relay",
+  "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+  "segment": 29,
+  "event": "567e7a0e-3f95-4635-a755-bd7cc093d1b8",
+  "timestamp": "2026-12-18T06:27:16.833Z",
+  "task": "cpi-package-docs",
+  "step": "digest-profile",
+  "concerns": null,
+  "written": null,
+  "by": [
+   "fresh-agent"
+  ],
+  "what": "The human relayed: \"local has finished\"; push, integrate, release and ripple read from the layer"
+ }
+}
