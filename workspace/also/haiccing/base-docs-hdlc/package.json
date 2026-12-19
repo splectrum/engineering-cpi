@@ -1,0 +1,27 @@
+{
+  "name": "base-docs-hdlc",
+  "description": "Documentation package: the haicc delivery lifecycle, how work is done from a request to running software, its rules and what an agent may do on its own.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "docs": true,
+  "modules": [
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "template": {
+    "repository": "haiccing/base-docs-package",
+    "commit": "d6d99cffc82361d9c15ae86fd723045537ba63b3"
+  },
+  "scripts": {
+    "test": "bare test/run.js"
+  },
+  "status": "dormant",
+  "pending": [],
+  "signoff": {
+    "package": null,
+    "integration": null,
+    "regression": null
+  }
+}

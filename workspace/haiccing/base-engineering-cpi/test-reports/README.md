@@ -21,7 +21,7 @@ A structural component, the builder's: the proof that the package's tests were r
   "set": "full",
   "ok": true,
   "units": [
-    { "unit": "/test/code", "ok": true,
+    { "unit": "bundle/test code", "ok": true,
       "tests": { "passed": 1, "total": 1 },
       "asserts": { "passed": 2, "total": 2 },
       "failures": [] }

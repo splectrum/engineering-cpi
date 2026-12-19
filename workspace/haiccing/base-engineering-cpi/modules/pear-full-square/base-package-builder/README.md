@@ -57,6 +57,7 @@ The one-package tools: a package assembled, bundled and pre-released, its struct
 - **A documentation package**: its `main.js` is a stub with no modules.
 - **Known issue**: a package takes all the generic tests, not only those it needs.
 - **Known issue**: the tests are not yet invoked through a local `bundle` protocol.
+- **Known issue**: an apostrophe in a test's title or message breaks the dispatcher's reading of the run's output.
 
 ## Packages and their bases
 
@@ -89,7 +90,7 @@ The one-package tools: a package assembled, bundled and pre-released, its struct
 ## The push and the update
 
 - **A push request**: a change taken from a release, written into a copy of the target repository, committed and pushed to its `main`.
-- **What is pushed**: the base folders, `bundle/`'s concept.
+- **What is pushed**: the base folders the release carries, `bundle/`'s concept.
 - **The cascade**: a base with a base of its own repeats the push on it from its own release, recursively.
 - **In doubt, a conflict**: where a folder declared owned hides a base's folder and a merge may be in play, a conflict is raised with a merge task, not by the push.
 - **A merge**: where a push request cannot go, the base takes the change from the derived package in a merge task of its own.

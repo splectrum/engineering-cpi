@@ -13,5 +13,5 @@ A push request of a package's changes to its direct base, from its bundle.
 
 ## Output
 
-- **Written**: the base folders, written into the base's copy, a line a file.
+- **Written**: the base folders the release carries, written into the base's copy, a line a file.
 - **Nothing committed**: the copy left written, its commit and push the caller's.

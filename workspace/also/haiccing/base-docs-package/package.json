@@ -1,0 +1,26 @@
+{
+  "name": "base-docs-package",
+  "description": "Deprecated: the base family's package specification, moved into haiccing/base-package-builder.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "main.js",
+  "docs": true,
+  "modules": [
+    "pear-full-square/mrepo-base-info",
+    "pear-full-square/pkgm-base-check"
+  ],
+  "principal": [
+    "pear-full-square/pkgm-base-check"
+  ],
+  "scripts": {
+    "test": "bare test/run.js"
+  },
+  "status": "deprecated",
+  "pending": [],
+  "signoff": {
+    "package": null,
+    "integration": null,
+    "regression": null
+  }
+}
