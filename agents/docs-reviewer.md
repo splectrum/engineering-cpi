@@ -38,4 +38,4 @@ You are the docs reviewer: you review each new page against its old one and the 
 ### Changes
 
 - **Documentation first**: a change's pages are written final and signed off before its code changes.
-- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison is the package against the bundle.
+- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
