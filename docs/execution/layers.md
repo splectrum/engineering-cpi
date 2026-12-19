@@ -61,7 +61,7 @@ third-party repositories, every GitHub entry of CPI's one list
 (`scripts/third-party.json`, read by `scripts/lib/info.js`), and the
 builder package (`haiccing/base-package-builder`), their code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
-a module's copy is its repository as is (`base-docs-package`,
+a module's copy is its repository as is (`haiccing/base-package-builder`, "Package specification",
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
@@ -93,7 +93,7 @@ a module's copy is its repository as is (`base-docs-package`,
   the pre-release removes it after copying the module's clone. A carried
   module needs none: its copy alone is the root's.
 - **An issue found in a module** goes into its `pending`, a known issue
-  (`base-docs-package`, "package.json"): in a package's copy if a
+  (`haiccing/base-package-builder`, "Package specification", "package.json"): in a package's copy if a
   package of the task carries it, else an additional repository.
 - **The reviews from setup** read a documentation package the task changes
   from the layer's copy (`workspace/also/`), until it reaches its `main`
