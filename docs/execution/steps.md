@@ -200,11 +200,11 @@ An action run in a step through `scripts/action.js` carries
 `--step=<label>`, the step log's `step` for that line (`--step=baseline`,
 `--step='evaluate push'`), its tool-log entries' `task_step`.
 
-## Module update and baseline first
+## Update and baseline first
 
 update and baseline deal with what has moved on before the items:
-each package's moved-on modules brought in as is, its
-baseline tested; what fails there is a task of its own, done first; this
+each package's modules and its base folders brought in from
+sources as is, before test, its baseline tested; what fails there is a task of its own, done first; this
 one waits. The third-party code and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
