@@ -204,8 +204,9 @@ An action run in a step through `scripts/action.js` carries
 
 update and baseline deal with what has moved on before the items:
 each package's modules and its base folders brought in from
-sources as is, before test, its baseline tested; what fails there is a task of its own, done first; this
-one waits. The third-party code and `sources/` as the planning list's
+sources as is, before test, its baseline tested; what fails there is
+a task of its own, done first; this one waits. The third-party code
+and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
 own packages only: another package's copies come to their modules at

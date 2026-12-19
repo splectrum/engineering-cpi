@@ -49,6 +49,7 @@ own `CLAUDE.md` says where to look in it.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
+- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them from a worktree of `main-update/<label>` in its CPI clone, its `sources` and `scripts/node_modules` links to its CPI's own, `CPI_BUILDER` and `CPI_MODULE` naming the layer's builder and CPI module copies.
 
 ## The workspace
 
