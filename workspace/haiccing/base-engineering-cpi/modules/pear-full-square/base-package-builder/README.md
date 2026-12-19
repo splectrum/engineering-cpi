@@ -61,7 +61,7 @@ The one-package tools: a package assembled, bundled and pre-released.
 
 ## Packages and their bases
 
-- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison is the package against the bundle.
+- **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
 - **A base**: a package names its direct base in `package.json`'s `base`, `<org>/<package>`.
 - **The root**: a package owns its root's files, implicitly.
 - **Named folders declared**: a package declares the named folders it owns in `package.json`'s `owns`.
@@ -88,11 +88,12 @@ The one-package tools: a package assembled, bundled and pre-released.
 ## The push and the update
 
 - **A push request**: a package's change to its base, written into local's copy of the base's repository, committed and pushed to its `main`.
-- **What is pushed**: each folder its base owns, with its subfolders, less those a derived package declares owned, taken from the release built in the task.
-- **The cascade**: a base with a base of its own repeats the push on it, recursively.
+- **What is pushed**: every folder of its base's repository but `modules/`, with its subfolders, less those a derived package declares owned, taken from the release built in the task.
+- **The cascade**: a base with a base of its own repeats the push on it from its own release, recursively.
 - **In doubt, a conflict**: where a folder declared owned hides a base's folder and a merge may be in play, a conflict is raised with a merge task.
 - **A merge**: where a push request cannot go, the base takes the change from the derived package in a merge task of its own.
-- **The update**: a package takes its base's folders, less those it declares owned, from the base's released bundle.
+- **The update**: a package takes its base's folders, less those it declares owned, from the base's repository in sources, before test.
+- **A module update**: a package takes each module it carries from the module's repository in sources, before test.
 - **Module push requests**: a carried module's change goes by push request to its own repository, code allowed in every module a package carries.
 - **One completion**: the module push and the base push complete together.
 - **Out of order**: a package that is not fully updated.

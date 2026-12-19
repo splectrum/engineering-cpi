@@ -11,7 +11,7 @@ and each line it pulls in, as moved to `wip/`, unchanged.
 Restated (plan): the task as the plan settles it, when it changed;
 `wip/`'s lines never restated.
 
-Restated (plan, plan-review, 2026-12-18): the processes between a package and its base, and its modules, as `bundle/` actions in the builder: a package's base and the folders it owns declared in its `package.json`; a base push from a bundle of everything but the owned folders, a hidden base folder's merge in doubt a conflict with a merge task, repeated recursively down the base chain, after release from the release built in the task; the module push beside it, moved from CPI's scripts into the builder; their mirrors, the base and module update, from the base's released bundle; CPI's part step lines invoking them and its bookkeeping; worked in `haiccing/base-engineering-cpi`, the builder package given its settings and the first push applied to it; the documentation outside the builder cleaned of what belongs in the builder.
+Restated (plan, plan-review, 2026-12-18): the processes between a package and its base, and its modules, as `bundle/` actions in the builder: a package's base and the folders it owns declared in its `package.json`; a base push from a bundle of everything but the owned folders, a hidden base folder's merge in doubt a conflict with a merge task, repeated recursively down the base chain, after release from the release built in the task; the module push beside it, moved from CPI's scripts into the builder; their mirrors, the base and module update, from sources, before test (item 2); CPI's part step lines invoking them and its bookkeeping; worked in `haiccing/base-engineering-cpi`, the builder package given its settings and the first push applied to it; the documentation outside the builder cleaned of what belongs in the builder.
 
 ## Found
 
@@ -55,13 +55,17 @@ suggestions. "C" the collaborator, "TL" the task leader; all 2026-12-18.
 - **CPI's side of the boundary**: CPI passes the folders in and keeps the bookkeeping: `workspace/bases.json`, local's copies, `signoff.package`, the additional repositories, a rerun (TL's proposal, C agreed, plan).
 - **Clear-cut dry runs**: the boundary gives each action a clear-cut dry run (C, plan).
 - **Bundle actions**: the diff, the pushes and the updates are `bundle/` actions, their names settled at item 2 (C, plan-review).
+- **The actions' names**: `bundle/base-diff`, `bundle/base-push`, `bundle/base-update`, `bundle/module-push`, `bundle/module-update` (TL's proposal, C agreed, item 2).
 
 ### Bundles
 
 - **Pushed from the bundle**: a push goes from a bundle to a package, what was tested, signed off and released (C, plan-review).
 - **After release**: the base push and the module push run after release (C, plan-review).
 - **An in-situ release build**: the bundle pushed is the release built in the task, not one downloaded from GitHub (C, plan-review).
-- **Updates from bundles**: a package takes its base's folders and its modules from the base's released bundle (C, plan-review).
+- **Updates from sources**: updates, of a package from its base and of its modules, are always taken from sources: a module from its repository into the package's, a base's folders from the base's repository; an update is pre-test (C, item 2, replacing "updates from bundles" of plan-review).
+- **Push and merge from the bundle**: a push and a merge are always taken from the bundle, which holds tested changes (C, item 2).
+- **`base-push` straight only**: `bundle/base-push` only does a straightforward push, never a merge or a conflict of its own (C, item 2).
+- **A third-party export**: the third-party code, not in any bundle, exported within CPI's task context, its list resolved at its latest, read by the build (C's proposal, item 2); later, a backlog line, with updates from sources this task not needing it (C, item 2).
 
 ### Ownership and the push
 
@@ -90,6 +94,8 @@ suggestions. "C" the collaborator, "TL" the task leader; all 2026-12-18.
 - **Generated output overwritten**: an edit to generated output is overwritten at the next build, which comes before test and release (C, item 1 review).
 - **Links generated**: every page's `## Links` is generated at build from its subfolders' pages, title and summary, the rest by hand; pushed as it is, the base's build writing it again; "See also" later the same way (TL's proposal, C agreed, item 1 review).
 - **`docs-package-into-builder` pulled in**: `base-docs-package`'s pages and how-tos moved into the builder in item 4; the repository archived or deleted by a person at the end (C agreed, item 1 review).
+- **The cascade from each release**: `bundle/base-push` writes into the direct base only; the cascade is the same action run again from that base's own release, once it is built (TL's proposal, C agreed, item 2 review).
+- **The comparison rule scoped**: "a comparison of what is released is the package against the bundle", the updates comparing with sources (TL's proposal, C agreed, item 2 review).
 - **Hiding a base folder**: a folder a package owns may hide a base's folder, where a merge may be in play (C, item 1).
 - **In doubt, a conflict**: in doubt, a conflict is raised with a merge task, from derived to base (C, plan; C, item 1).
 - **The cascade**: a base that itself has a base repeats the operation on its own base, recursively (C, item 1).
