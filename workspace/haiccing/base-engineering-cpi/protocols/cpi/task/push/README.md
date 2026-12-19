@@ -14,7 +14,8 @@ Pushes a package's signed-off change into its repositories.
 
 ## Output
 
-- **The change pushed**: the package and its changed modules pushed into local's copies, then its package sign-off.
+- **The change pushed**: the package and its additional repositories pushed into local's copies, then its package sign-off.
+- **Its modules apart**: a changed module goes by push request after release.
 
 ## Known issues
 

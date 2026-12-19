@@ -9,7 +9,7 @@ A package's bundle against its base's repository, by the base folders.
 ## Input
 
 - **bundle**: the package's bundle.
-- **base**: local's copy of its base's repository.
+- **base**: a copy of its base's repository, in sources or local's.
 
 ## Output
 
