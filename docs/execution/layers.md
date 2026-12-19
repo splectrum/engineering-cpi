@@ -26,7 +26,7 @@ beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
 `sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
-repository (`update-base.js`, "Bases"); a patch onto a moved `main`
+repository (`rebase.js`, "Bases"); a patch onto a moved `main`
 never.
 
 ## `task/<label>`
@@ -119,33 +119,23 @@ base recorded; when, the task leader's.
   clone in `sources/code/`, CPI its own checkout; local, its own copy),
   the base fetched there when missing. The additional repositories'
   changes info only, checked by `commit.js` at each point, `test.js`,
-  `push.js` and `update-base.js`; CPI's, the own third-party
+  `push.js` and `rebase.js`; CPI's, the own third-party
   repositories' and the builder package's code allowed
   ("The workspace").
 - **The push** (push, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
 - **A base moved on**: a repository's `main` moved from its base,
-  `push.js` stops, naming it; `update-base.js` brings the copy up to
+  `push.js` stops, naming it; `rebase.js` brings the copy up to
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
   again; committed at the next commit line. Found at push, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
-  repository's change, info, a rerun of push after `update-base.js`, its
+  repository's change, info, a rerun of push after `rebase.js`, its
   route `commit, push`, the commit line committing the change before the
   rerun, whose `push.js` is given that commit; a package's, a plan
   reset, back through package-test and closing-review.
-- **The push request** (push-request, `cpi/task/push-request`): each
-  changed module and the base folders, from the package's release built
-  at release, written into local's copies by the builder, each committed
-  and pushed to its `main`.
-- **A module moved on**: a module's repository moved on since the
-  package took it stops the push request, naming it.
-- **A conflict**: raised by the task leader at plan, as the plan's creator, where
-  a folder the package owns hides a base package's folder and a merge is
-  in play (`bundle/base-diff` at file level, each flagged file compared
-  by hand); a merge task of its own, never the push request's.
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the
   repository as it is, with its commits or empty; its base git's empty
@@ -156,6 +146,19 @@ base recorded; when, the task leader's.
   its base, local's copy an empty clone (a copy of the one there before
   moved aside first, else it stops: commits not on GitHub), a dry run
   leaving it empty again; a rerun finds the change there (`main`'s tree the copy's).
+
+## Push requests
+
+- **The push request** (push-request, `cpi/task/push-request`): each
+  changed module and the base folders, from the package's release built
+  at release, written into local's copies by the builder, each committed
+  and pushed to its `main`.
+- **A module moved on**: a module's repository moved on since the
+  package took it stops the push request, naming it.
+- **A conflict**: raised by the task leader at plan, as the plan's creator, where
+  a folder the package owns hides a base package's folder and a merge is
+  in play (`bundle/base-diff` at file level, each flagged file compared
+  by hand); a merge task of its own, never the push request's.
 
 ## Cloud and local
 

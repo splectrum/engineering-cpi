@@ -321,7 +321,7 @@ from the list's happy path:
 The evaluation `C` by default, its directive widened later from the
 measure ("Autonomy by step").
 
-- **A rerun of push after `update-base.js`** (a base moved on:
+- **A rerun of push after `rebase.js`** (a base moved on:
   `layers.md`, "Bases"): the route `commit, push`, its commit line
   committing the copy's change, push's failure closed; the rerun's
   `push.js` given that commit, the last `Step push, evaluate push:` one.

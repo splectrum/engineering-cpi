@@ -35,6 +35,7 @@ The rules these steps follow: `engineering-cpi`'s `docs/execution/`.
 - The list, its labels, directives and sides, the task's copy: `docs/execution/steps.md`, "The template and the task's copy", "The directives", "The sides"; the defaults and how they change: "Autonomy by step".
 - A build only from the layer's repositories (baseline, package-test, integrate); an issue found in a module; the reviews from setup on reading the layer's copy; local's own copies: `docs/execution/layers.md`, "The workspace", "Cloud and local".
 - update and baseline first; the ripple: `docs/execution/steps.md`, "Update and baseline first".
+- The push request after release, the conflict at plan: `docs/execution/layers.md`, "Push requests".
 - The next line: `cpi/task/next` (`docs/execution/steps.md`, "The next line").
 - A commit line commits what came before it, back to the commit line above; the template's, added or removed at plan: `docs/execution/steps.md`, "Commit points".
 - A failure, its evaluation and its route: `docs/execution/steps.md`, "A failure".
