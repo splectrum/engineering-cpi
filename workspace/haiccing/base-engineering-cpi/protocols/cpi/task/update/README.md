@@ -13,5 +13,5 @@ Brings a package up from sources before test, its modules and its base folders, 
 
 ## Output
 
-- **Brought up**: the package's modules and its base folders that differ from sources, copied into the workspace as they are, by the builder's `bundle/module-update` and `bundle/base-update`.
+- **Brought up**: the package's modules, and its base folders where it names a base, that differ from sources, copied into the workspace as they are, by the builder's `bundle/module-update` and `bundle/base-update`.
 - **The bases recorded**: the commit taken of each module and of the base package, in `workspace/bases.json`.

@@ -8,4 +8,4 @@ The handler that implements `cpi/task/push`.
 
 ## Attachments
 
-- **push**: the push, `{ package, signed, dryRun, modules: [{ module, commit }], also: [{ repo, commit, already }], pushed, diff }`.
+- **push**: the push, `{ package, signed, dryRun, also: [{ repo, commit, already }], pushed, diff }`.

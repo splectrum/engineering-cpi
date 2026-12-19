@@ -14,7 +14,7 @@ The handler of `bundle/base-diff`: a package's bundle against its base's reposit
 ## Exceptions
 
 - **None of its own**: it writes nothing.
-- **In doubt, the caller's**: whether a hidden folder that differs is a merge, and a conflict with its merge task, are the caller's.
+- **In doubt, not its own**: whether a hidden folder that differs is a merge is not decided here.
 
 ## Dry run
 

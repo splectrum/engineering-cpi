@@ -1,10 +1,10 @@
-# cpi/task/update-base
+# cpi/task/rebase
 
 Brings a repository's copy up to its `main` once `main` has moved on from its base.
 
 ## Request
 
-- **Form**: `cpi/task/update-base <org>/<name>`.
+- **Form**: `cpi/task/rebase <org>/<name>`.
 
 ## Input
 

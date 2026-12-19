@@ -14,7 +14,7 @@ The module's handlers, one per action of `cpi/task`.
 - [close](close/)
 - [setup](setup/)
 - [update](update/)
-- [update-base](update-base/)
+- [rebase](rebase/)
 - [test](test/)
 - [push](push/)
 - [integrate](integrate/)

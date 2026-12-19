@@ -1,6 +1,6 @@
 # test/workspace/
 
-The tests of the workspace's actions: `setup`, `update`, `update-base`, `test`.
+The tests of the workspace's actions: `setup`, `update`, `rebase`, `test`.
 
 ## Fixtures
 
@@ -17,11 +17,11 @@ The tests of the workspace's actions: `setup`, `update`, `update-base`, `test`.
 - **cpi/task/update**: --bases on a package made in the task, its principal recorded, the shared module's base kept; again nothing.
 - **cpi/task/test**: its usage; not a package of the task; a shared module's copies unequal refused, named.
 - **cpi/task/test**: each package, its totals; no info check; a unit failing thrown, its totals said.
-- **cpi/task/update-base**: its usage; neither a package nor an additional one, no base, thrown.
-- **cpi/task/update-base**: at its base, nothing; main moved on, the copy brought up, its base its main, no info check; a conflict thrown, nothing written.
+- **cpi/task/rebase**: its usage; neither a package nor an additional one, no base, thrown.
+- **cpi/task/rebase**: at its base, nothing; main moved on, the copy brought up, its base its main, no info check; a conflict thrown, nothing written.
 - **cpi/task/setup --dry-run**: the repository checked, nothing copied and no base recorded.
 - **cpi/task/update --dry-run**: the modules compared in a scratch clone, the moved-on ones said, nothing brought in.
-- **cpi/task/update-base --dry-run**: the diff checked against main, nothing applied.
+- **cpi/task/rebase --dry-run**: the diff checked against main, nothing applied.
 - **cpi/task/test --dry-run**: the pre-release named, nothing built or run.
 
 ## Left out

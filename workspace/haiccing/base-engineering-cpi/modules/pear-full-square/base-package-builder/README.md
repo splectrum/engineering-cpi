@@ -1,6 +1,6 @@
 # base-package-builder
 
-The one-package tools: a package assembled, bundled and pre-released.
+The one-package tools: a package assembled, bundled and pre-released, its structure and bases, its push requests and updates.
 
 ## Links
 
@@ -43,12 +43,11 @@ The one-package tools: a package assembled, bundled and pre-released.
 - **A README in every folder**: each node documented in situ, `protocols/` included.
 - **Flags**: properties added on, not in the mapping, picked up where they are needed.
 - **dry-run**: a global flag every action implements, doing everything but what writes or runs.
-- **Log events**: dotted and camelCase, `cpi.task.updateBase.done`.
+- **Log events**: dotted and camelCase, `bundle.basePush.done`.
 
 ## The dispatcher
 
 - **Written from the mapping**: `lib/dispatcher.js` writes a package's `main.js` from `handlers/mapping/mapping.json`.
-- **A generic runner**: `test/run.js` is the builder's, the same in every package, running a set through the package's `main.js`.
 - **The entries checked**: each entry's fields, its handler's module carried and its function exported, one refused nothing written.
 - **The reserved entries**: `bundle/run`, `bundle/deploy` and `bundle/test <unit>`, generated from what the package has.
 - **Its tests**: the generic ones in `test/generic/`, its own in `test/specific/`, each a unit run in its own process.
@@ -66,7 +65,8 @@ The one-package tools: a package assembled, bundled and pre-released.
 - **The root**: a package owns its root's files, implicitly.
 - **Named folders declared**: a package declares the named folders it owns in `package.json`'s `owns`.
 - **Downward only**: a folder owned takes in its subfolders, unless a derived package declares one owned, with the subfolders within it.
-- **Every folder owned**: each named folder but `modules/`, or a named ancestor, is declared by the package or by a base down its chain; a folder with none is refused.
+- **Every folder owned**: each named folder but `modules/`, or a named ancestor, is declared by the package or by a base down its chain.
+- **None refused**: a named folder with no such declaration is refused.
 - **Specific changes owned**: a package must declare owned the folder it makes package-specific changes to.
 - **Ownership hides**: a folder a package declares owned hides its base's folder there.
 - **A hidden folder's drift**: a hidden base folder that moves on is the package's to resolve.
@@ -80,19 +80,20 @@ The one-package tools: a package assembled, bundled and pre-released.
 - **The package's subfolder**: a package's content sits in a subfolder it declares owned: `handlers/mapping/`, `protocols/<protocol>/`, `test/specific/`, `test-reports/<set>/`.
 - **Generated output**: `main.js`, `modules/`'s page and `third-party.json`, the test reports, and every page's `## Links`.
 - **Overwritten by the build**: an edit to generated output is overwritten at the next build, which comes before test and release.
-- **Links generated**: a page's `## Links` is written at build from each subfolder's page, its title and summary; the rest of the page by hand.
+- **Links generated**: a page's `## Links` is written at build from each subfolder's page, its title and summary.
+- **The rest by hand**: the rest of a page is written by hand.
 - **Pushed as it is**: generated output goes down with its folder as it is, the base's build writing it again.
 - **Its content the package's**: generated output holds the package's own content, written again by each package's build.
 - **Created and managed by the builder**: each component's structure is created and managed by the builder's actions.
 
 ## The push and the update
 
-- **A push request**: a package's change to its base, written into local's copy of the base's repository, committed and pushed to its `main`.
-- **What is pushed**: every folder of its base's repository but `modules/`, with its subfolders, less those a derived package declares owned, taken from the release built in the task.
+- **A push request**: a change taken from a release, written into a copy of the target repository, committed and pushed to its `main`.
+- **What is pushed**: the base folders, `bundle/`'s concept.
 - **The cascade**: a base with a base of its own repeats the push on it from its own release, recursively.
-- **In doubt, a conflict**: where a folder declared owned hides a base's folder and a merge may be in play, a conflict is raised with a merge task.
+- **In doubt, a conflict**: where a folder declared owned hides a base's folder and a merge may be in play, a conflict is raised with a merge task, not by the push.
 - **A merge**: where a push request cannot go, the base takes the change from the derived package in a merge task of its own.
-- **The update**: a package takes its base's folders, less those it declares owned, from the base's repository in sources, before test.
+- **The update**: a package takes the base folders from the base's repository in sources, before test.
 - **A module update**: a package takes each module it carries from the module's repository in sources, before test.
 - **Module push requests**: a carried module's change goes by push request to its own repository, code allowed in every module a package carries.
 - **One completion**: the module push and the base push complete together.

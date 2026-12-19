@@ -14,7 +14,7 @@ The handler of `bundle/base-push`: a package's changes written into its direct b
 
 ## Exceptions
 
-- **None of its own**: a conflict and its merge task are the caller's.
+- **None of its own**: it decides no conflict and no merge.
 
 ## Dry run
 

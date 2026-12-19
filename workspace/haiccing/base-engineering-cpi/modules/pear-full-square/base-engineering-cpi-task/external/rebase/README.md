@@ -1,10 +1,10 @@
-# update-base
+# rebase
 
-The handler that implements `cpi/task/update-base`.
+The handler that implements `cpi/task/rebase`.
 
 ## Signature
 
-- **Function**: `updateBase(exec, { args, flags })`, exported by the module.
+- **Function**: `rebase(exec, { args, flags })`, exported by the module.
 
 ## Attachments
 

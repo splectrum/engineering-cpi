@@ -8,8 +8,8 @@ A push request of a package's changes to its direct base, from its bundle.
 
 ## Input
 
-- **bundle**: the package's release, built in the task.
-- **base**: local's copy of its direct base's repository.
+- **bundle**: a release of the package.
+- **base**: a copy of its direct base's repository.
 
 ## Output
 

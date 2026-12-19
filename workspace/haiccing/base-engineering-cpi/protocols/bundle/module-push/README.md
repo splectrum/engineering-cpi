@@ -8,8 +8,8 @@ A push request of a package's changed modules, from its bundle.
 
 ## Input
 
-- **bundle**: the package's release, built in the task.
-- **modules**: the folder holding local's copy of each module's repository, `<org>/<module>`.
+- **bundle**: a release of the package.
+- **modules**: the folder holding a copy of each module's repository, `<org>/<module>`.
 
 ## Output
 

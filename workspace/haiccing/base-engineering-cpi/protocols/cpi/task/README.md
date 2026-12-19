@@ -14,7 +14,7 @@ A task's actions on its layer, a branch `task/<label>`.
 - [close](close/): closes a task's layer by deleting its branch.
 - [setup](setup/): brings a repository into the workspace with its base recorded.
 - [update](update/): brings a package up from sources before test, its modules and its base's folders.
-- [update-base](update-base/): brings a repository's copy up to its moved-on `main`.
+- [rebase](rebase/): brings a repository's copy up to its moved-on `main`.
 - [test](test/): pre-releases a package over the workspace and tests it.
 - [push](push/): pushes a package's signed-off change into its repositories.
 - [push-request](push-request/): sends a package's changed modules and base folders by push request from its release.
