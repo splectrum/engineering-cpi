@@ -203,7 +203,7 @@ try {
     'steps.md': '# Steps\n',
     'workspace/haiccing/base-one/package.json': json({ name: 'base-one', signoff: S }),
     'workspace/haiccing/base-one/modules/README.md': '# modules/\n',
-    'workspace/haiccing/base-one/test-reports/full.json': JSON.stringify({ ok: true, content: built.content, units: [] }),
+    'workspace/haiccing/base-one/test-reports/full/full.json': JSON.stringify({ ok: true, content: built.content, units: [] }),
     'workspace/build/haiccing/manifest.json': json({ packages: { 'haiccing/base-one': built }, depends: [] })
   })
   const t1 = `r-${signed.slice(0, 7)}`
@@ -211,10 +211,10 @@ try {
   r = publish(layer, 'haiccing/base-one', '--dry-run')
   eq('a package, dry run: the plan', r.json, { package: 'haiccing/base-one', commit: signed, dry: true, repo: 'haiccing/base-one', tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], there: false, done: false })
   eq('a package, dry run: gh only asked', calls().slice(before), [`release view ${t1} -R haiccing/base-one`])
-  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full.json`, JSON.stringify({ ok: true, content: 'another', units: [] }))
+  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: 'another', units: [] }))
   r = publish(layer, 'haiccing/base-one')
   eq('a report not current: refused, named', [r.status, r.err.includes('its report is stale')], [1, true])
-  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))
+  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))
   r = publish(layer, 'haiccing/base-one')
   eq('a package: released', [r.status, r.err, r.json?.done], [0, '', true])
   const at = made('haiccing/base-one', t1)

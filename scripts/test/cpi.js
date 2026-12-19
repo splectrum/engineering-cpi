@@ -12,7 +12,8 @@
 //                 <at>/scripts, its sources/ a stand-in, each of the real
 //                 one's entries linked, code/'s and code/pear-full-square/'s
 //                 too, but code/pear-full-square/base-engineering-cpi,
-//                 MODULE; -> at
+//                 MODULE, and code/pear-full-square/base-package-builder,
+//                 BUILDER; -> at
 //   SCRIPTS       these scripts' folder
 import process from 'bare-process'
 import { readdirSync, mkdirSync, symlinkSync } from 'bare-fs'
@@ -30,14 +31,15 @@ export function scratchCpi (at) {
   const cp = spawnSync('cp', ['-a', SCRIPTS, `${at}/scripts`], { stdio: ['ignore', 'ignore', 'pipe'] })
   if (cp.status !== 0) throw new Error(`cp ${SCRIPTS}: ${String(cp.stderr).trim()}`)
   // sources/: each entry linked, code/ and code/pear-full-square/ entry by
-  // entry, the module MODULE
+  // entry, the module MODULE, the builder BUILDER
   const link = (from, to, skip = []) => {
     mkdirSync(to, { recursive: true })
     for (const e of readdirSync(from).filter(e => !skip.includes(e))) symlinkSync(`${from}/${e}`, `${to}/${e}`)
   }
   link(SOURCES, `${at}/sources`, ['code'])
   link(`${SOURCES}/code`, `${at}/sources/code`, ['pear-full-square'])
-  link(`${SOURCES}/code/pear-full-square`, `${at}/sources/code/pear-full-square`, ['base-engineering-cpi'])
+  link(`${SOURCES}/code/pear-full-square`, `${at}/sources/code/pear-full-square`, ['base-engineering-cpi', 'base-package-builder'])
   symlinkSync(MODULE, `${at}/sources/code/pear-full-square/base-engineering-cpi`)
+  symlinkSync(BUILDER, `${at}/sources/code/pear-full-square/base-package-builder`)
   return at
 }

@@ -110,9 +110,12 @@ from, committed: the packages and the additional repositories
 (`setup.js`), each module a package carries and its base package
 (`update.js`; a package made
 in the task, its modules' and its base package's with `--bases`, its new principal's its
-`main`, a module another package carries keeping its own). An
+`main`, a module another package carries keeping its own; a base
+package's base, once recorded, kept by `update.js`). An
 additional repository is set up at any time (`setup.js --also`), its
 base recorded; when, the task leader's.
+
+- **Known issue**: one key in `workspace/bases.json` serves a repository's copy and a base package's base, the two the same when the base package is also an additional repository.
 
 - **A copy's change**: the copy against its repository at its base
   (`scripts/lib/info.js`), the repository read where it is (cloud, its

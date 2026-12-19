@@ -1,6 +1,6 @@
 // A base brought up (docs/execution/layers.md, "Bases"): a repository's
-// main moved on from its base, the layer's copy brought up to date, the
-// a package (workspace/<org>/<name>) or an additional repository
+// main moved on from its base, the layer's copy brought up to date, a
+// package (workspace/<org>/<name>) or an additional repository
 // (workspace/also/<org>/<name>); a module a package carries is
 // update.js's. Its main fetched in the repository holding its base
 // (lib/info.js, baseRepo: cloud sources/code/<org>/<name>, CPI its own
@@ -10,10 +10,11 @@
 // workspace/bases.json its main; then the info check again, an additional
 // repository's change against the new base info only (lib/info.js's
 // additionalCode: CPI's, the own third-party repositories' and the builder
-// package's generic layer's code allowed), else said, exit 1. Nothing committed (the next commit line, commit.js).
+// package's code allowed), else said, exit 1. Nothing committed (the next
+// commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
-//   bare <cpi>/scripts/update-base.js <org>/<name>
+//   bare <cpi>/scripts/rebase.js <org>/<name>
 import process from 'bare-process'
 import { existsSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
@@ -22,7 +23,7 @@ import { bases, setBase, ALSO } from './lib/layer.js'
 import { baseRepo, additionalCode } from './lib/info.js'
 
 const name = process.argv[2]
-if (!name || process.argv.length !== 3 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/update-base.js <org>/<name>'); process.exit(2) }
+if (!name || process.argv.length !== 3 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/rebase.js <org>/<name>'); process.exit(2) }
 inLayer()
 const also = existsSync(`${ALSO}/${name}`)
 const sub = also ? `${ALSO}/${name}` : `workspace/${name}`

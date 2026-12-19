@@ -9,9 +9,8 @@
 // their own), never reported: splectrum/engineering-cpi, CPI; and the own
 // third-party repositories, every GitHub entry of CPI's one list
 // (scripts/third-party.json, lib/third-party.js's LIST, its entries as
-// githubOf parses them); and the builder package's generic layer, its
-// paths the builder's (its lib/generic.js's onGeneric, the builder's own
-// code in sources/code/, lib/sources.js), its other paths info only.
+// githubOf parses them); and the builder package, any of its code
+// (codeAllowed).
 //   CPI: 'splectrum/engineering-cpi'
 //   BUILDER: 'haiccing/base-package-builder'
 //   ownThirdParty(list = LIST) -> the own third-party repositories,
@@ -21,7 +20,7 @@
 //     third-party one
 //   codeAllowed(repo, path, list = LIST) -> whether a path's code may
 //     change: the repository's code may (carriesCode), or the builder
-//     package's generic layer's path
+//     package's, any path of it
 //   codeOf(path, before, after) -> whether the change is code
 //   baseRepo(repo, commit) -> a git repository holding the commit: cloud,
 //     sources/code/<repo> (CPI, its own checkout); local, its own copy
@@ -47,7 +46,7 @@
 import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { read } from './run.js'
-import { cpi, sources, readJson, builder } from './sources.js'
+import { cpi, sources, readJson } from './sources.js'
 import { isLocal, root, copyOf } from './repos.js'
 import { githubOf, LIST } from './third-party.js'
 
@@ -57,8 +56,7 @@ export function ownThirdParty (list = LIST) {
 }
 export const carriesCode = (repo, list = LIST) => repo === CPI || ownThirdParty(list).includes(repo)
 export const BUILDER = 'haiccing/base-package-builder'
-const { onGeneric } = await import(`${builder}/lib/generic.js`)
-export const codeAllowed = (repo, path, list = LIST) => (repo === BUILDER && onGeneric(path)) || carriesCode(repo, list)
+export const codeAllowed = (repo, path, list = LIST) => repo === BUILDER || carriesCode(repo, list)
 const INFO_KEYS = ['description', 'status', 'pending', 'signoff']
 const SKIP = p => p.startsWith('modules/node_modules/')
 

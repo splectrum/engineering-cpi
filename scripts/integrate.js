@@ -25,9 +25,10 @@
 //   log left out, a link's text and an exec bit compared; test-reports/ and
 //   package.json's signoff left out here): a difference stops it, the files
 //   named; package-test pushed what the pre-release writes, so none is expected
-//   movedOn: each carried module whose repository's main in code/ differs
-//   from the package's copy, as is (moved on since the push: said, not
-//   built in; a module this task pushed is its copy)
+//   movedOn: each carried module whose repository's main in code/ is no
+//   longer its recorded base in workspace/bases.json (moved on: said, not
+//   built in; the task's own changed module, sent later by push request,
+//   not moved on)
 //   each deployed set's last line kept in the result
 // A package with no bundle (no modules/: base-linux-haicc, an installer):
 // no pre-release; its workspace compared with its main as is.
@@ -42,7 +43,7 @@ import { copyOf } from './lib/repos.js'
 import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
 import { bases } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
-import { differing, same } from './lib/modules.js'
+import { differing } from './lib/modules.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -89,9 +90,10 @@ if (plain(`${main}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('p
 if (diffs.length) fail(`${name}: the workspace differs from its main: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in
-const movedOn = Object.keys(bases()).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
-  .filter(m => !same(`${ws}/modules/${m}`, `${code}/${m}`))
+const recorded = bases()
+const movedOn = Object.keys(recorded).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
   .map(m => ({ module: m, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) }))
+  .filter(m => m.main !== recorded[m.module])
 
 // Each deployed set, from workspace/build/
 const results = []
