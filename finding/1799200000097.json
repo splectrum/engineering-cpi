@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7afc8042-5c9c-4786-adf9-46099baef86b/decision/1",
+  "offset": 1799200000097,
+  "timestamp": "2026-12-19T09:45:14.483Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "7afc8042-5c9c-4786-adf9-46099baef86b",
+    "timestamp": "2026-12-19T09:45:14.483Z",
+    "task": "builder-rollout",
+    "step": "docs-cleanup",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: CPI pushes to the builder only what it implemented; the rest sorted out in the builder later; push leaves what the release does not carry"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9ca615d3-98de-49be-ae30-639117e24edb/decision/1",
+  "offset": 1799200000009,
+  "timestamp": "2026-12-18T17:36:18.490Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9ca615d3-98de-49be-ae30-639117e24edb",
+    "timestamp": "2026-12-18T17:36:18.490Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: hdlc-pr-rule pulled in; the functionality and its documentation in the builder, how a task sets it up in CPI; the line rewritten (5571c70)"
+  }
+}

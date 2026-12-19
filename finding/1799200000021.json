@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "910b3df8-6b27-479f-8a17-2c6703e9aaa7/decision/1",
+  "offset": 1799200000021,
+  "timestamp": "2026-12-18T18:30:19.931Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "910b3df8-6b27-479f-8a17-2c6703e9aaa7",
+    "timestamp": "2026-12-18T18:30:19.931Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: work in base-engineering-cpi, the settings to the builder, the push applied from CPI; asked whether the module push was manual"
+  }
+}

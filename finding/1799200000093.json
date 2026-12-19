@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "b7be7753-dab3-4c92-8950-843a69170e0f/slip/1",
+  "offset": 1799200000093,
+  "timestamp": "2026-12-19T09:30:03.143Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "b7be7753-dab3-4c92-8950-843a69170e0f",
+    "timestamp": "2026-12-19T09:30:03.143Z",
+    "task": "builder-rollout",
+    "step": "docs-cleanup",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The move dropped content no builder page held (Handler mapping's answer, import and log forms; A new package; the old summary; the principal-module how-to step; the platforms' names); caught over item 4's review rounds 1, 2 and 5"
+  }
+}

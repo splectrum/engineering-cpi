@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "59165a37-81b5-4c50-b3b6-819787a8d055/decision/1",
+  "offset": 1799200000123,
+  "timestamp": "2026-12-19T17:46:06.648Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "59165a37-81b5-4c50-b3b6-819787a8d055",
+    "timestamp": "2026-12-19T17:46:06.648Z",
+    "task": "builder-rollout",
+    "step": "evaluate closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: local checks main-update out in its clone, not a worktree"
+  }
+}

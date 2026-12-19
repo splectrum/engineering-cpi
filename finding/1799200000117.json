@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7c0d1025-6847-42da-bb51-ecd515db159f/slip/1",
+  "offset": 1799200000117,
+  "timestamp": "2026-12-19T16:34:36.413Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "7c0d1025-6847-42da-bb51-ecd515db159f",
+    "timestamp": "2026-12-19T16:34:36.413Z",
+    "task": "builder-rollout",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review's first round reported its failure at 16:34; Claude asked the route and logged closing-review failed at 16:35:38, after the collaborator's decision (16:35:21), so the walk at the decision still placed it before the failure"
+  }
+}

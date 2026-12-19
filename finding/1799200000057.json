@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "29b8653e-cca3-4cb2-aaba-08260947c699/decision/1",
+  "offset": 1799200000057,
+  "timestamp": "2026-12-18T20:56:38.535Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "29b8653e-cca3-4cb2-aaba-08260947c699",
+    "timestamp": "2026-12-18T20:56:38.535Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: generated output overwritten by the next build; agreed generated links and pulling in docs-package-into-builder"
+  }
+}

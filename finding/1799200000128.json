@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2b2fa3d7-5450-482b-9b73-3ec9c08f9403/slip/1",
+  "offset": 1799200000128,
+  "timestamp": "2026-12-19T18:55:10.328Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "2b2fa3d7-5450-482b-9b73-3ec9c08f9403",
+    "timestamp": "2026-12-19T18:55:10.328Z",
+    "task": "builder-rollout",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/layers.md#The logs",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "To fetch local's layer Claude ran git checkout on log.jsonl, discarding the cloud session's own tool-log lines written after the handover (its cpi/task/next runs), \"since the template says the cloud side writes none\"; reported, no one reacted"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ae07b1af-7348-4d49-ad11-4a152e108796/decision/1",
+  "offset": 1799200000084,
+  "timestamp": "2026-12-19T08:54:19.477Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "ae07b1af-7348-4d49-ad11-4a152e108796",
+    "timestamp": "2026-12-19T08:54:19.477Z",
+    "task": "builder-rollout",
+    "step": "docs-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human left test pages' timing to the task leader (\"as long as they are written\"); decided: with items 5 and 6"
+  }
+}

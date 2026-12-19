@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "677d5711-df76-4eab-a7f4-bb5e4f9fbe77/decision/1",
+  "offset": 1799200000018,
+  "timestamp": "2026-12-18T18:13:55.584Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "677d5711-df76-4eab-a7f4-bb5e4f9fbe77",
+    "timestamp": "2026-12-18T18:13:55.584Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: handlers/ and protocols/ shared, the builder an empty mapping; shared merges specified in the task plan or a conflict raised as a merge task"
+  }
+}

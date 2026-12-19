@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2af8e5d2-2b51-4180-b016-4ef486ffd6a4/decision/1",
+  "offset": 1799200000029,
+  "timestamp": "2026-12-18T19:05:25.916Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "2af8e5d2-2b51-4180-b016-4ef486ffd6a4",
+    "timestamp": "2026-12-18T19:05:25.916Z",
+    "task": "builder-rollout",
+    "step": "plan-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: pushes after release from an in-situ release build; updates both from bundles (later reversed)"
+  }
+}

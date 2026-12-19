@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "00a85c38-2e8f-435c-acab-4d985c618676/decision/1",
+  "offset": 1799200000104,
+  "timestamp": "2026-12-19T10:47:15.735Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "00a85c38-2e8f-435c-acab-4d985c618676",
+    "timestamp": "2026-12-19T10:47:15.735Z",
+    "task": "builder-rollout",
+    "step": "builder-code",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the Links line title and summary; the generator a separate builder task (links-generator); links and see also over the full structure"
+  }
+}

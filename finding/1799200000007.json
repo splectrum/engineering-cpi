@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "801e16b9-29e2-4ce4-9388-49d703bca16b/decision/1",
+  "offset": 1799200000007,
+  "timestamp": "2026-12-18T17:21:59.012Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "801e16b9-29e2-4ce4-9388-49d703bca16b",
+    "timestamp": "2026-12-18T17:21:59.012Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/README.md#The next chosen",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Builder rollout next\"; the line moved to the backlog's top (6e94bbf)"
+  }
+}

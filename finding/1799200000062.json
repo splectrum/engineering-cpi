@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7a177480-f2ed-4abf-97ab-4f4a9cf0f91a/decision/1",
+  "offset": 1799200000062,
+  "timestamp": "2026-12-18T21:17:04.892Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "7a177480-f2ed-4abf-97ab-4f4a9cf0f91a",
+    "timestamp": "2026-12-18T21:17:04.892Z",
+    "task": "builder-rollout",
+    "step": "builder-actions",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: the five actions' names as proposed"
+  }
+}

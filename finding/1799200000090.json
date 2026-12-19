@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "81d4a6b3-8ee4-4c74-8e5d-0b2d4a2aa7b6/decision/1",
+  "offset": 1799200000090,
+  "timestamp": "2026-12-19T09:16:34.714Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "81d4a6b3-8ee4-4c74-8e5d-0b2d4a2aa7b6",
+    "timestamp": "2026-12-19T09:16:34.714Z",
+    "task": "builder-rollout",
+    "step": "research",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human agreed the nine research answers: base-docs-package moved whole into the builder, hdlc by the criterion, the rest later"
+  }
+}

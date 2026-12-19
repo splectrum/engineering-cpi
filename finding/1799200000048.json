@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1b08bcd8-3a71-4a89-9080-3687a8e9223d/correction/1",
+  "offset": 1799200000048,
+  "timestamp": "2026-12-18T20:30:37.244Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1b08bcd8-3a71-4a89-9080-3687a8e9223d",
+    "timestamp": "2026-12-18T20:30:37.244Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"there is no clash ... read the documentation and if it isn't there then it is deficient and you should update it\""
+  }
+}

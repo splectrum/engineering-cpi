@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ebbe0132-b6da-450b-aef1-89590ed1601a/decision/1",
+  "offset": 1799200000051,
+  "timestamp": "2026-12-18T20:36:37.954Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "ebbe0132-b6da-450b-aef1-89590ed1601a",
+    "timestamp": "2026-12-18T20:36:37.954Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: build state in the package, runtime state in the bundle; rewritten into the five profiles and the builder's page"
+  }
+}

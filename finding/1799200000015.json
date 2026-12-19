@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "60a5be1c-1c16-42a5-8e3e-f85249f0b999/decision/1",
+  "offset": 1799200000015,
+  "timestamp": "2026-12-18T17:47:42.994Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "60a5be1c-1c16-42a5-8e3e-f85249f0b999",
+    "timestamp": "2026-12-18T17:47:42.994Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human on cpi/task/log refusing an entry: \"the logging should just append without thinking and should not be refused, that is wrong implementation\"; a backlog line (task-manager-refusals) under task-list-manager-refactor"
+  }
+}

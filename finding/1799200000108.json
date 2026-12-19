@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1bb8acf4-242d-4d08-ac47-9a7a4aa44d3f/decision/1",
+  "offset": 1799200000108,
+  "timestamp": "2026-12-19T11:23:26.401Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1bb8acf4-242d-4d08-ac47-9a7a4aa44d3f",
+    "timestamp": "2026-12-19T11:23:26.401Z",
+    "task": "builder-rollout",
+    "step": "builder-code",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: base-diff reads the package's own owns; the ownership check a known issue"
+  }
+}

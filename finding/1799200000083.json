@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e43d3c25-3ce3-44a8-bef7-e5c3cccdb225/question/1",
+  "offset": 1799200000083,
+  "timestamp": "2026-12-19T08:01:16.472Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "e43d3c25-3ce3-44a8-bef7-e5c3cccdb225",
+    "timestamp": "2026-12-19T08:01:16.472Z",
+    "task": "builder-rollout",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Documentation first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Claude asked whether the test pages are written now or with their tests at items 5 and 6, Documentation first already saying a change's pages are final before its code"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ac14d1d4-96e2-46c7-90a0-f1cc26127c3e/correction/1",
+  "offset": 1799200000041,
+  "timestamp": "2026-12-18T20:09:08.995Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "ac14d1d4-96e2-46c7-90a0-f1cc26127c3e",
+    "timestamp": "2026-12-18T20:09:08.995Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the validation forgot \"or is owned by a base package\""
+  }
+}

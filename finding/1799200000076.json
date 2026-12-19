@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7104f8d8-3e6a-4652-8fb0-3bc29ab3f660/decision/1",
+  "offset": 1799200000076,
+  "timestamp": "2026-12-19T06:54:27.816Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "7104f8d8-3e6a-4652-8fb0-3bc29ab3f660",
+    "timestamp": "2026-12-19T06:54:27.816Z",
+    "task": "builder-rollout",
+    "step": "cpi-pages",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: a conflict raised by the task leader as the plan's creator"
+  }
+}

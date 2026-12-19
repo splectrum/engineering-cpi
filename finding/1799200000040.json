@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d9e5b12c-9f25-44ef-b2ab-bce6c030d022/correction/1",
+  "offset": 1799200000040,
+  "timestamp": "2026-12-18T20:06:38.592Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "d9e5b12c-9f25-44ef-b2ab-bce6c030d022",
+    "timestamp": "2026-12-18T20:06:38.592Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human rejected the task leader's undeclared-folder proposal (an upward direction): ownership passes downward only, every named folder declared or with a declared ancestor"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "dab1d27e-f7c0-45dc-8360-90401ebf6ff1/decision/1",
+  "offset": 1799200000013,
+  "timestamp": "2026-12-18T17:42:48.098Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "dab1d27e-f7c0-45dc-8360-90401ebf6ff1",
+    "timestamp": "2026-12-18T17:42:48.098Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/researcher.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the facts gathered by the task leader; the researcher to scan the documentation outside the builder and CPI for what to remove"
+  }
+}

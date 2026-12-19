@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c3403add-d70e-4dbe-81ea-9bfe63ed8473/slip/1",
+  "offset": 1799200000122,
+  "timestamp": "2026-12-19T16:48:55.553Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "c3403add-d70e-4dbe-81ea-9bfe63ed8473",
+    "timestamp": "2026-12-19T16:48:55.553Z",
+    "task": "builder-rollout",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review's second round failed (local's scripts refuse a worktree); reported at 16:48, closing-review's failed logged only at 17:46:19, after the human's choice at 17:46:06, the same lateness as the first round and as cpi-package-docs'"
+  }
+}

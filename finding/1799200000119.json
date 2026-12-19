@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9001e465-07f9-4426-8e15-1c1fc5bcb75e/decision/1",
+  "offset": 1799200000119,
+  "timestamp": "2026-12-19T16:35:21.092Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9001e465-07f9-4426-8e15-1c1fc5bcb75e",
+    "timestamp": "2026-12-19T16:35:21.092Z",
+    "task": "builder-rollout",
+    "step": "evaluate closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: the local steps on the task's own tools, the modules by push request"
+  }
+}

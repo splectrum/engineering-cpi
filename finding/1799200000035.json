@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "35f06cd9-b278-4d7d-96b4-445985e4374a/correction/1",
+  "offset": 1799200000035,
+  "timestamp": "2026-12-18T19:40:28.674Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "35f06cd9-b278-4d7d-96b4-445985e4374a",
+    "timestamp": "2026-12-18T19:40:28.674Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: not four ownership patterns, one: a package declares the folders it owns, excluded from a push to its base; hiding; the cascade recursive (the task leader had proposed four patterns)"
+  }
+}

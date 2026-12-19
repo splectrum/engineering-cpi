@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "29b8653e-cca3-4cb2-aaba-08260947c699/slip/1",
+  "offset": 1799200000058,
+  "timestamp": "2026-12-18T20:56:38.535Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "29b8653e-cca3-4cb2-aaba-08260947c699",
+    "timestamp": "2026-12-18T20:56:38.535Z",
+    "task": "builder-rollout",
+    "step": "docs-cleanup",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Bases",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader moved base-docs-package's folders into the builder package without seeing they become base folders of every package; caught by item 4's review round 3"
+  }
+}

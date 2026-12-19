@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "29f8a03f-b9d5-4b9a-881f-1efa240b56ee/correction/1",
+  "offset": 1799200000091,
+  "timestamp": "2026-12-19T09:22:32.497Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "29f8a03f-b9d5-4b9a-881f-1efa240b56ee",
+    "timestamp": "2026-12-19T09:22:32.497Z",
+    "task": "builder-rollout",
+    "step": "docs-cleanup",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: only the builder and CPI packages, other repositories out of scope, the builder owning the documentation; the task leader had raised propagation and other repositories' references"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "648fe5c3-2776-4486-aaed-07c660964ada/decision/1",
+  "offset": 1799200000063,
+  "timestamp": "2026-12-19T05:58:27.182Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "648fe5c3-2776-4486-aaed-07c660964ada",
+    "timestamp": "2026-12-19T05:58:27.182Z",
+    "task": "builder-rollout",
+    "step": "builder-actions",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: base-push straight only; proposed a CPI export for third-party code"
+  }
+}

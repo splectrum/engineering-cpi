@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1a97dce1-4825-41e1-a2ce-bbe508f4befa/relay/1",
+  "offset": 1799200000127,
+  "timestamp": "2026-12-19T18:54:21.336Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1a97dce1-4825-41e1-a2ce-bbe508f4befa",
+    "timestamp": "2026-12-19T18:54:21.336Z",
+    "task": "builder-rollout",
+    "step": "digest",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relayed that local had handed back (push 27761e1, release r-27761e1, push requests fb358dc, ripple)"
+  }
+}

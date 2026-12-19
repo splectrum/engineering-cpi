@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "577a378c-7dbf-437c-940a-c5222edda162/slip/1",
+  "offset": 1799200000098,
+  "timestamp": "2026-12-19T09:53:44.336Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "577a378c-7dbf-437c-940a-c5222edda162",
+    "timestamp": "2026-12-19T09:53:44.336Z",
+    "task": "builder-rollout",
+    "step": "docs-cleanup",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader's fixes between review rounds at items 2, 3 and 4 (14, 14 and 18 points in their first rounds, more after) have no done of their own; Claude noted the gap for item 1 only (21:04) and logged one at docs-review and from item 5 on"
+  }
+}

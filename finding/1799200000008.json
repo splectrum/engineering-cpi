@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1f6b9892-bedd-4eee-ae33-646a32c2cd23/correction/1",
+  "offset": 1799200000008,
+  "timestamp": "2026-12-18T17:29:00.982Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1f6b9892-bedd-4eee-ae33-646a32c2cd23",
+    "timestamp": "2026-12-18T17:29:00.982Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human restated builder-rollout: PRs from a package to its base (any base, not only the builder) and updates from bases with module updates; the other packages not in the task; the task leader had read it as rolling the builder out to five packages"
+  }
+}

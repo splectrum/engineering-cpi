@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8155d501-73e0-4f1f-8f5f-32af12587ad1/correction/1",
+  "offset": 1799200000071,
+  "timestamp": "2026-12-19T06:46:30.507Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "8155d501-73e0-4f1f-8f5f-32af12587ad1",
+    "timestamp": "2026-12-19T06:46:30.507Z",
+    "task": "builder-rollout",
+    "step": "cpi-pages",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After Claude reported item 2 \"committed to the layer\": \"which branch? and is it pushed as well?\"; the report had left out the branch and whether it was pushed"
+  }
+}

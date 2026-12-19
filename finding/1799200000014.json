@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "60a5be1c-1c16-42a5-8e3e-f85249f0b999/correction/1",
+  "offset": 1799200000014,
+  "timestamp": "2026-12-18T17:47:42.994Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "60a5be1c-1c16-42a5-8e3e-f85249f0b999",
+    "timestamp": "2026-12-18T17:47:42.994Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/researcher.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the researcher runs after the documentation (its profile already says so; the task leader had proposed changing it); \"the logging should just append without thinking\": cpi/task/log's --step refusal a wrong implementation"
+  }
+}

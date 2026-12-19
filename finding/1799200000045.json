@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f18081ac-baaf-4647-80fe-b937a180c7a9/correction/1",
+  "offset": 1799200000045,
+  "timestamp": "2026-12-18T20:27:50.292Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "f18081ac-baaf-4647-80fe-b937a180c7a9",
+    "timestamp": "2026-12-18T20:27:50.292Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written in the work item",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"handlers/ we discussed, decided and you ignored. protocols/ ... equally you ignored\"; the task leader had asked again whether to bring the builder package to its own layout"
+  }
+}

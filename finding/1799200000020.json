@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f91d3c94-6bb9-49ee-bdb0-52a0a37aa158/decision/1",
+  "offset": 1799200000020,
+  "timestamp": "2026-12-18T18:27:09.947Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "f91d3c94-6bb9-49ee-bdb0-52a0a37aa158",
+    "timestamp": "2026-12-18T18:27:09.947Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human answered the six gaps: a moved base out of scope; the push cascades; every path owned or shared; drift the package's; all at once else out of order; package tests self-contained"
+  }
+}

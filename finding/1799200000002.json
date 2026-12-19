@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e045df58-a293-40e9-8997-8f1ec8d59d53/question/1",
+  "offset": 1799200000002,
+  "timestamp": "2026-12-18T07:30:49.105Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "e045df58-a293-40e9-8997-8f1ec8d59d53",
+    "timestamp": "2026-12-18T07:30:49.105Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Claude found sources/ behind the last release (cpi/plan/next refused) and asked \"Shall I run the sources update and then start the grooming discussion\", the sources update being the planning list's first step already"
+  }
+}

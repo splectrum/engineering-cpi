@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4f1ffc7d-68e3-4b05-8c08-db0d011cfdf8/decision/1",
+  "offset": 1799200000037,
+  "timestamp": "2026-12-18T19:51:28.789Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "4f1ffc7d-68e3-4b05-8c08-db0d011cfdf8",
+    "timestamp": "2026-12-18T19:51:28.789Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: the builder, \"being base base\", declares no ownership but the root; \"I think it is worth the change in layout\""
+  }
+}

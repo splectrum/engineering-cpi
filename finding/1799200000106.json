@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "21f6abcd-2941-435f-9e3c-ede77dd76d36/slip/1",
+  "offset": 1799200000106,
+  "timestamp": "2026-12-19T10:59:06.196Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "21f6abcd-2941-435f-9e3c-ede77dd76d36",
+    "timestamp": "2026-12-19T10:59:06.196Z",
+    "task": "builder-rollout",
+    "step": "builder-code",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "package-test's info and code units caught 16 rule breaks in pages the docs reviewer had signed off (one-liners over 120 characters, section titles over three words, unreached protocols/bundle/, an uncommented catch): no review ran the generic tests' rules"
+  }
+}

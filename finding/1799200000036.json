@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "79662386-70cb-4038-9a80-4d498e739363/decision/1",
+  "offset": 1799200000036,
+  "timestamp": "2026-12-18T19:49:18.786Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "79662386-70cb-4038-9a80-4d498e739363",
+    "timestamp": "2026-12-18T19:49:18.786Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: root owned by the package; specific changes owned; generated output package-specific; ownership by folder with subfolders; handlers/ builder, handlers/mapping/ package"
+  }
+}

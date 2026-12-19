@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "db4bb14b-c79f-4ba4-8dcf-17f5952c4c42/approval/1",
+  "offset": 1799200000125,
+  "timestamp": "2026-12-19T17:48:59.695Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "db4bb14b-c79f-4ba4-8dcf-17f5952c4c42",
+    "timestamp": "2026-12-19T17:48:59.695Z",
+    "task": "builder-rollout",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human approved the closing review and the handover, re-signing the package-test pages"
+  }
+}

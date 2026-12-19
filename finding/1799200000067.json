@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c890a925-16d7-44d4-8e56-930c318730fb/approval/1",
+  "offset": 1799200000067,
+  "timestamp": "2026-12-19T06:32:19.317Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "c890a925-16d7-44d4-8e56-930c318730fb",
+    "timestamp": "2026-12-19T06:32:19.317Z",
+    "task": "builder-rollout",
+    "step": "builder-actions",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"Send to review\", item 2's pages"
+  }
+}

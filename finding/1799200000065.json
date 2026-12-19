@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "044f9b05-5c86-400e-bf85-fb8703220f59/approval/1",
+  "offset": 1799200000065,
+  "timestamp": "2026-12-19T06:18:53.984Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "044f9b05-5c86-400e-bf85-fb8703220f59",
+    "timestamp": "2026-12-19T06:18:53.984Z",
+    "task": "builder-rollout",
+    "step": "builder-actions",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"Agree, export later\"; the revised update actions, the export a backlog line"
+  }
+}

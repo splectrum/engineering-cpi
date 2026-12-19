@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1e9e212d-8465-409c-b3bd-53856ae4552e/correction/1",
+  "offset": 1799200000053,
+  "timestamp": "2026-12-18T20:54:02.394Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1e9e212d-8465-409c-b3bd-53856ae4552e",
+    "timestamp": "2026-12-18T20:54:02.394Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: owns, not claimed; out of order a package not fully updated; base-docs-package deprecated, all docs in the builder; generated links proposed with build refresh"
+  }
+}

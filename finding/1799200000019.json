@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9c3e6450-eefb-4721-8d25-cff20de2f5d0/decision/1",
+  "offset": 1799200000019,
+  "timestamp": "2026-12-18T18:19:23.133Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9c3e6450-eefb-4721-8d25-cff20de2f5d0",
+    "timestamp": "2026-12-18T18:19:23.133Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: three modes (straight, specified, pull merge); owned and shared detailed in the task; package.json the place; modules' push alongside; asked whether it is watertight"
+  }
+}

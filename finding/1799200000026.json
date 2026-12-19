@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "60299692-23cf-468a-a465-78c36c4b173d/approval/1",
+  "offset": 1799200000026,
+  "timestamp": "2026-12-18T18:52:55.877Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "60299692-23cf-468a-a465-78c36c4b173d",
+    "timestamp": "2026-12-18T18:52:55.877Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human approved the plan; logged done and checkpoint after cpi/task/log refused checkpoint with --with"
+  }
+}

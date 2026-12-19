@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3cf2c542-bdb5-4a81-b425-304dbdedb9a6/decision/1",
+  "offset": 1799200000006,
+  "timestamp": "2026-12-18T07:57:52.071Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "3cf2c542-bdb5-4a81-b425-304dbdedb9a6",
+    "timestamp": "2026-12-18T07:57:52.071Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the backlog lines touching the task manager gathered under task-list-manager-refactor, kept as is (known issue) and rationalised gradually; added with cpi/plan/add (99aaf40)"
+  }
+}

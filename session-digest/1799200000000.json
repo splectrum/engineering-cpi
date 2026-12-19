@@ -1,0 +1,57 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/30",
+  "offset": 1799200000000,
+  "timestamp": "2026-12-19T19:05:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "start": "2026-12-18T07:28:21.655Z",
+    "end": "2026-12-19T19:02:09.462Z",
+    "tasks": [
+      "builder-rollout"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "builder-structure",
+      "builder-actions",
+      "cpi-pages",
+      "docs-review",
+      "research",
+      "docs-cleanup",
+      "builder-code",
+      "cpi-code",
+      "builder-settings",
+      "package-test",
+      "evaluate package-test",
+      "closing-review",
+      "evaluate closing-review",
+      "transition-tools",
+      "push",
+      "integrate",
+      "release",
+      "builder-push",
+      "ripple",
+      "digest"
+    ],
+    "stepsAgain": [
+      "builder-actions",
+      "closing-review",
+      "cpi-pages",
+      "package-test",
+      "transition-tools"
+    ],
+    "lastEvent": "7cbd1d39-63e8-4e6b-bb04-45c2c2fa239f",
+    "summary": "builder-rollout from \"what is next?\" to the start of its digest. Grooming refreshed sources; the human rejected the digest's task-leader rules as task-manager deficiencies, gathering seven lines under task-list-manager-refactor; builder-rollout was restated by the human as push requests to a package's base and updates from it, the functionality the builder's and the setup CPI's, pulling in hdlc-pr-rule and later docs-package-into-builder. Plan was a long design dialogue: ownership converged from owned/shared patterns to one rule (a package declares the folders it owns, the rest goes to its base, root implicit, downward only), push from the bundle after release, updates from sources, push request and merge as terms, CPI's part thin. Four documentation items, the docs-review and the research ran with the docs reviewer over many rounds (3, 4, 7, 6, 7 and 6), the human correcting repeated asks on decided points and drawing the build/runtime state rule; base-docs-package moved into the builder package. commit.js's mid-transaction info-only refusal was overruled by the human and every later commit line committed by hand. The implementer and reviewer built and reviewed the builder's five actions, CPI's thin side, and the settings; package-test caught rule breaks the reviews had missed; the closing review failed twice on the bootstrap of running local's steps on the task's own tools, settled as main-update checked out in local's clone with CPI_BUILDER and CPI_MODULE. Local pushed, integrated, released r-27761e1, sent the first push requests and noted the ripple; the digester's profile was signed off and the digest started."
+  }
+}

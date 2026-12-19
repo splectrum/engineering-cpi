@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "36795e1f-071d-430c-a710-08a048c18da4/decision/1",
+  "offset": 1799200000030,
+  "timestamp": "2026-12-18T19:12:40.457Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "36795e1f-071d-430c-a710-08a048c18da4",
+    "timestamp": "2026-12-18T19:12:40.457Z",
+    "task": "builder-rollout",
+    "step": "plan-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: PR named push request, the reverse a merge; the PR rule implementation, not hdlc's"
+  }
+}

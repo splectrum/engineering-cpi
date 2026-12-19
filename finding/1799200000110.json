@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3b76662c-4cc8-4731-accc-3a86e76d9597/correction/1",
+  "offset": 1799200000110,
+  "timestamp": "2026-12-19T15:02:38.774Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "3b76662c-4cc8-4731-accc-3a86e76d9597",
+    "timestamp": "2026-12-19T15:02:38.774Z",
+    "task": "builder-rollout",
+    "step": "cpi-code",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: a protocol action may call another handler's code, never another action through the chain; the task leader had framed it as a page fault"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9001e465-07f9-4426-8e15-1c1fc5bcb75e/slip/1",
+  "offset": 1799200000120,
+  "timestamp": "2026-12-19T16:35:21.092Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9001e465-07f9-4426-8e15-1c1fc5bcb75e",
+    "timestamp": "2026-12-19T16:35:21.092Z",
+    "task": "builder-rollout",
+    "step": "transition-tools",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader wrote \"the task's own tools\" as CPI_BUILDER/CPI_MODULE without checking that only the test helper read them; caught by item 9's review round 1"
+  }
+}

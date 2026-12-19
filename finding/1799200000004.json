@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8749d331-53ce-4787-91a6-e6e90d3bfdb4/correction/1",
+  "offset": 1799200000004,
+  "timestamp": "2026-12-18T07:50:50.858Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "8749d331-53ce-4787-91a6-e6e90d3bfdb4",
+    "timestamp": "2026-12-18T07:50:50.858Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/Point by point",
+    "written": null,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"you only tell me that something exists, but you don't discuss it\" (profile-updates presented as options, not discussed)"
+  }
+}

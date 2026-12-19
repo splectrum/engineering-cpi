@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ac39c931-3486-4f1c-b477-a6ead0cbd5c8/decision/1",
+  "offset": 1799200000034,
+  "timestamp": "2026-12-18T19:30:13.909Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "ac39c931-3486-4f1c-b477-a6ead0cbd5c8",
+    "timestamp": "2026-12-18T19:30:13.909Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: test/ well defined; structural components (handlers, protocols, later AVRO, types, git layers), added as implemented, owned and documented by the builder"
+  }
+}

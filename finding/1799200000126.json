@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "db4bb14b-c79f-4ba4-8dcf-17f5952c4c42/slip/1",
+  "offset": 1799200000126,
+  "timestamp": "2026-12-19T17:48:59.695Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "db4bb14b-c79f-4ba4-8dcf-17f5952c4c42",
+    "timestamp": "2026-12-19T17:48:59.695Z",
+    "task": "builder-rollout",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Signed-off pages changed at reviews (base-diff's input, package-test's pages) re-signed with the collaborator and logged after later entries; the late signed-off builder-actions entries left unplaced by the walk (entry 22 and on), commit.js refusing local's commit lines on it"
+  }
+}

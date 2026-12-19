@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dab1d27e-f7c0-45dc-8360-90401ebf6ff1/approval/1",
+  "offset": 1799200000012,
+  "timestamp": "2026-12-18T17:42:48.098Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "dab1d27e-f7c0-45dc-8360-90401ebf6ff1",
+    "timestamp": "2026-12-18T17:42:48.098Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"gather the facts\"; the four facts gathered into Found and research/facts.md"
+  }
+}

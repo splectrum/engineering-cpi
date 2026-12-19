@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4528c39d-89e9-408c-8512-27a78b3e2a3d/decision/1",
+  "offset": 1799200000039,
+  "timestamp": "2026-12-18T19:55:12.942Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "4528c39d-89e9-408c-8512-27a78b3e2a3d",
+    "timestamp": "2026-12-18T19:55:12.942Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"my oversight\"; root a special case, implicit; the rule applies to named folders; the builder declares its top folders"
+  }
+}

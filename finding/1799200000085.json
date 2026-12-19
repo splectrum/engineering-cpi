@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ae07b1af-7348-4d49-ad11-4a152e108796/slip/1",
+  "offset": 1799200000085,
+  "timestamp": "2026-12-19T08:54:19.477Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "ae07b1af-7348-4d49-ad11-4a152e108796",
+    "timestamp": "2026-12-19T08:54:19.477Z",
+    "task": "builder-rollout",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Documentation first",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Test pages left behind by items 1-3 (push, update, push-request and the five actions); raised by the docs-review at round 6, settled late as test pages with their tests"
+  }
+}

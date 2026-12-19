@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6f56de60-94ed-4fb8-871d-a54d49e1f35b/decision/1",
+  "offset": 1799200000102,
+  "timestamp": "2026-12-19T10:13:27.934Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "6f56de60-94ed-4fb8-871d-a54d49e1f35b",
+    "timestamp": "2026-12-19T10:13:27.934Z",
+    "task": "builder-rollout",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: commit by hand; every later commit line committed by hand past the same refusal"
+  }
+}

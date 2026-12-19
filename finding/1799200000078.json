@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "da2cf458-7643-457c-ae74-724f86341ada/question/1",
+  "offset": 1799200000078,
+  "timestamp": "2026-12-19T06:56:37.252Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "da2cf458-7643-457c-ae74-724f86341ada",
+    "timestamp": "2026-12-19T06:56:37.252Z",
+    "task": "builder-rollout",
+    "step": "cpi-pages",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human, queued mid-turn: \"do we need a tool to do the diffing, or report only at file level?\"; then agreed file level"
+  }
+}

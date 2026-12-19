@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8f3122e3-e4cc-4779-a4f9-a41d622e7cef/decision/1",
+  "offset": 1799200000082,
+  "timestamp": "2026-12-19T07:47:36.540Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "8f3122e3-e4cc-4779-a4f9-a41d622e7cef",
+    "timestamp": "2026-12-19T07:47:36.540Z",
+    "task": "builder-rollout",
+    "step": "docs-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: the cascade a known process issue; update-base renamed rebase"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9a31bf70-a2a7-4e81-b6b6-0593f20b2bf0/decision/1",
+  "offset": 1799200000017,
+  "timestamp": "2026-12-18T18:08:35.496Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9a31bf70-a2a7-4e81-b6b6-0593f20b2bf0",
+    "timestamp": "2026-12-18T18:08:35.496Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: modules apart; ownership by folder; shared files merged; PRs top down, a conflict reversed"
+  }
+}

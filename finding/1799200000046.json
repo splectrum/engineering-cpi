@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f18081ac-baaf-4647-80fe-b937a180c7a9/correction/2",
+  "offset": 1799200000046,
+  "timestamp": "2026-12-18T20:27:50.292Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "f18081ac-baaf-4647-80fe-b937a180c7a9",
+    "timestamp": "2026-12-18T20:27:50.292Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "In the same message: \"protocols/ I am nearly certain we discussed and decided (info at <protocol>/<action>), but equally you ignored\", decided at cpi-package-docs"
+  }
+}

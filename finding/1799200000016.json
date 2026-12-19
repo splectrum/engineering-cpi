@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "43fc721c-8fed-4c2c-8358-974dcf5b9be4/decision/1",
+  "offset": 1799200000016,
+  "timestamp": "2026-12-18T18:00:01.647Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "43fc721c-8fed-4c2c-8358-974dcf5b9be4",
+    "timestamp": "2026-12-18T18:00:01.647Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human gave the ownership rules: the direct base stated; a base owns a folder downwards; owned folders in shared structure; each package declares; an overlay hides"
+  }
+}

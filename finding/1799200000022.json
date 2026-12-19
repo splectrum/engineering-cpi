@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "041880bb-c9b8-46a6-b7cc-1a6db5d491d3/decision/1",
+  "offset": 1799200000022,
+  "timestamp": "2026-12-18T18:32:50.124Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "041880bb-c9b8-46a6-b7cc-1a6db5d491d3",
+    "timestamp": "2026-12-18T18:32:50.124Z",
+    "task": "builder-rollout",
+    "step": "plan",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the module push and the module update moved into the builder, the task invoking them"
+  }
+}

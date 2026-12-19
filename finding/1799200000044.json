@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6d4b44a7-48b6-4946-8f0f-3f5c634af2ff/decision/1",
+  "offset": 1799200000044,
+  "timestamp": "2026-12-18T20:18:57.988Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "6d4b44a7-48b6-4946-8f0f-3f5c634af2ff",
+    "timestamp": "2026-12-18T20:18:57.988Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: a folder per set"
+  }
+}

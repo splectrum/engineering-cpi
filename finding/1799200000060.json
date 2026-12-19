@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "607d8810-6cbc-4c99-89a9-6add0beba1c3/approval/1",
+  "offset": 1799200000060,
+  "timestamp": "2026-12-18T21:15:27.124Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "607d8810-6cbc-4c99-89a9-6add0beba1c3",
+    "timestamp": "2026-12-18T21:15:27.124Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human approved item 1's checkpoint"
+  }
+}

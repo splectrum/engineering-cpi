@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "267ecb03-38d8-4fe5-b2f0-2ad770def88b/correction/1",
+  "offset": 1799200000077,
+  "timestamp": "2026-12-19T06:55:51.885Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "267ecb03-38d8-4fe5-b2f0-2ad770def88b",
+    "timestamp": "2026-12-19T06:55:51.885Z",
+    "task": "builder-rollout",
+    "step": "cpi-pages",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: a push request dry run is blind, no information for a conflict; the task leader's proposal withdrawn"
+  }
+}

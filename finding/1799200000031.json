@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "39b84955-75ea-484a-91d3-f4ec64e910f3/correction/1",
+  "offset": 1799200000031,
+  "timestamp": "2026-12-18T19:17:33.189Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "39b84955-75ea-484a-91d3-f4ec64e910f3",
+    "timestamp": "2026-12-18T19:17:33.189Z",
+    "task": "builder-rollout",
+    "step": "plan-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"your proposal does not remove what belongs to builder\"; the task leader had only reworded hdlc's principal clauses"
+  }
+}

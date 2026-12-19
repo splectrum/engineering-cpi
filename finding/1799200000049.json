@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "63bb515d-4a96-481a-b735-c6376a77e017/correction/1",
+  "offset": 1799200000049,
+  "timestamp": "2026-12-18T20:34:15.196Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "63bb515d-4a96-481a-b735-c6376a77e017",
+    "timestamp": "2026-12-18T20:34:15.196Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/What is discarded is removed",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: the written form (What is discarded is removed) poorly written; new state in the package, old in the bundle, no overlap"
+  }
+}

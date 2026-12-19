@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9fd0056f-3798-4e5b-8897-87c5ab6aae6c/correction/1",
+  "offset": 1799200000005,
+  "timestamp": "2026-12-18T07:54:21.335Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "9fd0056f-3798-4e5b-8897-87c5ab6aae6c",
+    "timestamp": "2026-12-18T07:54:21.335Z",
+    "task": "builder-rollout",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/digest.md#The profiles in play",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the digest's recommended task-leader rules \"are not task leader rules but deficiencies in the task 'manager'. It is too encapsulated\"; the task leader had proposed profile rules for what the tool should do"
+  }
+}

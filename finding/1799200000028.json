@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "652b8096-e795-4e22-9aff-e32a970a08b0/decision/1",
+  "offset": 1799200000028,
+  "timestamp": "2026-12-18T19:00:51.929Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "652b8096-e795-4e22-9aff-e32a970a08b0",
+    "timestamp": "2026-12-18T19:00:51.929Z",
+    "task": "builder-rollout",
+    "step": "plan-review",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: CPI's part thin decided; the push functionality on the bundle: tested, signed-off, released changes pushed from bundle to package"
+  }
+}

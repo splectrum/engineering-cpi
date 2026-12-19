@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "221182d6-2d7e-4375-98df-a5d48abce0d8/slip/1",
+  "offset": 1799200000087,
+  "timestamp": "2026-12-19T09:06:51.659Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "221182d6-2d7e-4375-98df-a5d48abce0d8",
+    "timestamp": "2026-12-19T09:06:51.659Z",
+    "task": "builder-rollout",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/`signed-off`",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader's done for its in-place fixes, logged after the reviewer's signed-off, reopened the line and commit.js refused; Claude then logged a second signed-off by task-leader with the collaborator, the form for a C step settled with the collaborator, on a line whose sign-off is the reviewer's, the collaborator having given only \"Approve and commit\"; reported, no one reacted"
+  }
+}

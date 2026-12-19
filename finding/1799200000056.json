@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1e9e212d-8465-409c-b3bd-53856ae4552e/decision/2",
+  "offset": 1799200000056,
+  "timestamp": "2026-12-18T20:54:02.394Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "1e9e212d-8465-409c-b3bd-53856ae4552e",
+    "timestamp": "2026-12-18T20:54:02.394Z",
+    "task": "builder-rollout",
+    "step": "builder-structure",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On links to subfolders a package owns: \"that will probably have to be generated content, reading title-summary of subfolders? ... Generated content can be 'refreshed' as part of package build\""
+  }
+}

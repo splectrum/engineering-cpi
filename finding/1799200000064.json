@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "759140d7-46e7-4e7d-b16b-74b07167c87f/correction/1",
+  "offset": 1799200000064,
+  "timestamp": "2026-12-19T06:07:03.393Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 30,
+    "event": "759140d7-46e7-4e7d-b16b-74b07167c87f",
+    "timestamp": "2026-12-19T06:07:03.393Z",
+    "task": "builder-rollout",
+    "step": "builder-actions",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: updates always from sources (pre-test), push and merge from the bundle (tested), reversing updates-from-bundles"
+  }
+}
