@@ -19,8 +19,8 @@ The local scripts for a task's steps (`docs/execution/steps.md`), run with Bare 
   - **Nothing refused**: the commit goes on whatever the lines it closes hold; a refused push, a list or log not of its format and its usage still stop it.
   - **Its `done`**: appended by the commit itself, `step: 'commit'`, no `signedOff` (an old entry's read and ignored), its note the one given or the last closed line's.
   - **The report printed**: the module's one report for the lines it closes (`docs/execution/list.md`, "Maintenance", "Its cases"), on stderr, never written into the log.
-  - **Its message**: `Step <labels>: <note>`, the labels closed, or `Step <labels>` without a note.
-  - **No commit line next**: or a note given at a commit line already done, nothing appended, what is new committed with the note given, or without one `In <label>: what is new`, the position's label.
+  - **Its message**: `Step <labels>: <note>`, the labels closed, or `Step <labels>` without a note; closing nothing, the note given, else `In <label>: what is new`, the position's label, no position yet the task's.
+  - **No commit line next**: or a note given at a commit line already done, nothing appended, what is new committed with the note given, or without one `In <label>: what is new`, the position's label, no position yet the task's.
   - **Run again**: without a note, its `done` the position's ending entry, nothing appended, what is new committed and pushed.
   - **Pushed**: a refused push stops it, a second writer, nothing merged.
   - **Its answer**: one JSON line on stdout, `{ closes, committed, head }`, `closes` the labels closed.

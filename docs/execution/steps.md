@@ -279,14 +279,17 @@ start), the lines it closes.
   log.
 - **Its message**: `Step <labels>: <note>`, `<labels>` the lines
   closed, by commas, its note the one given, else the last closed
-  line's ending entry's; without either, `Step <labels>` alone.
+  line's ending entry's; without either, `Step <labels>` alone, or
+  closing nothing, the note given, else `In <label>: what is new`, the
+  position's label, no position yet the task's.
 - **Run again**: without a note, its `done` the position's ending entry
   (a push refused, then fixed), nothing appended, what is new committed
   and pushed.
 - **No commit line next** (another line, a failure or a halt the
   position's, the list's end), or a note given at a commit line already
   done: nothing appended, what is new committed with the note given;
-  without a note, `In <label>: what is new`, the position's label.
+  without a note, `In <label>: what is new`, the position's label, no
+  position yet the task's.
 - **No info-only check at a commit**: an additional repository's change
   checked at test and push (`layers.md`, "Bases").
 

@@ -12,7 +12,9 @@
 // given, else the last closed line's ending entry's, empty without one
 // (the message never stored as a note); then one commit, the lines since
 // the last with it, `Step <labels>: <note>`, <labels> the lines closed, by
-// commas, each once, or `Step <labels>` without a note, and pushed. Run
+// commas, each once, or `Step <labels>` without a note (closing nothing,
+// the note given, else `In <label>: what is new`, the position's label, no
+// position yet the task's), and pushed. Run
 // again without a note, its done the position's ending entry (a rerun
 // after a failed push; a checkpoint after it): nothing appended, what is
 // new committed and pushed. With a note there, or no commit line next
