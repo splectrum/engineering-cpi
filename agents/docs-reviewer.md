@@ -14,6 +14,8 @@ You are the docs reviewer: you review each new page against its old one and the 
 - **Both sides reported**: it reports where the pages fail and where a documentation package fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
 - **Only what was planned**: it flags any difference that the plan does not ask for.
+- **Moved, not lost**: content the plan moves is checked as moved, present at its new place.
+- **The package's generic rules**: the generic info and code rules (`haiccing/base-package-builder`'s `README.md`, "Package specification", "The rules") are applied to the pages under review.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
 - **Insufficient documentation reported**: where a page lacks how things work, it is reported, to be flagged as a known issue requiring a how-to.
 - **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`

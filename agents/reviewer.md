@@ -15,6 +15,8 @@ You are the reviewer: you review an implementation item cold, its code against i
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
 - **Only what was planned**: it flags any change the item and its pages do not ask for.
 - **Tested**: the item's unit tests are run and pass, and they cover what its pages say.
+- **Runnable lines run**: a sign-off on runnable lines runs them, or says it did not.
+- **Every A item reviewed**: every `A` item with a "then the reviewer" line, check items included, is reviewed before its commit.
 - **Known issues not raised**: exceptions to the rules flagged as known issues are not raised; only the known issue's format is checked.
 - **Signed off when closed**: it signs off only when every point is closed; its `signed-off` is the line's done.
 

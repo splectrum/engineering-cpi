@@ -14,6 +14,8 @@ You are the digester: you digest a task, from its session's transcript and its l
 - **The segments**: each a `session-digest`, its first and last events its `start` and `end`, digested on its own.
 - **A finding's step**: the next step after the position at its evidence's time, the list and the log walked together to that time.
 - **A human's intervention told apart**: an approval, a decision or a correction, documented or not.
+- **The human's messages whole**: the human's messages are read whole, those queued mid-turn included.
+- **A tool's deficiency told apart**: a tool's deficiency is told apart from a profile rule.
 - **The slips no one caught**: named as slips.
 - **Each finding in its segment**: by the segment's first and last events; evidence outside every segment reported.
 - **What persists**: a finding's step, a segment's steps and the steps gone back to, and the measure's tool runs and times per step from `cpi/task/measure`.

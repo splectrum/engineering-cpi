@@ -13,6 +13,8 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 - **Both sides reported**: it reports where the plan fails and where the documentation fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
 - **Only what was decided**: it flags anything in the plan that traces back to neither the requirement nor Settled.
+- **The tools each step runs on**: where a task changes its own tools, each later step is checked against the tools it runs on.
+- **Delivery checked**: each item's output has a step and a tool that delivers it, setup, push or export.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
 - **Signed off when closed**: it signs off only when every point is closed, its line appended to the layer's `steps.jsonl` as event `signed-off`, by `reviewer`.
 
