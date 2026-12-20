@@ -8,15 +8,10 @@ The permanent state: the backlog (`backlog/`), the template
 (`model-task/`), the tasks in progress (`wip/`), the record of the work.
 
 **Task-based changes only** (from the task after `step-log`; the rule:
-`base-docs-hdlc`, "CPI's interface"), CPI's detail: CPI is an
-additional repository of the task that changes it (`setup.js
-splectrum/engineering-cpi --also`), copied in as is but its `.git` and
-its `sources/`, never copied, its base in `workspace/bases.json`,
-pushed at push like any other, its `main` at its base (`push.js`, with
-`--also-only` when the task has no package); its code may change, as an
-own third-party repository's ("The workspace"; CPI has no build, no
-release): the info checks pass it ("Bases"). A backlog line found
-mid-task goes into the task's copy, landing with it.
+`base-docs-hdlc`, "CPI's interface"), CPI's detail: a task's changes
+to CPI are made on `main-update/<label>` alone ("`main-update/<label>`"),
+CPI never an additional repository of a task. A backlog line found
+mid-task goes into that layer, landing with it.
 
 **Every other commit on `main` the planning list's**
 (`docs/planning/cycle.md`; the rule: `base-docs-hdlc`, "CPI's
@@ -50,6 +45,8 @@ own `CLAUDE.md` says where to look in it.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
 - **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER` and `CPI_MODULE` naming the layer's builder and CPI module copies by absolute path.
+- **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_MODULE` the layer's module copy.
+- **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
 
 ## The workspace
 
@@ -57,7 +54,7 @@ own `CLAUDE.md` says where to look in it.
 `<org>/<name>` (`setup.js`), code in each and in every module it
 carries, a carried module's change going by push request to its own
 repository after release (`cpi/task/push-request`); the
-additional repositories, info only, but CPI ("`main`"), the own
+additional repositories, info only, but the own
 third-party repositories, every GitHub entry of CPI's one list
 (`scripts/third-party.json`, read by `scripts/lib/info.js`), and the
 builder package (`haiccing/base-package-builder`), their code too, at
@@ -66,10 +63,6 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
-- **CPI's copy's links** (setup, the task leader, by hand): in
-  `also/splectrum/engineering-cpi`, its `sources` and
-  `scripts/node_modules`, links to CPI's own, for its scripts' tests;
-  ignored as links (the template's `.gitignore`).
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
@@ -120,11 +113,11 @@ base recorded; when, the task leader's.
 
 - **A copy's change**: the copy against its repository at its base
   (`scripts/lib/info.js`), the repository read where it is (cloud, its
-  clone in `sources/code/`, CPI its own checkout; local, its own copy),
+  clone in `sources/code/`; local, its own copy),
   the base fetched there when missing. The additional repositories'
-  changes info only, checked by `commit.js` at each point, `test.js`,
-  `push.js` and `rebase.js`; CPI's, the own third-party
-  repositories' and the builder package's code allowed
+  changes info only, checked by `test.js` (baseline, package-test),
+  `push.js`, the boundary, and `rebase.js`, never at a commit; the own
+  third-party repositories' and the builder package's code allowed
   ("The workspace").
 - **The push** (push, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
