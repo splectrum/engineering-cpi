@@ -25,7 +25,8 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Then above**: an entry naming no line at or below the position is placed at the nearest line naming it above the position, the position not moved by it.
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
 - **No line, the step under way**: an entry whose label is no line of the list (a profile's sign-off) is placed with the step under way, the position, its line's state not changed by it.
-- **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart.
+- **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart, the researcher's run apart.
+- **The researcher's run apart**: the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
 - **A checkpoint placed**: a checkpoint is placed by its label as any entry, its line's state not changed by it.
 - **The position**: the position is the line the walk is at, the last line an entry was placed on at or below the previous position, or the next once it has ended, its state its own: failed, a `failed`; halted, an evaluation's `halt`.
 - **The step under way**: the step under way is the position.
@@ -50,7 +51,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **A checkpoint**: a `C` line's checkpoint is an entry of its own, placed by its label on the `C` line it closes, event `checkpoint`, its `outcome` `approved` or `decided` (by the task leader, its writer, not judged).
 - **The outcome sets**: each outcome set is its own, `resume`, `route` and `halt` a failure's evaluation's `done`'s, `approved` and `decided` a checkpoint's.
 - **What a commit closes**: a commit line closes each line before it, back to the commit line above (or the list's start).
-- **A commit's sign-offs**: a line it closes with a review and no `signed-off`, or a `C` line with no checkpoint with the collaborator, is said by the report the commit prints ("Maintenance"), nothing in the log.
+- **A commit's report**: the one report ("Maintenance", "Its cases") for the lines it closes is printed by the commit, nothing in the log.
 - **The researcher's run**: `researcher` is an actor, its run a `done` on its research line.
 
 ## The next line
@@ -111,8 +112,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **No tool log**: with no `log.jsonl`, there are no runs, said.
 - **Its failures**: a step's failures are its `failed` entries and its runs not ok, `not ok` or `refused`.
 - **With no step**: a run with `task_step` null is no step's, counted apart (`between`).
-- **Between steps**: these are `cpi/task/next`'s, the next line's, run between steps, and `action.js`'s own refusals before a step was taken.
-- **The refusals**: those are its usage, `--step` not a step, and no such bundle, or not a bundle, only without a valid `--step`, else its step's.
+- **Between steps**: in a layer without `--step` every run, a wrapper's refusal among them, takes the step under way; `task_step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed).
 - **Per step**: there is an entry for each step logged or carrying a run, in the list's order, an entry counted for the line it is placed on, one whose label is no line for the step under way.
 - **The entry**: an entry is `{ step, group, directive, timeMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`commit`, `evaluate`, ...).
 - **Its group**: `group` is its first line's number's first part where it has one (the plan's items under 9), else `null`.

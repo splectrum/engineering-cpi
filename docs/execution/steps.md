@@ -137,7 +137,9 @@ found, `digest-2026-12`):
 - **A line closed without its sign-off or its checkpoint**, said by the
   report (`cpi/task/check`, the commit), not the log (`list.md`,
   "Maintenance").
-- **The researcher's run**: its own entry, on its research line.
+- **The researcher's run**: its own entry, on its research line, the
+  one entry the walk does not place, its research line closing on the
+  task leader's `done` (`list.md`, "The researcher's run apart").
 
 `with`, `checkpoint` and the researcher's run optional, a missing one
 the digester's to note (`agents/digester.md`); a `C` line with no
@@ -227,9 +229,10 @@ from them all (`list.md`, "The walk places").
 An action run in a step through `scripts/action.js` carries
 `--step=<label>`, the step log's `step` for that line (`--step=baseline`,
 `--step='evaluate push'`), its tool-log entries' `task_step`; run in a
-layer without it, never refused, its entries with the step under way;
-`cpi/task/next` the exception, run between steps, its tool-log
-entries' `task_step` null.
+layer without it, never refused, every run, a wrapper's refusal among
+them, its entries with the step under way; `task_step` null only for
+`cpi/task/next`, run between steps, a walk that cannot run, and no
+position yet (nothing placed).
 
 ## Update and baseline first
 
@@ -271,9 +274,8 @@ start), the lines it closes.
   writer: "The sides"; not merged, as a refused push is elsewhere).
 - **Nothing refused**: the commit goes on whatever the lines it closes
   hold.
-- **The report printed**: for the lines it closes, each with a review
-  and no `signed-off` and each `C` line with no checkpoint with the
-  collaborator (`list.md`, "Maintenance"), none of it written into the
+- **The report printed**: the one report for the lines it closes
+  (`list.md`, "Maintenance", "Its cases"), none of it written into the
   log.
 - **Its message**: `Step <labels>: <note>`, `<labels>` the lines
   closed, by commas, its note the one given, else the last closed

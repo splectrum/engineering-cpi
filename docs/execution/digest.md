@@ -47,10 +47,9 @@ step"); each step's time, tool runs and failures, read beside them
 from `cpi/task/measure` (`base-engineering-cpi`) over the layer's list, step
 log and `log.jsonl`: the tool log `action.js`'s only, a run's time its
 own (its `answered` entry's `ms`), a step another script ran its time
-its span alone; a run in a layer without `--step` its step under way's;
-the runs with no step (`task_step` null: `cpi/task/next`'s, the
-exception, run between steps, and `action.js`'s own refusals before a
-step was taken, no such bundle among them) not kept;
+its span alone; every run in a layer without `--step`, a wrapper's
+refusal among them, its step under way's;
+the runs with no step (`task_step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed)) not kept;
 measured at digest, so digest and the steps after it partial or none;
 each field's doc its definition (`types/measure.avsc`: `step`'s
 description, `group`); past records left as they are. Both committed at digest,
