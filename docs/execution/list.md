@@ -28,7 +28,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart, the researcher's run apart.
 - **The researcher's run apart**: the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
 - **A checkpoint placed**: a checkpoint is placed by its label as any entry, its line's state not changed by it.
-- **The position**: the position is the line the walk is at, the last line an entry was placed on at or below the previous position, or the next once it has ended, its state its own: failed, a `failed`; halted, an evaluation's `halt`.
+- **The position**: the position is the line the walk is at, the last line an entry changing a line's state was placed on at or below the previous position (a checkpoint and an entry with the step under way moving it not), or the next once it has ended, its state its own: failed, a `failed`; halted, an evaluation's `halt`.
 - **The step under way**: the step under way is the position.
 - **A sign-off line**: a sign-off line (its action naming `the reviewer`) is signed off by its `signed-off`, a `done` before or after it (a fix between a review's rounds, a fix after the sign-off) placed as any entry, never reopening it; with no `signed-off` yet, a fix's `done` among its entries, its sign-off is awaited.
 - **The next line**: the next line is the list's line after the position.
