@@ -1,11 +1,12 @@
 // The template's step list (model-task/steps.md), read by
 // base-engineering-cpi's module (test/cpi.js; the format:
 // docs/execution/steps.md, "The template and the task's copy"): every line
-// in the format, by its label, in order, numbered for order (2, 4-16), the
-// rest the planning list's (docs/planning/cycle.md), main-update and
-// main-update-merge unnumbered; its commit lines, the template's, after
-// plan, plan-review, items, closing-review, the last line on a side before
-// a side change (ripple) and digest, each on the side of the line before
+// in the format, by its label, in order, numbered for order (2, 4-16,
+// push-request 14.1 after release), the rest the planning list's
+// (docs/planning/cycle.md), main-update and main-update-merge unnumbered;
+// its commit lines, the template's, after plan, plan-review, items,
+// closing-review, the last line on a side before a side change (ripple)
+// and digest, each on the side of the line before
 // it, each of the same text but its side; a last line, close, close.js,
 // local, unnumbered; the directives and sides the defaults (`N/A` the
 // task's copy's only); the sign-off lines those whose action names the
@@ -20,9 +21,9 @@ import { moduleOf } from './cpi.js'
 const { readList, routeOf, isCommit, named, signs } = await moduleOf()
 const file = new URL('../../model-task/steps.md', import.meta.url).pathname
 // the list's lines, in order, by label, each its number (none: '')
-const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['integrate', '13'], ['release', '14'], ['ripple', '15'], ['commit', ''], ['digest', '16'], ['commit', ''], ['main-update-merge', ''], ['close', '']]
+const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['integrate', '13'], ['release', '14'], ['push-request', '14.1'], ['ripple', '15'], ['commit', ''], ['digest', '16'], ['commit', ''], ['main-update-merge', ''], ['close', '']]
 const C = ['plan', 'plan-review', 'items', 'closing-review', 'digest']
-const LOCAL = ['push', 'integrate', 'release', 'ripple', 'main-update-merge', 'close']
+const LOCAL = ['push', 'integrate', 'release', 'push-request', 'ripple', 'main-update-merge', 'close']
 const SIGNS = ['plan-review', 'items', 'closing-review']
 
 const failures = []

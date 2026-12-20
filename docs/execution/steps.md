@@ -200,12 +200,13 @@ An action run in a step through `scripts/action.js` carries
 `--step=<label>`, the step log's `step` for that line (`--step=baseline`,
 `--step='evaluate push'`), its tool-log entries' `task_step`.
 
-## Module update and baseline first
+## Update and baseline first
 
 update and baseline deal with what has moved on before the items:
-each package's moved-on modules brought in as is, its
-baseline tested; what fails there is a task of its own, done first; this
-one waits. The third-party code and `sources/` as the planning list's
+each package's modules and its base folders brought in from
+sources as is, before test, its baseline tested; what fails there is
+a task of its own, done first; this one waits. The third-party code
+and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
 own packages only: another package's copies come to their modules at
@@ -321,7 +322,7 @@ from the list's happy path:
 The evaluation `C` by default, its directive widened later from the
 measure ("Autonomy by step").
 
-- **A rerun of push after `update-base.js`** (a base moved on:
+- **A rerun of push after `rebase.js`** (a base moved on:
   `layers.md`, "Bases"): the route `commit, push`, its commit line
   committing the copy's change, push's failure closed; the rerun's
   `push.js` given that commit, the last `Step push, evaluate push:` one.

@@ -29,7 +29,7 @@
 // "baseline", --step='evaluate push' too; --step=9.2 and --step=Plan
 // refused; no --step refused but for cpi/task/next, its entries'
 // task_step null, its events the target dotted (cpi.task.next.said),
-// cpi/task/update-base's camelCase (cpi.task.updateBase.answered); the
+// cpi/task/push-request's camelCase (cpi.task.pushRequest.answered); the
 // answered entry its ms, the run's own time, and written at --log=warn
 // and --log=error, the other info entries not.
 // lib/layer.js's carried(pkg, at) and additional(at), on a layer of their
@@ -306,8 +306,8 @@ try {
   eq('cpi/task/next, its entries\' task_step', nexts.map(e => [e.event, e.task_step]), [['cpi.task.next.said', null], ['cpi.task.next.answered', null]])
   // its events: the target dotted, each name in camelCase.
   const based = readFileSync(`${act}/log.jsonl`, 'utf8').length
-  ok('action.js cpi/task/update-base', bare(act, 'action.js', 't.bundle', 'cpi/task/update-base', '--step=baseline'))
-  eq('cpi/task/update-base, its events', readFileSync(`${act}/log.jsonl`, 'utf8').slice(based).trim().split('\n').map(l => JSON.parse(l).event), ['cpi.task.updateBase.said', 'cpi.task.updateBase.answered'])
+  ok('action.js cpi/task/push-request', bare(act, 'action.js', 't.bundle', 'cpi/task/push-request', '--step=push-request'))
+  eq('cpi/task/push-request, its events', readFileSync(`${act}/log.jsonl`, 'utf8').slice(based).trim().split('\n').map(l => JSON.parse(l).event), ['cpi.task.pushRequest.said', 'cpi.task.pushRequest.answered'])
 
   // lib/layer.js's listings, from a layer's root: carried(pkg, at) and
   // additional(at), the working tree's and a commit's.

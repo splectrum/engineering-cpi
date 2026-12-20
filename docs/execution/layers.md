@@ -26,7 +26,7 @@ beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
 `sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
-repository (`update-base.js`, "Bases"); a patch onto a moved `main`
+repository (`rebase.js`, "Bases"); a patch onto a moved `main`
 never.
 
 ## `task/<label>`
@@ -49,19 +49,20 @@ own `CLAUDE.md` says where to look in it.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
+- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER` and `CPI_MODULE` naming the layer's builder and CPI module copies by absolute path.
 
 ## The workspace
 
 `workspace/`: the packages the task works on, each copied in as is at
 `<org>/<name>` (`setup.js`), code in each and in every module it
-carries, a carried module's change a PR to its own repository; the
+carries, a carried module's change going by push request to its own
+repository after release (`cpi/task/push-request`); the
 additional repositories, info only, but CPI ("`main`"), the own
 third-party repositories, every GitHub entry of CPI's one list
 (`scripts/third-party.json`, read by `scripts/lib/info.js`), and the
-generic layer of the builder package taking the task's PR
-(`haiccing/base-package-builder`), their code too, at
+builder package (`haiccing/base-package-builder`), their code too, at
 `also/<org>/<name>` (`setup.js --also`, without `modules/node_modules/`);
-a module's copy is its repository as is (`base-docs-package`,
+a module's copy is its repository as is (`haiccing/base-package-builder`, "Package specification",
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
@@ -73,8 +74,8 @@ a module's copy is its repository as is (`base-docs-package`,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
-  packages carry: its copies equal (`test.js` checks), pushed with the
-  first package of the task that carries it (push). Written by `test.js` at baseline
+  packages carry: its copies equal (`test.js` checks), sent by push request
+  with the first package of the task that carries it (push-request). Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, the builder the task's copy where a package of
@@ -93,49 +94,52 @@ a module's copy is its repository as is (`base-docs-package`,
   the pre-release removes it after copying the module's clone. A carried
   module needs none: its copy alone is the root's.
 - **An issue found in a module** goes into its `pending`, a known issue
-  (`base-docs-package`, "package.json"): in a package's copy if a
+  (`haiccing/base-package-builder`, "Package specification", "package.json"): in a package's copy if a
   package of the task carries it, else an additional repository.
 - **The reviews from setup** read a documentation package the task changes
   from the layer's copy (`workspace/also/`), until it reaches its `main`
   at push.
 - **A module's own `.gitignore`** applies here too: a file a module
   tracks that its `.gitignore` matches is not committed in the layer,
-  and `push.js` would delete it from the module's repository; a known
-  issue (no carried module has such a file).
+  and its push request would delete it from the module's repository.
+- **Known issue**: a module's own `.gitignore` matching a file it tracks is not handled, no carried module having such a file yet.
 
 ## Bases
 
 `workspace/bases.json`: each repository's commit its copy was taken
 from, committed: the packages and the additional repositories
-(`setup.js`), each module a package carries (`update.js`; a package made
-in the task, its modules' with `--bases`, its new principal's its
-`main`, a module another package carries keeping its own). An
+(`setup.js`), each module a package carries and its base package
+(`update.js`; a package made
+in the task, its modules' and its base package's with `--bases`, its new principal's its
+`main`, a module another package carries keeping its own; a base
+package's base, once recorded, kept by `update.js`). An
 additional repository is set up at any time (`setup.js --also`), its
 base recorded; when, the task leader's.
+
+- **Known issue**: one key in `workspace/bases.json` serves a repository's copy and a base package's base, the two the same when the base package is also an additional repository.
 
 - **A copy's change**: the copy against its repository at its base
   (`scripts/lib/info.js`), the repository read where it is (cloud, its
   clone in `sources/code/`, CPI its own checkout; local, its own copy),
   the base fetched there when missing. The additional repositories'
   changes info only, checked by `commit.js` at each point, `test.js`,
-  `push.js` and `update-base.js`; CPI's, the own third-party
-  repositories' and the builder package's generic layer's code allowed
+  `push.js` and `rebase.js`; CPI's, the own third-party
+  repositories' and the builder package's code allowed
   ("The workspace").
 - **The push** (push, `push.js`): each repository's change, from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
 - **A base moved on**: a repository's `main` moved from its base,
-  `push.js` stops, naming it; `update-base.js` brings the copy up to
+  `push.js` stops, naming it; `rebase.js` brings the copy up to
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
   again; committed at the next commit line. Found at push, a failure, the
   collaborator deciding (`steps.md`, "A failure"): an additional
-  repository's change, info, a rerun of push after `update-base.js`, its
+  repository's change, info, a rerun of push after `rebase.js`, its
   route `commit, push`, the commit line committing the change before the
   rerun, whose `push.js` is given that commit; a package's, a plan
-  reset, back through package-test and closing-review. A module a
-  package carries: `update.js` (update).
+  reset, back through package-test and closing-review.
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the
   repository as it is, with its commits or empty; its base git's empty
@@ -146,6 +150,19 @@ base recorded; when, the task leader's.
   its base, local's copy an empty clone (a copy of the one there before
   moved aside first, else it stops: commits not on GitHub), a dry run
   leaving it empty again; a rerun finds the change there (`main`'s tree the copy's).
+
+## Push requests
+
+- **The push request** (push-request, `cpi/task/push-request`): each
+  changed module and the base folders, from the package's release built
+  at release, written into local's copies by the builder, each committed
+  and pushed to its `main`.
+- **A module moved on**: a module's repository moved on since the
+  package took it stops the push request, naming it.
+- **A conflict**: raised by the task leader at plan, as the plan's creator, where
+  a folder the package owns hides a base package's folder and a merge is
+  in play (`bundle/base-diff` at file level, each flagged file compared
+  by hand); a merge task of its own, never the push request's.
 
 ## Cloud and local
 

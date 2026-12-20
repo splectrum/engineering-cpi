@@ -7,7 +7,7 @@
 //   exec    log(level, event, line) and step(event, line, fn, level =
 //           'verbose') only, another member refused, named; the event
 //           <protocol>.<action>.<event>, the target dotted, each name in
-//           camelCase (cpi.task.updateBase.answered); each entry a line on
+//           camelCase (cpi.task.pushRequest.answered); each entry a line on
 //           standard error, <level> <event>: <line>, a step's (<ms> ms)
 //           after it, its line said once its result is there (a function
 //           of it), a step that throws logged (its line's last period off, then ": failed,
@@ -120,8 +120,8 @@ const layer = existsSync('steps.md')
 // layer, appended to its log.jsonl; kept to the level given, the
 // boundary's answered entry always.
 // A target's protocol and action, as far as it reads, its events' prefix:
-// dotted, each name in camelCase (cpi/task/update-base,
-// cpi.task.updateBase); a level or a step not given right: info, none, for
+// dotted, each name in camelCase (cpi/task/push-request,
+// cpi.task.pushRequest); a level or a step not given right: info, none, for
 // the refusal's own entry.
 const named = target?.includes('/') ? target.split('/').map(n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())).join('.') : null
 const most = Math.max(LEVELS.includes(own.level) ? LEVELS.indexOf(own.level) : LEVELS.indexOf('info'), 1)

@@ -10,19 +10,19 @@
 // scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
 // alias and a spec with a commit none); CPI's and theirs code allowed, no base asked for; a repository
 // with no base refused; the builder package (haiccing/base-package-builder,
-// a stand-in copy) its generic layer's code allowed (the builder's
-// lib/generic.js), its other code refused. A second additional repository, an own third-party
+// a stand-in copy) its code allowed, any path of it, no other repository's.
+// A second additional repository, an own third-party
 // one (the scratch CPI's list a stand-in naming it), its code
-// changed throughout: commit.js, push.js and update-base.js passing it.
+// changed throughout: commit.js, push.js and rebase.js passing it.
 // push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
 // copy back after, its commit `info`, the own third-party one's not; main
-// moved on, stopped, update-base.js named; its usage.
-// update-base.js: main moved on, the copy brought up and its base updated;
+// moved on, stopped, rebase.js named; its usage.
+// rebase.js: main moved on, the copy brought up and its base updated;
 // push's failure (a fixture list, closing-review, its commit line and
 // push, and its log, closing-review's commit by commit.js, the info check
 // passing), its evaluation and its route (commit, push) added: the route's
-// commit line committing update-base.js's change by commit.js, `Step push,
+// commit line committing rebase.js's change by commit.js, `Step push,
 // evaluate push:`, and push.js going on
 // with that commit; a conflicting main stopping it, nothing written; the
 // own third-party one's main moved on, brought up, its code passing. The
@@ -184,18 +184,12 @@ try {
   const bases = { [repo]: base }
   eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, list }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
   throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, list }), 'no base')
-  // The builder package: its generic layer's code allowed, its other code
-  // refused.
-  eq('codeAllowed: the builder package\'s generic layer only', [['test/run.js', 'test/generic/info/x.js', 'modules/pear-full-square/mrepo-base-info/index.js', 'LICENSE', 'index.js', 'test/specific/x/x.js', 'package.json'].map(p => codeAllowed(BUILDER, p, list)), codeAllowed(repo, 'test/run.js', list), codeAllowed(CPI, 'index.js', list)], [[true, true, true, true, false, false, false], false, true])
+  // The builder package: its code allowed, any path of it.
+  eq('codeAllowed: the builder package\'s code, any path', [['test/run.js', 'test/generic/info/x.js', 'modules/pear-full-square/mrepo-base-info/index.js', 'LICENSE', 'index.js', 'test/specific/x/x.js', 'package.json'].map(p => codeAllowed(BUILDER, p, list)), codeAllowed(repo, 'test/run.js', list), codeAllowed(CPI, 'index.js', list)], [[true, true, true, true, true, true, true], false, true])
   const builderSub = `${layer}/workspace/also/${BUILDER}`
   sh(layer, 'cp', ['-a', `${layer}/${sub}`, builderSub])
-  write(builderSub, { 'test/run.js': '// generic\n', 'test/generic/info/x.js': '// generic\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// generic\n' })
-  eq('additionalCode: the builder package\'s other code refused', additionalCode([BUILDER], { [BUILDER]: base }, { repoOf: () => copy, list }), [{ repo: BUILDER, code: ['index.js', 'lib/more.js', 'package.json'] }])
-  sh(layer, 'rm', ['-rf', builderSub])
-  mkdirSync(builderSub, { recursive: true })
-  sh(layer, 'sh', ['-c', `git -C "${copy}" archive ${base} | tar -x -C "${builderSub}"`])
-  write(builderSub, { 'test/run.js': '// generic\n', 'test/generic/info/x.js': '// generic\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// generic\n' })
-  eq('additionalCode: the builder package\'s generic layer\'s code allowed', additionalCode([BUILDER], { [BUILDER]: base }, { repoOf: () => copy, list }), [])
+  write(builderSub, { 'test/run.js': '// run\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// a module\n' })
+  eq('additionalCode: the builder package\'s code allowed', additionalCode([BUILDER], { [BUILDER]: base }, { repoOf: () => copy, list }), [])
   rmSync(builderSub, { recursive: true, force: true })
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
@@ -235,7 +229,7 @@ try {
   eq('origin untouched', git(work, 'ls-remote', origin, 'main').split(/\s/)[0], base)
   eq('the own third-party one back, its origin untouched', [git(ownCopy, 'rev-parse', 'HEAD'), git(ownCopy, 'status', '--porcelain'), git(ownWork, 'ls-remote', ownOrigin, 'main').split(/\s/)[0]], [ownBase, '', ownBase])
 
-  // main moved on: push.js stopped, update-base.js named.
+  // main moved on: push.js stopped, rebase.js named.
   write(work, { 'docs/other.md': '# Other\n', 'README.md': '# base-docs-z\n\nOne.\n\na\n\nb\n\nc\n\nd\n\nTwo, moved on.\n' })
   git(work, 'add', '-A')
   git(work, 'commit', '-q', '-m', 'moved on')
@@ -243,23 +237,23 @@ try {
   const moved = git(work, 'rev-parse', 'HEAD')
   r = bare(layer, 'push.js', '--also-only', signed, '--dry-run')
   if (r.status !== 1) fail(`push.js, main moved on: exit ${r.status}, not 1 (${r.err})`)
-  has('push.js names update-base.js', r.err, `update-base.js ${repo}`)
+  has('push.js names rebase.js', r.err, `rebase.js ${repo}`)
   eq('the copy back at origin/main, stopped', [git(copy, 'rev-parse', 'HEAD'), git(copy, 'status', '--porcelain')], [moved, ''])
 
-  // update-base.js: the copy brought up, its base updated, the checks again.
-  r = bare(layer, 'update-base.js', repo)
-  if (r.status !== 0) fail(`update-base.js: exit ${r.status}, ${r.err}`)
-  else eq('update-base.js, its line', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [base, moved, true, 2, []])
+  // rebase.js: the copy brought up, its base updated, the checks again.
+  r = bare(layer, 'rebase.js', repo)
+  if (r.status !== 0) fail(`rebase.js: exit ${r.status}, ${r.err}`)
+  else eq('rebase.js, its line', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [base, moved, true, 2, []])
   eq('the copy brought up', [read(`${layer}/${sub}/README.md`), read(`${layer}/${sub}/docs/other.md`)], ['# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo, moved on.\n', '# Other\n'])
   eq('its base updated', JSON.parse(read(`${layer}/workspace/bases.json`))[repo], moved)
-  r = bare(layer, 'update-base.js', repo)
-  eq('update-base.js again: at its base', [r.status, r.json?.moved], [0, false])
+  r = bare(layer, 'rebase.js', repo)
+  eq('rebase.js again: at its base', [r.status, r.json?.moved], [0, false])
 
   // push failed; its evaluation and its route (commit, push) added, the
   // evaluation's done route; the route's commit line commits
-  // update-base.js's change, push's failure and its evaluation closed;
+  // rebase.js's change, push's failure and its evaluation closed;
   // push.js goes on with that commit.
-  const failure = 'push: main moved on; update-base.js'
+  const failure = 'push: main moved on; rebase.js'
   append(`${layer}/steps.jsonl`, { event: 'failed', step: 'push', by: 'task-leader', note: failure })
   write(layer, { 'steps.md': `${LIST}- [C local] evaluate push: push's failure; resume, route or halt (the task leader with the collaborator)\n${COMMIT('local')}${PUSH}` })
   append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
@@ -268,7 +262,7 @@ try {
   else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.signedOff, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], false, true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
   const routed = git(layer, 'rev-parse', 'HEAD')
   r = bare(layer, 'push.js', '--also-only', routed, '--dry-run')
-  if (r.status !== 0) fail(`push.js after update-base.js: exit ${r.status}, ${r.err}`)
+  if (r.status !== 0) fail(`push.js after rebase.js: exit ${r.status}, ${r.err}`)
   else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false], [own, false]])
 
   // A conflicting main: stopped, nothing written.
@@ -276,13 +270,13 @@ try {
   git(work, 'commit', '-q', '-am', 'a conflict')
   git(work, 'push', '-q', 'origin', 'main')
   const before = [read(`${layer}/${sub}/README.md`), read(`${layer}/workspace/bases.json`), git(layer, 'status', '--porcelain')]
-  r = bare(layer, 'update-base.js', repo)
-  if (r.status !== 1) fail(`update-base.js, a conflict: exit ${r.status}, not 1 (${r.err})`)
+  r = bare(layer, 'rebase.js', repo)
+  if (r.status !== 1) fail(`rebase.js, a conflict: exit ${r.status}, not 1 (${r.err})`)
   has('the conflict said', r.err, 'conflicts with the copy; nothing written')
   eq('nothing written', [read(`${layer}/${sub}/README.md`), read(`${layer}/workspace/bases.json`), git(layer, 'status', '--porcelain')], before)
-  // update-base.js on what is neither the package nor an additional one.
-  r = bare(layer, 'update-base.js', 'haiccing/base-docs-w')
-  if (r.status !== 1) fail(`update-base.js, not in workspace/: exit ${r.status}`)
+  // rebase.js on what is neither the package nor an additional one.
+  r = bare(layer, 'rebase.js', 'haiccing/base-docs-w')
+  if (r.status !== 1) fail(`rebase.js, not in workspace/: exit ${r.status}`)
 
   // The own third-party repository's main moved on: brought up, its code
   // passing the check again.
@@ -290,9 +284,9 @@ try {
   git(ownWork, 'commit', '-q', '-am', 'moved on')
   git(ownWork, 'push', '-q', 'origin', 'main')
   const ownMoved = git(ownWork, 'rev-parse', 'HEAD')
-  r = bare(layer, 'update-base.js', own)
-  if (r.status !== 0) fail(`update-base.js, the own third-party one: exit ${r.status}, ${r.err}`)
-  else eq('update-base.js, the own third-party one: its code passing', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [ownBase, ownMoved, true, 1, []])
+  r = bare(layer, 'rebase.js', own)
+  if (r.status !== 0) fail(`rebase.js, the own third-party one: exit ${r.status}, ${r.err}`)
+  else eq('rebase.js, the own third-party one: its code passing', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [ownBase, ownMoved, true, 1, []])
   eq('its copy brought up, its code kept', [read(`${layer}/${ownSub}/README.md`), read(`${layer}/${ownSub}/index.js`), JSON.parse(read(`${layer}/workspace/bases.json`))[own]], ['# p2p-z\n\nMoved on.\n', 'export default 2\n', ownMoved])
 } catch (err) {
   fail(err.message)

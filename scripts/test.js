@@ -9,13 +9,13 @@
 // what the builder writes into the package (its module copies,
 // modules/README.md, third-party.json, test-reports/)
 // is pushed with it, so local's integrate.js finds the workspace as its
-// main. Its totals, from the report (test-reports/full.json). A task's
+// main. Its totals, from the report (test-reports/full/full.json). A task's
 // packages each so, a run each, in the plan's order (workspace/build/ and
 // the root written again by each run). Run from the layer's root, on
 // haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh.
 // Before it, each additional repository info only, its copy against its
 // base (lib/info.js, as commit.js checks it; CPI's, the own third-party
-// repositories' and the builder package's generic layer's code allowed);
+// repositories' and the builder package's code allowed);
 // code there stops it. And each module the package carries that another of the
 // task's packages carries too: their copies equal (lib/modules.js's same), so the
 // root's copy, the package's, is every package's; a difference stops it,
@@ -43,7 +43,7 @@ const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filte
 if (unequal.length) fail(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`)
 seedBuild(`${work}/build`, name.split('/')[0], listOf(work, name).filter(p => p !== name))
 const pre = preRelease(work, name, workspaceRoot(name))
-const res = readJson(`${work}/${name}/test-reports/full.json`)
+const res = readJson(`${work}/${name}/test-reports/full/full.json`)
 const sum = k => res.units.reduce((n, u) => n + u[k].passed, 0) + '/' + res.units.reduce((n, u) => n + u[k].total, 0)
 console.log(JSON.stringify({ package: name, ok: pre.ok && res.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit) }))
 process.exit(pre.ok && res.ok ? 0 : 1)
