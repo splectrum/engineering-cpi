@@ -17,7 +17,8 @@
 // invokes the builder module's (test/cpi.js's BUILDER).
 // setup.js: both packages set up, a run each, their bases recorded, the
 // ignore line once; the shared module refused as an additional repository,
-// the info one and the builder package set up --also; --new without
+// CPI refused --also, never an additional repository, nothing copied; the
+// info one and the builder package set up --also; --new without
 // --also refused; an empty
 // repository without --new stopped, nothing set up; base-docs-new set up
 // --also --new from the old repository, its copy the old content, its base
@@ -166,6 +167,10 @@ try {
   eq('the ignore line once', read(`${layer}/.gitignore`).split('\n').filter(l => l === 'workspace/*/*/modules/node_modules/').length, 1)
   let r = bare(layer, 'setup.js', 'pear-full-square/base-package-builder', '--also')
   if (r.status !== 2) fail(`setup.js --also, a module a package carries: exit ${r.status}, not 2`)
+  r = bare(layer, 'setup.js', 'splectrum/engineering-cpi', '--also')
+  if (r.status !== 2) fail(`setup.js --also, CPI: exit ${r.status}, not 2`)
+  has('setup.js --also, CPI, said', r.err, 'splectrum/engineering-cpi: CPI, never an additional repository: its changes on main-update/<label>')
+  eq('setup.js --also, CPI, nothing copied', [existsSync(`${layer}/workspace/also/splectrum`), bases()['splectrum/engineering-cpi']], [false, undefined])
   r = bare(layer, 'setup.js', NEW, '--new')
   if (r.status !== 2) fail(`setup.js --new without --also: exit ${r.status}, not 2`)
   r = bare(layer, 'setup.js', 'haiccing/base-docs-empty', '--also')

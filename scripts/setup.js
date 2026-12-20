@@ -6,12 +6,12 @@
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
-// "The flow"; CPI, splectrum/engineering-cpi, the own third-party
-// repositories and the builder package, their code too:
-// lib/info.js), copied as is
-// but its .git and modules/node_modules/ (CPI also its sources/, never
-// copied) into workspace/also/<org>/<name>, its commit recorded; run
-// again, nothing done. --new, with --also: a new repository (created by a
+// "The flow"; the own third-party repositories and the builder package,
+// their code too: lib/info.js), copied as is but its .git and
+// modules/node_modules/ into workspace/also/<org>/<name>, its commit
+// recorded; run again, nothing done. CPI, splectrum/engineering-cpi,
+// refused: never an additional repository, its changes on
+// main-update/<label>. --new, with --also: a new repository (created by a
 // person, no commit yet, or to be, in place of the one there now), its
 // copy the repository as it is, with its commits or empty, its base git's
 // empty tree either way, what the new repository holds (lib/repos.js's
@@ -40,6 +40,7 @@ const IGNORE = 'workspace/*/*/modules/node_modules/'
 // An additional repository is neither a package of the task nor a module
 // one carries (those are updated within the package).
 if (also) {
+  if (name === CPI) { console.error(`${name}: CPI, never an additional repository: its changes on main-update/<label>`); process.exit(2) }
   const pkgs = packages()
   if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: a package of the task or a module one carries, updated within the package, not --also`); process.exit(2) }
 }
@@ -60,7 +61,6 @@ if (base) {
 } else {
   run('rm', ['-rf', `${tmp}/p/.git`])
   if (also) run('rm', ['-rf', `${tmp}/p/modules/node_modules`])
-  if (also && name === CPI) run('rm', ['-rf', `${tmp}/p/sources`])
   run('mkdir', ['-p', dir.slice(0, dir.lastIndexOf('/'))])
   run('cp', ['-a', `${tmp}/p`, dir])
   if (!also) run('sh', ['-c', `grep -qxF '${IGNORE}' .gitignore 2>/dev/null || echo '${IGNORE}' >> .gitignore`])

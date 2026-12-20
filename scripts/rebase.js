@@ -3,13 +3,13 @@
 // package (workspace/<org>/<name>) or an additional repository
 // (workspace/also/<org>/<name>); a module a package carries is
 // update.js's. Its main fetched in the repository holding its base
-// (lib/info.js, baseRepo: cloud sources/code/<org>/<name>, CPI its own
-// checkout; local its own copy); main's diff from the base
+// (lib/info.js, baseRepo: cloud sources/code/<org>/<name>; local its own
+// copy); main's diff from the base
 // (modules/node_modules/ left out) applied to the copy, checked first: a
 // conflict stops it, nothing written; then its base in
 // workspace/bases.json its main; then the info check again, an additional
 // repository's change against the new base info only (lib/info.js's
-// additionalCode: CPI's, the own third-party repositories' and the builder
+// additionalCode: the own third-party repositories' and the builder
 // package's code allowed), else said, exit 1. Nothing committed (the next
 // commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's

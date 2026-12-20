@@ -4,22 +4,28 @@
 // list (steps.md, by label, its commit lines, plan-review, module and
 // closing-review carrying their routes) and its log (steps.jsonl), a
 // second clone the other side.
-// commit.js, the commit line's writer: with no commit line next (another
-// line, a sign-off awaited, a failure not yet evaluated), what is new
-// committed with the note given, its message, and pushed, nothing
-// appended, without a note refused; a commit line with nothing before it
-// to close, no note to take, a note needed; a commit line's done appended, step commit,
-// its signedOff the walk's over every line it closes, back to the commit
-// line above (false after plan done, true after plan-review signed off,
-// true after setup, update not logged and module signed off), its note
-// given or the last closed line's, committed `Step <labels>: <note>` and
-// pushed; run again, nothing appended, with a note what is new committed,
-// its message, and past a checkpoint after its done, the checkpoint
-// committed; a refused push stopping it, nothing merged, then run again;
-// its usage. A failure's route: push failed on local, its evaluation and
+// commit.js, the commit line's writer, nothing refused: with no commit
+// line next (another line, a failure not yet evaluated), what is new
+// committed with the note given, its message, or without one `In <label>:
+// what is new` (no position yet, the task's), and pushed, nothing
+// appended; a commit line's done appended, step commit, no signedOff, its
+// note given or the last closed line's, committed `Step <labels>: <note>`
+// and pushed; a sign-off awaited closed as it is; the report printed on
+// stderr, not logged: a review with no signed-off, a C line without its
+// checkpoint, each said, committed all the same; a late sign-off and a
+// checkpoint after the commit placed above, by their labels, a checkpoint
+// before it on its line; an entry whose label is no line (a profile's
+// sign-off) with the step under way, the commit going on; code in an
+// additional repository committed (no info-only check); run again,
+// nothing appended, with a note what is new committed, its message; a
+// refused push stopping it, nothing merged, then run again; its usage. On
+// a second layer: a commit line with nothing before it to close, no note
+// to take, its done with an empty note, `In y: what is new`; lines closed
+// with no note to take, `Step <labels>`; an old log's signedOff read and
+// ignored. A failure's route: push failed on local, its evaluation and
 // its route (commit, push) added, the evaluation's done route; the commit
-// closing push and its evaluation, not signed off; push again and its
-// commit. The other side fetching, committing on its side. close.js,
+// closing push and its evaluation; push again and its commit. The other
+// side fetching, committing on its side. close.js,
 // nothing of the sequence checked: a layer just opened, its log empty,
 // deleted; after digest's commit line, the task's line still in wip/, the
 // layer deleted; a malformed label (Bad_Label) refused, exit 2, its usage,
@@ -27,8 +33,12 @@
 // empty steps.jsonl; a malformed label refused the same, nothing pushed.
 // action.js: --step=baseline taken, its log.jsonl entries' task_step
 // "baseline", --step='evaluate push' too; --step=9.2 and --step=Plan
-// refused; no --step refused but for cpi/task/next, its entries'
-// task_step null, its events the target dotted (cpi.task.next.said),
+// refused; without --step in a layer run: no position yet (no log), its
+// task_step null; its task_step the step under way from the walk; a list
+// not of its format, null, the run not refused; a refusal of its own (no
+// such bundle), the step under way; cpi/task/next's null, its events the
+// target dotted (cpi.task.next.said); outside a layer, CPI_MODULE unset,
+// sources/code/'s module enough, nothing written to a log.jsonl;
 // cpi/task/push-request's camelCase (cpi.task.pushRequest.answered); the
 // answered entry its ms, the run's own time, and written at --log=warn
 // and --log=error, the other info entries not.
@@ -42,7 +52,7 @@ import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import Bundle from 'bare-bundle'
-import { scratchCpi, moduleOf } from './cpi.js'
+import { scratchCpi, moduleOf, SCRIPTS } from './cpi.js'
 
 const { append, readLog } = await moduleOf()
 
@@ -137,6 +147,30 @@ try {
   refused('open.js Bad_Label', bare(main, 'open.js', 'Bad_Label'), 2, 'bare <cpi>/scripts/open.js <label>')
   eq('open.js Bad_Label, nothing pushed', heads(), before)
 
+  // A second layer, y: a commit line first, nothing before it to close, no
+  // note to take: its done appended, its note empty, `In y: what is new`
+  // (no position yet, the task's label); lines closed with no note to
+  // take, `Step <labels>`; an old entry's signedOff read and ignored.
+  ok('open.js y', bare(main, 'open.js', 'y'))
+  const ylayer = `${root}/y`
+  git(root, 'clone', '-q', '-b', 'task/y', origin, ylayer)
+  identity(ylayer)
+  const ylog = `${ylayer}/steps.jsonl`
+  const ylast = () => readLog(ylog).at(-1)
+  const yremote = () => { git(ylayer, 'fetch', '-q', 'origin'); return git(ylayer, 'log', '-1', '--format=%s', 'origin/task/y') }
+  writeFileSync(`${ylayer}/steps.md`, LIST.replace('- 2. [A cloud]', `${COMMIT('cloud')}\n- 2. [A cloud]`))
+  let y = ok('commit.js, a commit line first, nothing before it to close', bare(ylayer, 'commit.js'))
+  eq('nothing closed, its done, its message', [y.json?.closes, y.json?.committed, ylast()?.step, ylast()?.note, 'signedOff' in (ylast() ?? {}), yremote()], [[], true, 'commit', '', false, 'In y: what is new'])
+  append(ylog, { event: 'done', step: 'open', by: 'task-leader', note: '' })
+  append(ylog, { event: 'done', step: 'plan', by: 'task-leader', note: '' })
+  y = ok('commit.js, lines closed, no note to take', bare(ylayer, 'commit.js'))
+  eq('lines closed, no note', [y.json?.closes, ylast()?.step, ylast()?.note, yremote()], [['open', 'plan'], 'commit', '', 'Step open, plan'])
+  // An old commit line's done, its signedOff (no longer written, the
+  // module's append refusing it): read and ignored, the rerun its note's.
+  writeFileSync(ylog, readFileSync(ylog, 'utf8') + JSON.stringify({ time: new Date().toISOString(), event: 'done', step: 'commit', by: 'task-leader', signedOff: true, note: 'an old commit' }) + '\n')
+  y = ok('commit.js, an old signedOff in the log', bare(ylayer, 'commit.js'))
+  eq('the old entry read, ignored', [y.json?.closes, y.json?.committed, readLog(ylog).length, yremote()], [['open', 'plan'], true, 5, 'Step open, plan: an old commit'])
+
   // Cloud's checkout of the layer, and local's.
   const cloud = `${root}/cloud`
   const local = `${root}/local`
@@ -147,34 +181,33 @@ try {
   const count = (d = cloud) => readLog(`${d}/steps.jsonl`).length
   const last = (d = cloud) => readLog(`${d}/steps.jsonl`).at(-1)
   const remote = () => { git(cloud, 'fetch', '-q', 'origin'); return git(cloud, 'log', '-1', '--format=%s', 'origin/task/x') }
-  const line = (r, d = cloud) => [r.json?.closes, r.json?.signedOff, last(d)?.step, last(d)?.signedOff, last(d)?.by]
+  const line = (r, d = cloud) => [r.json?.closes, last(d)?.step, 'signedOff' in (last(d) ?? {}), last(d)?.by]
 
   // The usage.
   refused('commit.js, two notes', bare(cloud, 'commit.js', 'a', 'b'), 2)
   refused('commit.js --failed', bare(cloud, 'commit.js', 'a', '--failed'), 2)
   refused('commit.js outside a layer', bare(main, 'commit.js'), 2)
 
-  // No commit line next, open not logged: without a note refused; with
-  // one, what is new committed, the note its message, and pushed, nothing
-  // appended.
-  refused('commit.js at open, no note', bare(cloud, 'commit.js'), 1, 'not a commit line next: open')
+  // No commit line next, nothing placed: what is new committed and pushed,
+  // nothing appended; without a note `In x: what is new`, the task's label
+  // (no position yet); with one, the note its message.
   writeFileSync(`${cloud}/notes.md`, 'a note\n')
-  let r = ok('commit.js at open, a note', bare(cloud, 'commit.js', 'the notes in'))
-  eq('at open, committed, nothing appended', [r.json?.closes, r.json?.signedOff, r.json?.committed, count(), remote()], [null, null, true, 0, 'the notes in'])
-  // A commit line next with nothing before it to close: no note to take,
-  // one needed.
-  const list = readFileSync(`${cloud}/steps.md`, 'utf8')
-  writeFileSync(`${cloud}/steps.md`, list.replace('- 2. [A cloud]', `${COMMIT('cloud')}\n- 2. [A cloud]`))
-  refused('commit.js, a commit line first, nothing before it to close', bare(cloud, 'commit.js'), 1, 'commit: nothing before it to close, no note to take; a note needed, none given')
-  writeFileSync(`${cloud}/steps.md`, list)
+  let r = ok('commit.js at open, no note', bare(cloud, 'commit.js'))
+  eq('at open, no note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 0, 'In x: what is new'])
+  writeFileSync(`${cloud}/notes.md`, 'a second note\n')
+  r = ok('commit.js at open, a note', bare(cloud, 'commit.js', 'the notes in'))
+  eq('at open, a note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 0, 'the notes in'])
 
-  // open and plan done: the commit line closing both, not signed off, its
-  // note plan's.
+  // open and plan done: the commit line closing both, its note plan's, no
+  // signedOff; the report printed, not logged: plan a C line without its
+  // checkpoint, committed all the same.
   append(log, { event: 'done', step: 'open', by: 'task-leader', note: 'the layer opened' })
   append(log, { event: 'done', step: 'plan', by: 'task-leader', note: 'the plan made' })
   r = ok('commit.js after plan', bare(cloud, 'commit.js'))
-  eq('plan\'s commit line, its done', [...line(r), r.json?.committed, last().note], [['open', 'plan'], false, 'commit', false, 'task-leader', true, 'the plan made'])
+  eq('plan\'s commit line, its done', [...line(r), r.json?.committed, last().note, Object.keys(r.json ?? {})], [['open', 'plan'], 'commit', false, 'task-leader', true, 'the plan made', ['closes', 'committed', 'head']])
   eq('plan pushed', remote(), 'Step open, plan: the plan made')
+  has('the report after plan', r.err, 'plan: a C line, no checkpoint with the collaborator')
+  eq('the report not logged', count(), 3)
   // Run again: nothing appended, nothing to commit; with a note, what is
   // new committed, its message, nothing appended.
   r = ok('commit.js again', bare(cloud, 'commit.js'))
@@ -182,29 +215,44 @@ try {
   writeFileSync(`${cloud}/notes.md`, 'another note\n')
   r = ok('commit.js again, a note', bare(cloud, 'commit.js', 'another'))
   eq('again with a note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 3, 'another'])
-  // A checkpoint after the commit line's done, placing nothing: the rerun
-  // still the position's, the checkpoint committed, nothing appended.
-  append(log, { event: 'checkpoint', step: 'plan', by: 'task-leader', outcome: 'approved', note: 'the plan approved' })
+  // A checkpoint after the commit line's done: placed on plan by its label,
+  // above the position; the rerun still the position's, the checkpoint
+  // committed, nothing appended, the report without plan's case.
+  append(log, { event: 'checkpoint', step: 'plan', by: 'task-leader', with: 'collaborator', outcome: 'approved', note: 'the plan approved' })
   r = ok('commit.js again, a checkpoint after its done', bare(cloud, 'commit.js'))
-  eq('again past the checkpoint', [r.json?.closes, r.json?.signedOff, r.json?.committed, count(), remote()], [['open', 'plan'], false, true, 4, 'Step open, plan: the plan made'])
+  eq('again past the checkpoint', [r.json?.closes, r.json?.committed, count(), remote()], [['open', 'plan'], true, 4, 'Step open, plan: the plan made'])
+  has('the checkpoint placed, the report', r.err, 'Report: no case.')
 
-  // plan-review done, its sign-off awaited: no commit line next; signed
-  // off, its commit line signed off.
+  // plan-review done, its sign-off awaited: closed as it is, the report
+  // saying it, committed all the same.
   append(log, { event: 'done', step: 'plan-review', by: 'task-leader', note: 'the plan reviewed' })
-  refused('commit.js, plan-review awaiting its sign-off, no note', bare(cloud, 'commit.js'), 1, 'plan-review, its sign-off awaited')
-  r = ok('commit.js, plan-review awaiting its sign-off, a note', bare(cloud, 'commit.js', 'the review in hand'))
-  eq('plan-review awaiting, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 5, 'the review in hand'])
+  r = ok('commit.js, plan-review awaiting its sign-off', bare(cloud, 'commit.js'))
+  eq('plan-review awaiting, committed', [...line(r), count(), remote()], [['plan-review'], 'commit', false, 'task-leader', 6, 'Step plan-review: the plan reviewed'])
+  has('the report, a sign-off awaited', r.err, 'plan-review: a review, no signed-off')
+  has('the report, its checkpoint', r.err, 'plan-review: a C line, no checkpoint with the collaborator')
+  // Its sign-off and checkpoint late: placed above, down first then the
+  // nearest above; run again, nothing appended, the report without them.
   append(log, { event: 'signed-off', step: 'plan-review', by: 'reviewer', note: 'the plan signed off' })
-  r = ok('commit.js after plan-review', bare(cloud, 'commit.js'))
-  eq('plan-review\'s commit line, signed off', [...line(r), remote()], [['plan-review'], true, 'commit', true, 'task-leader', 'Step plan-review: the plan signed off'])
+  append(log, { event: 'checkpoint', step: 'plan-review', by: 'task-leader', with: 'collaborator', outcome: 'approved', note: 'the review approved' })
+  r = ok('commit.js again, plan-review signed off late', bare(cloud, 'commit.js'))
+  eq('the late entries committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [['plan-review'], true, 8, 'Step plan-review: the plan reviewed'])
+  has('the late entries placed, the report', r.err, 'Report: no case.')
 
-  // setup done; update not logged, not judged: module done and signed off,
-  // placed past it, its commit line next, closing the three, signed off
-  // (module the one signing off); a note given. A refused push, a second
-  // writer: stopped, nothing merged.
+  // setup done, its checkpoint before the commit; update not logged, not
+  // judged: module done and signed off, placed past it, its checkpoint; a
+  // profile's sign-off, its label no line, with the step under way; code
+  // in an additional repository (no info-only check). The commit line
+  // closing the three, a note given. A refused push, a second writer:
+  // stopped, nothing merged.
   append(log, { event: 'done', step: 'setup', by: 'task-leader', note: 'the workspace set up' })
+  append(log, { event: 'checkpoint', step: 'setup', by: 'task-leader', with: 'collaborator', outcome: 'approved', note: 'the workspace approved' })
   append(log, { event: 'done', step: 'module', by: 'implementer', note: 'the log built' })
+  append(log, { event: 'signed-off', step: 'implementer', by: 'task-leader', with: 'collaborator', note: 'the implementer\'s profile signed off' })
   append(log, { event: 'signed-off', step: 'module', by: 'reviewer', note: 'the log signed off' })
+  append(log, { event: 'checkpoint', step: 'module', by: 'task-leader', with: 'collaborator', outcome: 'approved', note: 'the log approved' })
+  const code = 'workspace/also/haiccing/base-docs-z/index.js'
+  mkdirSync(`${cloud}/workspace/also/haiccing/base-docs-z`, { recursive: true })
+  writeFileSync(`${cloud}/${code}`, 'code\n')
   const other = `${root}/other`
   git(root, 'clone', '-q', '-b', 'task/x', origin, other)
   identity(other)
@@ -215,7 +263,7 @@ try {
   const head = git(cloud, 'rev-parse', 'HEAD')
   refused('commit.js after module, the push refused', bare(cloud, 'commit.js', 'the log in'), 1, 'diverged: one writer at a time')
   eq('nothing merged', [git(cloud, 'rev-list', '--count', `${head}..HEAD`), git(cloud, 'rev-list', '--merges', '--count', 'HEAD'), existsSync(`${cloud}/.git/MERGE_HEAD`), existsSync(`${cloud}/note.md`)], ['1', '0', false, false])
-  eq('module\'s commit line, its note given', [last().step, last().signedOff, last().note], ['commit', true, 'the log in'])
+  eq('module\'s commit line, its note given', [last().step, 'signedOff' in last(), last().note], ['commit', false, 'the log in'])
   // The fixture put right: the second writer's commit taken, cloud's
   // change on it; commit.js run again commits and pushes, nothing appended.
   git(cloud, 'reset', '-q', '--soft', head)
@@ -223,33 +271,39 @@ try {
   pull(cloud)
   git(cloud, 'stash', 'pop', '-q')
   r = ok('commit.js after module again, the push through', bare(cloud, 'commit.js'))
-  eq('module committed, nothing appended', [r.json?.committed, r.json?.closes, count(), remote()], [true, ['setup', 'update', 'module'], 11, 'Step setup, update, module: the log in'])
+  eq('module committed, nothing appended', [r.json?.committed, r.json?.closes, count(), remote()], [true, ['setup', 'update', 'module'], 15, 'Step setup, update, module: the log in'])
+  has('the code in an additional repository committed', git(cloud, 'show', '--format=', '--name-only', 'HEAD'), code)
+  has('the checkpoints and the profile\'s sign-off placed, the report', r.err, 'Report: no case.')
 
-  // closing-review signed off; its commit line, the last on cloud before
-  // push, local's.
+  // closing-review signed off, no checkpoint: said, committed all the
+  // same; its commit line, the last on cloud before push, local's.
   append(log, { event: 'signed-off', step: 'closing-review', by: 'reviewer', note: 'the closing review signed off' })
   r = ok('commit.js after closing-review', bare(cloud, 'commit.js'))
-  eq('closing-review\'s commit line, the handover', [r.json?.closes, r.json?.signedOff, remote()], [['closing-review'], true, 'Step closing-review: the closing review signed off'])
+  eq('closing-review\'s commit line, the handover', [r.json?.closes, remote()], [['closing-review'], 'Step closing-review: the closing review signed off'])
+  has('closing-review without its checkpoint, said', r.err, 'closing-review: a C line, no checkpoint with the collaborator')
 
-  // Local: fetches; push failed: no commit line, its evaluation next; with
-  // a note, the failure committed, nothing appended. Its evaluation and its
-  // route (commit, push) added after it, the evaluation's done route; the
-  // commit closes push and its evaluation, not signed off; push again, its
-  // commit.
+  // Local: fetches; push failed: no commit line, its evaluation next;
+  // without a note, `In push: what is new`; with one, the failure
+  // committed, nothing appended. Its evaluation and its route (commit,
+  // push) added after it, the evaluation's done route; the commit closes
+  // push and its evaluation; push again, its commit.
   pull(local)
   append(llog, { event: 'failed', step: 'push', by: 'task-leader', note: 'push: main moved on' })
   const nPush = count(local)
+  r = ok('commit.js after push failed, no note', bare(local, 'commit.js'))
+  eq('push failed, committed, nothing appended', [r.json?.closes, r.json?.committed, count(local), remote()], [null, true, nPush, 'In push: what is new'])
+  writeFileSync(`${local}/failure.md`, 'the failure\n')
   r = ok('commit.js after push failed, a note', bare(local, 'commit.js', 'the failure in'))
-  eq('push failed, committed, nothing appended', [r.json?.closes, r.json?.committed, count(local), remote()], [null, true, nPush, 'the failure in'])
+  eq('push failed, a note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(local), remote()], [null, true, nPush, 'the failure in'])
   const evaluation = '- [C local] evaluate push: push\'s failure; resume, route or halt (the task leader with the collaborator)'
   writeFileSync(`${local}/steps.md`, readFileSync(`${local}/steps.md`, 'utf8').replace(`${PUSH}\n`, `${PUSH}\n${evaluation}\n${COMMIT('local')}\n${PUSH}\n`))
   append(llog, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up first' })
   r = ok('commit.js, the route\'s commit', bare(local, 'commit.js'))
-  eq('push\'s failure committed', [...line(r, local), remote()], [['push', 'evaluate push'], false, 'commit', false, 'task-leader', 'Step push, evaluate push: a rerun, the copy brought up first'])
+  eq('push\'s failure committed', [...line(r, local), remote()], [['push', 'evaluate push'], 'commit', false, 'task-leader', 'Step push, evaluate push: a rerun, the copy brought up first'])
   eq('the route\'s lines with it', git(local, 'show', '--format=', '--name-only', 'HEAD').split('\n'), ['steps.jsonl', 'steps.md'])
   append(llog, { event: 'done', step: 'push', by: 'task-leader', note: 'pushed' })
   r = ok('commit.js after push again', bare(local, 'commit.js'))
-  eq('push again committed, the handover', [r.json?.closes, r.json?.signedOff, remote()], [['push'], false, 'Step push: pushed'])
+  eq('push again committed, the handover', [r.json?.closes, remote()], [['push'], 'Step push: pushed'])
 
   // close.js, nothing of the sequence checked: a layer just opened, its
   // log empty, deleted.
@@ -298,12 +352,44 @@ try {
   ok('action.js --step=\'evaluate push\'', bare(act, 'action.js', 't.bundle', 'a/b', '--step=evaluate push'))
   eq('a label with its pointer, its task_step', readFileSync(`${act}/log.jsonl`, 'utf8').slice(pointed).trim().split('\n').map(l => JSON.parse(l).task_step), ['evaluate push', 'evaluate push'])
   for (const step of ['9.2', 'Plan', '9.x']) refused(`action.js --step=${step}`, bare(act, 'action.js', 't.bundle', 'a/b', `--step=${step}`), 2, 'not a step, <label>[ <pointer>]')
-  // no --step: refused in a layer, but for cpi/task/next, its entries' task_step null.
-  refused('action.js a/b without --step', bare(act, 'action.js', 't.bundle', 'a/b'), 2)
+  // Without --step in a layer: run, never refused. No position yet (no
+  // log): its task_step null.
+  const since = () => { const n = readFileSync(`${act}/log.jsonl`, 'utf8').length; return () => readFileSync(`${act}/log.jsonl`, 'utf8').slice(n).trim().split('\n').map(l => JSON.parse(l)) }
+  let added = since()
+  ok('action.js a/b without --step, no position yet', bare(act, 'action.js', 't.bundle', 'a/b'))
+  eq('no position yet, its task_step', added().map(e => e.task_step), [null, null])
+  // The step under way, from the walk: plan-review done, its sign-off
+  // awaited.
+  for (const step of ['open', 'plan', 'commit', 'plan-review']) append(`${act}/steps.jsonl`, { event: 'done', step, by: 'task-leader', note: step })
+  added = since()
+  ok('action.js a/b without --step', bare(act, 'action.js', 't.bundle', 'a/b'))
+  eq('the step under way, its task_step', added().map(e => e.task_step), ['plan-review', 'plan-review'])
+  // A refusal of its own (no such bundle): the step under way.
+  added = since()
+  refused('action.js, no such bundle', bare(act, 'action.js', 'none.bundle', 'a/b'), 2, 'no such bundle')
+  eq('a refusal, its task_step', added().map(e => [e.event, e.task_step]), [['a.b.answered', 'plan-review']])
+  // A list not of its format: the walk cannot run, null, the run not
+  // refused.
+  writeFileSync(`${act}/steps.md`, LIST.replace('- 2. [A cloud]', '- 2. [X cloud]'))
+  added = since()
+  ok('action.js, a list not of its format', bare(act, 'action.js', 't.bundle', 'a/b'))
+  eq('a list not of its format, its task_step', added().map(e => e.task_step), [null, null])
+  writeFileSync(`${act}/steps.md`, LIST)
+  // cpi/task/next: null, whatever is under way.
   const known = readFileSync(`${act}/log.jsonl`, 'utf8').length
   ok('action.js cpi/task/next without --step', bare(act, 'action.js', 't.bundle', 'cpi/task/next'))
   const nexts = readFileSync(`${act}/log.jsonl`, 'utf8').slice(known).trim().split('\n').map(l => JSON.parse(l))
   eq('cpi/task/next, its entries\' task_step', nexts.map(e => [e.event, e.task_step]), [['cpi.task.next.said', null], ['cpi.task.next.answered', null]])
+  // Outside a layer, CPI_MODULE unset: these scripts on sources/code/'s
+  // module, nothing new needed from it; run ok, nothing written to a
+  // log.jsonl.
+  const outside = `${root}/outside`
+  mkdirSync(outside)
+  writeFileSync(`${outside}/t.bundle`, b.toBuffer())
+  const env = { ...process.env }
+  delete env.CPI_MODULE
+  const o = spawnSync(process.execPath, [`${SCRIPTS}/action.js`, 't.bundle', 'a/b'], { cwd: outside, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  eq('outside a layer, sources/code/\'s module', [o.status, String(o.stdout).trim(), existsSync(`${outside}/log.jsonl`)], [0, 'done', false])
   // its events: the target dotted, each name in camelCase.
   const based = readFileSync(`${act}/log.jsonl`, 'utf8').length
   ok('action.js cpi/task/push-request', bare(act, 'action.js', 't.bundle', 'cpi/task/push-request', '--step=push-request'))

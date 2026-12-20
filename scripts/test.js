@@ -14,7 +14,7 @@
 // the root written again by each run). Run from the layer's root, on
 // haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh.
 // Before it, each additional repository info only, its copy against its
-// base (lib/info.js, as commit.js checks it; CPI's, the own third-party
+// base (lib/info.js, as push.js checks it; the own third-party
 // repositories' and the builder package's code allowed);
 // code there stops it. And each module the package carries that another of the
 // task's packages carries too: their copies equal (lib/modules.js's same), so the

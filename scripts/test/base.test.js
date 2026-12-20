@@ -8,20 +8,23 @@
 // code, both told, in the working tree and at a commit; the own third-party
 // repositories, a stand-in list's GitHub entries (CPI's
 // scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
-// alias and a spec with a commit none); CPI's and theirs code allowed, no base asked for; a repository
-// with no base refused; the builder package (haiccing/base-package-builder,
+// alias and a spec with a commit none); theirs code allowed, no base asked
+// for; CPI's not, never an additional repository, its base asked for; a
+// repository with no base refused; the builder package (haiccing/base-package-builder,
 // a stand-in copy) its code allowed, any path of it, no other repository's.
 // A second additional repository, an own third-party
 // one (the scratch CPI's list a stand-in naming it), its code
 // changed throughout: commit.js, push.js and rebase.js passing it.
-// push.js --also-only
+// commit.js after closing-review, code in the additional repository: no
+// info check at a commit, committed; push.js --also-only --dry-run on it
+// stopped, the info check there (push the boundary); the code out,
+// committed with a note. push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
 // copy back after, its commit `info`, the own third-party one's not; main
 // moved on, stopped, rebase.js named; its usage.
 // rebase.js: main moved on, the copy brought up and its base updated;
 // push's failure (a fixture list, closing-review, its commit line and
-// push, and its log, closing-review's commit by commit.js, the info check
-// passing), its evaluation and its route (commit, push) added: the route's
+// push, and its log), its evaluation and its route (commit, push) added: the route's
 // commit line committing rebase.js's change by commit.js, `Step push,
 // evaluate push:`, and push.js going on
 // with that commit; a conflicting main stopping it, nothing written; the
@@ -176,16 +179,17 @@ try {
   eq('at a commit', codeAgainst(copy, base, sub, coded), ['index.js', 'lib/more.js', 'package.json'])
   // The own third-party repositories: the list's GitHub entries.
   eq('ownThirdParty: the GitHub entries', ownThirdParty(list), ['bare-for-pear/avsc-z', own])
-  eq('carriesCode', [CPI, own, 'bare-for-pear/avsc-z', 'bare-for-pear/short-z', 'npm-z', repo].map(r => carriesCode(r, list)), [true, true, true, false, false, false])
-  eq('carriesCode: CPI, no list read', carriesCode(CPI, `${root}/none.json`), true)
-  // CPI's and the own third-party repositories' code allowed: not reported,
-  // no base asked for.
+  eq('carriesCode', [CPI, own, 'bare-for-pear/avsc-z', 'bare-for-pear/short-z', 'npm-z', repo].map(r => carriesCode(r, list)), [false, true, true, false, false, false])
+  // The own third-party repositories' code allowed: not reported, no base
+  // asked for; CPI's not, never an additional repository: its base asked
+  // for.
   write(`${layer}/workspace/also/${CPI}`, { 'scripts/x.js': '// code\n' })
   const bases = { [repo]: base }
-  eq('additionalCode: CPI\'s and the own third-party ones\' allowed', additionalCode([CPI, 'bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, list }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
+  eq('additionalCode: the own third-party ones\' allowed', additionalCode(['bare-for-pear/avsc-z', repo], bases, { repoOf: () => copy, list }), [{ repo, code: ['index.js', 'lib/more.js', 'package.json'] }])
+  throws('additionalCode: CPI\'s code not allowed, its base asked for', () => additionalCode([CPI], bases, { repoOf: () => copy, list }), 'no base')
   throws('additionalCode: no base', () => additionalCode(['haiccing/base-docs-w'], bases, { repoOf: () => copy, list }), 'no base')
   // The builder package: its code allowed, any path of it.
-  eq('codeAllowed: the builder package\'s code, any path', [['test/run.js', 'test/generic/info/x.js', 'modules/pear-full-square/mrepo-base-info/index.js', 'LICENSE', 'index.js', 'test/specific/x/x.js', 'package.json'].map(p => codeAllowed(BUILDER, p, list)), codeAllowed(repo, 'test/run.js', list), codeAllowed(CPI, 'index.js', list)], [[true, true, true, true, true, true, true], false, true])
+  eq('codeAllowed: the builder package\'s code, any path', [['test/run.js', 'test/generic/info/x.js', 'modules/pear-full-square/mrepo-base-info/index.js', 'LICENSE', 'index.js', 'test/specific/x/x.js', 'package.json'].map(p => codeAllowed(BUILDER, p, list)), codeAllowed(repo, 'test/run.js', list), codeAllowed(CPI, 'index.js', list)], [[true, true, true, true, true, true, true], false, false])
   const builderSub = `${layer}/workspace/also/${BUILDER}`
   sh(layer, 'cp', ['-a', `${layer}/${sub}`, builderSub])
   write(builderSub, { 'test/run.js': '// run\n', 'modules/pear-full-square/mrepo-base-info/index.js': '// a module\n' })
@@ -193,18 +197,28 @@ try {
   rmSync(builderSub, { recursive: true, force: true })
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
-  // The signed-off change: info only.
+  // closing-review's commit, code in the additional repository: no info
+  // check at a commit, committed; push.js's dry run on it stopped, the info
+  // check there, push the boundary.
   write(`${layer}/${sub}`, BASE)
   rmSync(`${layer}/${sub}/lib`, { recursive: true, force: true })
-  write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n' })
+  write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n', 'index.js': 'export default 3\n' })
   // The own third-party repository's code changed: allowed.
   write(`${layer}/${ownSub}`, { 'index.js': 'export default 2\n', 'lib/more.js': 'export const x = 1\n' })
   append(`${layer}/steps.jsonl`, { event: 'signed-off', step: 'closing-review', by: 'reviewer', note: 'info only' })
   process.chdir(here)
   let r = bare(layer, 'commit.js')
-  if (r.status !== 0) fail(`commit.js after closing-review, info only: exit ${r.status}, ${r.err}`)
+  if (r.status !== 0) fail(`commit.js after closing-review, code in an additional repository: exit ${r.status}, ${r.err}`)
+  eq('closing-review committed, its code in it', [git(layer, 'log', '-1', '--format=%s'), git(layer, 'show', '--format=', '--name-only', 'HEAD').split('\n').includes(`${sub}/index.js`)], ['Step closing-review: info only', true])
+  r = bare(layer, 'push.js', '--also-only', git(layer, 'rev-parse', 'HEAD'), '--dry-run')
+  if (r.status !== 1) fail(`push.js dry run, code in an additional repository: exit ${r.status}, not 1 (${r.err})`)
+  has('push.js, the info check', r.err, `${repo}: code in an additional repository (info only): index.js`)
+  // The code out: the signed-off change info only, committed with a note.
+  write(`${layer}/${sub}`, { 'index.js': BASE['index.js'] })
+  r = bare(layer, 'commit.js', 'the code out')
+  if (r.status !== 0) fail(`commit.js, the code out: exit ${r.status}, ${r.err}`)
   const signed = git(layer, 'rev-parse', 'HEAD')
-  eq('closing-review committed', git(layer, 'log', '-1', '--format=%s'), 'Step closing-review: info only')
+  eq('the code out committed', git(layer, 'log', '-1', '--format=%s'), 'the code out')
   process.chdir(layer)
   eq('the signed-off change: info only', [codeAgainst(copy, base, sub, signed), changesAgainst(copy, base, sub, signed).map(c => c.path)], [[], ['README.md', 'docs/new.md']])
   process.chdir(here)
@@ -259,7 +273,7 @@ try {
   append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
   r = bare(layer, 'commit.js')
   if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)
-  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.signedOff, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], false, true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
   const routed = git(layer, 'rev-parse', 'HEAD')
   r = bare(layer, 'push.js', '--also-only', routed, '--dry-run')
   if (r.status !== 0) fail(`push.js after rebase.js: exit ${r.status}, ${r.err}`)

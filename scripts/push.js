@@ -11,8 +11,9 @@
 //   the package: its main its base, or this task's signoff.package there
 //     already (a rerun)
 //   each additional repository changed: its change info only (lib/info.js's
-//     additionalCode; CPI, splectrum/engineering-cpi, and the own third-party
-//     repositories, their code too, the builder package's code too), its
+//     additionalCode; the own third-party repositories, their code too,
+//     the builder package's code too; push the boundary: no code in an
+//     info-only repository reaching its main), its
 //     main its base, or the change there
 //     already (a rerun); a repository with no commit on GitHub (a new one,
 //     setup.js --also --new) as at its base, git's empty tree
@@ -101,11 +102,10 @@ function changed (repo, sub) {
 
 // The checks, before anything is pushed.
 // Each additional repository changed from its base: info only, but the code
-// allowed (lib/info.js's codeAllowed: CPI's, the own third-party
-// repositories' and the builder package's); its main its base (with no
-// commit, the empty tree), or the change there already (a rerun). Its
-// commit `info`, but CPI's and the own third-party repositories' always as
-// code, the builder package's when its code changed.
+// allowed (lib/info.js's codeAllowed: the own third-party repositories'
+// and the builder package's); its main its base (with no commit, the empty
+// tree), or the change there already (a rerun). Its commit `info`, but the
+// own third-party repositories' always as code, the builder package's when its code changed.
 const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
