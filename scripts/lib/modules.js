@@ -2,7 +2,7 @@
 // against its repository, push.js, update.js, integrate.js; a workspace
 // package against its main, integrate.js): CPI's own walk and filter,
 // reading into the repositories as they are, what is not the repository's
-// left out (haiccing/base-docs-package, "Modules"): node_modules and .git
+// left out (haiccing/base-package-builder, "Modules"): node_modules and .git
 // anywhere, what a run leaves at a module's top, a record/ or a log.
 // The one file comparison:
 //   differing(a, b) -> [path, ...], sorted: each file in one folder and not

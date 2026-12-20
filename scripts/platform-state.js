@@ -15,7 +15,7 @@
 //     platforms      [<os>-<arch>...], haicc's pins'
 //     statuses       [status...], those the packages and modules carry
 //     a package  name (<org>/<package>), status, pending, signoff (its
-//                package.json's: haiccing/base-docs-package, "package.json");
+//                package.json's: haiccing/base-package-builder, "package.json");
 //                modules, its top-level modules (package.json's modules);
 //                install, its list but itself (lib/packages.js, listOf);
 //                dependents, the packages whose list names it, one level;

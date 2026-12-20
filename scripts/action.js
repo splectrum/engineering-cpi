@@ -1,5 +1,5 @@
 // Action: a protocol action run from a package's bundle outside an mrepo,
-// its handler mapping's protocol/action form (haiccing/base-docs-package).
+// its handler mapping's protocol/action form (haiccing/base-package-builder).
 // HAICC_BUILD set in this process before the bundle is imported (a
 // standalone run: a record runs only if its build flag holds); then the
 // bundle's run('<protocol>/<action>', { args, flags, exec, dryRun }), its

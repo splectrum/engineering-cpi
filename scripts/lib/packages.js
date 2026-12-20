@@ -2,7 +2,7 @@
 // folders, CPI's own: nothing listed in code.
 //   orgsOf(root) -> [org...], sorted: the root's folders holding packages,
 //     those with an entry whose package.json carries a package's fields,
-//     docs, template or signoff (haiccing/base-docs-package, "package.json")
+//     docs, template or signoff (haiccing/base-package-builder, "package.json")
 //   listOf(root, pkg) -> [package...]: a package's list, its
 //     mrepo/packages/.layer.json's packages; none without one
 //   isPackage(package.json) -> whether it carries a package's fields
