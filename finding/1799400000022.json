@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5350a2b1-4000-49a8-85a3-ef7dc7da738e/correction/1",
+  "offset": 1799400000022,
+  "timestamp": "2026-12-21T07:25:50.997Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "5350a2b1-4000-49a8-85a3-ef7dc7da738e",
+    "timestamp": "2026-12-21T07:25:50.997Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"do you understand how test reports work?\": the task leader had reasoned about reports without reading lib/report.js (content-hashed, the release's proof); answered \"not until now\" after reading"
+  }
+}

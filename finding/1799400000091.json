@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f0dc81c8-944a-4690-90b7-99d6668e5685/question/1",
+  "offset": 1799400000091,
+  "timestamp": "2026-12-21T12:31:52.012Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "f0dc81c8-944a-4690-90b7-99d6668e5685",
+    "timestamp": "2026-12-21T12:31:52.012Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "haiccing/base-package-builder/README.md",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"why is main generated and doesn't do dynamic sourcing?\"; then the include list and loading all code at run time (12:33, 12:35)"
+  }
+}

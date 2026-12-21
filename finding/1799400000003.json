@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fa795303-e45a-4cfd-b6e9-59fefeab6d0c/relay/1",
+  "offset": 1799400000003,
+  "timestamp": "2026-12-21T06:48:21.317Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "fa795303-e45a-4cfd-b6e9-59fefeab6d0c",
+    "timestamp": "2026-12-21T06:48:21.317Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local/Cloud's own branch",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relays local: \"local is not sure if these can be deleted: main-update/task-manager-constraints and claude/beautiful-heisenberg-ikkape\""
+  }
+}

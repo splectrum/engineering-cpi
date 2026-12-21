@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1925cff9-16e0-487e-9ac6-0d3996821a2d/decision/1",
+  "offset": 1799400000065,
+  "timestamp": "2026-12-21T10:00:35.375Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "1925cff9-16e0-487e-9ac6-0d3996821a2d",
+    "timestamp": "2026-12-21T10:00:35.375Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"we need a sensible implementation route ... plan carefully, think first ... not an issue - builder gets update and issues fixed until tests pass\"; the ripple design dropped"
+  }
+}

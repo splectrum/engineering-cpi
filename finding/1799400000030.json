@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bf3d4c56-95a3-4fbd-90e9-dc55964b63be/decision/1",
+  "offset": 1799400000030,
+  "timestamp": "2026-12-21T07:39:22.781Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "bf3d4c56-95a3-4fbd-90e9-dc55964b63be",
+    "timestamp": "2026-12-21T07:39:22.781Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: judgment rules as \"wrapped agent tests ... 'fixed tests'\" for the team; judged-tests designed"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "223dc96b-bcd9-4cf2-8252-7f143067ed6f/decision/1",
+  "offset": 1799400000079,
+  "timestamp": "2026-12-21T10:26:02.043Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "223dc96b-bcd9-4cf2-8252-7f143067ed6f",
+    "timestamp": "2026-12-21T10:26:02.043Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human, queued mid-turn: \"and also when a specific test returns empty\" (Settled 17)"
+  }
+}

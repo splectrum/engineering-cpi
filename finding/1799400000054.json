@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "15075983-3745-4cc9-ad4a-ea9dd4f76063/question/1",
+  "offset": 1799400000054,
+  "timestamp": "2026-12-21T09:29:05.947Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "15075983-3745-4cc9-ad4a-ea9dd4f76063",
+    "timestamp": "2026-12-21T09:29:05.947Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Push requests for carried modules",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader put item 6 changing a carried module (pkgm-base-check) to the human as a point; the owned rule already allows it by push request; the human: \"You are allowed to change all code included in the package\""
+  }
+}

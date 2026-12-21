@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "40e966cb-8d0b-4683-ac6d-b5f62a68804a/decision/1",
+  "offset": 1799400000029,
+  "timestamp": "2026-12-21T07:36:56.176Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "40e966cb-8d0b-4683-ac6d-b5f62a68804a",
+    "timestamp": "2026-12-21T07:36:56.176Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Documentation first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"more tests need to be created - probably up front?\": tests written early, later placed in test-modes"
+  }
+}

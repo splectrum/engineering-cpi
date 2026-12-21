@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9fc32540-4fd7-499e-8bb0-95da1f55a2cb/slip/1",
+  "offset": 1799400000084,
+  "timestamp": "2026-12-21T12:06:15.674Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "9fc32540-4fd7-499e-8bb0-95da1f55a2cb",
+    "timestamp": "2026-12-21T12:06:15.674Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Each plan-review round without a sign-off (rounds 1 to 4) logged failed, by reviewer, with an evaluate plan-review line and a route, where a review without a sign-off sending plan-review back to plan has its route \"directly after the position, no failure\"; each failed logged only once the collaborator had decided the round (round 1 reported 10:22, logged 12:06); cpi/task/check's missing sign-off and checkpoint read as expected"
+  }
+}

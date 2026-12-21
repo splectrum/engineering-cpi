@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "03ab17df-e035-494a-bb5b-ad487c65967c/correction/1",
+  "offset": 1799400000077,
+  "timestamp": "2026-12-21T10:25:38.784Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "03ab17df-e035-494a-bb5b-ad487c65967c",
+    "timestamp": "2026-12-21T10:25:38.784Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"release testing fails when the reports contain failures\": the task leader had proposed a start guard"
+  }
+}

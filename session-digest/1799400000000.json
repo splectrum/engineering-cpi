@@ -1,0 +1,54 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/32",
+  "offset": 1799400000000,
+  "timestamp": "2026-12-21T20:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "start": "2026-12-21T06:19:42.585Z",
+    "end": "2026-12-21T19:40:40.641Z",
+    "tasks": [
+      "task-manager-constraints",
+      "test-modes",
+      "builder-catch-up"
+    ],
+    "steps": [
+      "digest",
+      "commit",
+      "open",
+      "plan",
+      "plan-reviewer",
+      "plan-review",
+      "evaluate plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "evaluate update",
+      "implementer",
+      "reviewer",
+      "baseline",
+      "module-copies",
+      "build",
+      "pages",
+      "docs-reviewer",
+      "tests-level",
+      "package-test",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [
+      "plan",
+      "plan-review"
+    ],
+    "lastEvent": "d0174253-2ab0-4396-b9c3-4887660aaff9",
+    "summary": "After task-manager-constraints' digest, approved after its log's end, its close and two page fixes straight on main (main-update/<label> deleted once merged, cloud's own branch not the task's to delete), the clear and a grooming that turned the digest's recommendation from profile rules into checks: development's package test keeping a report only on failure (test-modes), judged tests for the judgment rules, the backlog planned by stages, the next in detail. test-modes, taken up without the sources update, went through five plan-review rounds as its first step grew into a dispatcher redesign, was shrunk to the one writer in today's generated main.js, and halted at update: the builder's carried modules were nine behind. builder-catch-up brought them level: two plan-review rounds, the module copies and the build run on one go-ahead, a page item added by a plan reset for two dead links, the builder's own pre-release test levelled, package-test and closing-review passed, then local's push, integrate and release r-24fc291, no push request; the digest started."
+  }
+}

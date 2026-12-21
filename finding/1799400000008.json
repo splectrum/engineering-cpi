@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4fcf5419-6a94-4054-8b61-1916f0f0a980/approval/1",
+  "offset": 1799400000008,
+  "timestamp": "2026-12-21T06:54:34.154Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "4fcf5419-6a94-4054-8b61-1916f0f0a980",
+    "timestamp": "2026-12-21T06:54:34.154Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#`main`",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"Push to main\" (d461971, the two page fixes)"
+  }
+}

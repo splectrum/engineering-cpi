@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "166e7a5d-0bc8-4c1c-957c-bf637f38d57c/slip/1",
+  "offset": 1799400000081,
+  "timestamp": "2026-12-21T12:05:39.646Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "166e7a5d-0bc8-4c1c-957c-bf637f38d57c",
+    "timestamp": "2026-12-21T12:05:39.646Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/layers.md#`main`/Task-based changes only",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed and added test-bags and test-checks to the backlog straight on main mid-task (c3845a1, 85a0d75), where \"A backlog line found mid-task goes into that layer\"; caught by plan-review round 2 (P5), kept on main as a recorded deviation"
+  }
+}

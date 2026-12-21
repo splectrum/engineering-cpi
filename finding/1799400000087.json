@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b29d703f-5396-4e43-8576-8247567abad2/approval/1",
+  "offset": 1799400000087,
+  "timestamp": "2026-12-21T12:14:37.466Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "b29d703f-5396-4e43-8576-8247567abad2",
+    "timestamp": "2026-12-21T12:14:37.466Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Approve and run round 2\""
+  }
+}

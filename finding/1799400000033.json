@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fa71b378-60d6-4bc1-b324-9535ba54724a/decision/1",
+  "offset": 1799400000033,
+  "timestamp": "2026-12-21T07:51:52.547Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "fa71b378-60d6-4bc1-b324-9535ba54724a",
+    "timestamp": "2026-12-21T07:51:52.547Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-package-builder/README.md",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"we can 'evolve' locally\": the builder's scaffolding changed in the builder first, others taking it at their update"
+  }
+}

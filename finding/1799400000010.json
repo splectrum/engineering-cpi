@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "51307e6f-9bb7-4330-9d47-5988349bd9a1/correction/1",
+  "offset": 1799400000010,
+  "timestamp": "2026-12-21T06:57:02.635Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "51307e6f-9bb7-4330-9d47-5988349bd9a1",
+    "timestamp": "2026-12-21T06:57:02.635Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local/Cloud's own branch",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human, the cloud branch recreated by the session: \"then it doesn make sense to ask for deletion\"; layers.md changed to say the session's branch is not the task's to delete"
+  }
+}

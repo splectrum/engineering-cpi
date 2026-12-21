@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "812551c9-98cf-4d35-8c03-54a1ef3f68a5/relay/1",
+  "offset": 1799400000009,
+  "timestamp": "2026-12-21T06:55:16.653Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "812551c9-98cf-4d35-8c03-54a1ef3f68a5",
+    "timestamp": "2026-12-21T06:55:16.653Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local/Cloud's own branch",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relays local: \"local deleted both branches\""
+  }
+}

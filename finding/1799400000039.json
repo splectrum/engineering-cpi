@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "31f52a84-c973-47e2-b3f1-0f97fc636c9b/slip/1",
+  "offset": 1799400000039,
+  "timestamp": "2026-12-21T08:28:06.528Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "31f52a84-c973-47e2-b3f1-0f97fc636c9b",
+    "timestamp": "2026-12-21T08:28:06.528Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written in the work item",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "\"Tests written up front\", proposed and left when the human moved on, was written nowhere until the task leader noticed it two turns later (caught by the task leader)"
+  }
+}

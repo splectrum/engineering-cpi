@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e075eb2e-deb7-4665-90ae-84ad628f129c/decision/1",
+  "offset": 1799400000012,
+  "timestamp": "2026-12-21T06:58:05.859Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "e075eb2e-deb7-4665-90ae-84ad628f129c",
+    "timestamp": "2026-12-21T06:58:05.859Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal/The clear",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"all is done? can we clear?\", then /clear"
+  }
+}

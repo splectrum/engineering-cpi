@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "32d6a0ef-1e12-4ada-bcdf-7d940200f418/decision/1",
+  "offset": 1799400000016,
+  "timestamp": "2026-12-21T07:12:50.812Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "32d6a0ef-1e12-4ada-bcdf-7d940200f418",
+    "timestamp": "2026-12-21T07:12:50.812Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"Groom first\": the digest's recommendation discussed before the next task"
+  }
+}

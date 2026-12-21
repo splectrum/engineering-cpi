@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "be7117c6-dc86-4a96-af9d-a76bcc860b5e/decision/1",
+  "offset": 1799400000098,
+  "timestamp": "2026-12-21T15:51:32.319Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "be7117c6-dc86-4a96-af9d-a76bcc860b5e",
+    "timestamp": "2026-12-21T15:51:32.319Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Update and baseline first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"yes, fix it in this task\": baseline's expected failure on the lagging pre-release test fixed in the task (Settled 39)"
+  }
+}

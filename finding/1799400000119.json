@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1720fe44-4585-4a1f-b0e2-68f30d3d10df/slip/1",
+  "offset": 1799400000119,
+  "timestamp": "2026-12-21T19:40:25.829Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "1720fe44-4585-4a1f-b0e2-68f30d3d10df",
+    "timestamp": "2026-12-21T19:40:25.829Z",
+    "task": "builder-catch-up",
+    "step": "digest",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The two digests launched with no digester's profile set off with the collaborator and no entry for it, as of the transcript's end; \"release done, run the digest\" the only go-ahead"
+  }
+}

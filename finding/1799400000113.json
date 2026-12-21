@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9124037f-1584-48ad-8482-af000fb420ee/slip/1",
+  "offset": 1799400000113,
+  "timestamp": "2026-12-21T18:56:39.859Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "9124037f-1584-48ad-8482-af000fb420ee",
+    "timestamp": "2026-12-21T18:56:39.859Z",
+    "task": "builder-catch-up",
+    "step": "pages",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The docs reviewer's profile set off without asking, on \"Add the page item\" (no one reacted)"
+  }
+}

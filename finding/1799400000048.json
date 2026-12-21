@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fc48530f-28b3-48d6-aa33-286091f4a5e3/decision/1",
+  "offset": 1799400000048,
+  "timestamp": "2026-12-21T09:17:06.807Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "fc48530f-28b3-48d6-aa33-286091f4a5e3",
+    "timestamp": "2026-12-21T09:17:06.807Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"implementation plan should have a list of deletes to be applied at setup time\""
+  }
+}

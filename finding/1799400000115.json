@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1718d71b-e5f0-4035-b9e6-a48a09041c79/relay/1",
+  "offset": 1799400000115,
+  "timestamp": "2026-12-21T19:29:08.645Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "1718d71b-e5f0-4035-b9e6-a48a09041c79",
+    "timestamp": "2026-12-21T19:29:08.645Z",
+    "task": "builder-catch-up",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relays: \"release done, run the digest\"; the layer and the builder's main showed no push yet; local's commit (ad90195) reached the remote ten minutes later"
+  }
+}

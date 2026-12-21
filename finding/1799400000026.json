@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "59ef467d-2850-457c-b19d-7e9dd00d2873/decision/1",
+  "offset": 1799400000026,
+  "timestamp": "2026-12-21T07:32:17.365Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "59ef467d-2850-457c-b19d-7e9dd00d2873",
+    "timestamp": "2026-12-21T07:32:17.365Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: entering development removes all reports, development keeps the folder empty, then pre-release and release testing with the existing logic"
+  }
+}

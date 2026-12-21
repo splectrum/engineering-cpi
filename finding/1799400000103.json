@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7f48f11a-d035-4387-8c3b-acb00f910a6f/slip/1",
+  "offset": 1799400000103,
+  "timestamp": "2026-12-21T17:05:51.772Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "7f48f11a-d035-4387-8c3b-acb00f910a6f",
+    "timestamp": "2026-12-21T17:05:51.772Z",
+    "task": "test-modes",
+    "step": "update",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/The tools each step runs on",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "update failed: module-update refuses 9 of the builder's 11 carried modules (test files added or removed), the case it sends to \"a task of their own first\"; five plan-review rounds and the plan (Found \"the facts hold after update\", Settled 39 expecting baseline to fail) never ran update.js or read module-update's guard, the step the plan stood on"
+  }
+}

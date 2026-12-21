@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dc738fa4-7b5d-435c-8b09-482a83dcaae1/decision/1",
+  "offset": 1799400000035,
+  "timestamp": "2026-12-21T07:55:32.638Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "dc738fa4-7b5d-435c-8b09-482a83dcaae1",
+    "timestamp": "2026-12-21T07:55:32.638Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/The rules and the profiles",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: profile-updates resolved; \"simplify the profiles and then fire tasks to make these simplifications work ... in steps\""
+  }
+}

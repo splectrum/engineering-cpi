@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "647981c4-58e3-4ea9-9b20-70061058bc65/slip/1",
+  "offset": 1799400000095,
+  "timestamp": "2026-12-21T14:05:32.540Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "647981c4-58e3-4ea9-9b20-70061058bc65",
+    "timestamp": "2026-12-21T14:05:32.540Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/The simplest first",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The \"simple first step\" grew round by round into replacing every package's dispatcher, each round finding the same seam (code reaching ~38 packages, 2 carrying the builder module); the task leader stepped back only at round 3 (caught by the task leader)"
+  }
+}

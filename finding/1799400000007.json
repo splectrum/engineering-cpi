@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "69d6c17b-7e60-4139-830a-5caf4b9587f0/slip/1",
+  "offset": 1799400000007,
+  "timestamp": "2026-12-21T06:52:31.306Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "69d6c17b-7e60-4139-830a-5caf4b9587f0",
+    "timestamp": "2026-12-21T06:52:31.306Z",
+    "task": "task-manager-constraints",
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#`main`/Task-based changes only",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader committed CPI's template and execution pages (model-task/steps.md's main-update-merge line, layers.md's \"Merged at closure\" and \"Cloud's own branch\"; d461971, then e56a4e6) straight on main, outside a task, where \"Task-based changes only\" puts CPI's changes on a task's main-update/<label>; the rule not raised before the collaborator's \"Push to main\""
+  }
+}

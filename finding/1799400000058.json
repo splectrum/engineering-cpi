@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "07f96a90-f606-4d31-81c2-e403f3f1dfa1/correction/1",
+  "offset": 1799400000058,
+  "timestamp": "2026-12-21T09:39:46.145Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "07f96a90-f606-4d31-81c2-e403f3f1dfa1",
+    "timestamp": "2026-12-21T09:39:46.145Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/test/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"development is package\": the purpose dimension duplicated place; dropped (\"simplicity :)\", 09:41)"
+  }
+}

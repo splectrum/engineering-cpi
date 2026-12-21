@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b2097126-b19a-485c-a457-968ab9b0bc10/correction/1",
+  "offset": 1799400000056,
+  "timestamp": "2026-12-21T09:32:33.772Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "b2097126-b19a-485c-a457-968ab9b0bc10",
+    "timestamp": "2026-12-21T09:32:33.772Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"isn't it that no file should be ignored?\": the task leader had proposed declared exceptions for the ignored-files check"
+  }
+}

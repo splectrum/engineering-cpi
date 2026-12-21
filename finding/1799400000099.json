@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5c71571d-3a20-41f4-9b33-70c94c45ab89/slip/1",
+  "offset": 1799400000099,
+  "timestamp": "2026-12-21T15:51:59.640Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "5c71571d-3a20-41f4-9b33-70c94c45ab89",
+    "timestamp": "2026-12-21T15:51:59.640Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/Signed off when closed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader's brief for round 5: \"mark each finding blocking or not ... If every blocking point is closed, sign off\", against the profile's \"signs off only when every point is closed\"; the reviewer signed off with N1 and N2 open, folded in after the sign-off and not reviewed; a profile rule changed in a brief, not with the collaborator"
+  }
+}

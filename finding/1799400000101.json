@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "06de27a5-8fcd-4fa7-ab99-2d18619c8619/slip/1",
+  "offset": 1799400000101,
+  "timestamp": "2026-12-21T17:05:07.011Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "06de27a5-8fcd-4fa7-ab99-2d18619c8619",
+    "timestamp": "2026-12-21T17:05:07.011Z",
+    "task": "test-modes",
+    "step": "setup",
+    "concerns": "engineering-cpi/scripts/setup.js",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "setup.js wrote workspace/*/*/modules/node_modules/ into the layer's .gitignore, a package's third-party code ignored by design, undocumented on layers.md; the task leader checked ignored files and found it (a tool's, caught by the task leader)"
+  }
+}

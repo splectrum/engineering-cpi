@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6d91e3cd-c332-4423-8ca0-1cda375adc8d/correction/1",
+  "offset": 1799400000052,
+  "timestamp": "2026-12-21T09:25:17.686Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "6d91e3cd-c332-4423-8ca0-1cda375adc8d",
+    "timestamp": "2026-12-21T09:25:17.686Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Again: think of this as local\": the task leader had again weighed compatibility, after 07:51's \"evolve locally\" in the same conversation"
+  }
+}

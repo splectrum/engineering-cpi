@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f38f3410-7e17-474c-a748-e080868be7b7/correction/1",
+  "offset": 1799400000055,
+  "timestamp": "2026-12-21T09:31:18.952Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "f38f3410-7e17-474c-a748-e080868be7b7",
+    "timestamp": "2026-12-21T09:31:18.952Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/One package's code a task",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"You are allowed to change all code included in the package\": the task leader had raised the carried module pkgm-base-check as a scope point"
+  }
+}

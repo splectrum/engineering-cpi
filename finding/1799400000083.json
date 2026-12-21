@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2e99731a-0005-47a4-a4e3-a497e521c6ed/slip/1",
+  "offset": 1799400000083,
+  "timestamp": "2026-12-21T12:06:05.689Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "2e99731a-0005-47a4-a4e3-a497e521c6ed",
+    "timestamp": "2026-12-21T12:06:05.689Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Round 1's plan-review logged failed by reviewer though appended by the task leader, and routed by the failure path without its leading commit; steps.md's \"Plan resets\" says such a route is \"no failure\" (caught by the plan reviewer, round 2, D3)"
+  }
+}

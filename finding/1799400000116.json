@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "78d64fda-692b-4100-a488-0bdf1167732b/question/1",
+  "offset": 1799400000116,
+  "timestamp": "2026-12-21T19:29:23.685Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "78d64fda-692b-4100-a488-0bdf1167732b",
+    "timestamp": "2026-12-21T19:29:23.685Z",
+    "task": "builder-catch-up",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"Could you check on your machine whether local's push, release and commit line ran for builder-catch-up and were pushed\"; the digest held until the layer had local's run"
+  }
+}

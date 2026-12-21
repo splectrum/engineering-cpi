@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f3e97a95-92be-49b2-9107-27b773672720/decision/1",
+  "offset": 1799400000090,
+  "timestamp": "2026-12-21T12:28:37.413Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "f3e97a95-92be-49b2-9107-27b773672720",
+    "timestamp": "2026-12-21T12:28:37.413Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: one writer of test reports, non-test failures (no tests, errors thrown) reported; empty dev output caught at release"
+  }
+}

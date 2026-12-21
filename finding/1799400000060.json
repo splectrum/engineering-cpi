@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "df4302cc-24ee-4d1c-b0dc-854e24539ad1/decision/1",
+  "offset": 1799400000060,
+  "timestamp": "2026-12-21T09:45:10.207Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "df4302cc-24ee-4d1c-b0dc-854e24539ad1",
+    "timestamp": "2026-12-21T09:45:10.207Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"rather than go for dimensions, why not create simple named bags ... 'generated' bags that are intersections or other combinations\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f986abfa-2b96-40a4-a4c2-9f6df9d5f358/correction/1",
+  "offset": 1799400000024,
+  "timestamp": "2026-12-21T07:30:17.981Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "f986abfa-2b96-40a4-a4c2-9f6df9d5f358",
+    "timestamp": "2026-12-21T07:30:17.981Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-package-builder/test-reports/README.md",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"the same place as signoff reporting, and the aim of development is to keep those report folders empty\": the task leader had proposed a separate place"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "53ff3182-4391-4b7a-95e6-8f6f96c1d128/slip/1",
+  "offset": 1799400000118,
+  "timestamp": "2026-12-21T19:39:50.382Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "53ff3182-4391-4b7a-95e6-8f6f96c1d128",
+    "timestamp": "2026-12-21T19:39:50.382Z",
+    "task": "builder-catch-up",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Six cloud tool-log lines (cpi/task/next after the handover) blocked the pull of local's run; set aside in the scratchpad, not appended: the log missing them (the known case, caught by git)"
+  }
+}

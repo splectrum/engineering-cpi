@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3a175fb0-2419-45a3-bfb1-6cfe805b00f2/decision/1",
+  "offset": 1799400000112,
+  "timestamp": "2026-12-21T18:56:01.539Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "3a175fb0-2419-45a3-bfb1-6cfe805b00f2",
+    "timestamp": "2026-12-21T18:56:01.539Z",
+    "task": "builder-catch-up",
+    "step": "tests-level",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Add the page item\": a plan reset, item 4 pages, before item 3, for two dead links the updated info checks found"
+  }
+}

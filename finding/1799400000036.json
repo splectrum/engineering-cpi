@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dc738fa4-7b5d-435c-8b09-482a83dcaae1/approval/1",
+  "offset": 1799400000036,
+  "timestamp": "2026-12-21T07:55:32.638Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "dc738fa4-7b5d-435c-8b09-482a83dcaae1",
+    "timestamp": "2026-12-21T07:55:32.638Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"yes, resolve it\" (profile-updates-task-manager-constraints resolved, no profile rules, bfe9cfc); \"simplify the profiles and then fire tasks ... I await your advice\""
+  }
+}

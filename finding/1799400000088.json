@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "65d7c8e5-9875-486e-bd6e-ce78c008cf38/question/1",
+  "offset": 1799400000088,
+  "timestamp": "2026-12-21T12:23:12.112Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "65d7c8e5-9875-486e-bd6e-ce78c008cf38",
+    "timestamp": "2026-12-21T12:23:12.112Z",
+    "task": "test-modes",
+    "step": "plan-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human: \"what does that mean?\" of the task leader's question on the writer's place in the generated dispatcher"
+  }
+}

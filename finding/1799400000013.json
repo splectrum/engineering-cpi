@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2ad2c21a-b96a-4595-8875-df27763c5126/slip/1",
+  "offset": 1799400000013,
+  "timestamp": "2026-12-21T06:59:16.844Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "2ad2c21a-b96a-4595-8875-df27763c5126",
+    "timestamp": "2026-12-21T06:59:16.844Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After the clear, the task leader said \"This session's start already brought sources/ up to date, which is the first step on the planning list\" and took test-modes up (08:59) with no scripts/sources.sh --refresh; session.sh runs sources.sh without --refresh, its session.log line \"sources/ brought up to date\" misleading (the tool's wording); found by the task leader at test-modes' first commit (10:14), commit.js crashing on the stale task module"
+  }
+}

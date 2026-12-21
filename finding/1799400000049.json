@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d473acfb-3053-4602-ad25-717a213669c5/decision/1",
+  "offset": 1799400000049,
+  "timestamp": "2026-12-21T09:19:36.207Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "d473acfb-3053-4602-ad25-717a213669c5",
+    "timestamp": "2026-12-21T09:19:36.207Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Update and baseline first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the delete list applied after baseline, as the start of development, before any tests run; the plan to hold it"
+  }
+}

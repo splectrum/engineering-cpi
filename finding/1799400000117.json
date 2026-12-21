@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3f914a27-2dc5-4006-b3a4-6e0ca541a877/relay/1",
+  "offset": 1799400000117,
+  "timestamp": "2026-12-21T19:39:33.335Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "3f914a27-2dc5-4006-b3a4-6e0ca541a877",
+    "timestamp": "2026-12-21T19:39:33.335Z",
+    "task": "builder-catch-up",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relays: \"local has finished I think\"; the layer then at ad90195, released r-24fc291"
+  }
+}

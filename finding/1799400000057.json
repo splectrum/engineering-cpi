@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "12ce3f40-345b-4295-b647-18034dac9e10/decision/1",
+  "offset": 1799400000057,
+  "timestamp": "2026-12-21T09:36:25.272Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 32,
+    "event": "12ce3f40-345b-4295-b647-18034dac9e10",
+    "timestamp": "2026-12-21T09:36:25.272Z",
+    "task": "test-modes",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"none should be ignored (if possible). A simple test should solve this?\" (Settled 9)"
+  }
+}
