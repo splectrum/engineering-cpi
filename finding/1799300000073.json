@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8e8105a5-28df-475e-9d68-4e6cec4e9d5e/decision/1",
+  "offset": 1799300000073,
+  "timestamp": "2026-12-20T19:32:42.452Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "8e8105a5-28df-475e-9d68-4e6cec4e9d5e",
+    "timestamp": "2026-12-20T19:32:42.452Z",
+    "task": "task-manager-constraints",
+    "step": "task-actions",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Accept the gap\": a commit with no position and no note, the pages said silent (they were not: the task leader's claim, closing-review's F1)"
+  }
+}

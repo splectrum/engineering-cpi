@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8143d0be-a217-479f-9350-c256f4c2e02c/slip/1",
+  "offset": 1799300000095,
+  "timestamp": "2026-12-21T05:56:57.532Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "8143d0be-a217-479f-9350-c256f4c2e02c",
+    "timestamp": "2026-12-21T05:56:57.532Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate push",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Bases/A base moved on",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Both repair routes for the package's moved main skipped closing-review (and the first package-test), where \"A base moved on\" puts a package's change through a plan reset, back through package-test and closing-review; the 7 restored files were never in a layer commit a closing review read; no one reacted"
+  }
+}

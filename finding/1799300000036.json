@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4854c468-2e7f-4721-9984-763dd7580568/slip/1",
+  "offset": 1799300000036,
+  "timestamp": "2026-12-20T09:52:58.656Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "4854c468-2e7f-4721-9984-763dd7580568",
+    "timestamp": "2026-12-20T09:52:58.656Z",
+    "task": "task-manager-constraints",
+    "step": "main-update",
+    "concerns": "engineering-cpi/docs/execution/layers.md#main-update/<label>",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "At main-update the task leader appended an unanchored \"sources\" to CPI's .git/info/exclude, which the layer's worktree shares; four sources/ folders of the package (7 files) were never committed, every test and review passing on cloud's disk; local's push deleted them from the package's main and integrate failed MODULE_NOT_FOUND (caught by local at integrate; the plan reviewer had read the exclude's wording, not its reach)"
+  }
+}

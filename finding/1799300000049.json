@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "48349d03-e1ed-4529-a931-0f15629d0d03/decision/1",
+  "offset": 1799300000049,
+  "timestamp": "2026-12-20T13:36:51.385Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "48349d03-e1ed-4529-a931-0f15629d0d03",
+    "timestamp": "2026-12-20T13:36:51.385Z",
+    "task": "task-manager-constraints",
+    "step": "module-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided at item 9.3's review: \"Widen item 5\": CPI out of the module's lib/info.js allowance"
+  }
+}

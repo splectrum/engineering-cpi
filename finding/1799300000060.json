@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "41276e6d-3f3e-4d41-89dc-5f1ba59ac9dc/decision/1",
+  "offset": 1799300000060,
+  "timestamp": "2026-12-20T18:28:08.663Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "41276e6d-3f3e-4d41-89dc-5f1ba59ac9dc",
+    "timestamp": "2026-12-20T18:28:08.663Z",
+    "task": "task-manager-constraints",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Widen items 5 to 7\": CPI's other branches (setup's --also, baseRepo, three scripts' comments) out (docs-review F5, Settled)"
+  }
+}

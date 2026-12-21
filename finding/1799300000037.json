@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2487631a-7295-4950-a9a0-a160e1b062e2/decision/1",
+  "offset": 1799300000037,
+  "timestamp": "2026-12-20T09:58:43.366Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "2487631a-7295-4950-a9a0-a160e1b062e2",
+    "timestamp": "2026-12-20T09:58:43.366Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate baseline",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Resume, fix in item 3\": baseline's 46 info problems (the builder's four specification folders brought by update, reached by no menu) the starting state's record, item 3 linking them, builder-layout noted"
+  }
+}

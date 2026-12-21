@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e7d7a4c4-d056-497d-92d4-7896d3260e7a/slip/1",
+  "offset": 1799300000094,
+  "timestamp": "2026-12-21T05:56:50.905Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "e7d7a4c4-d056-497d-92d4-7896d3260e7a",
+    "timestamp": "2026-12-21T05:56:50.905Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate push",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Bases",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The package's base set by hand in workspace/bases.json (main 5bb4d7c, its diff not applied), no tool path for a copy that already holds main's change"
+  }
+}

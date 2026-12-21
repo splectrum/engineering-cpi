@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "868c5896-b836-4d52-8573-d07ad6a64f4d/decision/1",
+  "offset": 1799300000011,
+  "timestamp": "2026-12-20T07:48:45.879Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "868c5896-b836-4d52-8573-d07ad6a64f4d",
+    "timestamp": "2026-12-20T07:48:45.879Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided at plan: \"Never refuse, report\": the log never refuses; profile-updates' log cases as rules and check reports, against its own line's checks in the log actions"
+  }
+}

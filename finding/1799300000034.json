@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fdfb1c4f-de02-4d60-ba72-b04445d076e0/slip/1",
+  "offset": 1799300000034,
+  "timestamp": "2026-12-20T09:51:47.273Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "fdfb1c4f-de02-4d60-ba72-b04445d076e0",
+    "timestamp": "2026-12-20T09:51:47.273Z",
+    "task": "task-manager-constraints",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader told the plan reviewer sixteen Settled decisions, then corrected itself to fifteen in a second message"
+  }
+}

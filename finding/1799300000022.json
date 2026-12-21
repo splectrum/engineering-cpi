@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "87d9ada9-9bf5-4d0f-914b-c32cc44517d1/decision/1",
+  "offset": 1799300000022,
+  "timestamp": "2026-12-20T08:29:01.006Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "87d9ada9-9bf5-4d0f-914b-c32cc44517d1",
+    "timestamp": "2026-12-20T08:29:01.006Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Released tools\": the task runs on the released tools throughout, its log within today's rules (Settled)"
+  }
+}

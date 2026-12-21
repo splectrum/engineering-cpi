@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5cbbe6e5-546a-4a30-ae12-114abed81acc/question/1",
+  "offset": 1799300000088,
+  "timestamp": "2026-12-20T20:29:49.479Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "5cbbe6e5-546a-4a30-ae12-114abed81acc",
+    "timestamp": "2026-12-20T20:29:49.479Z",
+    "task": "task-manager-constraints",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"Will you run the local steps in a session on your laptop?\", the laptop's folder not offered to cloud sessions"
+  }
+}

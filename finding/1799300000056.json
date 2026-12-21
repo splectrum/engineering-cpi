@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b882e9a1-46bd-412c-9f4d-a1f012702f81/decision/1",
+  "offset": 1799300000056,
+  "timestamp": "2026-12-20T18:21:18.460Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "b882e9a1-46bd-412c-9f4d-a1f012702f81",
+    "timestamp": "2026-12-20T18:21:18.460Z",
+    "task": "task-manager-constraints",
+    "step": "scripts-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Walk, else null\": action.js takes the step under way from the module's walk, null where the walk cannot run (Settled)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b2e8945a-96eb-4e55-8319-1df747879cf7/decision/1",
+  "offset": 1799300000041,
+  "timestamp": "2026-12-20T12:27:43.138Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "b2e8945a-96eb-4e55-8319-1df747879cf7",
+    "timestamp": "2026-12-20T12:27:43.138Z",
+    "task": "task-manager-constraints",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Use those messages\": a commit never refused for lack of a note, Step <labels> or In <label>: what is new (Settled); the fork's three other narrow readings were reported, not asked"
+  }
+}

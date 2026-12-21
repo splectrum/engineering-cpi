@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "be601061-5f54-4022-bcd5-32cc17a31992/decision/1",
+  "offset": 1799300000061,
+  "timestamp": "2026-12-20T18:28:43.761Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "be601061-5f54-4022-bcd5-32cc17a31992",
+    "timestamp": "2026-12-20T18:28:43.761Z",
+    "task": "task-manager-constraints",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Those three only\": task_step null only for cpi/task/next, a walk that cannot run, no position yet, the same on every page (F1, Settled)"
+  }
+}

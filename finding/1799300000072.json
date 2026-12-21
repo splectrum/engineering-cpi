@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8c1fe6d1-94b9-49d9-b2c4-bdd8f3adb381/decision/1",
+  "offset": 1799300000072,
+  "timestamp": "2026-12-20T19:26:18.587Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "8c1fe6d1-94b9-49d9-b2c4-bdd8f3adb381",
+    "timestamp": "2026-12-20T19:26:18.587Z",
+    "task": "task-manager-constraints",
+    "step": "task-actions",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Fix in item 6\": nextIn's note and route hint after a failure from the failure's own entry, a bug of item 5's new placement the implementer found (Settled)"
+  }
+}

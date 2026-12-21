@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3ba75ae2-645a-46cf-be8f-9bb3e661d9ec/decision/1",
+  "offset": 1799300000019,
+  "timestamp": "2026-12-20T08:26:32.853Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "3ba75ae2-645a-46cf-be8f-9bb3e661d9ec",
+    "timestamp": "2026-12-20T08:26:32.853Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"One report\", computed from the log by cpi/task/check, the commit printing it, nothing stored (Settled)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d2178b96-dc51-46cc-9db4-4ea972db599d/decision/1",
+  "offset": 1799300000084,
+  "timestamp": "2026-12-20T20:15:06.164Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "d2178b96-dc51-46cc-9db4-4ea972db599d",
+    "timestamp": "2026-12-20T20:15:06.164Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Route it\": closing-review's F1 (CPI's pages saying Step <labels> for a commit closing nothing) routed through items 1, 4, 7, commit, package-test, closing-review"
+  }
+}

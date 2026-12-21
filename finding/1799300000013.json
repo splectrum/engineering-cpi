@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "57bcddc9-48b4-43c6-bf12-dae58b55c6ea/decision/1",
+  "offset": 1799300000013,
+  "timestamp": "2026-12-20T07:51:10.485Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "57bcddc9-48b4-43c6-bf12-dae58b55c6ea",
+    "timestamp": "2026-12-20T07:51:10.485Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"nothing is turned away, commit and report\": every entry placed by its label, a label no line with the step under way (Settled)"
+  }
+}

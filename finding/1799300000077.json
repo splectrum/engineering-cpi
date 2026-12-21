@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0948385d-92b4-4d63-a2b8-2e96ff803792/slip/1",
+  "offset": 1799300000077,
+  "timestamp": "2026-12-20T19:43:30.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "0948385d-92b4-4d63-a2b8-2e96ff803792",
+    "timestamp": "2026-12-20T19:43:30.000Z",
+    "task": "task-manager-constraints",
+    "step": "cpi-scripts",
+    "concerns": "engineering-cpi/docs/execution/list.md#Its cases",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task's own profile set-off checkpoints (decided, on the line in hand) count as that line's checkpoint with the collaborator in the new report, hiding an unchecked case; the reviewer noted it twice"
+  }
+}

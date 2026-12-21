@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5ae6370f-5917-45ee-8e72-424b3eded4c5/decision/1",
+  "offset": 1799300000017,
+  "timestamp": "2026-12-20T08:10:46.015Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "5ae6370f-5917-45ee-8e72-424b3eded4c5",
+    "timestamp": "2026-12-20T08:10:46.015Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Anywhere, keep 9.n\": item lines anywhere, 9.<n> the plan's item number, pages only (Settled)"
+  }
+}

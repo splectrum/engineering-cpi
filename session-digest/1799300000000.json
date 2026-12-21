@@ -1,0 +1,61 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/31",
+  "offset": 1799300000000,
+  "timestamp": "2026-12-21T06:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "start": "2026-12-20T06:21:19.393Z",
+    "end": "2026-12-21T06:16:23.090Z",
+    "tasks": [
+      "task-manager-constraints"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "evaluate baseline",
+      "execution-pages",
+      "profiles",
+      "module-pages",
+      "scripts-pages",
+      "docs-review",
+      "walk",
+      "task-actions",
+      "cpi-scripts",
+      "package-test",
+      "evaluate package-test",
+      "closing-review",
+      "evaluate closing-review",
+      "push",
+      "integrate",
+      "evaluate integrate",
+      "evaluate push",
+      "release",
+      "push-request",
+      "ripple",
+      "digest"
+    ],
+    "stepsAgain": [
+      "execution-pages",
+      "walk",
+      "package-test",
+      "scripts-pages",
+      "cpi-scripts",
+      "closing-review",
+      "push",
+      "integrate"
+    ],
+    "lastEvent": "53012462-3f1b-4e57-8570-c454a4c7d44d",
+    "summary": "After builder-rollout's loose ends (base-docs-package archived, sources refreshed), grooming made task-manager-constraints from the digest's recommendation, push-request-message and the task manager's refusals, and the task ran: a plan of fifteen decisions that the log never refuses and every entry is placed, four plan-review rounds, four documentation items and docs-review, three implementation items in the package's three modules and CPI's scripts, routes back for a page the code proved wrong, a code-check failure at package-test and a closing-review page finding, then local's push, which deleted seven files the layer had never committed (an exclude the task leader set), repaired forward with the base set by hand, integrated, released r-c2ba6b9 with push requests to three modules."
+  }
+}

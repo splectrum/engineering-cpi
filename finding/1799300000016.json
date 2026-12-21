@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f38c7507-8a20-4633-8770-6a8abfb0e5d7/decision/1",
+  "offset": 1799300000016,
+  "timestamp": "2026-12-20T07:58:58.802Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "f38c7507-8a20-4633-8770-6a8abfb0e5d7",
+    "timestamp": "2026-12-20T07:58:58.802Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Out of commit\": the info-only check out of both commit paths, kept at test.js and push.js (Settled)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a60503c9-fc3c-42b5-9ecd-2bc717b378b0/slip/1",
+  "offset": 1799300000039,
+  "timestamp": "2026-12-20T09:59:53.381Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "a60503c9-fc3c-42b5-9ecd-2bc717b378b0",
+    "timestamp": "2026-12-20T09:59:53.381Z",
+    "task": "task-manager-constraints",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Its pages checked first",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The documentation items written by forks went to review unchecked by the task leader beyond a diff stat: 9.1 three rounds (13 findings), 9.3 three, 9.4 two, docs-review three, closing-review's route three"
+  }
+}

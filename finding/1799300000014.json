@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "31426472-85b3-48b9-9770-3937ee03e526/decision/1",
+  "offset": 1799300000014,
+  "timestamp": "2026-12-20T07:57:26.901Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "31426472-85b3-48b9-9770-3937ee03e526",
+    "timestamp": "2026-12-20T07:57:26.901Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Drop both\", the --step refusal and the with restriction, as following from the two decisions (Settled)"
+  }
+}

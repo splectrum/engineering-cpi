@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "99901e7c-e2b7-4f52-9262-e5c506fa4e8c/slip/1",
+  "offset": 1799300000078,
+  "timestamp": "2026-12-20T19:45:50.250Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "99901e7c-e2b7-4f52-9262-e5c506fa4e8c",
+    "timestamp": "2026-12-20T19:45:50.250Z",
+    "task": "task-manager-constraints",
+    "step": "cpi-scripts",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Two signed-off pages contradicting the code for a commit closing nothing (note A) were left to closing-review, neither routed nor fixed at item 9.7's review nor deferred by a logged decision; the reviewer signed off with the mismatch open and the checkpoint note does not name it (caught by closing-review round 1, F1)"
+  }
+}

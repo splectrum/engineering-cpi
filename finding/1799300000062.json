@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1b86b74b-4af5-4440-99ec-09979171ccab/decision/1",
+  "offset": 1799300000062,
+  "timestamp": "2026-12-20T18:41:08.057Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "1b86b74b-4af5-4440-99ec-09979171ccab",
+    "timestamp": "2026-12-20T18:41:08.057Z",
+    "task": "task-manager-constraints",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Keep the exception\": the researcher's run the one entry the walk does not place (F3, Settled)"
+  }
+}

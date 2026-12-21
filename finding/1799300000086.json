@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5bd1c7db-dd76-436a-8fd6-012b236afa18/slip/1",
+  "offset": 1799300000086,
+  "timestamp": "2026-12-20T20:23:47.983Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "5bd1c7db-dd76-436a-8fd6-012b236afa18",
+    "timestamp": "2026-12-20T20:23:47.983Z",
+    "task": "task-manager-constraints",
+    "step": "scripts-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On closing-review's route the task leader logged a done for its execution-pages fix but none for its scripts-pages fix; the closing reviewer noted it as not a finding and the task leader relayed it; no one acted (evidence the relayed note; the omission at 20:15-20:16)"
+  }
+}

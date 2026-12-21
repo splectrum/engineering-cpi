@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7c52719d-43bc-4fb8-9a58-8ed2c62e6b4b/decision/1",
+  "offset": 1799300000028,
+  "timestamp": "2026-12-20T09:10:05.354Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "7c52719d-43bc-4fb8-9a58-8ed2c62e6b4b",
+    "timestamp": "2026-12-20T09:10:05.354Z",
+    "task": "task-manager-constraints",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Main-update\": all of CPI's changes on main-update/<label>, the pages' two contradicting routes (additional repository, main-update) made one (plan-review finding 6, Settled)"
+  }
+}

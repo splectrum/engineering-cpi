@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "dc22d18a-6dfe-4064-b65d-3f78ec2d8b50/decision/1",
+  "offset": 1799300000090,
+  "timestamp": "2026-12-20T20:52:16.320Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "dc22d18a-6dfe-4064-b65d-3f78ec2d8b50",
+    "timestamp": "2026-12-20T20:52:16.320Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate integrate",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Bases",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Forward fix\": the exclude line removed, the 7 files committed, commit, push (rebase.js first), integrate; no force push"
+  }
+}

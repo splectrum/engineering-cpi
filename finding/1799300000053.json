@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ea50db90-756b-4adb-b4c7-71ec2ce4da35/decision/1",
+  "offset": 1799300000053,
+  "timestamp": "2026-12-20T17:59:25.241Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "ea50db90-756b-4adb-b4c7-71ec2ce4da35",
+    "timestamp": "2026-12-20T17:59:25.241Z",
+    "task": "task-manager-constraints",
+    "step": "module-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided at item 9.3's review: \"Add known issue\": the builder's specification folders in the package README"
+  }
+}

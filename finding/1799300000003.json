@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0d378393-775e-406e-a10b-e4e85fd2ee93/decision/1",
+  "offset": 1799300000003,
+  "timestamp": "2026-12-20T06:31:22.068Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "0d378393-775e-406e-a10b-e4e85fd2ee93",
+    "timestamp": "2026-12-20T06:31:22.068Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human on builder-rollout's loose ends: \"rebuild sources?\"; \"clean up scripts, don't touch other packages - that is part of future cleanup\"; base-docs-package taken off sources.json and the scripts' pointers, other packages' pages left (93934c3)"
+  }
+}

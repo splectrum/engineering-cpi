@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5963b771-4225-4efd-9f9d-ac1e326e2466/decision/1",
+  "offset": 1799300000015,
+  "timestamp": "2026-12-20T07:57:58.142Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "5963b771-4225-4efd-9f9d-ac1e326e2466",
+    "timestamp": "2026-12-20T07:57:58.142Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Place and report\": a checkpoint placed on its C line, the commit reporting a C line closed without one (Settled)"
+  }
+}

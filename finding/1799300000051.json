@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bfe356c1-e485-4123-92d4-1766dc19f69f/decision/1",
+  "offset": 1799300000051,
+  "timestamp": "2026-12-20T13:41:12.745Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "bfe356c1-e485-4123-92d4-1766dc19f69f",
+    "timestamp": "2026-12-20T13:41:12.745Z",
+    "task": "task-manager-constraints",
+    "step": "module-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Accept and ignore\": an old log's signedOff read and ignored, refused on a new append (Settled)"
+  }
+}

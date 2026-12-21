@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "94062318-0569-4d01-9a56-c5901e5feeaa/decision/1",
+  "offset": 1799300000021,
+  "timestamp": "2026-12-20T08:27:26.624Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "94062318-0569-4d01-9a56-c5901e5feeaa",
+    "timestamp": "2026-12-20T08:27:26.624Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided at plan: \"Use that form\": the push request message naming the release tag and the source commit"
+  }
+}

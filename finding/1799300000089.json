@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b100efcb-39f5-4df3-b215-768ec097e2aa/relay/1",
+  "offset": 1799300000089,
+  "timestamp": "2026-12-20T20:51:12.280Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "b100efcb-39f5-4df3-b215-768ec097e2aa",
+    "timestamp": "2026-12-20T20:51:12.280Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate integrate",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"cloud has reported back with issues\": local's push had deleted 7 files the layer never committed; integrate failed"
+  }
+}

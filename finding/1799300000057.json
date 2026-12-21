@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8977471d-cbc2-4e27-a759-4a0fe0afb818/slip/1",
+  "offset": 1799300000057,
+  "timestamp": "2026-12-20T18:21:27.746Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "8977471d-cbc2-4e27-a759-4a0fe0afb818",
+    "timestamp": "2026-12-20T18:21:27.746Z",
+    "task": "task-manager-constraints",
+    "step": "scripts-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/Simple and terse, but comprehensive",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader said item 1's signed-off pages need no change for \"Walk, else null\", list.md defining the position; list.md and digest.md still said task_step null only for cpi/task/next and the refusals, three readings across pages (caught by the docs-review, F1)"
+  }
+}

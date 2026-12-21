@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "36444296-c51d-4c71-ae55-a813c4d16822/approval/1",
+  "offset": 1799300000023,
+  "timestamp": "2026-12-20T08:29:54.063Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "36444296-c51d-4c71-ae55-a813c4d16822",
+    "timestamp": "2026-12-20T08:29:54.063Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Take the items\", the seven drafted items (four documentation, three implementation)"
+  }
+}

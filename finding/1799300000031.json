@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2ca7f92e-2a2f-4ac4-85c1-68b43e7a68bb/decision/1",
+  "offset": 1799300000031,
+  "timestamp": "2026-12-20T09:46:19.182Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "2ca7f92e-2a2f-4ac4-85c1-68b43e7a68bb",
+    "timestamp": "2026-12-20T09:46:19.182Z",
+    "task": "task-manager-constraints",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Main's profiles\": the agents run on main's profiles throughout, a profile's set-off a decided checkpoint on the line in hand (Settled)"
+  }
+}

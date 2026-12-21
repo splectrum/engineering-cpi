@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e2961d71-00d5-43f3-818b-49356050ecc6/decision/1",
+  "offset": 1799300000050,
+  "timestamp": "2026-12-20T13:40:17.457Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "e2961d71-00d5-43f3-818b-49356050ecc6",
+    "timestamp": "2026-12-20T13:40:17.457Z",
+    "task": "task-manager-constraints",
+    "step": "module-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Move it to push\": the module's info-only check from cpi/task/commit to cpi/task/push (docs reviewer finding 1, Settled)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a7658297-207f-437b-9088-2c7bdc14acc5/decision/1",
+  "offset": 1799300000052,
+  "timestamp": "2026-12-20T13:41:24.997Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "a7658297-207f-437b-9088-2c7bdc14acc5",
+    "timestamp": "2026-12-20T13:41:24.997Z",
+    "task": "task-manager-constraints",
+    "step": "module-pages",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Widen 3 and 6\": cpi/plan/next's page, test page and code in the third principal module (Settled)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0448ae42-746e-46b7-8d86-fedad8980c0d/slip/1",
+  "offset": 1799300000080,
+  "timestamp": "2026-12-20T19:50:24.710Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "0448ae42-746e-46b7-8d86-fedad8980c0d",
+    "timestamp": "2026-12-20T19:50:24.710Z",
+    "task": "task-manager-constraints",
+    "step": "package-test",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Tested",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "package-test failed on the builder's generic code rule: routeIn's catch without its // catch: comment, item 9.5's F1 fix that the code review signed off; no code review runs the generic code rules, the same as builder-rollout's (caught by package-test)"
+  }
+}

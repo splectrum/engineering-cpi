@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "02099bb0-2088-4c70-801a-8c05379a5c7c/decision/1",
+  "offset": 1799300000068,
+  "timestamp": "2026-12-20T19:04:32.511Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "02099bb0-2088-4c70-801a-8c05379a5c7c",
+    "timestamp": "2026-12-20T19:04:32.511Z",
+    "task": "task-manager-constraints",
+    "step": "walk",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Route back\": execution-pages, commit, walk after walk, list.md's The position corrected to the code (reviewer P1), the code fixes F1, F2 on the routed walk"
+  }
+}

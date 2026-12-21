@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "abc721e1-d8c6-45dc-8a15-abe26e0455f4/slip/1",
+  "offset": 1799300000074,
+  "timestamp": "2026-12-20T19:32:44.675Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "abc721e1-d8c6-45dc-8a15-abe26e0455f4",
+    "timestamp": "2026-12-20T19:32:44.675Z",
+    "task": "task-manager-constraints",
+    "step": "task-actions",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Settled searched first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task leader relayed the reviewer's P1 as \"Neither covers a commit before anything is placed\" and proposed accepting the gap; steps.md and the scripts test page did say Step <labels> there, the human deciding on the wrong premise (caught by item 9.7's reviewer, the task leader correcting itself at 19:45)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e9469bdd-428e-4590-af75-e6e2041b582d/decision/1",
+  "offset": 1799300000081,
+  "timestamp": "2026-12-20T19:53:03.877Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "e9469bdd-428e-4590-af75-e6e2041b582d",
+    "timestamp": "2026-12-20T19:53:03.877Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate package-test",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Route it\": package-test's code-check failure (routeIn's catch remark) routed walk, commit, package-test"
+  }
+}

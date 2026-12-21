@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "34f64500-5f0f-4a53-a912-e003d88b5c37/slip/1",
+  "offset": 1799300000063,
+  "timestamp": "2026-12-20T18:43:58.954Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "34f64500-5f0f-4a53-a912-e003d88b5c37",
+    "timestamp": "2026-12-20T18:43:58.954Z",
+    "task": "task-manager-constraints",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader's in-place fixes between review rounds of 9.1-9.4 had no done of their own (today's rules: a done reopens a sign-off line); only docs-review's got one; the reviewer noted scripts-pages' route fix with none"
+  }
+}

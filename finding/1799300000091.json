@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8a0b4c92-2cd4-4bd9-96d7-cae6b04f937d/slip/1",
+  "offset": 1799300000091,
+  "timestamp": "2026-12-20T20:52:34.780Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "8a0b4c92-2cd4-4bd9-96d7-cae6b04f937d",
+    "timestamp": "2026-12-20T20:52:34.780Z",
+    "task": "task-manager-constraints",
+    "step": "evaluate integrate",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/The code checked",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task leader proposed the forward fix's route \"rebase.js first\" without checking what rebase.js applies: main's change since the base was this task's own push, already in the layer, so it conflicted by design and push alone found it \"already\" (caught by local at push, logged failed 05:44)"
+  }
+}

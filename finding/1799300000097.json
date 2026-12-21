@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "71d46f53-7117-4beb-aea5-025ee8a37f8f/relay/1",
+  "offset": 1799300000097,
+  "timestamp": "2026-12-21T06:14:33.449Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "71d46f53-7117-4beb-aea5-025ee8a37f8f",
+    "timestamp": "2026-12-21T06:14:33.449Z",
+    "task": "task-manager-constraints",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"local has finished\" (ab0c8d6: pushed c2ba6b9, integrated, released r-c2ba6b9, push requests to the three modules, ripple none)"
+  }
+}

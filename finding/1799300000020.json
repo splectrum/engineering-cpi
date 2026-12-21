@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bb2195fd-5ac6-4276-8bd4-69ba9366d8d6/decision/1",
+  "offset": 1799300000020,
+  "timestamp": "2026-12-20T08:27:11.207Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "bb2195fd-5ac6-4276-8bd4-69ba9366d8d6",
+    "timestamp": "2026-12-20T08:27:11.207Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Split as proposed\": the two lines' log cases solved, reported or rules-only, local's missing tool log to the backlog (Settled)"
+  }
+}

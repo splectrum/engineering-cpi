@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "470cde38-9e29-486a-9823-4c3bf09efeb0/approval/1",
+  "offset": 1799300000038,
+  "timestamp": "2026-12-20T09:59:38.764Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "470cde38-9e29-486a-9823-4c3bf09efeb0",
+    "timestamp": "2026-12-20T09:59:38.764Z",
+    "task": "task-manager-constraints",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Start item 9.1\"; a fork of the task leader wrote the pages on main-update"
+  }
+}

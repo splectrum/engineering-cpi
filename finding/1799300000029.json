@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "10591217-248a-4487-8a1c-cf906bd6082d/slip/1",
+  "offset": 1799300000029,
+  "timestamp": "2026-12-20T09:10:19.737Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "10591217-248a-4487-8a1c-cf906bd6082d",
+    "timestamp": "2026-12-20T09:10:19.737Z",
+    "task": "task-manager-constraints",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/The simplest first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task leader proposed \"the nearest line already reached\" for a repeated label without checking a route added below an open review; the plan reviewer's round 2 found it breaks such a route (finding A), and the human reversed it to \"Down first\" (caught by the plan reviewer)"
+  }
+}

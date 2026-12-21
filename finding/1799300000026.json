@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "99111058-1786-4fb7-bae7-f71d3528ae90/approval/1",
+  "offset": 1799300000026,
+  "timestamp": "2026-12-20T08:31:37.722Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "99111058-1786-4fb7-bae7-f71d3528ae90",
+    "timestamp": "2026-12-20T08:31:37.722Z",
+    "task": "task-manager-constraints",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Start plan-review\"; the plan reviewer briefed to check each later step against the tools it runs on"
+  }
+}

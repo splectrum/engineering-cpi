@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "06948d2e-d6e0-4a08-aa29-61eeb9565425/decision/1",
+  "offset": 1799300000005,
+  "timestamp": "2026-12-20T06:53:43.132Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "06948d2e-d6e0-4a08-aa29-61eeb9565425",
+    "timestamp": "2026-12-20T06:53:43.132Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/README.md#Pulling in",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"can we take 1 and 3 together? And 2. is ok as new builder task. What about removing the unnecessary constraints of the task manager?\"; the task leader had proposed the profile rules alone first; task-manager-constraints (pulling in the two profile lines, push-request-message and task-manager-refusals) and builder-layout added (188f18e)"
+  }
+}

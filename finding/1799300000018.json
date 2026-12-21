@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a134aaa1-eb90-4be3-b652-5f85814e34d6/decision/1",
+  "offset": 1799300000018,
+  "timestamp": "2026-12-20T08:25:55.874Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "a134aaa1-eb90-4be3-b652-5f85814e34d6",
+    "timestamp": "2026-12-20T08:25:55.874Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "engineering-cpi/plan.md#Settled",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Drop, report instead\": signedOff dropped, the commit's report naming a closed line with no sign-off (Settled)"
+  }
+}

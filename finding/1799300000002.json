@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "baa6c19e-ff9a-4be3-b5b9-6aed13fb3dda/decision/1",
+  "offset": 1799300000002,
+  "timestamp": "2026-12-20T06:26:34.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "baa6c19e-ff9a-4be3-b5b9-6aed13fb3dda",
+    "timestamp": "2026-12-20T06:26:34.000Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/wip/README.md#Waiting",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The human archived base-docs-package (moved to their account) and asked for the last task's loose ends"
+  }
+}

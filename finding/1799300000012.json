@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c90e61f7-ea2a-442a-a76b-04dd66cedfa2/correction/1",
+  "offset": 1799300000012,
+  "timestamp": "2026-12-20T07:50:31.704Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 31,
+    "event": "c90e61f7-ea2a-442a-a76b-04dd66cedfa2",
+    "timestamp": "2026-12-20T07:50:31.704Z",
+    "task": "task-manager-constraints",
+    "step": "plan",
+    "concerns": "haiccing/base-docs-hdlc/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"why set apart, it's another form of refusal, no?\"; the task leader had proposed that both commit paths set unplaced entries apart, against the just-settled \"the log never refuses\" and task-manager-refusals' \"the log appends without judging\""
+  }
+}
