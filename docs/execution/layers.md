@@ -43,7 +43,7 @@ own `CLAUDE.md` says where to look in it.
 - **CPI's changes in a task**: a task's changes to CPI's own pages, profiles and scripts are made in a layer of their own, `main-update/<label>`.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
-- **Merged at closure**: merged into `main` by hand, before the task's layer is closed.
+- **Merged at closure**: merged into `main` by hand, before the task's layer is closed, then the branch deleted, its content in `main`.
 - **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER` and `CPI_MODULE` naming the layer's builder and CPI module copies by absolute path.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_MODULE` the layer's module copy.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
@@ -165,6 +165,10 @@ the handover between them: `steps.md`, "The sides". What each can do:
 - **Cloud**: its git proxy refuses a branch deletion (close is
   local's); its `gh` lists no organisation (`sources-list.js` is
   local's).
+- **Cloud's own branch**: a branch the cloud session's environment has
+  it push to (`claude/<name>`), outside the task's layers, named in each
+  handover to local with whether it is in `main`; deleted by local with
+  `main-update/<label>`, once in `main`.
 - **Local writes a repository only in its own copy**, outside CPI, one
   tree, `<root>/<org>/<name>` (CPI at `<root>/splectrum/engineering-cpi`):
   synced with GitHub, the change applied, committed, pushed
