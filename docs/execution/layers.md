@@ -167,8 +167,8 @@ the handover between them: `steps.md`, "The sides". What each can do:
   local's).
 - **Cloud's own branch**: a branch the cloud session's environment has
   it push to (`claude/<name>`), outside the task's layers, named in each
-  handover to local with whether it is in `main`; deleted by local with
-  `main-update/<label>`, once in `main`.
+  handover to local with whether it is in `main`; the session's, not
+  the task's to delete (the session pushes it again while it lives).
 - **Local writes a repository only in its own copy**, outside CPI, one
   tree, `<root>/<org>/<name>` (CPI at `<root>/splectrum/engineering-cpi`):
   synced with GitHub, the change applied, committed, pushed
