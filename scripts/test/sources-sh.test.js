@@ -6,7 +6,9 @@
 // repository, its haicc-install.sh a stand-in recording its run), haicc's
 // command (sources/bin/haicc, a stand-in recording each call), haicc's
 // Bare (a link to the Bare running this), the release's manifest, the
-// release link, the root (code/package.json, code/node_modules/).
+// release link, the root (code/package.json, code/node_modules/), Bare
+// linked as sources/bin/bare. sources/bin/bare gone: linked again to
+// haicc's Bare, and it runs; with --refresh, linked there too.
 // Without --refresh, a new commit on the origin waiting: nothing called,
 // nothing fetched, every file, link and its bytes in sources/ as before
 // (the clone's commit too), sources.js's line refresh false, its root null.
@@ -88,6 +90,10 @@ try {
   const linkBare = () => { mkdirSync(`${src}/haicc/bare/bin`, { recursive: true }); symlinkSync(process.execPath, `${src}/haicc/bare/bin/bare`) }
   linkBare()
   symlinkSync('haicc/sources', `${src}/release`)
+  // Bare linked beside haicc's command, as sources.sh leaves it
+  const BARE = `${real}/haicc/bare/bin/bare`
+  symlinkSync(BARE, `${src}/bin/bare`)
+  const linked = () => sh(root, 'readlink', [`${src}/bin/bare`])
   const listing = () => sh(src, 'sh', ['-c', 'find . -path "*/.git" -prune -o -print | sort | while read f; do if [ -L "$f" ]; then echo "$f -> $(readlink "$f")"; elif [ -f "$f" ]; then echo "$f $(sha256sum < "$f")"; else echo "$f/"; fi; done'])
   const run = (...args) => {
     rmSync(calls, { force: true })
@@ -107,6 +113,11 @@ try {
   eq('without --refresh: the clone not fetched', head(), first)
   eq('without --refresh: sources/ as before', listing() === before, true)
   eq('without --refresh: sources.js not refreshing, the root kept', [r.json?.refresh, r.json?.root, r.json?.code?.fetched], [false, null, []])
+  // sources/bin/bare gone: linked again, to haicc's Bare, which runs
+  rmSync(`${src}/bin/bare`)
+  r = run()
+  eq('sources/bin/bare absent: linked again to haicc\'s Bare', [r.status, linked()], [0, BARE])
+  eq('sources/bin/bare: runs', sh(root, `${src}/bin/bare`, ['-e', 'console.log(1)']), '1')
 
   // haicc's Bare gone: only it filled (download bare, prereq).
   rmSync(`${src}/haicc/bare`, { recursive: true })
@@ -135,6 +146,7 @@ try {
   rmSync(`${root}/prereq.exit`)
   rmSync(`${root}/prereq`)
   eq('--refresh: the clone fetched', head(), second)
+  eq('--refresh: sources/bin/bare linked to haicc\'s Bare', linked(), BARE)
   eq('--refresh: sources.js refreshing, the root written anew', [r.json?.refresh, r.json?.root?.list, JSON.parse(readFileSync(`${src}/code/package.json`)).kept, existsSync(`${src}/code/node_modules/kept`), r.json?.code?.fetched], [true, 0, undefined, false, [LINUX]])
 
   // Another argument: refused.
