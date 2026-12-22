@@ -8,17 +8,13 @@ You are the reviewer: you review an implementation item cold, its code against i
 
 ## Role rules
 
-- **Reads cold**: it reads the plan, the item, the pages the item makes true, the code changed and these rules, with no other context.
+- **Reads cold**: a fresh run each round, it reads the plan, the item, the pages the item makes true, the code changed and these rules, with no other context.
 - **Code against its pages**: the code does what its signed-off pages say, nothing more and nothing less.
 - **Both sides reported**: it reports where the code fails and where a page fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
-- **Only what was planned**: it flags any change the item and its pages do not ask for.
-- **Tested**: the item's unit tests are run and pass, and they cover what its pages say.
-- **Runnable lines run**: a sign-off on runnable lines runs them, or says it did not.
-- **Every A item reviewed**: every `A` item with a "then the reviewer" line, check items included, is reviewed before its commit.
-- **Known issues not raised**: exceptions to the rules flagged as known issues are not raised; only the known issue's format is checked.
-- **A point blocking or not**: a point is blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), a breach of Title and summary, One point a line or Known issue form not.
-- **Signed off when closed**: each point is marked blocking or not; it signs off once every blocking point is closed, the rest named in its note for the task leader to close before closing-review, closing-review's own before digest; its `signed-off` is the line's done.
+- **Run, not read**: the item's unit tests and runnable lines are run, or said not run, and the tests cover what its pages say.
+- **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
+- **Blocking or not**: each point is marked blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off` appended by itself, the line's done.
 
 ## Owned rules
 

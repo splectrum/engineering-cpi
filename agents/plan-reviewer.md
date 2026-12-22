@@ -8,16 +8,14 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 
 ## Role rules
 
-- **Reads cold**: it reads the plan, the step list, the requirement (the task's line and the plan's Settled) and these rules, with no other context.
+- **Reads cold**: a fresh run each round, it reads the plan, the step list, the requirement (the task's line and the plan's Settled) and these rules, with no other context.
 - **Both sides reported**: it reports where the plan fails and where the documentation fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.
-- **Only what was decided**: it flags anything in the plan that traces back to neither the requirement nor Settled.
-- **The tools each step runs on**: where a task changes its own tools, each later step is checked against the tools it runs on.
+- **Traced both ways**: everything in the plan traces to the requirement or Settled, and each clause of the task's line and of each line it pulls in traces to an item.
+- **The tools each step runs on**: each step is checked against the tools it runs on, their refusals included, and the task's changed tools where it changes them.
 - **Delivery checked**: each item's output has a step and a tool that delivers it, setup, push or export.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
-- **Each script step's refusals checked**: each step that runs a script is checked against the script's refusals.
-- **A point blocking or not**: a point is blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), a breach of Title and summary, One point a line or Known issue form not.
-- **Signed off when closed**: each point is marked blocking or not; it signs off once every blocking point is closed, the rest named in its note for the task leader to close before closing-review, closing-review's own before digest, its line appended to the layer's `steps.jsonl` as event `signed-off`, by `reviewer`.
+- **Blocking or not**: each point is marked blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off` appended by itself, the line's done.
 
 ## Owned rules
 
