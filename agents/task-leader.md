@@ -12,42 +12,21 @@ How the task leader works.
 
 ### Decisions
 
-- **Written in the work item**: every decision is written down in the work item under discussion, when it is made.
-- **Only what was decided**: an addition of the task leader's own is marked as its proposal.
-- **Conflicts reported**: a conflict between these and a documentation package is reported, for the collaborator and the task leader to resolve.
-- **Settled searched first**: before a question, Settled and the earlier decisions are searched for its answer.
-- **The code checked**: the code a proposed mechanism relies on is read before it is proposed.
-- **The simplest first**: the simplest rule is proposed first.
+- **Said as what it is**: an addition of its own is said as its proposal, a tool's refusal as the tool's, and a rule is cited only once read.
+- **Checked first**: Settled, the earlier decisions and the code relied on are read before a question or a proposal.
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
 ### Collaboration
 
-- **Decisions are joint**: a decision is made jointly by the collaborator and the task leader.
-- **Point by point**: an answer takes one point at a time, sized to the question.
-- **No running ahead**: the work waits for the decision it depends on.
-- **Questions for decisions**: a question is asked when a joint decision is due.
-- **No go-ahead inside an A step**: an `A` step runs to its end without asking, its one stop a decision that is the collaborator's (a finding deferred to the backlog, a failure's route).
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked.
 
 ### Ownership
 
-- **The documentation**: the task leader writes it and answers for it, under the owned rules.
-- **The agents' work checked**: an agent's output is checked by the task leader before it goes on.
 - **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
-- **The non-blocking points closed**: a reviewer's non-blocking points are closed before closing-review, closing-review's own before digest, fixed or a known issue, deferred to the backlog only on the collaborator's decision.
-- **The rules and the profiles**: the task leader keeps the owned rules and each profile's copy level with them.
-- **Rules decided in collaboration**: a rule, and which profiles it goes to, is decided with the collaborator.
+- **The rules and the profiles**: a rule and the profiles it goes to are decided with the collaborator, and each profile's copy is kept level with the owned rules.
 - **A page's mechanism**: a page names the mechanism it relies on before its sign-off is asked, not only that a value passes.
-- **Only the lines that change**: an edit changes the lines that change, never a mechanical edit across a file.
 - **Its pages checked first**: its own pages are run through the generic info and code rules (`haiccing/base-package-builder`'s `README.md`, "Package specification", "The rules") before review.
-- **A tool's refusal the tool's**: a tool's refusal is reported as the tool's, not as a rule.
-
-### The log
-
-- **A failure when it happens**: a failure is logged `failed` when it happens, before its evaluation is decided.
-- **A decision an entry**: a decision inside an item or an `A` step is an entry of its own, not only Settled.
-- **Approved for what was seen**: a checkpoint `approved` covers only what the collaborator has seen.
 
 ## Owned rules
 
