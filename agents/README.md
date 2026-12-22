@@ -29,4 +29,4 @@ to this folder.
 - `hydrator.md`: a defined set of distilled documentation written out in prose.
 - `implementer.md`: a settled plan carried out (its items' lines) from the plan and the rules alone; a conflict back to design, never worked around.
 - `researcher.md`: the research still needed after a task's documentation, the pieces brought together, the boundaries named; no design.
-- `reviewer.md`: an implementation item's code read cold against its signed-off pages and the rules; where the code or a page fails.
+- `reviewer.md`: an implementation item or a whole task read cold, its code against its signed-off pages and its pages against the plan, and the rules; where the code or a page fails.
