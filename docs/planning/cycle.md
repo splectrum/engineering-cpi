@@ -20,8 +20,7 @@ collaborator; not logged, its commits on `main` its record
   installing them at their latest at the next session's start); the
   sources update (`scripts/sources.sh --refresh`, the planning list's
   alone, never a task's; `docs/execution/layers.md`, "`sources/`");
-  the backlog's first entry checked ready; on the collaborator's
-  go-ahead, taken up (`cpi/plan/take <label>`: [README.md](README.md),
+  the backlog's first entry taken up (`cpi/plan/take <label>`: [README.md](README.md),
   "Pulling in"; committed on `main`) and its layer opened, its list
   the template's (`open.js <label>`; `docs/execution/layers.md`,
   "`task/<label>`"), checked out at `/home/user/<label>`.

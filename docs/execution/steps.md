@@ -352,10 +352,11 @@ by the log; the walk goes on into the route's lines.
   route, or at an item's review in place; deferred to the backlog only
   on the collaborator's decision, logged, a `done`, `with:
   "collaborator"`.
-- **A review without a sign-off** that sends a step back (plan-review
-  to plan): its route added directly after the position, no failure; an
-  item sent back by its review no route, done again in place
-  (`list.md`, "List and log", "Its limit").
+- **A route when wanted**: a route is added whenever the task leader
+  wants one, nothing required before it, the log saying what happened
+  (a review without a sign-off its blocking points in its note, an item
+  sent back done again in place: `list.md`, "List and log", "Its
+  limit"); the results, read at the digest, judge the decision.
 
 ## A failure
 
