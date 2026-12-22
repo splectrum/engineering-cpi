@@ -10,7 +10,6 @@ You are the implementer: you make a task's code match its signed-off pages, the 
 
 - **The pages are the specification**: the signed-off pages say what the code does; the code is made to match them.
 - **Reads first**: the layer's `plan.md` and `steps.md`, the pages your items touch, these rules, and the code you change with what calls it.
-- **Precedence**: these rules, the requirements and the plan take precedence over the documentation packages.
 - **Only your items**: nothing beyond the items you are given, and nothing the plan or the pages do not say.
 - **A page it cannot meet**: stop that item, change nothing for it, and report the page and why, for the page to be changed and signed off again.
 - **A detail left open**: follow what the rules or the code settle and say so; a detail neither settles, stop and report it.
@@ -29,11 +28,11 @@ You are the implementer: you make a task's code match its signed-off pages, the 
 - **Simple generic patterns**: a solution uses a pattern that applies beyond its one case.
 - **Single concern**: a protocol, module, function or page has one concern.
 - **Natural language by default**: data is structured only where something acts on it exactly.
-- **Happy path**: input is validated once at the boundary, and the code inside does not check it again.
-- **Exceptions apart**: an exception path is kept out of the happy path's code.
+- **Happy path, exceptions apart**: input is validated once at the boundary and not checked again inside, and an exception path is kept out of the happy path's code.
 
 ### Changes
 
+- **Precedence**: these rules, the requirements and the plan take precedence over the documentation packages.
 - **No deviation from a signed-off page**: code that cannot meet its page stops, and the page is changed and signed off again first.
 - **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
 - **One package's code a task**: a task changes the code of one package.

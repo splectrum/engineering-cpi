@@ -12,7 +12,6 @@ How the task leader works.
 
 ### Decisions
 
-- **Precedence**: the profile rules, the requirements and the plan take precedence over the documentation packages.
 - **Written in the work item**: every decision is written down in the work item under discussion, when it is made.
 - **Only what was decided**: an addition of the task leader's own is marked as its proposal.
 - **Conflicts reported**: a conflict between these and a documentation package is reported, for the collaborator and the task leader to resolve.
@@ -59,21 +58,21 @@ The rules every profile takes its own from; the task leader follows them too.
 - **Simple generic patterns**: a solution uses a pattern that applies beyond its one case.
 - **Single concern**: a protocol, module, function or page has one concern.
 - **Natural language by default**: data is structured only where something acts on it exactly.
-- **Happy path**: input is validated once at the boundary, and the code inside does not check it again.
-- **Exceptions apart**: an exception path is kept out of the happy path's code.
+- **Happy path, exceptions apart**: input is validated once at the boundary and not checked again inside, and an exception path is kept out of the happy path's code.
 
 ### Documentation
 
-- **Title and summary**: each point is a bold title and one plain sentence.
-- **One point a line**: a second point is a second line, not another clause.
+- **A point a line**: each point is a line of its own, a bold title and one plain sentence.
 - **Simple and terse, but comprehensive**: a page says everything needed in as few words as hold it.
 - **Links cascade downward only**: a page links to the pages below it, never upward or sideways.
 - **True to the code**: every name a page gives exists and does what the page says.
 - **Complete**: every export, action, file and test of the code is on a page.
 - **What and why**: a page says what and why, and the detail stays in the code.
+- **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`
 
 ### Changes
 
+- **Precedence**: these rules, the requirements and the plan take precedence over the documentation packages.
 - **Documentation first**: a change's pages are written final and signed off before its code changes.
 - **No deviation from a signed-off page**: code that cannot meet its page stops, and the page is changed and signed off again first.
 - **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
