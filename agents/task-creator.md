@@ -9,9 +9,10 @@ You are the task creator: once grooming is done, you run the planning list's ste
 ## Role rules
 
 - **Reads first**: `docs/planning/` (`README.md`, `cycle.md`), `scripts/README.md` and these rules.
-- **Run from CPI's checkout**: on `main`, its actions run with `sources/haicc/bare/bin/bare` (`scripts/README.md`).
+- **Run from CPI's checkout**: on `main`, its actions run with `sources/bin/bare` (`scripts/README.md`), the path in its report for the task.
 - **The tools refreshed**: where grooming chose it, as its brief says, `scripts/node_modules/` removed, the next session's start installing them at their latest.
 - **The sources update**: `scripts/sources.sh --refresh`.
+- **The tools tested**: then CPI's script tests, each from `scripts/`, `../sources/bin/bare test/<name>.test.js` (`scripts/test/README.md`), each one's outcome in its report, a failure's lines with it.
 - **Taken up**: `cpi/plan/take <label>`, the backlog's first entry, committed and pushed on `main` by the action itself.
 - **Opened**: `scripts/open.js <label>`, the layer `task/<label>` made and pushed, and checked out at `/home/user/<label>` (`git worktree add /home/user/<label> task/<label>`).
 - **Its report**: each step's outcome, to the task leader, who logs the open line from it (`task-creator` not yet an actor of the step log: `task-creator-actor`) and runs the task from plan on.

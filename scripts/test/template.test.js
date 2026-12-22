@@ -22,7 +22,7 @@ const { readList, routeOf, isCommit, named, signs } = await moduleOf()
 const file = new URL('../../model-task/steps.md', import.meta.url).pathname
 // the list's lines, in order, by label, each its number (none: '')
 const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['integrate', '13'], ['release', '14'], ['push-request', '14.1'], ['ripple', '15'], ['commit', ''], ['digest', '16'], ['commit', ''], ['main-update-merge', ''], ['close', '']]
-const C = ['plan', 'plan-review', 'items', 'closing-review', 'digest']
+const C = ['plan']
 const LOCAL = ['push', 'integrate', 'release', 'push-request', 'ripple', 'main-update-merge', 'close']
 const SIGNS = ['plan-review', 'items', 'closing-review']
 
