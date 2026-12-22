@@ -25,9 +25,9 @@
 // git's empty tree, again nothing; base-docs-empty --also --new, its copy
 // empty, its base the empty tree. update.js: base-b, no modules/ and no
 // base, nothing; base-a, its moved-on module replaced by the builder's
-// bundle/module-update, its base its main; other test files stopped by the
+// package/module-update, its base its main; other test files stopped by the
 // builder, named; base-c: --bases, its base package's base recorded; its
-// base folders brought up by bundle/base-update, the folder it owns and its
+// base folders brought up by package/base-update, the folder it owns and its
 // root's files kept, the base package's base kept as --bases recorded it;
 // again the same, none recorded then, its main recorded.
 // base-b made in the task (a clone of base-a's module, its principal
@@ -194,7 +194,7 @@ try {
   git(root, 'init', '-q', '--bare', '-b', 'main', `${root}/origins/${NEW}`)
 
   // update.js: base-b, no modules/ and no base, nothing; the builder moved
-  // on, base-a's copy replaced by the builder's bundle/module-update, its
+  // on, base-a's copy replaced by the builder's package/module-update, its
   // base its main.
   r = ok('update.js base-b', bare(layer, 'update.js', 'haiccing/base-b'))
   eq('base-b: no modules and no base, nothing', r.json, { package: 'haiccing/base-b', moved: [], noteRemoved: false })
@@ -214,7 +214,7 @@ try {
   else has('update.js, other test files, stopped', r.err, 'Stopped: pear-full-square/base-package-builder, a file added or removed under its test/')
   rmSync(`${layer}/workspace/haiccing/base-a/modules/pear-full-square/base-package-builder/test`, { recursive: true, force: true })
   // base-c: its base package's base recorded with --bases; its base folders
-  // brought up by the builder's bundle/base-update, the folder it owns and
+  // brought up by the builder's package/base-update, the folder it owns and
   // its root's files kept, the base package's base recorded; again the same.
   ok('setup.js base-c', bare(layer, 'setup.js', 'haiccing/base-c'))
   r = ok('update.js base-c --bases', bare(layer, 'update.js', 'haiccing/base-c', '--bases'))

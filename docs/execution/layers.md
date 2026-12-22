@@ -205,15 +205,15 @@ update, before a task (`scripts/sources.sh --refresh`;
   `scripts/sources.json` from its own latest release, through haicc's
   download (`haicc/packages`), one without a release skipped, said;
   the organisation's manifest composed from their entries; never
-  written by a task;
+  written by a task; a package compared with its release directly, file
+  by file, no build (`base-package-builder`'s `package/diff`, through
+  `scripts/action.js`);
   haicc's list of source folders pruned after a task by the planning
   list (`scripts/sources-prune.sh`; `docs/planning/cycle.md`).
 - `platform-state/`: the Platform State Report's records, plain JSON
   (`state.json`) and its Markdown (`report.md`), read from `code/` and
   `haicc/pins`; written anew by `scripts/platform-state.js` when run, a
   working folder, no state.
-- `build/`: a build from `code/`, compared with the release
-  (`base-package-builder`'s `bundle/diff`, through `scripts/action.js`).
 - `npm/`: npm's cache of the root's third-party code, a tarball
   checked by npm at its fetch; a GitHub entry's repository in
   `github/<org>/<repo>`, its default branch (`scripts/lib/third-party.js`;

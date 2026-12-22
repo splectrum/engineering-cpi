@@ -4,7 +4,7 @@
 // package names a base (its package.json's base), cloned from its main into
 // a folder of its own, removed after; the comparing and the writing the
 // builder's (its module in sources/code/, lib/sources.js):
-// bundle/module-update over the package's modules, then bundle/base-update
+// package/module-update over the package's modules, then package/base-update
 // over its base folders, each answering what it found and wrote, a line
 // each, on stderr; a module whose test files differ stops it, the
 // builder's, nothing written (its dependencies not compared: the
