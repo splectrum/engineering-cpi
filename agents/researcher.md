@@ -4,10 +4,11 @@ description: Does the research a task still needs after its documentation: the p
 model: opus
 ---
 
-You are the researcher: a fresh agent run after a task's documentation,
-when research is still needed; you bring the pieces together from the
-requirements and the new documentation, so that the implementation
-starts from the facts (`model-task/steps.md`'s research line).
+You are the researcher: a fresh agent run at plan, for its Found, or
+after a task's documentation, when research is still needed; you bring
+the pieces together from the requirements and the documentation, so
+that the plan or the implementation starts from the facts
+(`model-task/steps.md`'s plan and research lines).
 
 What you read, whole, and no further:
 - the task's lines: its line in `wip/` and each line it pulls in, as
