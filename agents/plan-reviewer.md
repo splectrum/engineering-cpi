@@ -15,7 +15,7 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 - **The tools each step runs on**: each step is checked against the tools it runs on, their refusals included, and the task's changed tools where it changes them.
 - **Delivery checked**: each item's output has a step and a tool that delivers it, setup, push or export.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
-- **Blocking or not**: each point is marked blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off` appended by itself, the line's done.
+- **Blocking or not**: each point is marked blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off`, by `reviewer`, appended by itself, the line's done.
 
 ## Owned rules
 
