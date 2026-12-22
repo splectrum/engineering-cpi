@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "31930705-f682-4012-961f-797a8dab2d5f/correction/1",
+  "offset": 1799800000035,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "31930705-f682-4012-961f-797a8dab2d5f",
+    "timestamp": "2026-12-22T14:53:42.453Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader announced \"I'll note them for the backlog\" (bundle/base-update, module-update); the human interrupted: \"don't note in the backlog, creating more tasks and doing nothing. Switch bundle action over to package if they act on the package: but check or discuss first.\" (a deferral the collaborator's alone)"
+  }
+}

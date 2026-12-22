@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "47857a7d-8dfa-4011-9c8b-2d889517359f/slip/1",
+  "offset": 1799800000048,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "47857a7d-8dfa-4011-9c8b-2d889517359f",
+    "timestamp": "2026-12-22T15:35:35.679Z",
+    "task": "builder-layout",
+    "step": "dispatcher-page",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Each documentation item's first round without a sign-off logged `failed` (dispatcher-page 15:35:36, package-protocol-page 15:39:51, links-page 15:42:03, \"taken in at the item's review\"), no evaluation after any: an item sent back by its review is done again in place, no failure. No one reacted. Test: the same refusal of `failed` on a review line"
+  }
+}

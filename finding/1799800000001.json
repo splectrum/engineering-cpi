@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a7be261a-24f9-478e-b10b-68f066076919/slip/1",
+  "offset": 1799800000001,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "a7be261a-24f9-478e-b10b-68f066076919",
+    "timestamp": "2026-12-22T13:00:06.021Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Before the grooming the task leader skipped the planning list's sources update (scripts/sources.sh --refresh), reading it as done: \"Checking where the planning list stands\" then \"the session start already brought sources/ up to date\" (13:00:06), from sources/session.log's last line, written 2026-12-12; no refresh ran before cpi/plan/take at 14:18. The same slip as segment 35's; its tool side is plan-take-sources-check. Test: cpi/plan/take refusing when sources/ was not refreshed since the last task's close."
+  }
+}

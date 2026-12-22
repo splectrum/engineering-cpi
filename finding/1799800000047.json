@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3af1d2c1-f166-45ed-bac2-7e6bb4992b29/slip/1",
+  "offset": 1799800000047,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "3af1d2c1-f166-45ed-bac2-7e6bb4992b29",
+    "timestamp": "2026-12-22T15:29:47.038Z",
+    "task": "builder-layout",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/An exception from Settled",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 4's brief added an exclusion to the plan reviewer's Blocking or not that neither the profile nor Settled gave: \"or a detail the plan's documentation items settle at their writing\"; round 4 signed off. Test: as for the researcher's brief"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0a25811a-0db5-481a-a360-7c0523a4dfe6/decision/1",
+  "offset": 1799800000008,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "0a25811a-0db5-481a-a360-7c0523a4dfe6",
+    "timestamp": "2026-12-22T13:43:04.876Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/digester.md#Role rules/The profiles judged",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"put rule 9 back for digester, that was a misunderstanding. What about changing it to: Aim for minimum number of rules, recommend amendments if possible.\": the human had read the task leader's two-matter turn (13:38) as rule 9 removed (it was not); the rule's new wording the human's (base-docs-hdlc, Point by point, briefly: one question at a time)"
+  }
+}

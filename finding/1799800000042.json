@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "39d07d28-a2e5-4fbd-b490-72274a486a4a/slip/1",
+  "offset": 1799800000042,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "39d07d28-a2e5-4fbd-b490-72274a486a4a",
+    "timestamp": "2026-12-22T15:14:27.662Z",
+    "task": "builder-layout",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Plan-review rounds 1-3, each without a sign-off, logged `failed` by `reviewer` (15:14:28, 15:27:15, 15:29:37) with no evaluation and no route: the rule wants the route plan, commit, plan-review added after the position and no failure; the rounds' fixes committed by plain git (8c4bcff, 5c9f3b2, b880ec1), outside the list's commit lines. No one reacted; cpi/task/next was not run until the sign-off, so the walk never said the evaluation. Test: cpi/task/log refusing `failed` on a line whose action names `the reviewer`, saying the route instead"
+  }
+}

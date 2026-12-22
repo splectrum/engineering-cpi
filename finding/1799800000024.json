@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bb63f3e7-ae2f-44a3-8e67-e57d184c3701/slip/1",
+  "offset": 1799800000024,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "bb63f3e7-ae2f-44a3-8e67-e57d184c3701",
+    "timestamp": "2026-12-22T14:22:18.010Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/An exception from Settled",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The researcher's brief took an exception to researcher.md (\"a fresh agent run after a task's documentation\"): \"One difference from its usual timing: there is no new documentation yet\", from no Settled entry (none existed). The second such brief in two segments. Test: cpi/task/log refusing a `done` by an agent whose brief's profile exceptions name no Settled number (or the brief template carrying a Settled field, empty meaning none)"
+  }
+}

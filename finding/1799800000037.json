@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ecab49f8-1c34-4af8-beb9-9d1213df9199/correction/1",
+  "offset": 1799800000037,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "ecab49f8-1c34-4af8-beb9-9d1213df9199",
+    "timestamp": "2026-12-22T14:59:22.641Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Build state in the package, runtime state in the bundle",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader said bundle/diff compares two bundles by building first, citing the owned rule as \"done by building first\"; the human: \"not going forward. And the reason you give is a bad one / Doesn't include the bundle all there is in a package?\" (the rule: a comparison of what is released is the package against the bundle)"
+  }
+}

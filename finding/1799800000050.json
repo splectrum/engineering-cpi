@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c2406d3a-4de6-4b12-932e-8f883ed71e57/slip/1",
+  "offset": 1799800000050,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "c2406d3a-4de6-4b12-932e-8f883ed71e57",
+    "timestamp": "2026-12-22T16:29:58.019Z",
+    "task": "builder-layout",
+    "step": "include-generator",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The implementer's code left dispatcher/main.js out of include.js against the signed-off page (\"every own .js file\"), \"a narrow reading ... the reviewer should confirm\", instead of stopping; the task leader then amended the page after the code (\"I amended the page instead of letting the code deviate\"), signed off only by the code item's reviewer as \"a needed refinement\": the page was not changed and signed off again first. Named by the task leader in-session at 17:33. Test: the item's reviewer refusing a sign-off when a page under docs-review's sign-off changed in the item's diff, the page sent to a docs review first"
+  }
+}

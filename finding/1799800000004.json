@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "769804e4-a636-433b-8681-6a528ac0e75e/decision/1",
+  "offset": 1799800000004,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "769804e4-a636-433b-8681-6a528ac0e75e",
+    "timestamp": "2026-12-22T13:32:43.011Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/See also",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed moving the docs reviewer's See also rule to the owned rules; the human decided otherwise: \"See also is generated content and should have a package test. I should be generated from the package data\""
+  }
+}

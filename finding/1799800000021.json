@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f7fae4f7-cc6e-462b-b478-aae47af0981b/correction/1",
+  "offset": 1799800000021,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "f7fae4f7-cc6e-462b-b478-aae47af0981b",
+    "timestamp": "2026-12-22T14:17:37.286Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader gave \"the task leader's own rule is to shrink when a scope grows\" for splitting the builder tasks; the human: \"that is the wrong reason - it only grows the backlog. it is not scope growth but multi concern\" (Shrinking proposed is about a second review round's seam)"
+  }
+}

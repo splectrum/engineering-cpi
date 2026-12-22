@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "423c93a1-c8b6-4705-993c-2d1ca0321837/correction/1",
+  "offset": 1799800000019,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "423c93a1-c8b6-4705-993c-2d1ca0321837",
+    "timestamp": "2026-12-22T14:07:29.679Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed taking up implementation-items-autonomy as a task; the human: \"do we really have to run a task to chain a few transitions?\": a default changes on the template alone (0e04afe)"
+  }
+}

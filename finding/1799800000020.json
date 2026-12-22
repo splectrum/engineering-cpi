@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a8fd1d87-5e22-4467-87d9-40a90913a4d0/decision/1",
+  "offset": 1799800000020,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "a8fd1d87-5e22-4467-87d9-40a90913a4d0",
+    "timestamp": "2026-12-22T14:10:51.325Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human set the template's directives: \"plan: yes; plan-review: only if there are persistent issues, plan faults; step 9: only when needed\": plan the one C step (112b5e0)"
+  }
+}

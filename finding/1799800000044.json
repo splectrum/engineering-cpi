@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6be87d32-1cbc-49ec-9d08-04fb4cf800a4/correction/1",
+  "offset": 1799800000044,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "6be87d32-1cbc-49ec-9d08-04fb4cf800a4",
+    "timestamp": "2026-12-22T15:21:40.405Z",
+    "task": "builder-layout",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader asked whether to include the pilot judged test though Settled 1 had the tests' concern a task apart (the human's grooming split at 14:17); the human: \"is the test implementation part of this task?\" (Settled 13)"
+  }
+}

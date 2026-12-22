@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "24fac5e1-f13f-446e-9562-cc0810eaecad/correction/1",
+  "offset": 1799800000030,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "24fac5e1-f13f-446e-9562-cc0810eaecad",
+    "timestamp": "2026-12-22T14:48:49.902Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/README.md#Package specification/Package self-containment, at build time",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader kept the packages not yet naming a base as a limit and proposed the base's mapping read at run time beside the package's own; the human: \"we can't get to the other packages because we are bogged down in these changes, that is the only reason. Furthermore, packages are self-contained - this is a wrong question.\""
+  }
+}

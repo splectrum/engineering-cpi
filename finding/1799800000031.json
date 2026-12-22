@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a033b87f-8b20-43dc-bcca-7f78ecaf1699/correction/1",
+  "offset": 1799800000031,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "a033b87f-8b20-43dc-bcca-7f78ecaf1699",
+    "timestamp": "2026-12-22T14:49:39.617Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"have you read the builder documentation before starting this discussion?\" and \"Shouldn't you always do it to know what you are dealing with?\" (14:50:06): the task leader had relied on the researcher's summary; once read, four of its five design questions were answered by the builder's pages (the base's mapping, the `/` forms, Links, the format written in)"
+  }
+}

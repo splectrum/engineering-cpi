@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "672f16e7-f1bc-4167-80e2-f6e4b100ce68/correction/1",
+  "offset": 1799800000029,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "672f16e7-f1bc-4167-80e2-f6e4b100ce68",
+    "timestamp": "2026-12-22T14:47:23.760Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed a new dispatcher module every package carries; the human: \"strange question: what is the builder package for?\": the builder's README, its first line, \"the base of every package\""
+  }
+}

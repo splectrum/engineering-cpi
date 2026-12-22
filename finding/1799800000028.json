@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "88ff30d7-137c-4d98-9c1f-8b72088b3ac7/decision/1",
+  "offset": 1799800000028,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "88ff30d7-137c-4d98-9c1f-8b72088b3ac7",
+    "timestamp": "2026-12-22T14:46:27.913Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/modules/pear-full-square/base-package-builder/README.md#The dispatcher",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against the task leader's proposal that the reporting code stay inlined, the human: \"with the include file main only needs to import what it needs (and so do other files) - normal code\" (Settled 5)"
+  }
+}

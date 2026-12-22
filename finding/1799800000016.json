@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "047b297a-bf22-4b27-8aae-0832d5e2c78f/approval/1",
+  "offset": 1799800000016,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "047b297a-bf22-4b27-8aae-0832d5e2c78f",
+    "timestamp": "2026-12-22T14:00:36.061Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human approved recording the profile decisions in line 1 and going on with its other points: \"Record then continue\" (15e7f7d)"
+  }
+}

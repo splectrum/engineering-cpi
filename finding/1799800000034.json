@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8550a892-4d2e-49b3-aaf5-40fa9b429029/correction/1",
+  "offset": 1799800000034,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "8550a892-4d2e-49b3-aaf5-40fa9b429029",
+    "timestamp": "2026-12-22T14:52:32.976Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After reading the pages the task leader leaned to all three actions in `bundle`, reopening Settled 3; the human: \"where is the concern?\" (14:52:05), then \"the actions operate on the package, so ... ?\": Settled 3 stood"
+  }
+}

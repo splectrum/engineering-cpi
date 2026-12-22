@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9a9dd9ac-d14f-46ac-875e-1eab041d7d7c/slip/1",
+  "offset": 1799800000049,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "9a9dd9ac-d14f-46ac-875e-1eab041d7d7c",
+    "timestamp": "2026-12-22T15:37:49.752Z",
+    "task": "builder-layout",
+    "step": "package-protocol-page",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader logged package-protocol-page done without running the generic info rules on its pages; the review's B1: four one-liners over 120 characters, which the generic info test checks; item 3's M/test/test/README.md (159) then passed item 3's review and was caught by item 4's implementer. Named by the task leader itself in-session at 17:33 (\"failed its first review on checks I could have run myself first\"). Test: a documentation item's `done` refused while the package's /test/info fails"
+  }
+}

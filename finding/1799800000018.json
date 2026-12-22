@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "366d8bc6-8ab1-43e8-af3b-ea19256b24e0/correction/1",
+  "offset": 1799800000018,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "366d8bc6-8ab1-43e8-af3b-ea19256b24e0",
+    "timestamp": "2026-12-22T14:05:36.792Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked again for a go-ahead on edits of a point the human had just decided (\"Shall I make those edits and push them to main?\"), the human: \"I want you to do work, not run a bureaucracy\""
+  }
+}

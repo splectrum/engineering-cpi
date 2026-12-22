@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "591bbcf9-efa8-4673-9e2a-4488a1f7c3bf/question/1",
+  "offset": 1799800000053,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "591bbcf9-efa8-4673-9e2a-4488a1f7c3bf",
+    "timestamp": "2026-12-22T17:07:43.079Z",
+    "task": "builder-layout",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "At the handover the task leader ended with the bold instruction for local, then asked \"Shall the local steps run now?\": push to ripple are A lines, local's run documented"
+  }
+}

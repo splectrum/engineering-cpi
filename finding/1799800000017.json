@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c45a8d78-3971-463b-904e-0883011dc26c/decision/1",
+  "offset": 1799800000017,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "c45a8d78-3971-463b-904e-0883011dc26c",
+    "timestamp": "2026-12-22T14:05:09.111Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed a new form for logging a profile's set-off; the human: \"why needed? you run the profiles that are there, no?\": the set-off dropped from the template, steps.md and list.md (2597dab)"
+  }
+}

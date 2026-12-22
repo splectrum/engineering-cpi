@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a5869123-7391-4570-bd29-77b385dcb955/decision/1",
+  "offset": 1799800000039,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "a5869123-7391-4570-bd29-77b385dcb955",
+    "timestamp": "2026-12-22T15:02:36.834Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/wip/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"yes, package/diff against the release bundle\": diff moved to `package`, comparing the package with its release bundle, no build (Settled 7)"
+  }
+}

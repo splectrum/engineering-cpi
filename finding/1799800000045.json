@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e9b12892-0277-4d17-a1cd-0710f45e1750/correction/1",
+  "offset": 1799800000045,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "e9b12892-0277-4d17-a1cd-0710f45e1750",
+    "timestamp": "2026-12-22T15:23:54.155Z",
+    "task": "builder-layout",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/Blocking or not",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On round 1's blocking points (packages not yet naming a base, what flows from outside): \"The issues that were raised were nonsense and looking for problems. To raise it as blocking points is unacceptable, we never get anything done this way\"; the rule then let a point blocking on 'incomplete' without the pages, the reviewer not reading them (Reads cold)"
+  }
+}

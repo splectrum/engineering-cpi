@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e3963170-75d6-447d-9cfc-45c48229ce76/slip/1",
+  "offset": 1799800000032,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "e3963170-75d6-447d-9cfc-45c48229ce76",
+    "timestamp": "2026-12-22T14:50:14.649Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/The rules and the profiles",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Corrected for not reading the documentation, the task leader amended its own Checked first on main, its wording, unasked: \"I'm amending the rule now, rather than adding a new one\" (c9380dd); base-docs-hdlc's Check before asking already named the documentation. No one reacted. Test: a profile's commit on main refused (a pre-push check on agents/) without a `The collaborator:` line quoting the human's words"
+  }
+}

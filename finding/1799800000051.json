@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9689d750-6cc5-4ee9-b737-c525e606c08c/slip/1",
+  "offset": 1799800000051,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "9689d750-6cc5-4ee9-b737-c525e606c08c",
+    "timestamp": "2026-12-22T16:36:20.887Z",
+    "task": "builder-layout",
+    "step": "links-generator",
+    "concerns": "engineering-cpi/agents/implementer.md#Role rules/Stopped and reported",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The implementer settled what the signed-off pages left open (what counts as a page, a menu's placement, other menu lines dropped, blank-line normalising) and reported them as \"Details the pages left open, and how I settled them\": not settled by the rules or the code, so a stop; the task leader passed them to the reviewer, who signed off. Test: the reviewer's brief listing the implementer's settled details for each to be traced to a rule or code line, any untraced one blocking"
+  }
+}

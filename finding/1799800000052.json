@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9f1677b4-d1a4-4913-8de3-12fab3dd1531/slip/1",
+  "offset": 1799800000052,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "9f1677b4-d1a4-4913-8de3-12fab3dd1531",
+    "timestamp": "2026-12-22T17:05:19.786Z",
+    "task": "builder-layout",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Closing-review ran with docs-review's non-blocking points still standing in the package: protocols/package/README.md's Concepts lists main.js as generated output against the module's \"Copied, not generated\" (N1), and the structure table's dispatcher/ row still \"from its base\" (N4); closing-review signed off. Test: closing-review's brief listing every sign-off's non-blocking points with each one's closure, an open one blocking"
+  }
+}

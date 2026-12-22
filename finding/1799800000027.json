@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "67fff401-5259-4086-9674-0fef59d5c5c4/decision/1",
+  "offset": 1799800000027,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "67fff401-5259-4086-9674-0fef59d5c5c4",
+    "timestamp": "2026-12-22T14:44:06.729Z",
+    "task": "builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"you build it with the current tools from bundle until package is fully tested. Then test a pre-release bundle of the new code before the switch\" (Settled 4, item pre-release-proof)"
+  }
+}

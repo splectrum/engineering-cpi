@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8dc6951d-84c2-4848-b43e-87e79b872135/slip/1",
+  "offset": 1799800000055,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "event": "8dc6951d-84c2-4848-b43e-87e79b872135",
+    "timestamp": "2026-12-22T17:33:05.616Z",
+    "task": "builder-layout",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/digest.md#The two digests",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader listed its own digest's main findings in the session (\"Mine: I'm drafting my own findings ... The main ones: ...\") 17 s after briefing the fresh digester, whose transcript holds the message: neither is to be shown the other's while digesting. The fresh digester read it after placing most of its findings. Test: the fresh digester's brief naming its last event, the event that launched it, nothing after it read"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/36",
+  "offset": 1799800000000,
+  "timestamp": "2026-12-22T17:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 36,
+    "start": "2026-12-22T12:59:35.471Z",
+    "end": "2026-12-22T17:33:05.616Z",
+    "tasks": [
+      "builder-layout"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "dispatcher-page",
+      "package-protocol-page",
+      "links-page",
+      "docs-review",
+      "package-protocol",
+      "fixed-main",
+      "include-generator",
+      "links-generator",
+      "builder-rebuilt",
+      "pre-release-proof",
+      "package-test",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "8dc6951d-84c2-4848-b43e-87e79b872135",
+    "summary": "After a /clear, the grooming: the last digest's recommendation taken profile by profile, the human deciding each and, at the human's correction, the edits made on main as it went, not in a task: the reviewer reviewing all against what it answers to with every Documentation rule, the docs reviewer's See also rule dropped for see-also-generator, the digester's rule 9 aiming for the fewest rules, the profile set-off dropped on \"do work, not run a bureaucracy\"; the template's defaults changed on main (implementation items A, then plan the one C step); the builder lines merged under builder-layout, one concern, the dispatcher, the task leader's shrink reason corrected; the sources update skipped on a stale session log. Taken up and opened. At plan a researcher run on an exception to its profile before the task leader had read the builder's pages; the human led the design (the include file committed, a package protocol, normal code, built with the current tools and proved before the switch) and caught the unread documentation, after which Checked first and the template's plan line were amended, the former by the task leader unasked; a Settled point written in the human's name withdrawn on \"we were discussing\"; plan approved. Plan-review took four fresh rounds: the first's points, answered by the pages, relayed to the human as plan faults and called nonsense, the reviewers' Reads cold and Blocking or not then rewritten by the task leader on main; each review round without a sign-off, and each documentation item's first round, logged failed, with no route or evaluation. Three documentation items and docs-review, then six implementation items by the implementer and the reviewer: one page amended after its code deviated, one item's open details settled by the implementer. The pre-release proof, package-test (the switch) and closing-review signed off, two of docs-review's points still open; the handover to local; local's push to ripple relayed back; the digest begun, the task leader listing its own findings in the session."
+  }
+}
