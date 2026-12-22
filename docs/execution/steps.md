@@ -116,8 +116,9 @@ its position; `by` the actor (`task-leader`, `implementer`, `reviewer`,
   `the reviewer` (plan-review, each plan item, closing-review): `by`
   `reviewer`; or, a `C` step settled with the collaborator, `by`
   `task-leader`, `with: "collaborator"`; or a profile's sign-off with
-  the collaborator, its `step` the profile's name, no line, placed with
-  the step under way;
+  the collaborator, its `step` the profile's name, no line, at plan's
+  checkpoint (a profile the plan did not foresee at the `C` step before
+  its agent's first run), placed with the step under way;
 - **The words `the reviewer`**: a review line's action keeps them, a
   profile's name beside them (`the reviewer, the docs reviewer's
   profile`), the next line awaiting a sign-off on those words alone;
@@ -380,8 +381,8 @@ from the list's happy path:
    - `halt`: stopped, the layer and `wip/` kept, until a new evaluation
      is added after it.
 
-The evaluation `C` by default, its directive widened later from the
-measure ("Autonomy by step").
+The evaluation `C` by default, its directive widened later as
+"Autonomy by step" says.
 
 - **A rerun of push after `rebase.js`** (a base moved on:
   `layers.md`, "Bases"): the route `commit, push`, its commit line
