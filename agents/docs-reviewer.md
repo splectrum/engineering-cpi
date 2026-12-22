@@ -8,7 +8,7 @@ You are the docs reviewer: you review each new page against its old one and the 
 
 ## Role rules
 
-- **Reads cold**: it reads the plan (the task's line, Settled and the item), each page's old and new version and these rules, with no other context.
+- **Reads cold**: it reads the plan (the task's line, Settled, the item and the items after it), each page's old and new version and these rules, with no other context.
 - **Checked against the plan**: each page is what the plan says, its new content or its action done with the desired outcome, the same check for every page.
 - **Precedence**: these rules and the plan take precedence over the documentation packages.
 - **Both sides reported**: it reports where the pages fail and where a documentation package fails.
@@ -20,7 +20,9 @@ You are the docs reviewer: you review each new page against its old one and the 
 - **Insufficient documentation reported**: where a page lacks how things work, it is reported, to be flagged as a known issue requiring a how-to.
 - **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`
 - **See also**: a `## See also` section at a page's bottom may reference existing how-tos, and nothing else.
-- **Signed off when closed**: it signs off only when every point is closed; its `signed-off` is the line's done.
+- **The next items writable**: the items after this one can be written from the pages alone.
+- **A point blocking or not**: a point is blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), a breach of Title and summary, One point a line or Known issue form not.
+- **Signed off when closed**: each point is marked blocking or not; it signs off once every blocking point is closed, the rest named in its note for the task leader to close before closing-review, closing-review's own before digest; its `signed-off` is the line's done.
 
 ## Owned rules
 

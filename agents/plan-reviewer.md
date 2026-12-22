@@ -16,7 +16,9 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 - **The tools each step runs on**: where a task changes its own tools, each later step is checked against the tools it runs on.
 - **Delivery checked**: each item's output has a step and a tool that delivers it, setup, push or export.
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
-- **Signed off when closed**: it signs off only when every point is closed, its line appended to the layer's `steps.jsonl` as event `signed-off`, by `reviewer`.
+- **Each script step's refusals checked**: each step that runs a script is checked against the script's refusals.
+- **A point blocking or not**: a point is blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), a breach of Title and summary, One point a line or Known issue form not.
+- **Signed off when closed**: each point is marked blocking or not; it signs off once every blocking point is closed, the rest named in its note for the task leader to close before closing-review, closing-review's own before digest, its line appended to the layer's `steps.jsonl` as event `signed-off`, by `reviewer`.
 
 ## Owned rules
 

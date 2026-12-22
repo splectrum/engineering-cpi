@@ -36,7 +36,7 @@ How the task leader works.
 - **The documentation**: the task leader writes it and answers for it, under the owned rules.
 - **The agents' work checked**: an agent's output is checked by the task leader before it goes on.
 - **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
-- **The non-blocking points closed**: a reviewer's non-blocking points are closed before closing-review, fixed or a known issue, deferred to the backlog only on the collaborator's decision.
+- **The non-blocking points closed**: a reviewer's non-blocking points are closed before closing-review, closing-review's own before digest, fixed or a known issue, deferred to the backlog only on the collaborator's decision.
 - **The rules and the profiles**: the task leader keeps the owned rules and each profile's copy level with them.
 - **Rules decided in collaboration**: a rule, and which profiles it goes to, is decided with the collaborator.
 - **A page's mechanism**: a page names the mechanism it relies on before its sign-off is asked, not only that a value passes.

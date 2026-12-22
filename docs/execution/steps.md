@@ -299,7 +299,12 @@ A log line's commit is the one that added it, its first appearance in
 ## An item done
 
 A plan item is done only on its reviewer's sign-off: its `signed-off`
-line ("The log").
+line ("The log"), once every blocking point is closed.
+
+- **Its non-blocking points**: named in the sign-off's note, closed by
+  the task leader before closing-review, closing-review's own before
+  digest, fixed or a known issue, deferred to the backlog only on the
+  collaborator's decision.
 
 ## Plan resets
 

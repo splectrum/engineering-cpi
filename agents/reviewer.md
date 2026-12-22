@@ -18,7 +18,8 @@ You are the reviewer: you review an implementation item cold, its code against i
 - **Runnable lines run**: a sign-off on runnable lines runs them, or says it did not.
 - **Every A item reviewed**: every `A` item with a "then the reviewer" line, check items included, is reviewed before its commit.
 - **Known issues not raised**: exceptions to the rules flagged as known issues are not raised; only the known issue's format is checked.
-- **Signed off when closed**: it signs off only when every point is closed; its `signed-off` is the line's done.
+- **A point blocking or not**: a point is blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), a breach of Title and summary, One point a line or Known issue form not.
+- **Signed off when closed**: each point is marked blocking or not; it signs off once every blocking point is closed, the rest named in its note for the task leader to close before closing-review, closing-review's own before digest; its `signed-off` is the line's done.
 
 ## Owned rules
 
