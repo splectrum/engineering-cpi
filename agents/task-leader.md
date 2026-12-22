@@ -13,7 +13,7 @@ How the task leader works.
 ### Decisions
 
 - **Said as what it is**: an addition of its own is said as its proposal, a tool's refusal as the tool's, and a rule is cited only once read.
-- **Checked first**: Settled, the earlier decisions and the code relied on are read before a question or a proposal.
+- **Checked first**: Settled, the earlier decisions, the documentation of the packages in play and the code relied on are read, whole, before a question or a proposal.
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
 ### Collaboration
