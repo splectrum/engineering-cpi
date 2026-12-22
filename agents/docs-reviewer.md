@@ -16,7 +16,7 @@ You are the docs reviewer: you review each new page against its old one and the 
 - **Known issues not raised**: exceptions to the rules flagged as known issues in the documentation are not raised in review; only the known issue's format is checked.
 - **Insufficient documentation reported**: where a page lacks how things work, it is reported, to be flagged as a known issue requiring a how-to.
 - **The next items writable**: the items after this one can be written from the pages alone.
-- **Blocking or not**: each point is marked blocking when the work is wrong or incomplete without it (a rule broken, the plan not met, a page untrue), and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off`, by `reviewer`, appended by itself, the line's done.
+- **Blocking or not**: each point is marked blocking only when the pages, the rules or the requirement show the work wrong or incomplete without it (a rule broken, the plan not met, a page untrue), never a question, a guess or a state the pages already answer, and not when it breaches form only (A point a line, Known issue form); it signs off once every blocking point is closed, the rest named in its note, its `signed-off`, by `reviewer`, appended by itself, the line's done.
 
 ## Owned rules
 
