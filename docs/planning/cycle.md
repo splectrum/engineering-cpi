@@ -10,24 +10,24 @@ collaborator; not logged, its commits on `main` its record
 
 ## Before a task
 
-- **The sources update**: CPI's `sources/` brought up to date
-  (`scripts/sources.sh --refresh`, the planning list's alone, never a
-  task's; `docs/execution/layers.md`, "`sources/`").
-- **The tools refreshed**, when grooming chooses it: CPI's
-  `scripts/node_modules/` removed, `scripts/session.sh` installing its
-  third-party code at its latest at the next session's start.
-- **Grooming**: the backlog groomed ([README.md](README.md));
-  committed and pushed on `main` as it goes.
-- **Groom review**: the steps above and the backlog's first entry
-  checked cold by the groom reviewer (`agents/groom-reviewer.md`), its
-  sign-off before the next is chosen.
-- **The next chosen**: the backlog's next ([README.md](README.md)).
-- **Taken up**: the task's line and each it pulls in moved to `wip/`
-  (`cpi/plan/take <label>`: `README.md`,
-  "Pulling in"); committed on `main`.
-- **Fired**: its layer opened, its list the template's (`open.js
-  <label>`; `docs/execution/layers.md`, "`task/<label>`"); the task run
-  down its list from there (`docs/execution/steps.md`).
+- **Grooming**: the backlog groomed ([README.md](README.md)), the
+  digests' recommendations first, the tools refresh chosen or not;
+  committed and pushed on `main` as it goes (the task leader with the
+  collaborator).
+- **Task creation**: the task creator (`agents/task-creator.md`), fresh,
+  once grooming is done: the tools refreshed where grooming chose it
+  (CPI's `scripts/node_modules/` removed, `scripts/session.sh`
+  installing them at their latest at the next session's start); the
+  sources update (`scripts/sources.sh --refresh`, the planning list's
+  alone, never a task's; `docs/execution/layers.md`, "`sources/`");
+  the backlog's first entry checked ready; on the collaborator's
+  go-ahead, taken up (`cpi/plan/take <label>`: [README.md](README.md),
+  "Pulling in"; committed on `main`) and its layer opened, its list
+  the template's (`open.js <label>`; `docs/execution/layers.md`,
+  "`task/<label>`"), checked out at `/home/user/<label>`.
+- **Fired**: the task run down its list from there, the task leader
+  logging its open line from the task creator's report
+  (`docs/execution/steps.md`).
 
 ## During
 

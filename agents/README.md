@@ -22,7 +22,7 @@ to this folder.
 ## The profiles
 
 - `task-leader.md`: a task led with the collaborator; its role rules, and the owned rules every profile takes its own from.
-- `groom-reviewer.md`: the planning list's steps before a task and the backlog's first entry reviewed cold, all ready for the task's creation.
+- `task-creator.md`: the next task created once grooming is done: the steps before it run, the backlog's first entry checked cold, taken up and its layer opened on the collaborator's go-ahead.
 - `plan-reviewer.md`: a task's plan and step list reviewed cold, rule by rule, both sides reported.
 - `docs-reviewer.md`: each page checked against the plan and the rules, both sides reported.
 - `digester.md`: a task digested from its transcript and its logs, by the task leader with its context and by a fresh agent without.
