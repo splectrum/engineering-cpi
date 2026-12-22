@@ -24,7 +24,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The walk places**: the walk places and does not judge, each entry placed at the first line naming it from the position down, as labels repeat and execution goes only down the list.
 - **Then above**: an entry naming no line at or below the position is placed at the nearest line naming it above the position, the position not moved by it.
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
-- **No line, the step under way**: an entry whose label is no line of the list (a profile's sign-off) is placed with the step under way, the position, its line's state not changed by it.
+- **No line, the step under way**: an entry whose label is no line of the list is placed with the step under way, the position, its line's state not changed by it.
 - **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart, the researcher's run apart.
 - **The researcher's run apart**: the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
 - **A checkpoint placed**: a checkpoint is placed by its label as any entry, its line's state not changed by it.
