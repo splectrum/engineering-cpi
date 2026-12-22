@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "29e7b0ba-5c02-4ecb-9343-64f0a1652048/slip/1",
+  "offset": 1799500000027,
+  "timestamp": "2026-12-22T04:15:07.731Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "29e7b0ba-5c02-4ecb-9343-64f0a1652048",
+    "timestamp": "2026-12-22T04:15:07.731Z",
+    "task": "test-modes",
+    "step": "carry",
+    "concerns": "engineering-cpi/docs/execution/layers.md#main-update/<label>",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The carry left out plan.md's For the backlog entry and what Settled 4, 20, 42 moved to task-manager-stage-2 (caught by the closing reviewer, P1 and P2)"
+  }
+}

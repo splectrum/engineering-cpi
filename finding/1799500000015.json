@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a1ddb70f-a4c4-441a-b3b8-6f17ebc9b69e/slip/1",
+  "offset": 1799500000015,
+  "timestamp": "2026-12-21T20:27:52.608Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "a1ddb70f-a4c4-441a-b3b8-6f17ebc9b69e",
+    "timestamp": "2026-12-21T20:27:52.608Z",
+    "task": "test-modes",
+    "step": "tests-early",
+    "concerns": "engineering-cpi/agents/task-leader.md#The log/A failure when it happens",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The implementer's stop (reported 20:27:15, \"Nothing changed, nothing logged\") logged failed at 20:27:53, after the task leader had put the evaluation's route to the collaborator and the collaborator had decided (20:27:47); the failed entry by implementer, appended by the task leader; no one reacted"
+  }
+}

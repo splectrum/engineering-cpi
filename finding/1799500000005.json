@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6e88e982-3fbc-42d7-8603-cd17548be6e3/relay/1",
+  "offset": 1799500000005,
+  "timestamp": "2026-12-21T20:20:01.722Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "6e88e982-3fbc-42d7-8603-cd17548be6e3",
+    "timestamp": "2026-12-21T20:20:01.722Z",
+    "task": "builder-catch-up",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relayed local's close of builder-catch-up and its sources update; the task leader found this container's sources still at fb358dc and refreshed them"
+  }
+}

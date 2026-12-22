@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "81931b83-c663-4e14-8181-b2355b5b2fb5/question/1",
+  "offset": 1799500000024,
+  "timestamp": "2026-12-21T21:17:25.453Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "81931b83-c663-4e14-8181-b2355b5b2fb5",
+    "timestamp": "2026-12-21T21:17:25.453Z",
+    "task": "test-modes",
+    "step": "one-writer",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/Questions for decisions",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"Should both be recorded as known issues on the module's README, for route step 2?\": the reviewer's two edge cases (path-named units and some refusals unreported; the organisation rule copied), against the pages' \"every failure reported\""
+  }
+}

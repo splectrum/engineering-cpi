@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6d8635b0-2214-4ecf-9fab-e25d6678a4af/relay/1",
+  "offset": 1799500000033,
+  "timestamp": "2026-12-22T04:28:38.053Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "6d8635b0-2214-4ecf-9fab-e25d6678a4af",
+    "timestamp": "2026-12-22T04:28:38.053Z",
+    "task": "test-modes",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human relayed local's release; the layer carried push, integrate, release r-a8004bf, push-request 819e5f7, ripple"
+  }
+}

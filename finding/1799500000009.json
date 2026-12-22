@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f7106eb6-4be2-4ae0-b89e-d9cf05089c68/approval/1",
+  "offset": 1799500000009,
+  "timestamp": "2026-12-21T20:23:17.927Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "f7106eb6-4be2-4ae0-b89e-d9cf05089c68",
+    "timestamp": "2026-12-21T20:23:17.927Z",
+    "task": "test-modes",
+    "step": "pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human gave \"Start pages\" to the asked question, the docs reviewer's set-off asked first (segment 32's recommendation followed)"
+  }
+}

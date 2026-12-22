@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "771a0036-cb3c-48ec-b2ff-8718a787f09d/slip/1",
+  "offset": 1799500000032,
+  "timestamp": "2026-12-22T04:24:04.906Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "771a0036-cb3c-48ec-b2ff-8718a787f09d",
+    "timestamp": "2026-12-22T04:24:04.906Z",
+    "task": "test-modes",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Cloud tool-log lines after the handover (cpi/task/next) set aside in the scratchpad again, the measure missing them; the case recurred from segment 32"
+  }
+}

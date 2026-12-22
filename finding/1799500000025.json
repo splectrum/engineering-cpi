@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "edd293be-17e4-4373-93a5-a7f182279403/decision/1",
+  "offset": 1799500000025,
+  "timestamp": "2026-12-22T04:06:56.076Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "edd293be-17e4-4373-93a5-a7f182279403",
+    "timestamp": "2026-12-22T04:06:56.076Z",
+    "task": "test-modes",
+    "step": "one-writer",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided the two edge cases (path-named units and some refusals; the copied organisation rule) be known issues for route step 2 (Settled 49)"
+  }
+}

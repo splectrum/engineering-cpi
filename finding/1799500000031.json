@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0f796203-a308-43da-ada8-8e82128a7abf/decision/1",
+  "offset": 1799500000031,
+  "timestamp": "2026-12-22T04:23:28.824Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "0f796203-a308-43da-ada8-8e82128a7abf",
+    "timestamp": "2026-12-22T04:23:28.824Z",
+    "task": "test-modes",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided to defer the test-page convention to the backlog"
+  }
+}

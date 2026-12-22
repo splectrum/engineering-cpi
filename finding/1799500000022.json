@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3bd38dac-7d93-411c-a41c-686d873136b8/slip/1",
+  "offset": 1799500000022,
+  "timestamp": "2026-12-21T21:04:39.420Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "3bd38dac-7d93-411c-a41c-686d873136b8",
+    "timestamp": "2026-12-21T21:04:39.420Z",
+    "task": "test-modes",
+    "step": "one-writer",
+    "concerns": "engineering-cpi/agents/implementer.md#Role rules/Each item tested",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 3's brief had the implementer run CPI's test.js on the builder (\"it builds with the package's carried copy, runs full from the bundle; it must pass\"), the package's pre-release, where the profile has its unit tests only, \"the package's pre-release is package-test's\"; Settled 25 extends it to the development run and Settled 34, 38 to a hand build with package-bundle.js, not to test.js; the implementer ran it, no one reacted"
+  }
+}

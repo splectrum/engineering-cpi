@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6ca08a67-fd85-45b4-bf0e-792cc646f8b1/slip/1",
+  "offset": 1799500000026,
+  "timestamp": "2026-12-22T04:07:05.471Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "6ca08a67-fd85-45b4-bf0e-792cc646f8b1",
+    "timestamp": "2026-12-22T04:07:05.471Z",
+    "task": "test-modes",
+    "step": "one-writer",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Two known-issue lines added to a page signed off at docs-review, inside a code item, with no route back to pages; the reviewer checked their form only"
+  }
+}

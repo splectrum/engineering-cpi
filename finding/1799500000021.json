@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a2e22d18-dc19-4977-b1dc-17e1b0fb6299/decision/1",
+  "offset": 1799500000021,
+  "timestamp": "2026-12-21T21:04:27.174Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "a2e22d18-dc19-4977-b1dc-17e1b0fb6299",
+    "timestamp": "2026-12-21T21:04:27.174Z",
+    "task": "test-modes",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#The log/Approved for what was seen",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader adopted conditional approvals: an approval given ahead of a review applied only on a clean sign-off, said so to the human each time and logged with that note"
+  }
+}

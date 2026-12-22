@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c536eaac-f8f7-4efd-aed6-96578d260339/slip/1",
+  "offset": 1799500000029,
+  "timestamp": "2026-12-22T04:19:13.873Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "c536eaac-f8f7-4efd-aed6-96578d260339",
+    "timestamp": "2026-12-22T04:19:13.873Z",
+    "task": "test-modes",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Only what was decided",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task leader wrote the test-page-convention line \"deferred by the collaborator\" and pushed it before the collaborator decided; reported by the task leader the same turn"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "acefc8d3-d861-4b00-a824-6f2625777209/slip/1",
+  "offset": 1799500000004,
+  "timestamp": "2026-12-21T20:04:29.354Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "acefc8d3-d861-4b00-a824-6f2625777209",
+    "timestamp": "2026-12-21T20:04:29.354Z",
+    "task": "builder-catch-up",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task leader committed digest's checkpoint and main-update-merge's skip by hand (git commit), no commit line after digest's; caught by no one"
+  }
+}

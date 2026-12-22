@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "95a51494-d791-47fe-a569-7be7d9f8738a/question/1",
+  "offset": 1799500000030,
+  "timestamp": "2026-12-22T04:19:27.678Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "95a51494-d791-47fe-a569-7be7d9f8738a",
+    "timestamp": "2026-12-22T04:19:27.678Z",
+    "task": "test-modes",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"Should the test-page convention be deferred to the backlog rather than fixed in this task?\": the closing-review line defers a finding within the task's scope only on the collaborator's decision"
+  }
+}

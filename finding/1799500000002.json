@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fe44f963-403c-4f1c-a8b8-ffeaeb2259f7/slip/1",
+  "offset": 1799500000002,
+  "timestamp": "2026-12-21T20:01:02.169Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "fe44f963-403c-4f1c-a8b8-ffeaeb2259f7",
+    "timestamp": "2026-12-21T20:01:02.169Z",
+    "task": "builder-catch-up",
+    "step": "digest",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The digester ran without its profile set off with the collaborator (noted by the task leader in digest's done, not asked before)"
+  }
+}

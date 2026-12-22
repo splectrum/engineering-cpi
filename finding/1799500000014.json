@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "772eebfe-324d-46a3-b350-2a6dd65fd0ef/decision/1",
+  "offset": 1799500000014,
+  "timestamp": "2026-12-21T20:27:47.968Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "772eebfe-324d-46a3-b350-2a6dd65fd0ef",
+    "timestamp": "2026-12-21T20:27:47.968Z",
+    "task": "test-modes",
+    "step": "tests-early",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided the bundle run is told by environment variables HAICC_REPORT_FOLDER and HAICC_REPORT_CONTENT (Settled 45); the footer by content the task leader's (46)"
+  }
+}

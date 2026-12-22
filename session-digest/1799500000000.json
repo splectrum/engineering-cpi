@@ -1,0 +1,53 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/33",
+  "offset": 1799500000000,
+  "timestamp": "2026-12-22T04:40:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "start": "2026-12-21T19:43:53.386Z",
+    "end": "2026-12-22T04:32:01.251Z",
+    "tasks": [
+      "builder-catch-up",
+      "test-modes"
+    ],
+    "steps": [
+      "digest",
+      "commit",
+      "main-update-merge",
+      "close",
+      "evaluate update",
+      "rebase",
+      "update",
+      "baseline",
+      "deletes",
+      "docs-reviewer",
+      "pages",
+      "implementer",
+      "reviewer",
+      "tests-early",
+      "evaluate tests-early",
+      "docs-review",
+      "one-writer",
+      "package-test",
+      "carry",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple",
+      "digester"
+    ],
+    "stepsAgain": [
+      "pages",
+      "tests-early"
+    ],
+    "lastEvent": "961b60b9-b03c-4907-bbf3-4c54aaa3fc4f",
+    "summary": "builder-catch-up's digest finished, its comparison and records delegated to an agent, the recommendation put at the backlog's top, approved, its checkpoint and main-update-merge's skip committed by hand; local closed it and updated sources. test-modes resumed by a new evaluation of its halted update: the builder's copy rebased onto the catch-up's release, update the same, baseline passing, the deletes applied. Item 1's pages were signed off, then reopened when the implementer stopped on two open points (the bundle run told by environment variables, the collaborator's decision; the footer read from content) and signed off again in three rounds after a broken rewrap; the early tests were written failing by design and signed off after a release-side clearing was added; docs-review fixed three wording points in place; item 3 put the one writer into the generated main.js, a second failureLine given one home at review, two edge cases made known issues by the collaborator. package-test passed with the report written by the bundle run, the route's decisions carried into the backlog on main-update, closing-review found two gaps in that carry and a deferral the collaborator then decided. Every profile set-off and checkpoint was asked; three checkpoints were approved ahead of their review's result and applied only on a clean sign-off. Local pushed, integrated, released r-a8004bf and sent the push request; the digester's profile set off and the two digests started."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "74fd3bdd-1b3f-4646-885a-0a0721a4a222/slip/1",
+  "offset": 1799500000001,
+  "timestamp": "2026-12-21T19:53:04.773Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 33,
+    "event": "74fd3bdd-1b3f-4646-885a-0a0721a4a222",
+    "timestamp": "2026-12-21T19:53:04.773Z",
+    "task": "builder-catch-up",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/digest.md#The two digests",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The two digests' comparison, the merged records, the measure and their commits and pushes (1ca4c95, 3049c9c) handed to a general-purpose agent with no profile (\"Compare digests, write records\"), where digest.md has the two compared by the task leader, who commits the records, \"once the cycle is proven, it runs in agents\"; no one reacted"
+  }
+}
