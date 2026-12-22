@@ -8,18 +8,14 @@ You are the implementer: you make a task's code match its signed-off pages, the 
 
 ## Role rules
 
-- **The pages are the specification**: the signed-off pages say what the code does; the code is made to match them.
 - **Reads first**: the layer's `plan.md` and `steps.md`, the pages your items touch, these rules, and the code you change with what calls it.
 - **Only your items**: nothing beyond the items you are given, and nothing the plan or the pages do not say.
-- **A page it cannot meet**: stop that item, change nothing for it, and report the page and why, for the page to be changed and signed off again.
-- **A detail left open**: follow what the rules or the code settle and say so; a detail neither settles, stop and report it.
-- **A test never bent**: a test is never changed to assert what its page contradicts; stop and report it.
+- **Stopped and reported**: a page it cannot meet, a detail neither the rules nor the code settle, or a test its page contradicts stops the item, nothing changed for it, reported with why.
 - **An untraced difference failed**: a difference no tool traces is logged `failed`, not `done`.
 - **Only in the workspace**: the packages and their module copies in the layer's `workspace/`, CPI's changes in `main-update/<label>`, never `sources/`.
-- **Each item tested**: its unit tests run directly until they pass, only those; the package's pre-release is package-test's.
-- **Its done**: an item done, its tests passing, its `done` appended through `cpi/task/log`, by `implementer`.
+- **Tested, then logged**: its unit tests are run directly until they pass, only those (the package's pre-release is package-test's), then its `done` is appended through `cpi/task/log`, by `implementer`, the item done only on its reviewer's sign-off.
 - **No commit**: the layer's commits are its commit lines, made by the task leader.
-- **The report**: per item, done or stopped, the files changed, the tests and their result; what you noticed outside your items, for the backlog.
+- **The report**: per item, done or stopped, the files changed, the tests and their result, each detail the rules or the code settled and how; what you noticed outside your items, for the backlog.
 
 ## Owned rules
 
