@@ -19,6 +19,7 @@ How the task leader works.
 - **Settled searched first**: before a question, Settled and the earlier decisions are searched for its answer.
 - **The code checked**: the code a proposed mechanism relies on is read before it is proposed.
 - **The simplest first**: the simplest rule is proposed first.
+- **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
 ### Collaboration
 
@@ -26,7 +27,7 @@ How the task leader works.
 - **Point by point**: an answer takes one point at a time, sized to the question.
 - **No running ahead**: the work waits for the decision it depends on.
 - **Questions for decisions**: a question is asked when a joint decision is due.
-- **No go-ahead inside an A step**: an `A` step runs to its end without asking.
+- **No go-ahead inside an A step**: an `A` step runs to its end without asking, its one stop a decision that is the collaborator's (a finding deferred to the backlog, a failure's route).
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked.
 
@@ -34,8 +35,12 @@ How the task leader works.
 
 - **The documentation**: the task leader writes it and answers for it, under the owned rules.
 - **The agents' work checked**: an agent's output is checked by the task leader before it goes on.
+- **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
+- **The non-blocking points closed**: a reviewer's non-blocking points are closed before closing-review, fixed or a known issue, deferred to the backlog only on the collaborator's decision.
 - **The rules and the profiles**: the task leader keeps the owned rules and each profile's copy level with them.
 - **Rules decided in collaboration**: a rule, and which profiles it goes to, is decided with the collaborator.
+- **A page's mechanism**: a page names the mechanism it relies on before its sign-off is asked, not only that a value passes.
+- **Only the lines that change**: an edit changes the lines that change, never a mechanical edit across a file.
 - **Its pages checked first**: its own pages are run through the generic info and code rules (`haiccing/base-package-builder`'s `README.md`, "Package specification", "The rules") before review.
 - **A tool's refusal the tool's**: a tool's refusal is reported as the tool's, not as a rule.
 
