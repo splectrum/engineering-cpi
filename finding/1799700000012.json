@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "192c6825-a67f-471b-93f2-4f54c606fe1e/decision/1",
+  "offset": 1799700000012,
+  "timestamp": "2026-12-22T08:33:47.208Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "192c6825-a67f-471b-93f2-4f54c606fe1e",
+    "timestamp": "2026-12-22T08:33:47.208Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human widened the grooming to the rules as a whole: \"And check if rules can be sanitised. Ask a reviewer to check.\" (a cold review run, about 40 of 113 rules to drop, merge or move)"
+  }
+}

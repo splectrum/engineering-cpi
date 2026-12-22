@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "cfa61256-df1d-42cd-a60c-9253db82bb34/decision/1",
+  "offset": 1799700000040,
+  "timestamp": "2026-12-22T11:53:30.434Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "cfa61256-df1d-42cd-a60c-9253db82bb34",
+    "timestamp": "2026-12-22T11:53:30.434Z",
+    "task": "profile-updates-profile-updates",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Closing-review's one stop (an A step): its finding outside the task, reviewer.md describing only code review, deferred to the backlog on the collaborator's decision: \"add backlog line\" (reviewer-pages-only, 64a75c0)"
+  }
+}

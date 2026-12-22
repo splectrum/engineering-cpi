@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "db4eba73-e62a-4f48-9103-9cd084c9a3de/approval/1",
+  "offset": 1799700000027,
+  "timestamp": "2026-12-22T09:14:42.540Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "db4eba73-e62a-4f48-9103-9cd084c9a3de",
+    "timestamp": "2026-12-22T09:14:42.540Z",
+    "task": "profile-updates-profile-updates",
+    "step": "evaluate commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The commit 1c68539 closed digester, not plan (the digester's set-off logged on step digester, item 5's label); the human approved the task leader's rename and resume: \"Rename and resume\"; the failed entry not yet in the log at that time"
+  }
+}

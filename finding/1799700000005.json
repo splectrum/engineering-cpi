@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1e14b578-43cc-476f-829f-ab01133cddc2/question/1",
+  "offset": 1799700000005,
+  "timestamp": "2026-12-22T08:27:14.724Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "1e14b578-43cc-476f-829f-ab01133cddc2",
+    "timestamp": "2026-12-22T08:27:14.724Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Grooming point 1, the message the harness lost at 07:12: \"What did the 07:12 message concern, and does it still need doing?\", answerable by the human alone"
+  }
+}

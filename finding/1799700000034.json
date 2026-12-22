@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1eeb2fbe-623b-4fb4-bc8f-4bcbeecf8947/approval/1",
+  "offset": 1799700000034,
+  "timestamp": "2026-12-22T11:28:04.240Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "1eeb2fbe-623b-4fb4-bc8f-4bcbeecf8947",
+    "timestamp": "2026-12-22T11:28:04.240Z",
+    "task": "profile-updates-profile-updates",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The one go-ahead for items 2-6, their pages listed and the hand-over wording put as the task leader's reading to confirm, given about 100 minutes after it was asked: \"go ahead\"; a checkpoint logged on each item"
+  }
+}

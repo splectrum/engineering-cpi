@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "aa0c2946-a3fc-4209-a5e2-df2d8bd5718f/slip/1",
+  "offset": 1799700000014,
+  "timestamp": "2026-12-22T08:42:12.494Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "aa0c2946-a3fc-4209-a5e2-df2d8bd5718f",
+    "timestamp": "2026-12-22T08:42:12.494Z",
+    "task": "profile-updates-profile-updates",
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Only what was decided",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The grooming's line, written on \"Fold it in\", carried the cold review's guesses (\"the three rules decided below no new rules\", the digester at 10) under \"; the collaborator\", decisions the collaborator had not made; the plan then overrode them (Settled 1)"
+  }
+}

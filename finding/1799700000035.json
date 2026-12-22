@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1eeb2fbe-623b-4fb4-bc8f-4bcbeecf8947/decision/1",
+  "offset": 1799700000035,
+  "timestamp": "2026-12-22T11:28:04.240Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "1eeb2fbe-623b-4fb4-bc8f-4bcbeecf8947",
+    "timestamp": "2026-12-22T11:28:04.240Z",
+    "task": "profile-updates-profile-updates",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/The non-blocking points closed",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The same go-ahead confirmed scripts-readme-session-pointer (item 2's review, outside the plan) deferred to the backlog, written into it at item 6 before the decision and named for it: \"go ahead\""
+  }
+}

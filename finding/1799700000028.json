@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1b32e596-be70-40b9-b513-b0761401f60b/slip/1",
+  "offset": 1799700000028,
+  "timestamp": "2026-12-22T09:14:48.138Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "1b32e596-be70-40b9-b513-b0761401f60b",
+    "timestamp": "2026-12-22T09:14:48.138Z",
+    "task": "profile-updates-profile-updates",
+    "step": "commit",
+    "concerns": "engineering-cpi/agents/task-leader.md#The log/A failure when it happens",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Commit 1c68539's failure (seen 09:14:02) logged failed at 09:14:48, after its evaluation was put (\"What I'd log: a failed on the commit line ... and its evaluation resume\", 09:14:28) and decided (\"Rename and resume\", 09:14:42); segments 33 and 34's slip a third time, the grooming's planned cpi/task/route refusal covering review lines only. Test: commit.js comparing the lines it closes with the walk's position and logging the failure itself when it closes a line it did not reach"
+  }
+}

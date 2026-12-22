@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "07e34d01-a8e6-4a15-9bed-9bc9572d1951/correction/1",
+  "offset": 1799700000011,
+  "timestamp": "2026-12-22T08:32:53.187Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "07e34d01-a8e6-4a15-9bed-9bc9572d1951",
+    "timestamp": "2026-12-22T08:32:53.187Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/The simplest first",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human corrected the task leader's third new rule proposed in a row (\"The collaborator's only once theirs\"): \"is that really worth a rule? It is important to have the minimum amount of rules, otherwise they become ineffective\"; the minimum-rules principle written nowhere until it became this task's scope"
+  }
+}

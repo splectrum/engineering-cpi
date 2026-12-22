@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "56a3d38b-1dad-4704-82dc-52ad001d09a1/decision/1",
+  "offset": 1799700000033,
+  "timestamp": "2026-12-22T09:36:36.190Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "56a3d38b-1dad-4704-82dc-52ad001d09a1",
+    "timestamp": "2026-12-22T09:36:36.190Z",
+    "task": "profile-updates-profile-updates",
+    "step": "owned-rules",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "In the same message the human decided items 2-6 run on to one go-ahead at item 6, the option the task leader offered from steps.md's One go-ahead for several: \"Approve, one go-ahead\"; logged as its own entry"
+  }
+}

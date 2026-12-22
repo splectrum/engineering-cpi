@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8fe26175-19eb-420f-8c79-f6b666a6b969/approval/1",
+  "offset": 1799700000013,
+  "timestamp": "2026-12-22T08:42:00.934Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "8fe26175-19eb-420f-8c79-f6b666a6b969",
+    "timestamp": "2026-12-22T08:42:00.934Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human approved the task leader's proposal: the sanitisation the scope of profile-updates-profile-updates, its verdicts decided at its plan: \"Fold it in\" (26cf34d)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8ccb493e-f84e-4387-bb79-0be027a8d6ca/decision/1",
+  "offset": 1799700000038,
+  "timestamp": "2026-12-22T11:43:17.630Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "8ccb493e-f84e-4387-bb79-0be027a8d6ca",
+    "timestamp": "2026-12-22T11:43:17.630Z",
+    "task": "profile-updates-profile-updates",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/docs/planning/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human deferred docs-review's N5 (execution-docs-from-hdlc naming pointers that do not exist) to the next grooming with no backlog line, a deferral the documentation names no path for: \"Approve and defer\""
+  }
+}

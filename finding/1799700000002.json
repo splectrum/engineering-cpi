@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ab0a7001-fbb4-4ee6-8468-afeb201f14e1/relay/1",
+  "offset": 1799700000002,
+  "timestamp": "2026-12-22T08:24:35.787Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "ab0a7001-fbb4-4ee6-8468-afeb201f14e1",
+    "timestamp": "2026-12-22T08:24:35.787Z",
+    "task": "profile-updates",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human carried local's outcome back to cloud: \"local done\" (main-update-merge and close run by the local session, after a hand-over ending in its own bold paragraph, the standing instruction followed)"
+  }
+}

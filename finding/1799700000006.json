@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ca8a2f53-1a3f-4db5-b618-e667a449cf44/decision/1",
+  "offset": 1799700000006,
+  "timestamp": "2026-12-22T08:27:58.151Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "ca8a2f53-1a3f-4db5-b618-e667a449cf44",
+    "timestamp": "2026-12-22T08:27:58.151Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human dropped the lost 07:12 message: \"that was an error\" (80c12ab)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "56823782-ab2a-4409-aec1-aecad891d56e/decision/1",
+  "offset": 1799700000008,
+  "timestamp": "2026-12-22T08:30:16.806Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "56823782-ab2a-4409-aec1-aecad891d56e",
+    "timestamp": "2026-12-22T08:30:16.806Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided the standing-instruction point: \"Add both rules\" (a standing instruction written at once; the hand-over's instruction last, in bold) (4d00682), later reduced by the minimum-rules review to one line in steps.md"
+  }
+}

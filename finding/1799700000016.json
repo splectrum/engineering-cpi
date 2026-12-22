@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "12a47d7f-937f-49fb-9fc5-9140160dfd10/approval/1",
+  "offset": 1799700000016,
+  "timestamp": "2026-12-22T08:45:05.897Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "12a47d7f-937f-49fb-9fc5-9140160dfd10",
+    "timestamp": "2026-12-22T08:45:05.897Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Fire the task\": open.js run, task/profile-updates-profile-updates opened"
+  }
+}

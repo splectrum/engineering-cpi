@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "347a354c-2d7e-413c-9674-160612d9a56f/approval/1",
+  "offset": 1799700000004,
+  "timestamp": "2026-12-22T08:26:00.844Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 35,
+    "event": "347a354c-2d7e-413c-9674-160612d9a56f",
+    "timestamp": "2026-12-22T08:26:00.844Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "After /clear the task leader proposed the planning list's sources update before the grooming (segments 32 and 34's slip not repeated); the human: \"Run sources update\""
+  }
+}
