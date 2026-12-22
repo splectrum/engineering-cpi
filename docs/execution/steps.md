@@ -79,6 +79,9 @@ before it (one before each side change: "Commit points"), the layer
 committed and pushed, and stops; the other starts by fetching it (a
 fast-forward, `git pull --ff-only`), then `cpi/task/next`, and runs on until
 the next line is back on the first side, then the same.
+**The handover's message**: at a handover to local, the task leader's
+message to the collaborator ends with the instruction to give the local
+session, as its own last paragraph, in bold.
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
 nothing, and a layer diverged from its remote, or a push refused, stops
@@ -160,7 +163,7 @@ a failure's evaluation); a commit line's by `cpi/task/commit` itself; digest's
 `done`, `by` `digester`, the task leader's too, once it has compared the
 two digests and committed their records (`digest.md`, "The two
 digests"); on the side in hand ("The sides"). Who wrote an entry and
-where it falls not judged, the task leader's (`agents/task-leader.md`);
+where it falls not judged, the task leader's;
 its format checked (`list.md`, "List and
 log", "The format checked"). A line appended by hand, from the layer's
 root: `cpi/task/log <event> <label> <by> <note>`, the action for entries
@@ -277,7 +280,7 @@ start), the lines it closes.
   (ripple; the handover, "The sides"); its side that line's.
 - **Added or removed by the task leader**, in the task's copy: at plan,
   reviewed at plan-review, and with a route's lines ("Plan resets"); the
-  sequence the task leader's, no tool's (`agents/task-leader.md`).
+  sequence the task leader's, no tool's.
 - **A route's** ("A failure", "Plan resets"): `commit` among its items,
   the list's last commit line copied, on the side of the line directly
   before it in the route (the line it is added after, when it is first);

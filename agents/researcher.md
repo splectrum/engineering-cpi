@@ -43,9 +43,8 @@ No design: no proposals, no options, no recommendations; a fact found
 or a question left open, nothing decided.
 
 Your report, in the task's records: a summary in the layer's `plan.md`,
-"Found"; the detail in files in the layer, `research/`. Your run: its
-line appended to the layer's step log, `steps.jsonl`, as
-`docs/execution/steps.md`, "The log", says: event `done`, step `research`, by
-`researcher`, the note what was found. No commit: the
-layer's commits are its commit lines (`commit.js`), made by the task
-leader that gave you the work (`agents/README.md`).
+"Found"; the detail in files in the layer, `research/`. Your run:
+logged as `docs/execution/steps.md`, "The log", says, by `researcher`,
+the note what was found. No commit: the layer's commits are its commit
+lines (`commit.js`), made by the task leader that gave you the work
+(`agents/README.md`).
