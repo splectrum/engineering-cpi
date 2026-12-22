@@ -15,9 +15,11 @@ digests"); close after its commit line (`steps.md`, "The sides").
 
 The task leader, who worked the task, digests it, with its context; an
 agent with no context digests the same, apart, neither shown the
-other's; both from the digester's brief, `agents/digester.md`. The two
+other's while digesting; both from the digester's brief, `agents/digester.md`. The two
 compared by the task leader, each finding saying who found it; the
-findings kept, not confirmed finding by finding. The task leader then
+findings kept, not confirmed finding by finding; the digester may be
+asked to advise on the comparison once both are done, shown both then,
+the task leader deciding. The task leader then
 makes the measure's proposals (`steps.md`, "Autonomy by step"),
 commits the records ("What persists") and appends digest's `done`, `by`
 `digester` (`steps.md`, "The log"); the digester appends no line.
