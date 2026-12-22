@@ -18,6 +18,9 @@ collaborator; not logged, its commits on `main` its record
   third-party code at its latest at the next session's start.
 - **Grooming**: the backlog groomed ([README.md](README.md));
   committed and pushed on `main` as it goes.
+- **Groom review**: the steps above and the backlog's first entry
+  checked cold by the groom reviewer (`agents/groom-reviewer.md`), its
+  sign-off before the next is chosen.
 - **The next chosen**: the backlog's next ([README.md](README.md)).
 - **Taken up**: the task's line and each it pulls in moved to `wip/`
   (`cpi/plan/take <label>`: `README.md`,
