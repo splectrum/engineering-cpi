@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1e434f17-259d-408d-bea6-968c249a2596/decision/1",
+  "offset": 1799600000014,
+  "timestamp": "2026-12-22T05:06:48.205Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "1e434f17-259d-408d-bea6-968c249a2596",
+    "timestamp": "2026-12-22T05:06:48.205Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided slips do not block a promotion, each to lead to a better test, and that the digester advises while the task leader decides: \"Most important is that issues are picked up, I don't mind slips\""
+  }
+}

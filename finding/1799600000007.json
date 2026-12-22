@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3a83884a-e17f-4e6b-8f3d-1973aa12a26c/correction/1",
+  "offset": 1799600000007,
+  "timestamp": "2026-12-22T04:49:44.912Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "3a83884a-e17f-4e6b-8f3d-1973aa12a26c",
+    "timestamp": "2026-12-22T04:49:44.912Z",
+    "task": "test-modes",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human corrected the order at the cycle's end: \"you should propose to clear at the end, before proposing to groom\"; the planning list puts the clear after close, Claude had proposed the grooming first"
+  }
+}

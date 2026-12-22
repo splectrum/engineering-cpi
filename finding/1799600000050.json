@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4ed11a07-757b-408a-88da-65f66b6eba9e/slip/1",
+  "offset": 1799600000050,
+  "timestamp": "2026-12-22T07:10:00.373Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "4ed11a07-757b-408a-88da-65f66b6eba9e",
+    "timestamp": "2026-12-22T07:10:00.373Z",
+    "task": "profile-updates",
+    "step": "digest-pages",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 5's sign-off asked of the reviewer that raised its three points, resumed by SendMessage (\"Your three points are closed in place, as you proposed ... re-check and sign off\"), not a fresh cold reviewer; no one reacted"
+  }
+}

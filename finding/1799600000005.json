@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f4027448-46f6-4e9a-9ffa-7f6a35f90b2b/relay/1",
+  "offset": 1799600000005,
+  "timestamp": "2026-12-22T04:44:51.704Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "f4027448-46f6-4e9a-9ffa-7f6a35f90b2b",
+    "timestamp": "2026-12-22T04:44:51.704Z",
+    "task": "test-modes",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human carried local's outcome back to cloud: \"local done\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d4354f2a-1a76-4a28-9ab2-f064047b5134/slip/1",
+  "offset": 1799600000002,
+  "timestamp": "2026-12-22T04:41:03.848Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "d4354f2a-1a76-4a28-9ab2-f064047b5134",
+    "timestamp": "2026-12-22T04:41:03.848Z",
+    "task": "test-modes",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Digest's checkpoint committed and pushed by hand (git commit, d66194c), the case the digest had just recommended against (segment 33's slip again); reported by the task leader the same turn (\"One slip to own straight away\"); its test: a steps.jsonl change committed by anything but commit.js flagged by cpi/task/check"
+  }
+}

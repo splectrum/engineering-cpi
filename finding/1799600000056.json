@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5b809702-1bae-4aba-99aa-26025318b6ec/decision/1",
+  "offset": 1799600000056,
+  "timestamp": "2026-12-22T07:34:06.663Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "5b809702-1bae-4aba-99aa-26025318b6ec",
+    "timestamp": "2026-12-22T07:34:06.663Z",
+    "task": "profile-updates",
+    "step": "evaluate closing-review",
+    "concerns": "engineering-cpi/docs/planning/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided 'assuming the test coverage' carried into implementation-items-autonomy as a check at its plan, the line kept first"
+  }
+}

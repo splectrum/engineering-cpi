@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c73a2006-3ad9-4095-be00-411f29506655/decision/1",
+  "offset": 1799600000013,
+  "timestamp": "2026-12-22T05:03:34.741Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "c73a2006-3ad9-4095-be00-411f29506655",
+    "timestamp": "2026-12-22T05:03:34.741Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human chose the implementation items, closing-review and digest for the switch to A: \"Switch the first three\""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f1a3042e-aa48-4b71-8bdc-ecd057e0575d/decision/1",
+  "offset": 1799600000047,
+  "timestamp": "2026-12-22T07:02:00.729Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "f1a3042e-aa48-4b71-8bdc-ecd057e0575d",
+    "timestamp": "2026-12-22T07:02:00.729Z",
+    "task": "profile-updates",
+    "step": "autonomy",
+    "concerns": "base-docs-hdlc/README.md#Autonomy",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided Settled 14: the collaborator's decision on a default beside the record, a backlog line to amend base-docs-hdlc's Given by step"
+  }
+}

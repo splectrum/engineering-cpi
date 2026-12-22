@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5e278753-ec96-4c85-aee6-eaa569bd2353/decision/1",
+  "offset": 1799600000032,
+  "timestamp": "2026-12-22T05:56:09.952Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "5e278753-ec96-4c85-aee6-eaa569bd2353",
+    "timestamp": "2026-12-22T05:56:09.952Z",
+    "task": "profile-updates",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided the task shrunk on the task leader's proposal (a second round on the same seam): closing-review and digest to A here, the implementation items to implementation-items-autonomy"
+  }
+}

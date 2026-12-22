@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c9153f64-3fc2-4a76-af75-757f79b711d9/slip/1",
+  "offset": 1799600000004,
+  "timestamp": "2026-12-22T04:44:48.848Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "c9153f64-3fc2-4a76-af75-757f79b711d9",
+    "timestamp": "2026-12-22T04:44:48.848Z",
+    "task": "test-modes",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written in the work item",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"From now on every hand-over to local ends with the local instruction as its own last paragraph, in bold\", the human's standing instruction written in no page, profile or backlog line before the /clear six minutes later (at risk at the next hand-over, after digest); no one reacted; its test: a hand-over's form in the template's commit-after-digest line, read by cpi/task/next's report"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "63e3eb5c-db0c-408d-9542-35da513b23b7/slip/1",
+  "offset": 1799600000046,
+  "timestamp": "2026-12-22T06:58:52.173Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "63e3eb5c-db0c-408d-9542-35da513b23b7",
+    "timestamp": "2026-12-22T06:58:52.173Z",
+    "task": "profile-updates",
+    "step": "autonomy",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Written in the work item",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "implementation-items-autonomy written at item 4 without autonomy-promotions' \"assuming the test coverage\", the collaborator's premise (04:55); missed by item 4's two reviews and docs-review (\"every decision ... has landed or gone to the backlog\"), caught by closing-review's clause-by-clause check, closed by item 6 (Settled 16); its test: a pulled-in line's clauses each traced to a page, Settled or backlog line at the item that moves it"
+  }
+}

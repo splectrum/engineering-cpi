@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "da394c36-6821-4cef-8c5f-94d38aa9ac4f/decision/1",
+  "offset": 1799600000029,
+  "timestamp": "2026-12-22T05:43:27.171Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "da394c36-6821-4cef-8c5f-94d38aa9ac4f",
+    "timestamp": "2026-12-22T05:43:27.171Z",
+    "task": "profile-updates",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided plan-review round 1's three open points: the measure's group 9 out of scope, the collaborator proposing a default, the task leader closing the non-blocking points"
+  }
+}

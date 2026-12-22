@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6a33017c-572d-4494-a112-33502c7e5405/slip/1",
+  "offset": 1799600000012,
+  "timestamp": "2026-12-22T04:58:24.483Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "6a33017c-572d-4494-a112-33502c7e5405",
+    "timestamp": "2026-12-22T04:58:24.483Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader: \"Switching steps is therefore your decision rather than the measure's proposal, which the rules allow ('the collaborator deciding')\", where Autonomy by step changes a default only \"the measure proposing it, the collaborator deciding\" and base-docs-hdlc's Given by step \"as the record shows\"; caught by the plan reviewer (point 7, Settled 5) and item 4's review (point 5, Settled 14)"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b4c326c7-f036-436b-bb4d-20959f1ec84b/decision/1",
+  "offset": 1799600000034,
+  "timestamp": "2026-12-22T06:00:10.939Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "b4c326c7-f036-436b-bb4d-20959f1ec84b",
+    "timestamp": "2026-12-22T06:00:10.939Z",
+    "task": "profile-updates",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/docs/planning/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided implementation-items-autonomy first in the backlog, before runtime-main"
+  }
+}

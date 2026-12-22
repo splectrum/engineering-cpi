@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f8fdcc1f-7730-4861-9102-24b59403f3ff/decision/1",
+  "offset": 1799600000053,
+  "timestamp": "2026-12-22T07:21:47.925Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "f8fdcc1f-7730-4861-9102-24b59403f3ff",
+    "timestamp": "2026-12-22T07:21:47.925Z",
+    "task": "profile-updates",
+    "step": "evaluate docs-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided each profile set off once at plan's checkpoint, no A step stopping for a set-off"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b4e127bf-6a7f-477d-87d0-4c404d85c8fc/slip/1",
+  "offset": 1799600000035,
+  "timestamp": "2026-12-22T06:03:56.882Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "b4e127bf-6a7f-477d-87d0-4c404d85c8fc",
+    "timestamp": "2026-12-22T06:03:56.882Z",
+    "task": "profile-updates",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#The log",
+    "written": null,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Round 4's evaluation logged with: collaborator and outcome route before the collaborator had seen or approved it (a go-ahead inferred); disclosed and approved after"
+  }
+}

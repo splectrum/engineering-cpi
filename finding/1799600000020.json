@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0d814a07-330c-46f6-a744-1da61dc2ee77/decision/1",
+  "offset": 1799600000020,
+  "timestamp": "2026-12-22T05:18:18.487Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "0d814a07-330c-46f6-a744-1da61dc2ee77",
+    "timestamp": "2026-12-22T05:18:18.487Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/Approved for what was seen",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"One covers several\": one go-ahead may cover several documentation items seen, a checkpoint on each (a093951)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8d966b0e-c157-4a28-88a1-611e606de9a4/correction/1",
+  "offset": 1799600000052,
+  "timestamp": "2026-12-22T07:12:54.222Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "8d966b0e-c157-4a28-88a1-611e606de9a4",
+    "timestamp": "2026-12-22T07:12:54.222Z",
+    "task": "profile-updates",
+    "step": "docs-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human: \"cut the space between the meta subjects line and its summary\", queued mid-turn (07:12:54), dequeued (07:12:57) and never delivered: no user event or attachment carries it, the task leader never saw it, nothing was done; the event given is the tool result the turn went on with, the queue operation having no uuid; what it concerns cannot be placed (a harness deficiency, not a profile rule)"
+  }
+}

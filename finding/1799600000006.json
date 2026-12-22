@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "dd993536-f37e-44dc-88e2-84f1da6debc6/approval/1",
+  "offset": 1799600000006,
+  "timestamp": "2026-12-22T04:48:55.509Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "dd993536-f37e-44dc-88e2-84f1da6debc6",
+    "timestamp": "2026-12-22T04:48:55.509Z",
+    "task": "test-modes",
+    "step": "close",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human granted a one-off permission for a worktree cleanup command, for that exact string only"
+  }
+}

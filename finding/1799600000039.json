@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "412fbb11-ce1d-4e16-8d32-de977e4ad371/slip/1",
+  "offset": 1799600000039,
+  "timestamp": "2026-12-22T06:15:48.810Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "412fbb11-ce1d-4e16-8d32-de977e4ad371",
+    "timestamp": "2026-12-22T06:15:48.810Z",
+    "task": "profile-updates",
+    "step": "task-leader",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": null,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Item 1's done (the task leader's writing) logged after the reviewer's signed-off, not before the review"
+  }
+}

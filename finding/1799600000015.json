@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "175f91b0-b371-4a9b-8f4f-3866e904516e/decision/1",
+  "offset": 1799600000015,
+  "timestamp": "2026-12-22T05:10:30.996Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "175f91b0-b371-4a9b-8f4f-3866e904516e",
+    "timestamp": "2026-12-22T05:10:30.996Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#During",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Add the planning step\": a halted task resumed starts with the sources update on main, then a route from its update line, the refresh an entry in the log (written into task-list-manager-refactor, 832df43)"
+  }
+}

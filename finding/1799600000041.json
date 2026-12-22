@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "712a4f1a-d725-4a2d-a5c9-2e83f666c164/decision/1",
+  "offset": 1799600000041,
+  "timestamp": "2026-12-22T06:37:36.423Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "712a4f1a-d725-4a2d-a5c9-2e83f666c164",
+    "timestamp": "2026-12-22T06:37:36.423Z",
+    "task": "profile-updates",
+    "step": "reviewers",
+    "concerns": "engineering-cpi/agents/reviewer.md#Signed off when closed",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided item 2's review: Reads cold widened, closing-review's own points before digest (item 1's line reopened), a point's blocking criterion"
+  }
+}

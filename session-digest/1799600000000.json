@@ -1,0 +1,60 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/34",
+  "offset": 1799600000000,
+  "timestamp": "2026-12-22T07:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "start": "2026-12-22T04:38:03.950Z",
+    "end": "2026-12-22T07:42:08.634Z",
+    "tasks": [
+      "test-modes",
+      "profile-updates"
+    ],
+    "steps": [
+      "digest",
+      "commit",
+      "open",
+      "plan",
+      "plan-reviewer",
+      "plan-review",
+      "evaluate plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "docs-reviewer",
+      "task-leader",
+      "reviewers",
+      "checkpoints",
+      "autonomy",
+      "digest-pages",
+      "docs-review",
+      "evaluate docs-review",
+      "package-test",
+      "reviewer",
+      "closing-review",
+      "evaluate closing-review",
+      "test-coverage",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple",
+      "digester"
+    ],
+    "stepsAgain": [
+      "plan",
+      "plan-review",
+      "docs-review",
+      "package-test",
+      "closing-review"
+    ],
+    "lastEvent": "ce1cbaf0-82a0-410a-a288-584b870cc9dc",
+    "summary": "test-modes' two digests compared by a fork of the task leader and their records pushed; the digest approved, its checkpoint committed by hand again; the human asked that a hand-over to local end in its own bold paragraph; local merged and closed test-modes; the container's closed worktrees removed on the human's permission; the human corrected the task leader for proposing the grooming before the clear, then cleared the session. The grooming on main settled both profile-update recommendations a decision at a time: no conditional approval, the implementation items, closing-review and digest to A instead, assuming the test coverage, slips no longer blocking a promotion but each needing a better test, the digester advising and the task leader deciding, a halted task's sources update a planning step, the reviewers signing off on blocking points, one go-ahead covering several items; the rest split into role rules and backlog lines; profile-updates made next, taken up without the sources update or tools refresh, and fired. Its plan took five plan-review rounds: fourteen points, then a shrink moving the implementation items' switch to implementation-items-autonomy, first in the backlog, then the skipped local lines moved to cloud; each round logged failed and routed, the tool not placing a route without a failure. Five documentation items on main-update: the task leader's rules, the reviewer profiles' blocking points (four reviews), one go-ahead for several decided at the first stop (four reviews, after a fix that went beyond the decision), closing-review and digest to A with the collaborator's decision beside the record (a base-docs-hdlc backlog line), and the digester's advice; items 4 and 5 signed off by their reviewers resumed rather than fresh. Docs-review found the A steps leaving no stop for a profile's set-off, decided as every profile set off at plan; closing-review found the test-coverage premise dropped from implementation-items-autonomy, a plan reset to item 6, then signed off. Every set-off and checkpoint asked; one human message, queued mid-turn, never reached the task leader. The package steps skipped; the digester's profile set off and the two digests started."
+  }
+}

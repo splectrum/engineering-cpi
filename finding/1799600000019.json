@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "513728e0-6253-4eac-b57d-47c14e8985cc/decision/1",
+  "offset": 1799600000019,
+  "timestamp": "2026-12-22T05:17:44.455Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "513728e0-6253-4eac-b57d-47c14e8985cc",
+    "timestamp": "2026-12-22T05:17:44.455Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Signed off when closed",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: \"Blocking points only\": a reviewer signs off once every blocking point is closed, naming the rest (142e54b)"
+  }
+}

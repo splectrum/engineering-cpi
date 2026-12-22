@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dffecf2c-0de1-46d3-8b86-2dfbd029a564/slip/1",
+  "offset": 1799600000048,
+  "timestamp": "2026-12-22T07:04:02.552Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "dffecf2c-0de1-46d3-8b86-2dfbd029a564",
+    "timestamp": "2026-12-22T07:04:02.552Z",
+    "task": "profile-updates",
+    "step": "autonomy",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 4's sign-off asked of the reviewer that raised its point, resumed by SendMessage with how it was closed (\"Point 1 closed, re-check and sign off\"), not a fresh reviewer reading cold as items 2 and 3's rounds; no one reacted; its test: a signed-off by reviewer only from an agent started for it, its brief naming no earlier point"
+  }
+}

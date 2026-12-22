@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f1d94260-dd77-4de6-9bc9-94e11c632dd1/slip/1",
+  "offset": 1799600000030,
+  "timestamp": "2026-12-22T05:43:31.394Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "f1d94260-dd77-4de6-9bc9-94e11c632dd1",
+    "timestamp": "2026-12-22T05:43:31.394Z",
+    "task": "profile-updates",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#The log/A failure when it happens",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Plan-review round 1's report (14 points, 05:40:59) logged failed at 05:43:31, after the route was printed (cpi/task/route, 05:41:12-16), put to the collaborator and answered (\"Take the proposals\", 05:43:27); segment 33's slip again; rounds 2 to 4 logged first; no one reacted; its test: cpi/task/route refusing to print a route for a review line with no failed entry"
+  }
+}

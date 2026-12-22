@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6ceea66b-8ff2-4f69-8d27-37066b63f86a/approval/1",
+  "offset": 1799600000054,
+  "timestamp": "2026-12-22T07:25:44.067Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "6ceea66b-8ff2-4f69-8d27-37066b63f86a",
+    "timestamp": "2026-12-22T07:25:44.067Z",
+    "task": "profile-updates",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the documentation signed off at docs-review's checkpoint"
+  }
+}

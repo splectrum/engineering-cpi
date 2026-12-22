@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d84fbd6a-cc41-4242-9fc0-fa0d68b0ef7a/approval/1",
+  "offset": 1799600000018,
+  "timestamp": "2026-12-22T05:16:50.935Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "d84fbd6a-cc41-4242-9fc0-fa0d68b0ef7a",
+    "timestamp": "2026-12-22T05:16:50.935Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "At the grooming, the human approved the task leader's proposal: test-modes' log cases and tools to task-list-manager-refactor"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2a7c50d6-1272-4ffa-b2f9-a8b759964a89/slip/1",
+  "offset": 1799600000009,
+  "timestamp": "2026-12-22T04:52:16.664Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "2a7c50d6-1272-4ffa-b2f9-a8b759964a89",
+    "timestamp": "2026-12-22T04:52:16.664Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"The session's start already brought sources/ up to date, so grooming itself comes next\": no scripts/sources.sh --refresh before grooming and taking up profile-updates, sources/session.log last written 2026-12-12 and local's release r-a8004bf since; segment 32's slip again; no one reacted; its test: cpi/plan/take refusing when sources/ was not refreshed since main's last close commit"
+  }
+}

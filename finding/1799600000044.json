@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2cd7316d-cc7c-401d-b14b-8ef5cd8f98e6/decision/1",
+  "offset": 1799600000044,
+  "timestamp": "2026-12-22T06:50:33.150Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "2cd7316d-cc7c-401d-b14b-8ef5cd8f98e6",
+    "timestamp": "2026-12-22T06:50:33.150Z",
+    "task": "profile-updates",
+    "step": "checkpoints",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human decided one go-ahead for several decided by the collaborator at the first covered line's stop"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e465a544-e6a2-4790-8ee8-463511ba70c4/correction/1",
+  "offset": 1799600000003,
+  "timestamp": "2026-12-22T04:44:45.350Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "e465a544-e6a2-4790-8ee8-463511ba70c4",
+    "timestamp": "2026-12-22T04:44:45.350Z",
+    "task": "test-modes",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human asked for a clearer handover to local: \"in future can you give clearer transfer to local instruction (last line in separate paragraph)\""
+  }
+}

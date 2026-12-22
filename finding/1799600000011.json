@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "62c220ad-3f97-4359-998f-063395a0c260/decision/1",
+  "offset": 1799600000011,
+  "timestamp": "2026-12-22T04:55:59.122Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "62c220ad-3f97-4359-998f-063395a0c260",
+    "timestamp": "2026-12-22T04:55:59.122Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "At the grooming, the human replaced the proposed conditional approval with steps switched from C to A: \"Assuming we have the right test coverage, I am not needed for those. Which candidates do you see for the switch?\""
+  }
+}

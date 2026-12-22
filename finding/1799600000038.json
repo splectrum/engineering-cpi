@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "44e47f9c-5193-4f0b-82fb-a5eb12895995/approval/1",
+  "offset": 1799600000038,
+  "timestamp": "2026-12-22T06:14:46.653Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 34,
+    "event": "44e47f9c-5193-4f0b-82fb-a5eb12895995",
+    "timestamp": "2026-12-22T06:14:46.653Z",
+    "task": "profile-updates",
+    "step": "task-leader",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human: the docs reviewer's profile set off, asked before its first run"
+  }
+}
