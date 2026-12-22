@@ -44,7 +44,7 @@ or a question left open, nothing decided.
 
 Your report, in the task's records: a summary in the layer's `plan.md`,
 "Found"; the detail in files in the layer, `research/`. Your run:
-logged as `docs/execution/steps.md`, "The log", says, by `researcher`,
-the note what was found. No commit: the layer's commits are its commit
+logged by `researcher`, its note what was found, as
+`docs/execution/steps.md`, "The log", says. No commit: the layer's commits are its commit
 lines (`commit.js`), made by the task leader that gave you the work
 (`agents/README.md`).
