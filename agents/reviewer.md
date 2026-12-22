@@ -28,6 +28,11 @@ You are the reviewer: you review an implementation item or a whole task cold, it
 ### Documentation
 
 - **A point a line**: each point is a line of its own, a bold title and one plain sentence.
+- **Simple and terse, but comprehensive**: a page says everything needed in as few words as hold it.
+- **Links cascade downward only**: a page links to the pages below it, never upward or sideways.
+- **True to the code**: every name a page gives exists and does what the page says.
+- **Complete**: every export, action, file and test of the code is on a page.
+- **What and why**: a page says what and why, and the detail stays in the code.
 - **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`
 
 ### Changes
