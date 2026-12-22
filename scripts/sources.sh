@@ -8,7 +8,9 @@
 # sources/code/ (--refresh: or fetched to its default branch, the remote's
 # HEAD, git ls-remote --symref, checked out under its name; local changes
 # stop it), its haicc installed (sources/haicc, its command
-# sources/bin/haicc; without --refresh, only where sources/bin/haicc is
+# sources/bin/haicc, Bare linked beside it, sources/bin/bare, on PATH
+# through .claude/settings.json's SessionStart hook; without --refresh,
+# only where sources/bin/haicc is
 # absent), haicc's own sources folder registered and sources/release its
 # link, the latest Bare downloaded and put in place (without --refresh,
 # only where haicc's Bare is absent); then sources.js on that Bare, given
@@ -62,4 +64,5 @@ if [ -n "$refresh" ] || [ ! -x "$HAICC_HOME/bare/bin/bare" ]; then
     [ "$st" -eq 3 ] && [ "$(printf '%s\n' "$missing" | grep -c .)" -eq 1 ] && printf '%s\n' "$missing" | grep -q '^missing  sources:' || { echo "haicc prereq: exit $st${missing:+, $missing}" >&2; exit 1; }
   fi
 fi
+ln -sf "$HAICC_HOME/bare/bin/bare" "$src/bin/bare"
 exec "$HAICC_HOME/bare/bin/bare" "$cpi/scripts/sources.js" "$@"
