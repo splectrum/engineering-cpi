@@ -54,7 +54,9 @@ plan-review with the plan.
 ## The directives
 
 - **`C`, collaborative**: waits for the collaborator; a checkpoint, the
-  collaborator approving the outcome, is one.
+  collaborator approving the outcome, is one; documentation items the
+  collaborator joins to one go-ahead the exception ("The log's
+  rules", One go-ahead for several).
 - **`A`, autonomous**: run, stopped on a failure.
 - **`N/A`**, the task's copy only: skipped, said so.
 
@@ -166,6 +168,14 @@ made by hand, appended as given, refused only on its shape, no
 
 - **Approved for what was seen**: a checkpoint `approved` only for what
   the collaborator has seen.
+- **One go-ahead for several**: at a documentation item's stop, the
+  collaborator may decide that it and the documentation items after it
+  go on to one go-ahead at the last one's stop, that decision an entry
+  of its own on that line, a `done`, `with: "collaborator"`, not a
+  checkpoint; the go-ahead, for the pages the collaborator has seen, a
+  checkpoint logged then on each line it covers, its note naming the
+  lines; until then each earlier line's commit reports it `a C line, no
+  checkpoint with the collaborator`, as expected.
 - **A decision an entry of its own**: a decision inside an item or an
   `A` step logged as an entry of its own, not only in `plan.md`'s
   Settled.
@@ -206,7 +216,9 @@ it says, each line by its label:
   the plan's order; the label the branch's; `push.js`'s signed-off
   commit the last commit line's, a rerun of push its route's: "A
   failure"); a line on the other side, the handover ("The sides"); a
-  `C` line, stopped for the collaborator; close, the last line, run and
+  `C` line, stopped for the collaborator, but for one a go-ahead for
+  several covers, the task leader going on, the tool not seeing it
+  ("The log's rules"); close, the last line, run and
   never logged ("The log");
 - **a sign-off line next** (its action naming `the reviewer`): its
   sign-off awaited, the sign-off its done; a review line whose entries
