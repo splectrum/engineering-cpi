@@ -28,8 +28,7 @@ runs in agents, each cycle self-contained.
 
 ## The profiles in play
 
-- **Feedback on the profiles**: the digest reviews each profile in play, and the task leader's owned rules, as they determine how the team behaved.
-- **From the conversation**: where a profile was followed, where it was ignored, and where following it went wrong.
+- **Feedback on the profiles**: the digest judges each profile in play, and the task leader's owned rules, from the conversation, as the digester's brief says (`agents/digester.md`).
 - **A recommendation item**: the task leader puts one line at the top of the backlog, the profile changes and the log's missed cases with it.
 - **Discussed first**: the next grooming round discusses it before choosing the next task, the collaborator deciding.
 
