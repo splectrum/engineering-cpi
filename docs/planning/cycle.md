@@ -17,7 +17,7 @@ collaborator; not logged, its commits on `main` its record
   `scripts/node_modules/` removed, `scripts/session.sh` installing its
   third-party code at its latest at the next session's start.
 - **Grooming**: the backlog groomed ([README.md](README.md));
-  committed on `main`.
+  committed and pushed on `main` as it goes.
 - **The next chosen**: the backlog's next ([README.md](README.md)).
 - **Taken up**: the task's line and each it pulls in moved to `wip/`
   (`cpi/plan/take <label>`: `README.md`,
