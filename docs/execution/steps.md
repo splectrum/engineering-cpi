@@ -57,7 +57,9 @@ plan-review with the plan.
   collaborator approving the outcome, is one; documentation items the
   collaborator joins to one go-ahead the exception ("The log's
   rules", One go-ahead for several).
-- **`A`, autonomous**: run, stopped on a failure.
+- **`A`, autonomous**: run, stopped on a failure and for a decision
+  that is the collaborator's (a finding deferred to the backlog, a
+  failure's route).
 - **`N/A`**, the task's copy only: skipped, said so.
 
 The template's directives are defaults, a task's marking its own: how
@@ -347,7 +349,8 @@ by the log; the walk goes on into the route's lines.
   again.
 - **A finding within the task's scope, at any review**, taken in: by a
   route, or at an item's review in place; deferred to the backlog only
-  on the collaborator's decision at that checkpoint, logged.
+  on the collaborator's decision, logged, a `done`, `with:
+  "collaborator"`.
 - **A review without a sign-off** that sends a step back (plan-review
   to plan): its route added directly after the position, no failure; an
   item sent back by its review no route, done again in place
@@ -390,8 +393,8 @@ measure ("Autonomy by step").
 The template's directives are its defaults, each step's on its line
 (`model-task/steps.md`), kept under review. A task's marking, at plan,
 is that task's decision only, never a change to the template; a default
-changes on the template alone, the measure proposing it, the
-collaborator deciding.
+changes on the template alone, the measure or the collaborator
+proposing it, the collaborator deciding.
 
 The measure by step is the digest's (`digest.md`, "What persists"): a
 task's `measure` record, its `byStep` entries, each step's findings
@@ -404,14 +407,18 @@ their order, this task's last, a step's `byStep` entry in each, by its
 `group` where there is one, else by its `step`:
 
 - **Promotion**, `C` to `A`, proposed after 3 consecutive tasks in
-  which that step ran with no correction (`corrections` 0), only
+  which that step ran with no correction (`corrections` 0) and only
   documented go-aheads (`approvalsUndocumented` 0; a `C` step's own
   checkpoint documented, its directive calling for it:
-  `finding.written`) and no slip left uncaught (`slips` 0). An entry with
-  any of the three failing resets the count, whatever its `ran` (a step
-  logged only `failed` included); an entry with `ran` false and none of
-  them neither counts nor breaks it. The 3 itself a default, kept under
+  `finding.written`). An entry with either failing resets the count,
+  whatever its `ran` (a step logged only `failed` included); an entry
+  with `ran` false and neither failing counts nothing and breaks
+  nothing. The 3 itself a default, kept under
   review.
+- **A slip**: a slip (`slips`) does not reset the count, what counts
+  being that an issue is picked up.
+- **A slip's test**: each slip gets a corrective action and a better
+  test to catch it, the digest naming that test.
 - **Demotion**, `A` to `C`, proposed on a correction there again
   (`corrections` above 0).
 

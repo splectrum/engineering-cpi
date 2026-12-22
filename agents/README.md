@@ -14,8 +14,10 @@ to this folder.
 - **The collaborator**, the human, attends to specific points: the `C`
   steps are the collaborator's (`docs/execution/steps.md`, "The
   directives"); beside them, a failure's return, decided with the task
-  leader (`docs/execution/steps.md`, "A failure"), and what is always
-  discussed (`base-docs-hdlc`, "Autonomy").
+  leader (`docs/execution/steps.md`, "A failure"), an `A` step's one
+  stop, a decision that is the collaborator's (`docs/execution/steps.md`,
+  "The directives"), and what is always discussed (`base-docs-hdlc`,
+  "Autonomy").
 
 ## The profiles
 
