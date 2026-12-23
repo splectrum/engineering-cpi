@@ -47,6 +47,7 @@
     "pear-full-square/base-engineering-cpi-plan",
     "pear-full-square/base-engineering-cpi-task",
     "pear-full-square/base-package-builder",
+    "pear-full-square/base-package-builder-test",
     "pear-full-square/base-package-unpack",
     "pear-full-square/base-request-read-only",
     "pear-full-square/base-runtime-minimal",
