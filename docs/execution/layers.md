@@ -133,6 +133,7 @@ base recorded; when, the task leader's.
   route `commit, push`, the commit line committing the change before the
   rerun, whose `push.js` is given that commit; a package's, a plan
   reset, back through package-test and closing-review.
+- **A new repository's request**: the task leader gives the person its name, its description, and what its first commit holds.
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the
   repository as it is, with its commits or empty; its base git's empty
