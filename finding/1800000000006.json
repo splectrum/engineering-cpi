@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "b1ac90fa-6f56-487e-a936-d3755655a606/decision/1",
+  "offset": 1800000000006,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "b1ac90fa-6f56-487e-a936-d3755655a606",
+    "timestamp": "2026-12-23T06:36:00.981Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After \"Is there anything for local to do now?\" was answered with a bold instruction again, the human: \"you put a note to local and I tell it to check, don't you think that is better?\": the close put in wip/'s Waiting (4ac37b3), and the handover's message dropped"
+  }
+}

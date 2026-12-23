@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "79087335-de7a-4984-9f1f-df1c5e3ec929/decision/1",
+  "offset": 1800100000022,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "79087335-de7a-4984-9f1f-df1c5e3ec929",
+    "timestamp": "2026-12-23T08:24:00.654Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After the human's questions (links generator, the builder's tests, the in-situ tests \"they come in when the runtime is included, ok\"), the task leader split the missing tests, mechanical apart; the human: \"Why not the four?\": one task, the four lines pulled in"
+  }
+}

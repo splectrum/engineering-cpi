@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7541300e-7c25-45fe-9688-46a4768c157b/relay/1",
+  "offset": 1800000000001,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "7541300e-7c25-45fe-9688-46a4768c157b",
+    "timestamp": "2026-12-23T06:28:23.810Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human carried local's outcome back to cloud: \"Close done\"; yet task/test-bags was still on the remote at 8a9ea8a, local having had no instruction (the handover asked \"Will you run close.js test-bags on your side\"): what local ran cannot be placed from this transcript. The log ends at digest's commit line, so the close and everything after it are placed on close, by the list's order, main-update-merge N/A"
+  }
+}

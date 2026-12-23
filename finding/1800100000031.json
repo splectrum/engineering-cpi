@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "82104158-259c-455e-801b-29b3fca0bc2f/decision/1",
+  "offset": 1800100000031,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "82104158-259c-455e-801b-29b3fca0bc2f",
+    "timestamp": "2026-12-23T08:48:35.658Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"I think we should streamline our naming\", \"something like base-package-builder* modules are all 'owned' by the base-package-builder package\", \"what is the check module then? Isn't it test?\": naming (a backlog line), base-package-builder-test the test module"
+  }
+}

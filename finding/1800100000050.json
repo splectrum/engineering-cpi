@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3ceb49a3-5c9b-4466-a0e2-cbceb60da374/correction/1",
+  "offset": 1800100000050,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "3ceb49a3-5c9b-4466-a0e2-cbceb60da374",
+    "timestamp": "2026-12-23T10:48:08.063Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/test/README.md#Layout/atomic/",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"I don't like judged, what does that mean?\", \"exactly: how it is implemented. Of no importance to the test.\": a bag named by its mechanism, where test-bags settled a bag as \"what is tested\"; documentation-rules, its test what-and-why"
+  }
+}

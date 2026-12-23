@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6caaf4e8-b9a5-4ebf-9df4-fad19a44d208/correction/1",
+  "offset": 1800000000010,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "6caaf4e8-b9a5-4ebf-9df4-fad19a44d208",
+    "timestamp": "2026-12-23T06:55:31.787Z",
+    "task": "test-bags",
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal/The clear",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader closed with \"Shall I archive this session?\"; the human: \"we can clear?\", the planning list's last point, the clear, which the task leader then confirmed. After the layer's deletion: no step log, step null"
+  }
+}

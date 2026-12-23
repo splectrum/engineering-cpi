@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "47d882e9-bd10-4c53-aaac-9a185180c97f/correction/1",
+  "offset": 1800100000006,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "47d882e9-bd10-4c53-aaac-9a185180c97f",
+    "timestamp": "2026-12-23T07:07:03.494Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Design/Single concern",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "To \"should we add a rule: do not look beyond the package?\" the task leader proposed widening One package's code a task instead of a new rule; the human: \"that is a different rule\""
+  }
+}

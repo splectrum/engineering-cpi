@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "69a8452a-0da3-4169-88b1-3b76b6b4e791/decision/1",
+  "offset": 1800100000084,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "69a8452a-0da3-4169-88b1-3b76b6b4e791",
+    "timestamp": "2026-12-23T17:04:03.518Z",
+    "task": "builder-tests",
+    "step": "evaluate closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "\"Defer to the backlog\": the 14 pages on what-and-why-promotion, logged on closing-review's evaluation, with collaborator, quoted"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6aaf610b-5935-4339-9fcc-b9e7542900cc/decision/1",
+  "offset": 1800100000065,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "6aaf610b-5935-4339-9fcc-b9e7542900cc",
+    "timestamp": "2026-12-23T12:45:46.357Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After \"what is it about test/*\" (the plan inconsistent on script and by-agent): \"why not test/run-bag <name> ?\", then \"yes, make that correction\": test/run and test/run-bag the only actions"
+  }
+}

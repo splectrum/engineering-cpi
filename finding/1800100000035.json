@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "28531f4d-2f31-4d26-b8c6-b469eb56b3f0/correction/1",
+  "offset": 1800100000035,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "28531f4d-2f31-4d26-b8c6-b469eb56b3f0",
+    "timestamp": "2026-12-23T09:12:54.055Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "haiccing/base-package-builder/test/README.md#Layout/atomic/",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After \"why do you have double folders\", \"but subject=test, doesn't make sense\", \"isn't atomic one?\", \"and in composite you have no structure ... ?\", the task leader had dropped the bag; the human: \"bag doesn't go away, you didn't use it. You used subject and test. Folder for the bag with documentation and bag contents\" (test-bags' bag, a folder a subject)"
+  }
+}

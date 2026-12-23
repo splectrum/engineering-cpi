@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1b7241f1-14f1-4103-b7c6-8085aebb1de8/slip/1",
+  "offset": 1800100000080,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "1b7241f1-14f1-4103-b7c6-8085aebb1de8",
+    "timestamp": "2026-12-23T14:35:11.197Z",
+    "task": "builder-tests",
+    "step": "layout-pages",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Fixing layout-pages' round 1, the task leader gave the new module a fifth handler, units, and changed item 8, where the collaborator had approved \"modules-units' units as script records\" (13:33): \"One fix adds something you haven't decided ... say so before item 9.8\"; Settled unchanged (round 2's N2: \"a design decision found only in item 8\"); docs-review round 1's fix kept a / form, /test/<record path>, the same way (\"decides something you haven't\"). The log: inside a done's note, not a decision of its own. Test: the docs reviewer blocking a page beyond Settled with no Settled line"
+  }
+}

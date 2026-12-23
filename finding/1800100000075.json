@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9f210cb2-09b3-4c82-be02-8e30536ebb9f/correction/1",
+  "offset": 1800100000075,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "9f210cb2-09b3-4c82-be02-8e30536ebb9f",
+    "timestamp": "2026-12-23T13:59:23.242Z",
+    "task": "builder-tests",
+    "step": "new-repository",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Bases/A new repository",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The repository asked for by name and first commit alone; the human: \"can you please remember I need a description?\""
+  }
+}

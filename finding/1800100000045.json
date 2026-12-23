@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "df9f4328-7654-468c-b97a-9b62b964780c/decision/1",
+  "offset": 1800100000045,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "df9f4328-7654-468c-b97a-9b62b964780c",
+    "timestamp": "2026-12-23T09:57:06.597Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"we probably can do with a bags list somewhere? Or create a 'lookup folder'?\", then \"yes, generate test/bags.json at assembly. I agree with full tooling for generating\" (Settled 15)"
+  }
+}

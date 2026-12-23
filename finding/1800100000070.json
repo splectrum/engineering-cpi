@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "63019370-27c8-4973-9e3b-6755a45d66be/correction/1",
+  "offset": 1800100000070,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "63019370-27c8-4973-9e3b-6755a45d66be",
+    "timestamp": "2026-12-23T13:00:09.813Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "A design point invented on round 3's B1 (a derived package's generated mapping pushed back into the builder by base-push); the human: \"2. packages are created by clone, what are you talking about?\", then \"I don't understand your problem, what is that about release?\"; the task leader: \"there's no problem\""
+  }
+}

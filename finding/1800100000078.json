@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2eb1c785-c603-4d06-8163-97aa9f230f61/slip/1",
+  "offset": 1800100000078,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "2eb1c785-c603-4d06-8163-97aa9f230f61",
+    "timestamp": "2026-12-23T14:05:21.949Z",
+    "task": "builder-tests",
+    "step": "evaluate module-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Every A item's review round without a sign-off logged failed by its reviewer, then its [C] evaluation done by the task leader alone, \"an A item's review, the evaluation the tool's (no stop asked of the collaborator)\": 12 such evaluations (module-pages 2, create-module, test-pages 2, layout-pages 3, check-pages 4, test-protocol) and docs-review's 3, none with the collaborator. A tool's deficiency (cpi/task/next awaiting a failure's evaluation for a round without a sign-off, deferred at the grooming to task-list-manager-refactor), not a profile rule; the C directive unmet as logged. Test: cpi/task/next passing a review round into its route"
+  }
+}

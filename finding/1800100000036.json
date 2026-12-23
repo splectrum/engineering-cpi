@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f784e0b7-b9db-4413-81d0-245a7b3e81de/decision/1",
+  "offset": 1800100000036,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "f784e0b7-b9db-4413-81d0-245a7b3e81de",
+    "timestamp": "2026-12-23T09:15:58.429Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"for atomic bags we can keep script, or do a json ... I think json is the most flexible\", then \"would the local implementation go through a 'test script handler'?\": a test a record, the script handler"
+  }
+}

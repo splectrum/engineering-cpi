@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e71bd465-0d84-4496-b4a8-3696171ea8fc/slip/1",
+  "offset": 1800100000081,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "e71bd465-0d84-4496-b4a8-3696171ea8fc",
+    "timestamp": "2026-12-23T15:06:00.057Z",
+    "task": "builder-tests",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Said as what it is",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Docs-review round 3's commit (c9acba4) carried a note claiming the plan edit its script had not written; the task leader caught it (\"One slip of mine\") and committed the edit apart (e7ab185), outside a commit line. Test: the edit and the commit chained so a failed edit stops the commit"
+  }
+}

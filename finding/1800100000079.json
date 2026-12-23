@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f76e2596-4a34-4748-8bbe-8bda0260cce0/slip/1",
+  "offset": 1800100000079,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "f76e2596-4a34-4748-8bbe-8bda0260cce0",
+    "timestamp": "2026-12-23T14:14:34.824Z",
+    "task": "builder-tests",
+    "step": "create-module",
+    "concerns": "engineering-cpi/agents/implementer.md#Role rules/Stopped and reported",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The implementer again settled details the pages left open and reported them (\"Details I settled\": create-module's seed status and placeholder description, its package.json rewritten whole; structure-check's helpers copied, a script record known by its handler; test-protocol's unit dispatch), the reviewers checking each against the rules and the code; the grooming left it (\"leave for the moment\"). Test: the reviewer's check of each settled detail, done here, written into the rule"
+  }
+}

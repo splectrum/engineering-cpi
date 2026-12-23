@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a481a68a-eda5-4175-a0e6-f156124d539e/correction/1",
+  "offset": 1800100000004,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "a481a68a-eda5-4175-a0e6-f156124d539e",
+    "timestamp": "2026-12-23T07:04:15.026Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/digester.md#Role rules/The profiles judged",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The eight items restated without their profiles' text; the human: \"doesn't make sense if it doesn't give profile context. So the digest review is: go and do this work for me - not helpful. what is in the profile? is it included?\": each item then set beside its rule, most found covered"
+  }
+}

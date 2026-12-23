@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "445b460e-613a-4120-8215-85da7d3f334b/decision/1",
+  "offset": 1800100000007,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "445b460e-613a-4120-8215-85da7d3f334b",
+    "timestamp": "2026-12-23T07:08:36.905Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/The package the scope",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "\"The scope of all activities is the package: read/write documentation and implementation\", then \"one package;s code is a task is removed\": The package the scope in four profiles' owned rules (e75481a)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ca6b82f7-c4c4-4760-9b89-ec4e178775e9/slip/1",
+  "offset": 1800100000068,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "ca6b82f7-c4c4-4760-9b89-ec4e178775e9",
+    "timestamp": "2026-12-23T12:54:53.374Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Rounds 1 and 3 each blocked on pages the change made untrue in no item (round 1: the builder README's sections, test-reports, package/test, the handler pages; round 3: ten pages of the generated mapping); the task leader: \"That's the recurring seam from round 1, and it's on me\", the third task running (test-bags rounds 1 and 4), the grooming having called it a non-item. Test: complete-pages' check (every name a page gives existing) run on the plan's package before plan-review"
+  }
+}

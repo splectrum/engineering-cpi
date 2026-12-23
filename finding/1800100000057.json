@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "467c95e2-5db7-40c3-9e6b-e41cff5716db/slip/1",
+  "offset": 1800100000057,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "467c95e2-5db7-40c3-9e6b-e41cff5716db",
+    "timestamp": "2026-12-23T12:32:57.744Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/Blocking or not",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 2's B1 rested in part on a fact not checked: \"Each derived package owns its own handlers/mapping/\", the builder owning handlers/ in truth (a derived package takes its mapping at base update); relayed by the task leader as \"The round 2 reviewer was right\", undone only at the human's \"does it make sense what you are saying?\". Test: a blocking point quoting the file and line each of its facts rests on"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4a43cb42-8369-4eb7-9f45-3cc7672102cf/decision/1",
+  "offset": 1800100000069,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "4a43cb42-8369-4eb7-9f45-3cc7672102cf",
+    "timestamp": "2026-12-23T12:59:07.578Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "B4: \"module license is copy of package license\""
+  }
+}

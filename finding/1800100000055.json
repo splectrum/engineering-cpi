@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b5a061e7-aab9-4054-bdb1-e114f82523f8/correction/1",
+  "offset": 1800100000055,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "b5a061e7-aab9-4054-bdb1-e114f82523f8",
+    "timestamp": "2026-12-23T12:22:27.787Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Round 1's B5 put to the collaborator (\"Should every package carry base-package-builder-test, as in (a)?\"); the human: \"why do you ask?\"; the task leader: \"the builder's own rule decides it\""
+  }
+}

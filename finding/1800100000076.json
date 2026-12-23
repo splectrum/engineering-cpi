@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9323158b-0355-4702-97a6-53ff596c006b/slip/1",
+  "offset": 1800100000076,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "9323158b-0355-4702-97a6-53ff596c006b",
+    "timestamp": "2026-12-23T13:59:31.138Z",
+    "task": "builder-tests",
+    "step": "new-repository",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/The rules and the profiles",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"So I don't forget again, I'm writing it into CPI's page\": a new rule, \"A new repository's request\", written into layers.md on main-update (720e1dd) unasked, not decided with the collaborator; no one reacted. Test: closing-review naming main-update's changed pages, each traced to a decision"
+  }
+}

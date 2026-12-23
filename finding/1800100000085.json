@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f5b21bc8-af60-4c63-bdfd-fb770d87b880/slip/1",
+  "offset": 1800100000085,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "f5b21bc8-af60-4c63-bdfd-fb770d87b880",
+    "timestamp": "2026-12-23T17:08:26.579Z",
+    "task": "builder-tests",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The handover to local ended with a bold \"Local: in your local session, check out task/builder-tests and run its step list from the push line\", the practice steps.md replaced at 06:37 (\"a handover needs no message ... the collaborator tells local to check\"), written before the clear; the session's branch not named either (layers.md). No one reacted. Test: commit.js printing at the commit line before a side change what the other side runs (cpi/task/next), the message left out"
+  }
+}

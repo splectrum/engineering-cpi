@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "47aeb9d0-40e9-4a1a-a496-e8143b1f559a/question/1",
+  "offset": 1800000000003,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "47aeb9d0-40e9-4a1a-a496-e8143b1f559a",
+    "timestamp": "2026-12-23T06:28:45.994Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local/Cloud",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader asked \"should I delete task/test-bags on the remote from here?\", where layers.md says \"its git proxy refuses a branch deletion (close is local's)\"; a question the documentation answered"
+  }
+}

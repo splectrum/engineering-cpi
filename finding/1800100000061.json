@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "25707d43-8fa5-4a08-bd3c-73bfd0d035eb/correction/1",
+  "offset": 1800100000061,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "25707d43-8fa5-4a08-bd3c-73bfd0d035eb",
+    "timestamp": "2026-12-23T12:37:37.688Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Two questions queued mid-turn, \"what is the scope of the task?\" (12:36:20) and \"does a module contains test bags?\" (12:37:09), were absorbed and never answered; the task leader asked approval of the revised plan; the human: \"so what have you done or not?\". Reconstructed from the transcript's queue: no log holds it"
+  }
+}

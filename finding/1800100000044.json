@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "78279462-21ca-4259-b1cd-9df481032f6f/decision/1",
+  "offset": 1800100000044,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "78279462-21ca-4259-b1cd-9df481032f6f",
+    "timestamp": "2026-12-23T09:55:42.712Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"actually, lift the restriction of unique shortnames on bags: run-bag executes all bags it finds under that name across all packages and atomic / composite folders\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "57093c93-77ed-423e-bccb-217f5843e768/decision/1",
+  "offset": 1800100000030,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "57093c93-77ed-423e-bccb-217f5843e768",
+    "timestamp": "2026-12-23T08:44:10.801Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against the judged runner in pkgm-base-check: \"why don't we move it to a new repo with better name?\", then \"Or have all the tests in a base-package-builder-test module?\""
+  }
+}

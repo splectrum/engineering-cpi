@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7d489c3b-df14-4534-bc78-3777ea491b24/correction/1",
+  "offset": 1800100000026,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "7d489c3b-df14-4534-bc78-3777ea491b24",
+    "timestamp": "2026-12-23T08:35:34.030Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Check before asking",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Asked \"Should we refresh the tools before task creation, or skip it?\", the human: \"why do you ask me? It is needed or not - my opinion does not matter in this.\"; npm outdated then showed three packages behind. The planning list's \"the tools refresh chosen or not\" frames a fact as a choice"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "61cc87bc-7ca8-46a9-bf82-20d8baecc531/correction/1",
+  "offset": 1800100000001,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "61cc87bc-7ca8-46a9-bf82-20d8baecc531",
+    "timestamp": "2026-12-23T06:58:07.258Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/digester.md#Role rules/The profiles judged",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader opened the digest review with test-bags-digest's first point, Happy path; the human: \"this is an existing rule that should be applied. What is there to be said?\". The recommendation (e4329bc) carried as amendments rules that only had not been followed (Happy path, Checked first, An item done, Documentation first), against the fewest rules it aims at"
+  }
+}

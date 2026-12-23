@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "515fa764-cd7a-4cf6-813d-b2289da65021/correction/1",
+  "offset": 1800100000039,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "515fa764-cd7a-4cf6-813d-b2289da65021",
+    "timestamp": "2026-12-23T09:29:12.107Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The restatement proposed left out the folder structure just settled; the human: \"did you include the folder structure refactor?\""
+  }
+}

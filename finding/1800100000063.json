@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "49d1ab96-c41e-4fd2-bb85-0913b9ce8baf/correction/1",
+  "offset": 1800100000063,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "49d1ab96-c41e-4fd2-bb85-0913b9ce8baf",
+    "timestamp": "2026-12-23T12:40:07.550Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed test/run and test/run-bag reserved in the dispatcher, on \"each package owns that file\"; the human: \"does it make sense what you are saying?\"; the task leader: \"I got a fact wrong, and my fix went against your design\""
+  }
+}

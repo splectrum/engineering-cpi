@@ -1,0 +1,25 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/38",
+  "offset": 1800000000000,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "start": "2026-12-23T06:04:57.762Z",
+    "end": "2026-12-23T06:55:39.727Z",
+    "tasks": [
+      "test-bags"
+    ],
+    "steps": [
+      "digest",
+      "commit"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "ab67a7f7-9117-47fd-ac26-60f83fc19e4a",
+    "summary": "test-bags' digest finished: the two digests compared and merged, their records committed, the recommendation test-bags-digest written at the backlog's top as amendments only, digest's done and its commit line, the log's end. The handover to local asked a question instead of the instruction then required; the human's \"Close done\" came with the layer still on the remote, the task leader having closed the wip/ block in the same command that counted it; offered to delete it from cloud, which the page rules out, and the proxy refused it. At \"where are the instructions?\" the human turned the handover into a note: the close put in wip/'s Waiting and steps.md's handover message replaced by Local told to check, layers.md's line naming the session's branch at each handover left for a grooming that never took it up. Local closed the task from Waiting; the task leader proposed archiving, the human the clear. No clear or compaction inside the segment; it ends at the /clear."
+  }
+}

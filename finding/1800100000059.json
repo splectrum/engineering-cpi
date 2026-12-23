@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5b39b139-df74-4557-8360-ebeb51167412/correction/1",
+  "offset": 1800100000059,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "5b39b139-df74-4557-8360-ebeb51167412",
+    "timestamp": "2026-12-23T12:35:47.426Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed derived packages migrating in their own tasks, test-protocol-rollout, on round 2's reading; the human: \"what migration?\". Not answered: the task leader routed and edited Settled 19 instead"
+  }
+}

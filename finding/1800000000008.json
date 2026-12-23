@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c1591b26-13a2-4434-8364-fc02425cf18e/slip/1",
+  "offset": 1800000000008,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "c1591b26-13a2-4434-8364-fc02425cf18e",
+    "timestamp": "2026-12-23T06:37:14.539Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local/Cloud's own branch",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "With \"Local told to check\" in, layers.md still has the session's branch \"named in each handover to local\"; the task leader: \"We can take it up at the next grooming\", written nowhere; the grooming after the clear never took it up, and at 17:08 the handover gave a message without the branch. Test: at a rule's change, a search of docs/ and agents/ for its old words (\"handover\") reported with the commit"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3fae2a90-2487-4737-a20f-cae2dbbd89e2/approval/1",
+  "offset": 1800100000077,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "3fae2a90-2487-4737-a20f-cae2dbbd89e2",
+    "timestamp": "2026-12-23T14:00:39.056Z",
+    "task": "builder-tests",
+    "step": "new-repository",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"done, repository created\": new-repository's checkpoint"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a69bb755-7d76-4678-ab7d-1a93cc42e55c/relay/1",
+  "offset": 1800000000009,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "a69bb755-7d76-4678-ab7d-1a93cc42e55c",
+    "timestamp": "2026-12-23T06:53:38.898Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"local done\": local ran close from wip/'s Waiting, the branch deleted and the entry removed (2b5b156), the first run of Local told to check"
+  }
+}

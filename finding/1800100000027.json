@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8dfc0deb-db38-4e48-83e2-0cebf4b2d699/slip/1",
+  "offset": 1800100000027,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "8dfc0deb-db38-4e48-83e2-0cebf4b2d699",
+    "timestamp": "2026-12-23T08:38:58.149Z",
+    "task": "builder-tests",
+    "step": "open",
+    "concerns": "engineering-cpi/agents/task-creator.md#Role rules/Its report",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The task creator's report again: \"task-creator is not yet an actor in the step log, so log the open line as task-creator-actor\", its profile's parenthetical read as an actor (test-bags' slip, the same); the task leader logged by task-leader. Went wrong when followed. Test: the profile saying by task-leader, cpi/task/log refusing an unknown actor already"
+  }
+}

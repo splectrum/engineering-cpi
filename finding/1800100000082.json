@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "281ad309-8e09-4a42-a73d-0cb75a9e591e/slip/1",
+  "offset": 1800100000082,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "281ad309-8e09-4a42-a73d-0cb75a9e591e",
+    "timestamp": "2026-12-23T16:47:21.765Z",
+    "task": "builder-tests",
+    "step": "what-and-why",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Documentation/What and why",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The pilot failed 14 of the builder's 90 pages on What and why in three identical runs, the item's reviewer calling 10 true to the rule; among them pages this task wrote or rewrote and the docs reviewer signed off under What and why: test-reports/, the dispatcher-units and handlers-actions bags, the builder's README. Found by the test, no one before it. Test: documentation-rules' what-and-why itself, run on an item's changed pages"
+  }
+}

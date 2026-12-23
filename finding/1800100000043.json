@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "df8aaf82-4f11-4085-a1bf-b71eac635d13/approval/1",
+  "offset": 1800100000043,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "df8aaf82-4f11-4085-a1bf-b71eac635d13",
+    "timestamp": "2026-12-23T09:47:37.699Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"yes, script records for those seven\" (Settled 14)"
+  }
+}

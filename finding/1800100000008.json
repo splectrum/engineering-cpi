@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0c60e9a1-505f-4e21-a011-f15da4e8dd96/correction/1",
+  "offset": 1800100000008,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "0c60e9a1-505f-4e21-a011-f15da4e8dd96",
+    "timestamp": "2026-12-23T07:10:11.626Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed narrowing Checked first's \"the packages in play\" to the package; the human: \"checked first is package only - what in play refers to is the package list within a package. Not a search on own initiative elsewhere\": no change"
+  }
+}

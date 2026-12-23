@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a9dbc3ea-1056-4c2f-b9d0-f41793076bf1/decision/1",
+  "offset": 1800100000015,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "a9dbc3ea-1056-4c2f-b9d0-f41793076bf1",
+    "timestamp": "2026-12-23T07:22:06.718Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"it is because of the poor task manager implementation and a lack of direct agent integration in the task steps, leave it\": item 5 no change"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bb5bcc89-c1ac-47a0-8afd-a9d6ad272644/decision/1",
+  "offset": 1800100000017,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "bb5bcc89-c1ac-47a0-8afd-a9d6ad272644",
+    "timestamp": "2026-12-23T07:24:51.282Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/closing-review back to the items",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 7: \"yes, no change, next item / this needs a full route for it, we deal with this logic later\": a route's item changing pages a full route, on task-list-manager-refactor"
+  }
+}

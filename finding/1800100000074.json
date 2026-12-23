@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6b75c85a-e10c-4519-82ac-2329b5c8e413/slip/1",
+  "offset": 1800100000074,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "6b75c85a-e10c-4519-82ac-2329b5c8e413",
+    "timestamp": "2026-12-23T13:40:50.787Z",
+    "task": "builder-tests",
+    "step": "backlog",
+    "concerns": "engineering-cpi/docs/planning/README.md#Pulling in/What a task pulls in",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "At the backlog step the task leader folded the five pulled-in lines into one sentence of rule-tests (ea4a6b5), no pulls in: clause, their texts lost, against the step's own \"those lines written back\"; caught by closing-review's B1. Test: the backlog validator reporting a wip/ line beneath the task that no backlog line pulls in, at the commit"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "21c7a5ef-1edd-461e-86f2-5e0e3d47305b/correction/1",
+  "offset": 1800100000014,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "21c7a5ef-1edd-461e-86f2-5e0e3d47305b",
+    "timestamp": "2026-12-23T07:20:08.423Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 5 offered as a choice between a reviewer's entry for a round without a sign-off and no change; the human: \"logging is not conditional, all actions should be logged. Was the round reviewed? and no review notes left?\""
+  }
+}

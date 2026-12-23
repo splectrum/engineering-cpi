@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9b24a68a-92c4-4c57-bf22-eb402832e791/decision/1",
+  "offset": 1800100000064,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "9b24a68a-92c4-4c57-bf22-eb402832e791",
+    "timestamp": "2026-12-23T12:43:05.496Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"I think I have the solution for the handler mapping ... Generate the handler mapping from the protocol data and the problem is solved\", then \"yes, generate the mapping in this task (and complete protocol information in order to be able to do it)\" (Settled 26)"
+  }
+}

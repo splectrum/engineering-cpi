@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8dfc0deb-db38-4e48-83e2-0cebf4b2d699/slip/2",
+  "offset": 1800100000028,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "8dfc0deb-db38-4e48-83e2-0cebf4b2d699",
+    "timestamp": "2026-12-23T08:38:58.149Z",
+    "task": "builder-tests",
+    "step": "open",
+    "concerns": "engineering-cpi/docs/planning/README.md#Pulling in/`cpi/plan/take <label>`",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "cpi/plan/take refused without --message (the task creator's first run), which neither its page nor the task creator's profile says; found by the task creator, retried. A tool ahead of its page. Test: the page's example run in CPI's script tests"
+  }
+}

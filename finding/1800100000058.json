@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "657b82fa-fb58-4db5-80a4-0a599e4fcddf/slip/1",
+  "offset": 1800100000058,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "657b82fa-fb58-4db5-80a4-0a599e4fcddf",
+    "timestamp": "2026-12-23T12:33:18.443Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 2's B1 the same seam as round 1's B5 (the derived packages); the task leader set the rule aside, \"this seam isn't the task's size\", and round 3's B1 was again round 1's page coverage; no smaller task proposed, the task grown at plan-review (the generated mapping). Test: the evaluation's note naming the earlier round a point repeats"
+  }
+}

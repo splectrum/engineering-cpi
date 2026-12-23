@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "abb8aac3-4e7f-45ec-9136-00b8efcd8dcf/decision/1",
+  "offset": 1800100000041,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "abb8aac3-4e7f-45ec-9136-00b8efcd8dcf",
+    "timestamp": "2026-12-23T09:44:50.101Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against the repository created and listed in sources.json first: \"why not create it in the package, then push it out into the workspace to create/commit ?\" (Settled 12)"
+  }
+}

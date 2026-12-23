@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "22f39a28-e721-4749-a29a-8101d49a82f2/relay/1",
+  "offset": 1800100000086,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "22f39a28-e721-4749-a29a-8101d49a82f2",
+    "timestamp": "2026-12-23T17:34:12.457Z",
+    "task": "builder-tests",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"local done, digest\": local's push to ripple (17:21-17:24, its own session, not in this transcript) carried back, and digest begun"
+  }
+}

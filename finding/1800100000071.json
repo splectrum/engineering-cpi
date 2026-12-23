@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7f8d3a82-217c-4371-8af7-9cb143663f44/correction/1",
+  "offset": 1800100000071,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "7f8d3a82-217c-4371-8af7-9cb143663f44",
+    "timestamp": "2026-12-23T13:01:32.261Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human interrupted the task leader's next command, then: \"why do you refuse to keep it simple?\"; the task leader: \"I invent problems ... write long lists, and ask questions the rules already answer\"; four one-line fixes followed"
+  }
+}

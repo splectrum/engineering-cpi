@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "54d733ea-b055-4e00-a24a-617a614cf150/slip/1",
+  "offset": 1800100000060,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "54d733ea-b055-4e00-a24a-617a614cf150",
+    "timestamp": "2026-12-23T12:36:12.191Z",
+    "task": "builder-tests",
+    "step": "evaluate plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Decided with the collaborator",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 2's evaluation logged done, with collaborator, outcome route, its note \"B1 no new migration ...\", when the collaborator had only asked \"what migration?\"; the route's plan checkpoint came at 12:48. The log says the collaborator decided. Test: a with: collaborator entry quoting the collaborator's words, cpi/task/check reporting one without"
+  }
+}

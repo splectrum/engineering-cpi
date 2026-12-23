@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c823e287-88da-4661-86fb-246e2750b117/slip/1",
+  "offset": 1800000000002,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "c823e287-88da-4661-86fb-246e2750b117",
+    "timestamp": "2026-12-23T06:28:30.299Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal/Closed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "On \"Close done\" the task leader closed test-bags' wip/ block on main (cpi/plan/close, 04c16c8) in the same command that counted task/test-bags on the remote, not reading the count first; then: \"the remote still lists a branch for the layer\". The block is the planning list's \"once ... its layer deleted\". No one reacted. Test: cpi/plan/close's report naming a task/<label> still on the remote (a report line, not a refusal)"
+  }
+}

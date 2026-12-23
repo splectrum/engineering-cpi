@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bd61f356-2e8b-4c81-bc34-6e68c7d634af/slip/1",
+  "offset": 1800100000083,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "bd61f356-2e8b-4c81-bc34-6e68c7d634af",
+    "timestamp": "2026-12-23T16:49:20.889Z",
+    "task": "builder-tests",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "At what-and-why's commit the task leader put the pilot's 14 failing pages on what-and-why-promotion's backlog line (3bd14aa), a finding within the task's scope deferred without the collaborator's decision; caught by closing-review's B2, then put to the collaborator. Test: the commit's report naming a point deferred to the backlog with no with: collaborator entry"
+  }
+}

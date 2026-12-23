@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ad7277dc-5994-4409-9e7b-35350c6fb234/decision/1",
+  "offset": 1800100000021,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "ad7277dc-5994-4409-9e7b-35350c6fb234",
+    "timestamp": "2026-12-23T07:50:19.021Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against a one-rule pilot, after \"how easy is it to set up a test with an agent inside?\": \"I propose we set up an agent test, and then we can tackle all four and take it out of the reviewers task\""
+  }
+}

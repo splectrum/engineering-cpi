@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "63131c13-583e-479f-992b-7140af19e30d/correction/1",
+  "offset": 1800000000005,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 38,
+    "event": "63131c13-583e-479f-992b-7140af19e30d",
+    "timestamp": "2026-12-23T06:33:58.731Z",
+    "task": "test-bags",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The handover's message",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"local synchronises with cloud as instructed - where are the instructions?\": the handovers after closing-review (segment 37) and after digest ended in questions, not the bold instruction for local the rule then asked for; the task leader: \"I broke the first rule at both handovers\""
+  }
+}

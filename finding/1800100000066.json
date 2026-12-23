@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d05e17dd-0ae8-4195-9d66-ce6647ddd538/correction/1",
+  "offset": 1800100000066,
+  "timestamp": "2026-12-23T18:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 39,
+    "event": "d05e17dd-0ae8-4195-9d66-ce6647ddd538",
+    "timestamp": "2026-12-23T12:46:51.905Z",
+    "task": "builder-tests",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Approval asked of a plan corrected since the last copies sent; the human: \"where is the plan?\"; copies sent again"
+  }
+}
