@@ -56,4 +56,5 @@ The rules every profile takes its own from; the task leader follows them too.
 - **No deviation from a signed-off page**: code that cannot meet its page stops, and the page is changed and signed off again first.
 - **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
 - **The package the scope**: documentation and implementation are read within the package and the packages it lists, and written within the package only.
+- **Beyond the scope by the researcher**: information beyond that scope, when needed, is the researcher's to find, run on the collaborator's approval.
 - **Push requests for carried modules**: a change to a carried module goes by push request to the module's own repository from the release built in the task, the other packages taking it at their next update.

@@ -21,6 +21,8 @@ What you read, whole, and no further:
 - the template, `model-task/`, and the scripts its steps run;
 - the code and the pages each line names or touches, and one level
   out: what calls them, what they call, the pages that own their facts.
+- outside information, beyond the package, where the task needs it:
+  other packages, other systems.
 
 What you bring together, for each line:
 - **What exists**: the code, the pages and the records as they stand,
