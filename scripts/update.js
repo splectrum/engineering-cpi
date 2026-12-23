@@ -20,7 +20,7 @@
 // a run each, in the plan's order: a module two of them carry recorded
 // once, its base its repository's (update bringing each copy to it).
 // --bases, a package made in the task (a clone of the builder package, its
-// own layer added): its modules' and its base package's bases recorded,
+// own layer added), or a module created in a package (package/create-module): its modules' and its base package's bases recorded,
 // nothing compared or replaced: one without a base, its repository's main
 // (a new principal's, empty but its LICENSE), one with one kept (a module
 // another package of the task carries, its copy that one's). Nothing

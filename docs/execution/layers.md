@@ -103,7 +103,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 from, committed: the packages and the additional repositories
 (`setup.js`), each module a package carries and its base package
 (`update.js`; a package made
-in the task, its modules' and its base package's with `--bases`, its new principal's its
+in the task, or a module created in a package (`package/create-module`), its modules' and its base package's with `--bases`, its new principal's its
 `main`, a module another package carries keeping its own; a base
 package's base, once recorded, kept by `update.js`). An
 additional repository is set up at any time (`setup.js --also`), its
@@ -133,6 +133,7 @@ base recorded; when, the task leader's.
   route `commit, push`, the commit line committing the change before the
   rerun, whose `push.js` is given that commit; a package's, a plan
   reset, back through package-test and closing-review.
+- **A new repository's request**: the task leader gives the person its name, its description, and what its first commit holds.
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the
   repository as it is, with its commits or empty; its base git's empty
