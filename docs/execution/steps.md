@@ -79,9 +79,10 @@ before it (one before each side change: "Commit points"), the layer
 committed and pushed, and stops; the other starts by fetching it (a
 fast-forward, `git pull --ff-only`), then `cpi/task/next`, and runs on until
 the next line is back on the first side, then the same.
-**The handover's message**: at a handover to local, the task leader's
-message to the collaborator ends with the instruction to give the local
-session, as its own last paragraph, in bold.
+**Local told to check**: a handover needs no message; within a task,
+what local runs is the layer's next line (`cpi/task/next`), after the
+log's end `wip/`'s "Waiting" (`docs/planning/cycle.md`); the
+collaborator tells local to check.
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
 nothing, and a layer diverged from its remote, or a push refused, stops
