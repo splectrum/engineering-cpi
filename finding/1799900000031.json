@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e22d3985-862c-4370-bd57-d22876403a34/decision/1",
+  "offset": 1799900000031,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "e22d3985-862c-4370-bd57-d22876403a34",
+    "timestamp": "2026-12-22T19:17:15.780Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"are there test tasks hanging around that we can include?\": test-checks, test-page-convention, tests-info-code and template-test-reports pulled into test-bags (45b43b5), test-checks' ignored-files exception modules/node_modules/ the task leader's proposal"
+  }
+}

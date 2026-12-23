@@ -1,0 +1,54 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/37",
+  "offset": 1799900000000,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "start": "2026-12-22T17:56:30.735Z",
+    "end": "2026-12-23T06:04:50.015Z",
+    "tasks": [
+      "test-bags"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "evaluate plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "bags-pages",
+      "dispatcher-pages",
+      "check-pages",
+      "docs-review",
+      "bags",
+      "check",
+      "package-test",
+      "closing-review",
+      "evaluate closing-review",
+      "closing-points",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [
+      "plan",
+      "commit",
+      "plan-review",
+      "evaluate plan-review",
+      "package-test",
+      "closing-review"
+    ],
+    "lastEvent": "1e6d5d6b-803d-4bf8-a4a2-56c4fc3f6ac9",
+    "summary": "After a /clear, at the segment's start, \"what's next?\": the task leader ran the sources update itself, then the grooming. The digest line's tool items, taken one by one at the human's asking: the sources slip handed to a profile, first a groom reviewer, then, at \"why not give everything to the reviewer?\", the task creator; route-failed-check's refusals, proposed again, called constraints (\"I have been asking and asking to remove these constraints\"), and the gates removed for \"A route when wanted\", the results judging it, which left cpi/task/next behind its page; the measure item struck by the task leader alone; bare put on PATH by a hook added unasked, then, at the human's corrections, tested and the hook dropped for the task creator running CPI's script tests. The profile points settled with no new rule (the researcher's timing; Checked first the one home of read-first; plan-review kept A). test-bags groomed with the human leading the structure (subjects not places, test/<family>/atomic and composite, run by name across packages), the task leader corrected for searching dependants again, four test lines pulled in. The task creator's first run took up and opened the task. Plan, made together, the pages read whole first; the composites build, release and full the human's. Plan-review took five cold rounds: each round's points checked against the pages before going on, but the tool forced each round through failed and a C evaluation, the log carrying entries in the reviewer's name, a late failure and, once, the collaborator's approval written ahead of it, denied by the permission classifier; round 3 a plan fault from a grooming agreement taken without the code (a known issue, the human's). Three documentation items written ahead of their reviews, their first rounds unlogged; docs-review in two rounds; three implementation items by the implementer and the reviewer, the implementer settling open details again; package-test, then closing-review blocking on the items' points left open, routed to item 6, whose pages went unreviewed into code, and signed off in round 2. The handover to local, and local's run relayed back (\"local done\"); the digest briefed."
+  }
+}

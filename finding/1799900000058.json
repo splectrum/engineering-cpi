@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d1170855-442c-4fa6-9518-abcaddd31cc2/slip/1",
+  "offset": 1799900000058,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "d1170855-442c-4fa6-9518-abcaddd31cc2",
+    "timestamp": "2026-12-22T19:19:13.711Z",
+    "task": "test-bags",
+    "step": "open",
+    "concerns": "engineering-cpi/agents/task-creator.md#Role rules/Its report",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task creator's first trial ran unassisted (sources update, 13 script tests, take, open, worktree); its one slip, its report naming the open line's actor `task-creator-actor` (a backlog label) where its profile says the task leader logs it; the task leader logged it by task-leader. Test: none needed once task-creator-actor is done"
+  }
+}

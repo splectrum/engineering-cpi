@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4f2deeb7-3a7f-40ad-813c-f177f0b4fa5b/correction/1",
+  "offset": 1799900000026,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "4f2deeb7-3a7f-40ad-813c-f177f0b4fa5b",
+    "timestamp": "2026-12-22T18:57:30.898Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Against one bag generic/deployment for the two in-situ tests: \"in situ is not an atomic bag, this would be composite self-test for instance\": in-situ a composite, each test placed in its subject, tests named by URI"
+  }
+}

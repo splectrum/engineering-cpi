@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "b8742a0a-8f3f-4633-9e88-57e07f4f5546/decision/1",
+  "offset": 1799900000056,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "b8742a0a-8f3f-4633-9e88-57e07f4f5546",
+    "timestamp": "2026-12-22T18:15:25.399Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-creator.md",
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task creator decided, run after grooming, the steps before a task in one fresh agent: \"rework it and we will test it on the next task :D It takes it out of your hands, and of the task itself\""
+  }
+}

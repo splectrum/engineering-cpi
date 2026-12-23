@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "630e1ade-4189-4e29-981d-7900e801d0df/slip/1",
+  "offset": 1799900000046,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "630e1ade-4189-4e29-981d-7900e801d0df",
+    "timestamp": "2026-12-23T04:32:02.887Z",
+    "task": "test-bags",
+    "step": "bags-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points/Written in the template",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"While the docs reviewer reads item 1, I'm writing item 2\": items 9.2 and 9.3 written and logged done while 9.1's review ran, the commit lines after 9.1 and 9.2 never run (one commit, 04:41:53, for the three), and item 3 changed 9.1's test/package-builder/atomic/package/README.md under its review; the docs reviewer noted it (\"items 9.2 and 9.3 were logged done while this review ran\"), no one acted on it. Test: cpi/task/check reporting a commit line passed with no entry"
+  }
+}

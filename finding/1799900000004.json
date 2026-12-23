@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "b66b51fc-748d-4d5b-b992-f4476ea2f11e/decision/1",
+  "offset": 1799900000004,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "b66b51fc-748d-4d5b-b992-f4476ea2f11e",
+    "timestamp": "2026-12-22T18:14:22.207Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-creator.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"why not give everything to the reviewer?\": the groom reviewer made the task creator, running the planning list's steps after grooming (a4c568b)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e9cbc46f-e540-4660-8c39-36ddc59ebf6d/slip/1",
+  "offset": 1799900000057,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "e9cbc46f-e540-4660-8c39-36ddc59ebf6d",
+    "timestamp": "2026-12-22T17:56:38.487Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/scripts/README.md",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Running a CPI script test the task leader first called `bare` bare (\"bare: command not found\" in this session), though scripts/README.md names sources/haicc/bare/bin/bare: the path in a page, not where it is used. Fixed by the link sources/bin/bare and the task creator's run, which tests it (bare.test.js). Test: bare.test.js at each task creation"
+  }
+}

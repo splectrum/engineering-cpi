@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3141ff4a-ae30-45c3-934e-097e56c48f2b/decision/1",
+  "offset": 1799900000003,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "3141ff4a-ae30-45c3-934e-097e56c48f2b",
+    "timestamp": "2026-12-22T18:08:59.479Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against the task leader's mechanical readiness check first (cpi/plan/ready, a task of its own), the human: \"if we put it in a profile, we can create the 'mechanical' later on and reduce the agent part. This takes it out of your hands to remember the steps.\" (the groom reviewer drafted, 5702dad)"
+  }
+}

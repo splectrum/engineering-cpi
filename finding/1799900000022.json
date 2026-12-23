@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "134643f3-f458-47e7-a2e4-b88ce51ffc2c/correction/1",
+  "offset": 1799900000022,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "134643f3-f458-47e7-a2e4-b88ce51ffc2c",
+    "timestamp": "2026-12-22T18:47:25.185Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Against the task leader's starting atomic bags generic, specific, module, mechanical and in-situ, the human, point 1: \"atomic types are type of test: what is being tested. Not even generic, as generic is not a thing ... whatever needs a test, gets a test and then it is place in the right group\"; test-bags' line already had \"a bag is named for what it is, not where it runs\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c9424564-67da-4f6a-b130-addda3ec633e/correction/1",
+  "offset": 1799900000055,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "c9424564-67da-4f6a-b130-addda3ec633e",
+    "timestamp": "2026-12-22T18:07:22.547Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The sources update",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The task leader offered the sources-update slip as a tool refusal in plan/take; the human: \"you don't solve it in task, you enforce it in plan: What is required before a new task can be started? Create a test for it.\" A groom reviewer proposed by the human, the task creator decided after (planning on main, no task step)"
+  }
+}

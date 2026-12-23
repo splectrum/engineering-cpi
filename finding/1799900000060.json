@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4690e8f0-fc02-46ee-8ddb-2c1e659f1733/slip/1",
+  "offset": 1799900000060,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "4690e8f0-fc02-46ee-8ddb-2c1e659f1733",
+    "timestamp": "2026-12-22T19:33:46.650Z",
+    "task": "test-bags",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Plan-review round 1's B3 and round 4's B1: pages the change made untrue missing from the plan's items, listed from the task leader's reading; after round 4 a grep of every README for the old layout's words found the rest at once. Test: the plan's page list taken from a search of the package for what the change removes"
+  }
+}

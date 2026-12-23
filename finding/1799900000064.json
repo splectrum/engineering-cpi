@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "88f5e163-4116-4ef2-844f-b687fda8c386/slip/1",
+  "offset": 1799900000064,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "88f5e163-4116-4ef2-844f-b687fda8c386",
+    "timestamp": "2026-12-23T05:33:32.171Z",
+    "task": "test-bags",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Closing-review round 1 blocked on the items' non-blocking points left open (report.js's set, the refusal's wording, an empty subject, each against at least one, and four more), the rule closing them before closing-review; a route, item 6 closing-points, package-test and closing-review again. Test: cpi/task/next at closing-review listing the items' sign-off notes whose points no later entry closes"
+  }
+}

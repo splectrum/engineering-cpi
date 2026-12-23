@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ddc51f8d-0d36-4eac-8a22-3d27eafb5926/decision/1",
+  "offset": 1799900000009,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "ddc51f8d-0d36-4eac-8a22-3d27eafb5926",
+    "timestamp": "2026-12-22T18:24:18.625Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A route when wanted",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Against the task leader's one path (anything sent back logged failed), the human: \"why can't we want to add a route, it is not for us to prejudge. The results most prove the decision was right, not prejudgment and stop the work.\": steps.md's \"A review without a sign-off\" made \"A route when wanted\", route-failed-check and plan-take-sources-check gone, the task creator's readiness checks and its stop removed (050c3c0)"
+  }
+}

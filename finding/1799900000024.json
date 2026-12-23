@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "32e89507-09cf-45fa-8b6e-82e154861369/correction/1",
+  "offset": 1799900000024,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "32e89507-09cf-45fa-8b6e-82e154861369",
+    "timestamp": "2026-12-22T18:49:40.073Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Against areas by owner with generic/ and specific/: \"the generic folder will exist in every package. We can, but don't need to use a specific folder - a derived package adds its own folder. BTW, you have generic tests in specfic\""
+  }
+}

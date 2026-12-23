@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "26a3148b-3490-4463-8d93-e9d3e1f2e09c/slip/1",
+  "offset": 1799900000047,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "26a3148b-3490-4463-8d93-e9d3e1f2e09c",
+    "timestamp": "2026-12-23T04:35:29.553Z",
+    "task": "test-bags",
+    "step": "bags-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A route when wanted",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "bags-pages' round 1 (04:35) and dispatcher-pages' round 1 (04:38), each without a sign-off, their blocking points fixed in place, logged nothing: the log holds only each one's \"round 2\" sign-off, where the rule wants the log saying what happened, a review without a sign-off its blocking points in its note (docs-review's round 1 was so logged, 04:49). No one reacted. Reconstructed from the transcript. Test: the reviewer appending its own entry for a round it does not sign off, as it appends its sign-off"
+  }
+}

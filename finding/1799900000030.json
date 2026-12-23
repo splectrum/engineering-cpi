@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "aca92c3c-bf52-4f41-abc2-1e9431447fd6/correction/1",
+  "offset": 1799900000030,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "aca92c3c-bf52-4f41-abc2-1e9431447fd6",
+    "timestamp": "2026-12-22T19:16:35.558Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/One package's code a task",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "Asked whether the task moves all the tests, the task leader searched the packages that depend on the builder and listed base-engineering-cpi and CPI's test.js as ripples; the human: \"why do you keep searching for packages that depend on this? How many times do I have to tell you that it does not matter, all changes are local to the package being dev'd. How can I stop you, you just don't read documentation ...\"; the task leader: \"It's in my own profile's owned rules\""
+  }
+}

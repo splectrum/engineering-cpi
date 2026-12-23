@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "08f6b914-5026-483d-9cbe-75cd57f087c7/slip/1",
+  "offset": 1799900000059,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "08f6b914-5026-483d-9cbe-75cd57f087c7",
+    "timestamp": "2026-12-22T19:29:21.749Z",
+    "task": "test-bags",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/checkpoint",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The plan's checkpoint logged after its commit line (19:29:23 against the commit at 19:29:12), the rule \"logged before\" its commit: the walk placed it on the next plan line, cpi/task/check reporting plan unchecked for the rest of the task. Test: commit.js's report already says it (\"a C line, no checkpoint\"); read before going on"
+  }
+}

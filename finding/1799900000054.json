@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "15539ebf-a572-48b0-9588-8aea8a3b2113/relay/1",
+  "offset": 1799900000054,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "15539ebf-a572-48b0-9588-8aea8a3b2113",
+    "timestamp": "2026-12-23T06:04:00.310Z",
+    "task": "test-bags",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "The human carried local's outcome back to cloud: \"local done\" (push to ripple, 05:58-06:00, from local's session, not in this transcript)"
+  }
+}

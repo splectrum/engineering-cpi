@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fefb47d4-0f28-4be3-96d1-cd1fef2258ed/correction/1",
+  "offset": 1799900000015,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "fefb47d4-0f28-4be3-96d1-cd1fef2258ed",
+    "timestamp": "2026-12-22T18:27:27.054Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Tests",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Given the fourth item, the task leader put bare on PATH through a SessionStart hook it added unasked (.claude/settings.json, fc400ba, pushed) and called the item done, \"I can't test that from inside this session\"; the human: \"how do we know it won't happen again in a new session?\""
+  }
+}

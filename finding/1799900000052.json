@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e5428b77-dbcb-4862-a79d-e698088c9aca/slip/1",
+  "offset": 1799900000052,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "e5428b77-dbcb-4862-a79d-e698088c9aca",
+    "timestamp": "2026-12-23T05:35:00.763Z",
+    "task": "test-bags",
+    "step": "closing-points",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Documentation first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Item 6's pages are written, and the info test is clean. Launching the implementer for the code\": the builder's package/package page and pkgm-base-check's pages changed by the task leader and coded on at once, no docs review; the route its item's code reviewer alone, whose sign-off read them as \"its signed-off pages\". No one reacted. Test: a route's item that changes pages carrying a documentation line before it, the docs reviewer's, as plan's items do"
+  }
+}

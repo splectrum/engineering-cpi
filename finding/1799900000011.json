@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9a186844-2bce-449f-81f1-5dfe7f027ce9/slip/1",
+  "offset": 1799900000011,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "9a186844-2bce-449f-81f1-5dfe7f027ce9",
+    "timestamp": "2026-12-22T18:25:05.464Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/True to the code",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The grooming rewrote steps.md to \"A route when wanted: ... nothing required before it\" (050c3c0) while cpi/task/next still awaits a review line's sign-off and passes into a route only through failed and a C evaluation: the page made untrue to the tool it describes. The task leader found the gap at plan-review round 2 (\"A gap between the tool and the page\", 20:03:19) and left it for the digest; rounds 2 and 4 then stopped for the collaborator, against the plan-review line's \"the collaborator brought in only for a plan fault or an issue persisting across rounds\". A tool's deficiency, its page changed without it. Test: a script test of cpi/task/next passing a review line with no sign-off into the route lines added after it, nothing logged before them"
+  }
+}

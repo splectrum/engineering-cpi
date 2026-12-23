@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5b03df4b-cd05-4299-af84-7345fa0bebbf/decision/1",
+  "offset": 1799900000037,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "5b03df4b-cd05-4299-af84-7345fa0bebbf",
+    "timestamp": "2026-12-22T19:27:54.215Z",
+    "task": "test-bags",
+    "step": "plan",
+    "concerns": "engineering-cpi/wip/README.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Against health, live or installed, the human: \"We only need build and release, and full is easy. Don't worry about the rest, we add them as we need them.\": build (the default), release and full (Settled 4), a skipped test not a unit with no assert (Settled 5)"
+  }
+}

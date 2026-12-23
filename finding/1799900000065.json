@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fa2165cd-e938-451f-ba46-cc4180aee366/slip/1",
+  "offset": 1799900000065,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "fa2165cd-e938-451f-ba46-cc4180aee366",
+    "timestamp": "2026-12-23T04:52:48.000Z",
+    "task": "test-bags",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#No deviation from a signed-off page",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Signed-off pages edited after their sign-off without a new review: item 1's three points after its round 2, item 3's points after its sign-off (\"at least one\", deployed in any subject), the modules group's URI after docs-review's: small and true, unreviewed. Test: commit.js saying a page changed since its item's sign-off"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "47f8e488-de3a-4464-82a7-e1510152bcb6/correction/1",
+  "offset": 1799900000010,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "47f8e488-de3a-4464-82a7-e1510152bcb6",
+    "timestamp": "2026-12-22T18:24:38.577Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Design/Happy path, exceptions apart",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Queued mid-turn while the task leader made the edits the human had just decided: \"happy path programming ...\"; taken in, the commit's message \"happy path, the gates removed\" (050c3c0); the task creator's owned rules then named Happy path, exceptions apart"
+  }
+}

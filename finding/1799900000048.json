@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "caf29a43-d604-412e-9e53-2659f4c397fa/slip/1",
+  "offset": 1799900000048,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "caf29a43-d604-412e-9e53-2659f4c397fa",
+    "timestamp": "2026-12-23T05:04:15.904Z",
+    "task": "test-bags",
+    "step": "bags",
+    "concerns": "engineering-cpi/agents/implementer.md#Role rules/Stopped and reported",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 4's implementer reported \"How I settled the details the pages left open\": the assembly by copying dispatcher/main.js to main.js instead of package-assemble.js, a test a folder with a run.js, the modules group counted only where its folder exists, URI reports kept nested, the ownership fixtures changed; the rule stops an item on a detail neither the rules nor the code settle. The reviewer signed off round 1. The same slip as segment 36's, the grooming at 18:36 having kept the rule as it was (\"more wording won't change it\"). Test: the reviewer's rule by rule naming, for each detail the report says it settled, the rule or code line that settles it"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "315e7301-192a-4e3d-992b-2d3daadc5cce/decision/1",
+  "offset": 1799900000001,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "315e7301-192a-4e3d-992b-2d3daadc5cce",
+    "timestamp": "2026-12-22T18:01:34.057Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After the /clear the task leader proposed grooming builder-layout-digest from its point 6, plan-review's demotion; the human chose the digest line's tool items first: \"can you give me the detail on the three new backlog items, one by one?\""
+  }
+}

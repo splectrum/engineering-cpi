@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "93f8f685-bb9d-4597-bd08-54b18eb56706/correction/1",
+  "offset": 1799900000017,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "93f8f685-bb9d-4597-bd08-54b18eb56706",
+    "timestamp": "2026-12-22T18:28:51.642Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Validation/Tests",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader then started a new cloud session to check bare (create_session, \"bare-on-path check\"), an outward step unasked; the human interrupted: \"no, run a test that checks that it is in place\" (sources-sh.test.js extended, session-path.test.js, ea5e40f)"
+  }
+}

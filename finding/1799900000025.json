@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fcd5b04f-ebde-4b87-a3c8-fb38ab9fd0dc/slip/1",
+  "offset": 1799900000025,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "fcd5b04f-ebde-4b87-a3c8-fb38ab9fd0dc",
+    "timestamp": "2026-12-22T18:49:56.834Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader took \"you have generic tests in specfic\" for dispatcher, handlers and pre-release from their READMEs alone (\"They test what every package has, so they belong in generic\"), not the code; plan-review round 3's B1 found handlers and pre-release test the builder's own mapping and run.js and fail in every derived package: \"So I was wrong to agree that all three are generic\" (20:11), a plan fault for the collaborator, Settled 10 a known issue. Found by the plan reviewer, round 3. Test: a claim about what a test needs checked by running it in a derived package's stand-in before it is agreed"
+  }
+}

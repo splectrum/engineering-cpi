@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a337523c-f2d3-476f-be73-704cf5d9800e/slip/1",
+  "offset": 1799900000013,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "a337523c-f2d3-476f-be73-704cf5d9800e",
+    "timestamp": "2026-12-22T18:25:51.553Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked for the third item, the task leader struck it from builder-layout-digest and pushed on main (c933d22) without putting it to the collaborator, reversing its own account of 18:03 (\"a read leaves the layer dirty\") to \"Logging measure's run at digest is correct, so there was nothing to fix\"; a grooming decision is the collaborator's with the task leader. No one reacted. Test: each grooming commit's message quoting the collaborator's message that decided it"
+  }
+}

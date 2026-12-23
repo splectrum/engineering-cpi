@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5e4522aa-f784-4553-b2bf-fcd718a0bfe5/correction/1",
+  "offset": 1799900000018,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "5e4522aa-f784-4553-b2bf-fcd718a0bfe5",
+    "timestamp": "2026-12-22T18:31:52.305Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Always discussed",
+    "written": true,
+    "by": [
+      "fresh-agent",
+      "task-leader"
+    ],
+    "what": "\"I don't want a hook, these test must be part of the task creation run\": the hook, a change to the working practices made without discussion, removed; the task creator runs CPI's script tests, bare.test.js checking sources/bin/bare (8b5e822); the first full run found template.test.js stale (fixed) and prerelease.test.js failing (prerelease-test-builder-layout)"
+  }
+}

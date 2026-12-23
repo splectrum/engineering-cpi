@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "da71f961-1f77-44b8-a721-843f7fb29d0f/slip/1",
+  "offset": 1799900000049,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "da71f961-1f77-44b8-a721-843f7fb29d0f",
+    "timestamp": "2026-12-23T05:20:50.485Z",
+    "task": "test-bags",
+    "step": "check",
+    "concerns": "engineering-cpi/agents/implementer.md#Role rules/Stopped and reported",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 5's implementer settled details by its own reading: \"The page says the list is 'its tests' titles, a line each'; I read that as an exact match\", the template's own folder given no checks at all, a folder of its own providing nothing not reported; the reviewer signed off round 1, one of them (each against at least one) then blocking closing-review. Test: as for item 4"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a2b0785a-2e14-4852-b50f-316394359416/question/1",
+  "offset": 1799900000053,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "a2b0785a-2e14-4852-b50f-316394359416",
+    "timestamp": "2026-12-23T05:56:50.595Z",
+    "task": "test-bags",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "At the handover the task leader ended with \"Are you ready to run the local side?\": push to ripple are A lines, local's run documented; the same question as segment 36's"
+  }
+}

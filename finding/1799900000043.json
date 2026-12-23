@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e0f19dfe-dd3b-4371-b618-2106f7014ec2/slip/1",
+  "offset": 1799900000043,
+  "timestamp": "2026-12-23T06:45:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 37,
+    "event": "e0f19dfe-dd3b-4371-b618-2106f7014ec2",
+    "timestamp": "2026-12-23T04:04:46.337Z",
+    "task": "test-bags",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/A failure when it happens",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 3's failure, reported at 20:10:44 and put to the collaborator then, logged failed at 04:04:49, after the collaborator's decision on its evaluation (04:04:20). No one reacted. Test: the turn that brings a review without a sign-off to the collaborator logging its failed first"
+  }
+}
