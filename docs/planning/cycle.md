@@ -57,6 +57,7 @@ Once the task's list has run to its end, its layer deleted (`close.js
   the folders there (`scripts/sources-prune.sh`, from CPI's `main` checkout;
   `docs/execution/layers.md`, "`sources/`").
 - **The clear**: the session's context cleared, the next task starting
-  clean (the collaborator); skipped when the collaborator continues
-  straight on.
+  clean (the collaborator); the task leader's closing message says it:
+  clear, and then start the grooming; skipped when the collaborator
+  continues straight on.
 
