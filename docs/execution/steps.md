@@ -79,10 +79,18 @@ before it (one before each side change: "Commit points"), the layer
 committed and pushed, and stops; the other starts by fetching it (a
 fast-forward, `git pull --ff-only`), then `cpi/task/next`, and runs on until
 the next line is back on the first side, then the same.
-**Local told to check**: a handover needs no message; within a task,
-what local runs is the layer's next line (`cpi/task/next`), after the
-log's end `wip/`'s "Waiting" (`docs/planning/cycle.md`); the
-collaborator tells local to check.
+**Local, an agent prompted**: local does what only it can
+(`agents/local.md`), when prompted.
+
+- **The prompt**: at each handover to local, written by the cloud
+  session and passed on by the collaborator: "`<label>` is handed to you
+  at `<commit>`: run your lines from `cpi/task/next`"; no decision and no
+  instruction in it.
+- **In the repository first**: all local needs is there before the
+  prompt: within a task the layer's next line, after the log's end
+  `wip/`'s "Waiting" (`docs/planning/cycle.md`).
+- **Its results**: in the log.
+
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
 nothing, and a layer diverged from its remote, or a push refused, stops
