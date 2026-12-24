@@ -31,6 +31,7 @@ Review the plan of ...
 - **`profile`**: the name of a profile in CPI's `agents/`, its model used as the profile gives it.
 - **`limit`**: the run's cost limit in dollars, above 0 and at most 5.
 - **Nothing else**: the head takes no other field, so a brief cannot widen the tools or the folders.
+- **Refused**: a brief missing, not of this form, or with a value outside it is refused, nothing run.
 - **The request**: it says what to read and where, and how the answer ends; a review's ends with `SIGNED OFF` or `NOT SIGNED OFF`, alone on its line.
 
 ## The message
@@ -68,7 +69,7 @@ cpi: cf1263d
 
 - **`outcome`**: `done`, `failed`, `refused` (nothing run), `cost-limit` or `time-limit`.
 - **`cost`**: in dollars, as Claude Code gives it.
-- **`time`**: in seconds.
+- **`time`**: in seconds, for the time limit to be judged by.
 - **`model`**: the model that answered.
 - **Empty**: `cost`, `time` and `model` where nothing ran or Claude Code gave none.
 - **`cpi`**: the commit of CPI's checkout that was read.
@@ -77,14 +78,15 @@ cpi: cf1263d
 - **No credential in it**: neither the result nor the script's output holds one.
 - **Run again**: a result is looked for first, on the branch, then in the folder kept; one on the branch is answered as it is, one in the folder is pushed, and the agent is not run.
 - **The folder kept**: where the push is refused the folder stays, the result in it, until a run again has pushed it.
+- **A folder without a result**: one a run was ended in is removed and made again, the agent run.
 
 ## After it
 
 - **The dispatcher's check**: the result is on GitHub and the folder is gone.
 - **A push refused**: the dispatcher tells the collaborator, and runs the script again on their word.
 - **A script that hangs**: after 40 minutes the dispatcher ends it and tells the collaborator.
-- **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, two hours at most, then looks, says so, and watches again or stops.
+- **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, until its commit moves; after two hours at most it looks, says so, and watches again or stops.
 - **A new session**: it looks for open `agent/` branches at its start.
-- **Taken over**: the task leader keeps the answer where the work is, a task's `research/`, before the branch goes.
+- **Taken over**: the task leader keeps the answer where the work is before the branch goes, a task's `research/`, or outside a task what came of it on `main`.
 - **A sign-off**: a reviewer's is appended to the step log by the task leader (`steps.md`, "The log").
 - **Another run**: a failure is not run again by local; the task leader makes a new branch.
