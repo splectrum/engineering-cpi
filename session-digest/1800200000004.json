@@ -1,0 +1,32 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/44",
+  "offset": 1800200000004,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "start": "2026-12-24T11:03:03.499Z",
+    "end": "2026-12-24T11:37:50.990Z",
+    "tasks": [
+      "builder-structure-and-test-improvements"
+    ],
+    "steps": [
+      "links-placed",
+      "commit",
+      "package-test",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "db322d57-b559-4e4f-93bd-51f1d076cb48",
+    "summary": "From the compaction, item 13's question put again and answered: what-and-why joins the full run and leaves the reviewers' profiles. The full pre-release begun as the step says, the human: only what changed, the full run is local's; the run stopped, the changed parts tested by hand, the logic for it a backlog task. The closing review blocked twice, on backlog lines resting on files that go with the layer and on the stopped run missing from the log, both corrected. The handover to local with a prompt of instructions, against the morning's settled form; local ran push to ripple in its own session. The human's \"local is done\" came while local was at integrate; the task leader checked, asked and guessed at a failure; at \"check again\" all was there, and the digest begun."
+  }
+}

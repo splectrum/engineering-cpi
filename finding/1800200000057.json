@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3d64a5ec-a525-4e15-965d-5867bddf5b94/slip/1",
+  "offset": 1800200000057,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "event": "3d64a5ec-a525-4e15-965d-5867bddf5b94",
+    "timestamp": "2026-12-24T09:13:04.999Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 4 went by message to round 3's reviewer, against \"a fresh run each round\"; it signed off its own points' closing. No one reacted. Test: cpi/task/log taking a reviewer's run id, cpi/task/check reporting a sign-off whose run raised the points it closes"
+  }
+}

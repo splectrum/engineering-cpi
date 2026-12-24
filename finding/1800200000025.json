@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "de71da11-dc67-4129-bd6c-76948d84c40f/decision/1",
+  "offset": 1800200000025,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "de71da11-dc67-4129-bd6c-76948d84c40f",
+    "timestamp": "2026-12-24T06:45:53.652Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "mrepo \"dormant as a structure->warning\"; package.json \"doesn't need a type, or give it 'freestyle'\"; the title and summary style kept, readability hydration's"
+  }
+}

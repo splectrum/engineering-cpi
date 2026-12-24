@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ca376b88-54d2-4094-9efb-7fea6a340382/relay/1",
+  "offset": 1800200000001,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "event": "ca376b88-54d2-4094-9efb-7fea6a340382",
+    "timestamp": "2026-12-23T20:43:52.551Z",
+    "task": "builder-tests",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"local done, close\": local's merge and deletions not on GitHub (main at 0c294a1, both branches still there); the task leader checked origin and rightly did not close"
+  }
+}

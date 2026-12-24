@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6cc9bdc0-1786-4b34-9ee1-3a8597085bf2/decision/1",
+  "offset": 1800200000029,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "6cc9bdc0-1786-4b34-9ee1-3a8597085bf2",
+    "timestamp": "2026-12-24T06:57:28.894Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"open up a new task: builder-structure-and-test-improvements and add the points raised here plus the see-also-generator. howto's will need the usual 'package structure'\""
+  }
+}

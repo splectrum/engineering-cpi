@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "31e3ccdc-6ac6-44f5-8ad2-f9ebe3fb2622/decision/1",
+  "offset": 1800200000004,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "event": "31e3ccdc-6ac6-44f5-8ad2-f9ebe3fb2622",
+    "timestamp": "2026-12-23T21:12:47.896Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The clear",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "/clear, the answer to \"clear first, or start the grooming now?\""
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f90bb137-f033-4c86-a9a2-cb7f8688b439/decision/1",
+  "offset": 1800200000031,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "f90bb137-f033-4c86-a9a2-cb7f8688b439",
+    "timestamp": "2026-12-24T07:02:35.833Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"what about having all code logging to stdout / stderr (with log level settings) and make it part of out chat output? Then digest can do a full activity analysis\""
+  }
+}

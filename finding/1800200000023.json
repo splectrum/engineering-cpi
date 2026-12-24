@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a349ad60-9814-4711-96c6-f40811ad031d/decision/1",
+  "offset": 1800200000023,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "a349ad60-9814-4711-96c6-f40811ad031d",
+    "timestamp": "2026-12-24T06:34:52.350Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/Known issue form",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"weak spots: log these as known issues, it is part of POC\": by-agent's no model named and its pass without `claude`"
+  }
+}

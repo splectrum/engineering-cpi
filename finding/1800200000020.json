@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d786c2ab-1d3f-4344-9290-1afb1eaa1237/decision/1",
+  "offset": 1800200000020,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "d786c2ab-1d3f-4344-9290-1afb1eaa1237",
+    "timestamp": "2026-12-24T06:24:38.864Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"put all of it under one heading: cpi-managers-and-rules and flag it as an entry for discussion rather than execution. ( add 1 / remove 3 )\""
+  }
+}

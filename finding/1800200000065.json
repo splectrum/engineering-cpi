@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "838ca1fc-af2d-4fb8-9ffe-8a8f02eec9ea/slip/1",
+  "offset": 1800200000065,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "838ca1fc-af2d-4fb8-9ffe-8a8f02eec9ea",
+    "timestamp": "2026-12-24T11:14:16.667Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "links-placed",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work/Signed off by the reviewer",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "full's members and three pages changed after the item's sign-off, committed under the sign-off's note, which does not cover them; looked at only at closing-review. Test: commit.js comparing the files changed after the sign-off's time and naming them"
+  }
+}

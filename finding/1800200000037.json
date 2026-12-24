@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "63a13531-fbce-4c47-9fc6-75a8dc9a98da/decision/1",
+  "offset": 1800200000037,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "63a13531-fbce-4c47-9fc6-75a8dc9a98da",
+    "timestamp": "2026-12-24T08:04:49.543Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"follow the same package structure as test. Each package creates their own\", a how-to saying what it is about, and an agent \"to review where links should be added\""
+  }
+}

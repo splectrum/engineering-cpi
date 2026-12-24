@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5d186772-ed9a-4bc8-9030-8e06385b1d11/decision/1",
+  "offset": 1800200000016,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "5d186772-ed9a-4bc8-9030-8e06385b1d11",
+    "timestamp": "2026-12-24T06:11:01.197Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "On the point about naming cloud's branch: \"Local should be seen as an agent that reacts to the repo state and it needs 'a prompt', some communication. Shouldn't we rework it in this way?\""
+  }
+}

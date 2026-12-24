@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "16c08b61-5316-482a-b0d9-49a615bb7aa1/decision/1",
+  "offset": 1800200000043,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "16c08b61-5316-482a-b0d9-49a615bb7aa1",
+    "timestamp": "2026-12-24T08:35:02.666Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"don't forget a reviewer (agent run) of the action - a test to be added\": the bag see-also-rules; the plan had no test of the placed links"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0195bff1-43b1-46c2-8c81-f47f8da13190/question/1",
+  "offset": 1800200000008,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "0195bff1-43b1-46c2-8c81-f47f8da13190",
+    "timestamp": "2026-12-24T05:54:05.960Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Shall I commit this backlog edit and push it to main ...?\", in the same message as \"cycle.md has grooming committed and pushed to main as it goes\". A question the documentation answered"
+  }
+}

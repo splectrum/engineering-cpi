@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0a291ab0-728f-48bc-99c4-e14998452c6f/slip/1",
+  "offset": 1800200000000,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "event": "0a291ab0-728f-48bc-99c4-e14998452c6f",
+    "timestamp": "2026-12-23T17:48:25.860Z",
+    "task": "builder-tests",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The digest's close ended with a bold instruction for local (\"Local: in your local session, on task/builder-tests, run its step list from the main-update-merge line\"), again at 20:44:15 (\"Local: push main with the main-update merge, delete ...\"), 40 minutes after the same slip at push, where steps.md says \"a handover needs no message\". No one reacted. Test: commit.js printing the one fixed handover line at the commit before a side change"
+  }
+}

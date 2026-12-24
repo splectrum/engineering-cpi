@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "95215cf0-1263-42a6-a828-ce25ec4ac2df/slip/1",
+  "offset": 1800200000022,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "95215cf0-1263-42a6-a828-ce25ec4ac2df",
+    "timestamp": "2026-12-24T06:29:45.009Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked how the agent test went, the task leader said from the digest and the backlog \"10 of the 14\" and \"I found no record of how long a run takes\"; its next answer (06:36:18): eleven, \"there is a record of the time after all: about six minutes a run\", all three runs on one model. Corrected by itself, unprompted. Test: the by-agent handler's report holding its time and its model, so the figures are read, not recalled"
+  }
+}

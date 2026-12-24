@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "64532e81-faae-4b8f-819a-3983caf22cf3/decision/1",
+  "offset": 1800200000039,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "64532e81-faae-4b8f-819a-3983caf22cf3",
+    "timestamp": "2026-12-24T08:14:10.990Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"A howto is a standalone item created by a package. An agent reads all howtos of a package (irrespective of ownership) and places links on nodes (irrespective of ownership)\"; \"See Also sections are 'owned' by the 'system\"; the limit to owned pages proposed was overruled"
+  }
+}

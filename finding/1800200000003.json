@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e9a2845c-1d97-43ce-ad98-7253034f523b/question/1",
+  "offset": 1800200000003,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "event": "e9a2845c-1d97-43ce-ad98-7253034f523b",
+    "timestamp": "2026-12-23T21:12:16.941Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/The clear",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Do you want to clear first, or start the grooming now?\": the planning list has the context cleared before the next task, as the message itself says. A question the documentation answered"
+  }
+}

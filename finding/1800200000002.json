@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "572b83be-b63c-4d78-a8cd-e3dccd9a0504/relay/1",
+  "offset": 1800200000002,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "event": "572b83be-b63c-4d78-a8cd-e3dccd9a0504",
+    "timestamp": "2026-12-23T21:11:36.085Z",
+    "task": "builder-tests",
+    "step": "close",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"local finished\": the merge and the deletions carried back by the human, then found on origin (53ef4a4)"
+  }
+}

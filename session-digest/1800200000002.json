@@ -1,0 +1,36 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/42",
+  "offset": 1800200000002,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "start": "2026-12-24T08:48:24.657Z",
+    "end": "2026-12-24T09:26:24.281Z",
+    "tasks": [
+      "builder-structure-and-test-improvements"
+    ],
+    "steps": [
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "doc-links",
+      "doc-page-check",
+      "doc-howtos",
+      "doc-dormant",
+      "doc-see-also-review",
+      "doc-pages-left"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "65092a79-3125-4b1d-a9ac-8fed255a54f0",
+    "summary": "From the compaction, the plan resumed from research/resume.md with nothing lost: the step list set, plan's checkpoint logged, naming what was added after the approval. Plan-review in four rounds, six blocking points, then four, one and none; the human answered the first round's points, dormant now hands off and a known issue like any other, and page to page links left to hydration; round three found that the pre-release loads released modules by name, closed by the task leader's own Settled point, tried in a scratch root; the fourth round went to the third's reviewer. Setup, main-update, update and baseline without a stop. The six documentation items written by the task leader, the last five together, each reviewed at once and corrected. It ends at a compaction, with items 5 and 6 back with their reviewers."
+  }
+}

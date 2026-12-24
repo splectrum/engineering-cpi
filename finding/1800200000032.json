@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2b69fe3b-2d2e-45cf-b130-cd636a0840f7/correction/1",
+  "offset": 1800200000032,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "2b69fe3b-2d2e-45cf-b130-cd636a0840f7",
+    "timestamp": "2026-12-24T07:07:31.143Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"you probably confuse output with logging. The full test narrative is test report stuff ... Default would be 'production logging' - minimal + errors, can add metrics etc\""
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "825bdb3d-a599-47c2-aafb-4823d79bc663/relay/1",
+  "offset": 1800200000075,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "825bdb3d-a599-47c2-aafb-4823d79bc663",
+    "timestamp": "2026-12-24T11:37:42.302Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "digest",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"check again\": local's ripple commit (959c961, 11:33:19) was then on origin; the digest begun"
+  }
+}

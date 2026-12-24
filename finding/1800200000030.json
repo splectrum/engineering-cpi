@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "05c19a33-bc12-46ae-9fe7-3f974a94a4a7/correction/1",
+  "offset": 1800200000030,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "05c19a33-bc12-46ae-9fe7-3f974a94a4a7",
+    "timestamp": "2026-12-24T07:00:42.001Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether an action's output can be logged in the chat, the task leader named the answer and left the two streams out; the human: \"and this contains what is logged to stdout/stderr ?\""
+  }
+}

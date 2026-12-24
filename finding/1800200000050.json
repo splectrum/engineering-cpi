@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "59aa9316-d440-4a6b-92e9-efadeab02505/decision/1",
+  "offset": 1800200000050,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "59aa9316-d440-4a6b-92e9-efadeab02505",
+    "timestamp": "2026-12-24T08:48:06.394Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human interrupted (08:47:10): \"context is about full, we will need to compact before next step. Make sure we don't lose anything first and let me then compact\": the context's state seen by the human, not the task leader; research/resume.md written for it, and nothing settled was lost"
+  }
+}

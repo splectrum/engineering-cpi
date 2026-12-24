@@ -1,0 +1,24 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/41",
+  "offset": 1800200000001,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "start": "2026-12-24T05:44:07.011Z",
+    "end": "2026-12-24T08:48:24.556Z",
+    "tasks": [
+      "builder-structure-and-test-improvements"
+    ],
+    "steps": [
+      "open"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "bfc51076-3766-473e-b490-beacccc0661d",
+    "summary": "From the /clear, the segment's start: \"what's next?\", the digest review of builder-tests-digest point by point, each with its rule's text and one proposal, most answered in three words. The human added Tests recommended to the digest, had local treated as an agent that is prompted, and gathered the three rule and manager entries in one for discussion, cpi-managers-and-rules, so what was settled there waits. Bare looked for in the wrong place and a workaround begun, stopped by the human; the mis-ordered next round never came up again. From the agent test's 14 failing pages the human led to dormant how-tos and mrepo, hydration, Links the child axis with See also across, and logging apart from output; out of it this task, opened by the task creator unassisted. At plan, how-tos standing alone and linked freely by an agent, its reliability tried by a second agent, the see-also action and its agent-run test, the pages' check taken out of info, the dormant mark, logging split off to the next task, the items approved with the new module structure asked. The human stopped the work for the context's size; where the plan stood was written down, then the compaction that ends the segment."
+  }
+}

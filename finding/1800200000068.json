@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9e617cc8-d2ce-4add-9a9e-02af6129e0b0/question/1",
+  "offset": 1800200000068,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "9e617cc8-d2ce-4add-9a9e-02af6129e0b0",
+    "timestamp": "2026-12-24T11:15:57.118Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "package-test",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Shall I finish this task that way, and add the new logic to the backlog as a task right after builder-logging?\": to the human's \"would you need some more logic for that?\""
+  }
+}

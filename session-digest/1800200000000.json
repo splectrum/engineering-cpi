@@ -1,0 +1,25 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/40",
+  "offset": 1800200000000,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 40,
+    "start": "2026-12-23T17:34:59.357Z",
+    "end": "2026-12-23T21:12:47.896Z",
+    "tasks": [
+      "builder-tests"
+    ],
+    "steps": [
+      "digest",
+      "commit"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "31e3ccdc-6ac6-44f5-8ad2-f9ebe3fb2622",
+    "summary": "The task before, builder-tests, after local's ripple: its digest, the task leader's and a fresh digester's compared, the records and the measure pushed, the recommendation at the backlog's top; the handover to local for the merge and the close, with a message again. The human relayed local done twice; the first time nothing was on GitHub, and the task leader, checking, did not close. The task closed, the task leader named the agreed next round mis-ordered in the backlog, to be fixed at the grooming, and asked whether to clear first; the human cleared. No compaction inside the segment."
+  }
+}

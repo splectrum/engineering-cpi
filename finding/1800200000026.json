@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5ba45e23-9f99-45a0-bda6-b40e88420dea/decision/1",
+  "offset": 1800200000026,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "5ba45e23-9f99-45a0-bda6-b40e88420dea",
+    "timestamp": "2026-12-24T06:47:38.368Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"hydration reads the different context and the howto's and other information (that should be linked) and turns it into a readable unit\""
+  }
+}

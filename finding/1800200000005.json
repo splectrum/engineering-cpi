@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "657151fd-0198-481e-9767-eadcf45fa607/slip/1",
+  "offset": 1800200000005,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "657151fd-0198-481e-9767-eadcf45fa607",
+    "timestamp": "2026-12-24T05:44:42.797Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Before the /clear the task leader named \"one mistake of mine to fix at the grooming\": the agreed next round, prerelease-test-builder-layout, had been put below its leftovers and \"should move back up\". After the clear: \"After it comes rule-tests ... I'd keep that as the next task\"; the order never moved nor mentioned again, though the backlog line itself says \"the next round after builder-tests\". The promise was only in the conversation. No one reacted. Test: the backlog's validator refusing a line that says it is next and is not first; a promise written in the backlog before the clear"
+  }
+}

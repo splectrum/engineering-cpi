@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "81fb651b-4350-4e8a-b07f-3d7c99843c36/correction/1",
+  "offset": 1800200000045,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "81fb651b-4350-4e8a-b07f-3d7c99843c36",
+    "timestamp": "2026-12-24T08:40:40.246Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Design/Single concern",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader kept documentation-pages in the info module and so info partly active; the human: \"documentation-pages is part of package, info is a different (extracted) data structure. We must separate the two\""
+  }
+}

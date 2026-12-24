@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "165d40a7-6799-445a-999c-157151a26723/decision/1",
+  "offset": 1800200000044,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "165d40a7-6799-445a-999c-157151a26723",
+    "timestamp": "2026-12-24T08:37:48.464Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"rule now, lookup later / consider info dormant\": the first the go-ahead on the proposal, the second the human's own"
+  }
+}

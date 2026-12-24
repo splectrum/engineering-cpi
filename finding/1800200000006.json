@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b728ce00-031d-4232-b891-df00a97899eb/approval/1",
+  "offset": 1800200000006,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "b728ce00-031d-4232-b891-df00a97899eb",
+    "timestamp": "2026-12-24T05:51:29.448Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Add the sentence\": the digester's The profiles judged, each point quoting the rule it amends"
+  }
+}

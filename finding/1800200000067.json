@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d87c67ee-6ee5-444a-a050-895690c07ae2/correction/1",
+  "offset": 1800200000067,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "d87c67ee-6ee5-444a-a050-895690c07ae2",
+    "timestamp": "2026-12-24T11:15:12.411Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "package-test",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader started the full pre-release, as package-test's line says; the human: \"one note: only what has changed in the tests. The full, i.e. all, test is for local overnight run\", then interrupted the run (11:15:22)"
+  }
+}

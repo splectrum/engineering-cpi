@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bce3e58f-c925-42e7-99a4-21e839b06278/slip/1",
+  "offset": 1800200000059,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 43,
+    "event": "bce3e58f-c925-42e7-99a4-21e839b06278",
+    "timestamp": "2026-12-24T09:27:12.350Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points/Written in the template",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Items 2 to 6 in one commit at item 6's commit line (\"written together, so one commit\"), item 2's begun pages already in item 1's commit (2557c1a); four commit lines passed with no entry, against one commit after each item; the report \"no case\", closes naming doc-pages-left alone. Told to the human, who did not react. Test: cpi/task/check reporting a commit line passed with no entry, and commit.js naming each item it closes"
+  }
+}

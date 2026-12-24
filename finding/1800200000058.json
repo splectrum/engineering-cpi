@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e427af9b-d887-486f-9852-69329beedc53/slip/1",
+  "offset": 1800200000058,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "event": "e427af9b-d887-486f-9852-69329beedc53",
+    "timestamp": "2026-12-24T09:20:52.858Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "doc-links",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "From here every later round of an item, of docs-review, links-placed and closing-review went by message to the reviewer that raised the points, against \"a fresh run each round\": twelve reviews had a later round, none of them fresh. It did find new faults (see-also's CRLF regression, docs-review's untrue clause). No one reacted. Test: as at plan-review, the reviewer's run id on its sign-off"
+  }
+}

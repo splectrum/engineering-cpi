@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e87b97d7-a0ba-4665-bcbd-ef1d7eb6a736/relay/1",
+  "offset": 1800200000073,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "e87b97d7-a0ba-4665-bcbd-ef1d7eb6a736",
+    "timestamp": "2026-12-24T11:31:14.837Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "integrate",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"local is done, continue with the digest\": local had logged push alone in its own copy and was at integrate (its done 11:31:53); the task leader checked origin and rightly did not begin"
+  }
+}

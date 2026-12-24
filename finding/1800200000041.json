@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "831c6a0e-bf0f-4514-9ba6-7e76ae4fcdf6/approval/1",
+  "offset": 1800200000041,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "831c6a0e-bf0f-4514-9ba6-7e76ae4fcdf6",
+    "timestamp": "2026-12-24T08:32:31.180Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Use the stricter bar\": only links the agent is highly confident of"
+  }
+}

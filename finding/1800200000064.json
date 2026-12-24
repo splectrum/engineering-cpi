@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "eda1c122-e1b6-46a5-b872-b5cae8602c46/decision/1",
+  "offset": 1800200000064,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "eda1c122-e1b6-46a5-b872-b5cae8602c46",
+    "timestamp": "2026-12-24T11:13:57.564Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "links-placed",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Join the full run\": item 13's decision and checkpoint"
+  }
+}

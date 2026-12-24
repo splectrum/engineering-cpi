@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9402bb2d-fb26-4c13-9d84-740f1d536810/correction/1",
+  "offset": 1800200000019,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "9402bb2d-fb26-4c13-9d84-740f1d536810",
+    "timestamp": "2026-12-24T06:20:13.798Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/backlog/README.md",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader put rule-tests as the next task; the human: \"rule-tests is not a task to execute, it is an ongoing discussion of changes. Don't you think so?\""
+  }
+}

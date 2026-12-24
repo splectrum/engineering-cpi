@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7fdc7002-aa5b-489e-86f7-7b33f9161087/slip/1",
+  "offset": 1800200000062,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 43,
+    "event": "7fdc7002-aa5b-489e-86f7-7b33f9161087",
+    "timestamp": "2026-12-24T09:40:31.983Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "page-check",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 7's signed-off page changed by the task leader after round 1 (\"I have made the page exact where it left room\") and the implementer sent to \"meet the page as it stands now\", its sign-off coming with the code's; the same at see-also (a new page, 10:00:11) and see-also-review (10:26:35, 10:31:38). No one reacted; the reviewers signed page and code together. Test: commit.js or cpi/task/check reporting a page changed after its last sign-off at an implementation item's done"
+  }
+}

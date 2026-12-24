@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f0fc2535-5748-4575-922b-172193698de0/question/1",
+  "offset": 1800200000074,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "f0fc2535-5748-4575-922b-172193698de0",
+    "timestamp": "2026-12-24T11:31:47.461Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "integrate",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Can you ask local where it stopped, and have it push its log?\", with a second prompt of instructions and a guess (a page failing); local was running, its layer pushed at ripple's commit line only, so cloud cannot tell running from stopped"
+  }
+}

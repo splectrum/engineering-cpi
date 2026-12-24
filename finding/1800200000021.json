@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f905e1e6-fcb8-47c2-9dcb-d134ff1b1135/correction/1",
+  "offset": 1800200000021,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "f905e1e6-fcb8-47c2-9dcb-d134ff1b1135",
+    "timestamp": "2026-12-24T06:26:03.289Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed a task for the entry's settled page changes; the human: \"The discussion is at the groom level, what we are doing now. If we can add / remove and discuss here then that is all we need\". Left by it: the settled profile and page changes sit in an entry \"not for execution\", with nothing that carries them out, and this task ran on the old profiles"
+  }
+}

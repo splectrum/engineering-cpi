@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6960ae2a-c451-4577-9d88-9c4385183f08/slip/1",
+  "offset": 1800200000061,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 43,
+    "event": "6960ae2a-c451-4577-9d88-9c4385183f08",
+    "timestamp": "2026-12-24T09:31:26.067Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "page-check",
+    "concerns": null,
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Agreed at grooming (06:59 to 07:02) and written in research/resume.md: after an action, its standard error and standard output shown in the chat. Kept until 09:27:27, dropped from the first message after the 09:26:31 compaction on, to the end. No one reacted. Test: none by a tool; builder-logging's stream makes the promise unneeded"
+  }
+}

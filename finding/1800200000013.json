@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "cb989c67-91fa-4525-965e-61d89a240e7d/decision/1",
+  "offset": 1800200000013,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "cb989c67-91fa-4525-965e-61d89a240e7d",
+    "timestamp": "2026-12-24T06:02:22.537Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/digester.md#Role rules/The profiles judged",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I want to change the digest evaluation (or at least add): make recommendation for tests that resolve issues encountered\""
+  }
+}

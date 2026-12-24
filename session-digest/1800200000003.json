@@ -1,0 +1,34 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/43",
+  "offset": 1800200000003,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 43,
+    "start": "2026-12-24T09:26:31.755Z",
+    "end": "2026-12-24T11:02:58.743Z",
+    "tasks": [
+      "builder-structure-and-test-improvements"
+    ],
+    "steps": [
+      "doc-see-also-review",
+      "doc-pages-left",
+      "commit",
+      "docs-review",
+      "page-check",
+      "see-also",
+      "howto-move",
+      "dormant-left-out",
+      "see-also-review",
+      "bare-safe",
+      "links-placed"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "c9aa8ef5-4a5b-4970-a914-f88d1202caf5",
+    "summary": "From the compaction to item 13's question, not one message from the human. The last documentation items signed off and committed together; docs-review blocked on two faults a page check finds alone. Then six implementation items one after another, each the implementer's, then a reviewer's: the pages' check with See also, the see-also action, the how-tos moved, dormant left out with the known issues in the report, the review of placed links by an agent, Bare-safe code. The reviewers' runs found real faults: text lost in code blocks, CRLF pages, an undecided verdict read as a pass, a pattern crossing lines; the task leader changed signed-off pages between rounds and left non-blocking points as they were. Links placed on 19 pages by the real agent, what-and-why tuned until all pages passed twice, CPI's own pages changed in the main-update worktree with nothing logged. The question on what-and-why asked before the review was back, then corrected for a finding left out."
+  }
+}

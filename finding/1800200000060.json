@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "43c1c94f-204d-4c68-8bfd-4d8dd2035db6/slip/1",
+  "offset": 1800200000060,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 43,
+    "event": "43c1c94f-204d-4c68-8bfd-4d8dd2035db6",
+    "timestamp": "2026-12-24T09:27:20.961Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs-review launched without the page check run on the pages: the reviewer ran it (info.test.js) and it reported at once a section title of five words and a one-liner of 140 characters, both blocking; an over-long one-liner of the task leader's again at see-also (10:00:14). The fourth task with this slip. Test: the documentation-pages bag run by commit.js, or by the review's launch, on the layer's changed pages"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4e796fcb-f73a-47ad-9356-ee4c4daf204c/slip/1",
+  "offset": 1800200000070,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "4e796fcb-f73a-47ad-9356-ee4c4daf204c",
+    "timestamp": "2026-12-24T11:17:37.073Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review launched with sign-offs' non-blocking points \"left as they are\": at docs-review, page-check (five), dormant-left-out (one), see-also-review and bare-safe (\"forms not seen and not named in the known issue\", its page unchanged since), neither fixed, a known issue nor deferred by the collaborator, against \"closed by the task leader before closing-review ... fixed or a known issue\". The closing reviewer, told to read the notes, did not raise it. No one reacted. Test: cpi/task/check listing at closing-review each sign-off's non-blocking point with no entry closing it"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3d9b7933-2f10-458b-b81c-cfad26920ab5/slip/1",
+  "offset": 1800200000066,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "3d9b7933-2f10-458b-b81c-cfad26920ab5",
+    "timestamp": "2026-12-24T11:14:27.391Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "package-test",
+    "concerns": "engineering-cpi/docs/execution/layers.md#`main-update/<label>`/Committed with the task",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The profiles, layers.md and the backlog lines changed in the main-update worktree from 10:46:17, no entry on the log, and left uncommitted over two of the layer's commit lines (11:14:22 the last): \"ready but not committed\", committed only at closing-review's. In a cloud container, lost if it goes. No one reacted. Test: commit.js reporting an uncommitted main-update worktree"
+  }
+}

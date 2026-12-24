@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f068f770-256e-4d68-875c-81dd1ff7b71b/approval/1",
+  "offset": 1800200000047,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "f068f770-256e-4d68-875c-81dd1ff7b71b",
+    "timestamp": "2026-12-24T08:42:44.118Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Make logging next task\": the task leader's proposal to split the logging items off, builder-logging"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3178398d-8096-481d-aeb8-6ebbf338438b/approval/1",
+  "offset": 1800200000053,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "event": "3178398d-8096-481d-aeb8-6ebbf338438b",
+    "timestamp": "2026-12-24T09:04:39.564Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"3. ok 4. ok 5. ok\": round 1's fixes, put as already made, answered one by one"
+  }
+}

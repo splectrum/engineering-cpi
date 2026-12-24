@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3178398d-8096-481d-aeb8-6ebbf338438b/decision/1",
+  "offset": 1800200000054,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "event": "3178398d-8096-481d-aeb8-6ebbf338438b",
+    "timestamp": "2026-12-24T09:04:39.564Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "To the six points: \"dormant is dormant, hands off\", \"don't worry about dormant when creating see also links\", page to page links \"for the hydrator\": failures as warnings, settled an hour before, replaced by left out of the checks"
+  }
+}

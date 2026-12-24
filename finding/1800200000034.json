@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "b487bc8d-2d72-4079-a58e-d7297e589c87/correction/1",
+  "offset": 1800200000034,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "b487bc8d-2d72-4079-a58e-d7297e589c87",
+    "timestamp": "2026-12-24T07:10:20.403Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Logging was put as something to design; the human: \"we are already logging in our code?\"; it was (exec.log, exec.step, 144 calls in CPI's actions), counted only then"
+  }
+}

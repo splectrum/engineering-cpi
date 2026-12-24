@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b12bad32-8c60-47f3-83f2-3108a6aecee0/correction/1",
+  "offset": 1800200000007,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "b12bad32-8c60-47f3-83f2-3108a6aecee0",
+    "timestamp": "2026-12-24T05:52:56.547Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Bare not found on the PATH, the task leader began a Node workaround for the backlog's validator; the human interrupted (05:52:21): \"there is a test for bare, you had this before. Do you need a setup refresh step?\"; Bare was at sources/bin/bare. written in scripts/README.md and the task creator's profile, not in the task leader's"
+  }
+}

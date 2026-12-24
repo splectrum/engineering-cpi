@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5cf32612-e503-4491-960b-26a594dfdf46/correction/1",
+  "offset": 1800200000038,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "5cf32612-e503-4491-960b-26a594dfdf46",
+    "timestamp": "2026-12-24T08:07:58.824Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Design/Simple generic patterns",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader proposed atomic and composite folders and a nodes record for how-tos; the human: \"do you think we need atomic and composite here ? That is test structure stuff. We could do 'free linking' ... Low maintenance if agent is reliable\""
+  }
+}

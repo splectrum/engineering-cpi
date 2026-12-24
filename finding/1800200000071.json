@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9ee3a936-bb9e-49a3-aeea-8b90b5849b3f/slip/1",
+  "offset": 1800200000071,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "9ee3a936-bb9e-49a3-aeea-8b90b5849b3f",
+    "timestamp": "2026-12-24T11:17:41.308Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log's rules/An untraced difference failed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"The tests for what changed have passed\", 26 seconds after documentation-rules, run by hand with a stand-in for `claude`, had exited 1 with bad-1.md and bad-2.md failed. The cause was known (the stand-in answers PASS to all but three pages), but neither the first package-test entry nor any message to the human says it; the entry also said \"test.js not run again\", when it had been started and stopped, both found by the closing reviewer. Into the log only by the correcting entry (11:22:55). Test: package-test's done taken from the runs' own answers (exit and message), not written by hand"
+  }
+}

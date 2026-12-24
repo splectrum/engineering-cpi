@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "915d3485-2dd0-4dc4-80a1-2b1c9aa888a6/correction/1",
+  "offset": 1800200000027,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 41,
+    "event": "915d3485-2dd0-4dc4-80a1-2b1c9aa888a6",
+    "timestamp": "2026-12-24T06:50:28.867Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/Links cascade downward only",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader said the rule Links cascade downward only stood in hydration's way; the human: \"'Links' cascade downwards, but we also have the 'See Also' block that does horizontal linking. Links means actually: child axis only links (no ancestors, no further descendants)\""
+  }
+}

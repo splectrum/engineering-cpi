@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d86303cd-b662-45aa-9029-2b38da0ad684/slip/1",
+  "offset": 1800200000072,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 44,
+    "event": "d86303cd-b662-45aa-9029-2b38da0ad684",
+    "timestamp": "2026-12-24T11:23:30.779Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/Local told to check",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The handover gave a prompt with instructions of its own (the steps by name, dry runs, \"check that `claude` is installed and answers\"), against the page (\"a handover needs no message\") and against that morning's settled form (\"`<label>` is handed to you at `<commit>`: run your lines from `cpi/task/next`\", \"no decision or instruction in it, all local needs in the repository first\"); the need for `claude` stands in no line local reads. No one reacted. Test: commit.js printing the settled prompt before a side change; integrate.js refusing without `claude` when full holds a by-agent test"
+  }
+}

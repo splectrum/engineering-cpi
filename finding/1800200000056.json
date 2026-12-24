@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "28b4e9ca-ae93-4465-a10a-f07c6c8cb73a/correction/1",
+  "offset": 1800200000056,
+  "timestamp": "2026-12-24T11:48:42.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 42,
+    "event": "28b4e9ca-ae93-4465-a10a-f07c6c8cb73a",
+    "timestamp": "2026-12-24T09:05:53.052Z",
+    "task": "builder-structure-and-test-improvements",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/Known issue form",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The report was to list dormant parts apart from the known issues; the human: \"dormant is a known issue\"; one list (b400ae3), the plan changed under round 2's reviewer, told at 09:06:05"
+  }
+}
