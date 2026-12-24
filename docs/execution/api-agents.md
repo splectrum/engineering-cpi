@@ -46,10 +46,10 @@ Review the plan of ...
 - **The one exception**: Claude Code's own temporary folder for the session stays readable, so the script puts nothing there and no credential is ever kept in a temporary folder.
 - **Three tools**: `Read`, `Grep` and `Glob`; anything else is refused, not asked.
 - **The sign-in**: the run is given the collaborator's Console sign-in by name, `ANTHROPIC_PROFILE`, `default` where local sets none.
-- **Never the account's plan**: Claude Code falls back to the account without a word, so the script refuses to run where that sign-in's credentials are not on the machine.
+- **Never the account's plan**: Claude Code falls back to the account without a word, so the script refuses to run where the sign-in's file is not there: `credentials/<name>.json` in `ANTHROPIC_CONFIG_DIR`, `~/.config/anthropic` where it is not set; its presence is looked at, never its content.
 - **No other credential**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN`, which would win over the sign-in, are taken out of the run's environment.
 - **Its limits**: the brief's cost limit, held by Claude Code, and 30 minutes, held by the script, which ends the run.
-- **The budget**: the total is held in the Claude Console by the collaborator, and CPI keeps no tally.
+- **The budget**: $200 a month, the collaborator's plan's API credit, not carried over, held in the Claude Console; CPI keeps no tally.
 
 ## The result
 
