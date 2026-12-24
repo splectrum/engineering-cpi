@@ -95,7 +95,9 @@ the next line is back on the first side, then the same.
   the last it read, its own aside.
 - **A hold**: a local line the collaborator wants to hold is marked `C`
   at plan.
-- **Its results**: in the log.
+- **Its results**: in the log, an API agent's on its branch.
+- **An API agent**: asked for by the same line, run by local on API
+  credits (`api-agents.md`).
 
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
@@ -168,7 +170,9 @@ Forward only: the former format, numbered steps and lines named by their
 position, not read; past layers' logs left as they are.
 
 Appended by whoever did the step: the implementer an item's `done`, the
-researcher its run's, the reviewer each `signed-off` of its own, the
+researcher its run's, the reviewer each `signed-off` of its own (one that cannot write, an API
+agent, returns it in its result, the task leader appending it, `by`
+`reviewer`, its note naming the run: `api-agents.md`), the
 task leader the rest (the steps it runs, the scripts' and the
 collaborator's, a skip, a checkpoint, a sign-off with the collaborator,
 a failure's evaluation); a commit line's by `cpi/task/commit` itself; digest's

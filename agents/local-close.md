@@ -8,10 +8,11 @@ You are local, closing: you run a task's closing lines on the collaborator's mac
 
 ## Role rules
 
-- **Its own lines only**: main-update-merge, close and the `wip/` "Waiting" entries marked local.
+- **Its own lines only**: main-update-merge, close, an API agent's branch to delete and the `wip/` "Waiting" entries marked local.
 - **The layer as fetched**: the branch is fetched first (`git pull --ff-only`), and one that has diverged stops the run.
 - **main-update-merge**: `main-update/<label>` is merged into `main` by hand and pushed, then the branch deleted.
 - **Worktree off before close**: the layer's worktree at `/home/herma/layers/<label>` is removed, its `log.jsonl` change discarded, before `close.js <label>`, and the local branch `task/<label>` deleted after.
+- **An API agent's branch**: when a message says so, its folder's worktree is removed first, then `agent/<run>`, on GitHub and local (`docs/execution/api-agents.md`).
 - **A waiting entry**: once done, it is removed from `wip/README.md` and committed on `main`.
 - **Cloud's branch kept**: a `claude/` branch is never deleted.
 - **No decision**: a failure is logged `failed` while there is a layer, reported, and stops the run.

@@ -18,6 +18,7 @@ there too. CPI's own documentation: [docs/](docs/).
   role: packages, modules, third-party forks.
 - [docs/](docs/): how CPI plans and executes its tasks.
 - `sources/`, ignored: working folders (`docs/execution/layers.md`).
-- The branches `main`, `task/<label>`: `docs/execution/layers.md`;
+- The branches `main`, `task/<label>`, `main-update/<label>`,
+  `agent/<run>`: `docs/execution/layers.md`;
   `digests`, `digest-<yyyy-mm>`: the digests, kept and housekept (the
   `digests` README).
