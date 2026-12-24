@@ -48,6 +48,11 @@ own `CLAUDE.md` says where to look in it.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_MODULE` the layer's module copy.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
 
+## `agent/<run>`
+
+An API agent's run, its brief and its result, transient
+(`api-agents.md`).
+
 ## The workspace
 
 `workspace/`: the packages the task works on, each copied in as is at
@@ -176,6 +181,8 @@ the handover between them: `steps.md`, "The sides". What each can do:
   synced with GitHub, the change applied, committed, pushed
   (`scripts/lib/repos.js`); a copy with local changes stops it, never
   reset; never in `sources/`.
+- **API agents**: run by local, a cloud session always using the
+  account's plan (`api-agents.md`).
 
 ## The logs
 

@@ -95,7 +95,9 @@ the next line is back on the first side, then the same.
   the last it read, its own aside.
 - **A hold**: a local line the collaborator wants to hold is marked `C`
   at plan.
-- **Its results**: in the log.
+- **Its results**: in the log, an API agent's on its branch.
+- **An API agent**: asked for by the same line, run by local on API
+  credits (`api-agents.md`).
 
 **One writer at a time**: the layer the side's in hand alone, the side
 that ran its last line, or the one it was handed to; the other writes
@@ -181,6 +183,10 @@ log", "The format checked"). A line appended by hand, from the layer's
 root: `cpi/task/log <event> <label> <by> <note>`, the action for entries
 made by hand, appended as given, refused only on its shape, no
 `--step` required ("The next line").
+
+**A reviewer that cannot write**, an API agent, returns its sign-off in
+its result: the task leader appends it, `by` `reviewer`, its note naming
+the run (`api-agents.md`).
 
 **The log's rules**, what no tool can see, the actors' own:
 

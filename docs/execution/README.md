@@ -12,6 +12,8 @@ close, a page a concern:
   the walk, the next line, the list's maintenance, the steps measured,
   the commits.
 - [digest.md](digest.md): a task's digest.
+- [api-agents.md](api-agents.md): an agent run on API credits by local, in
+  a task or outside one: its branch, its brief, its result.
 
 The steps themselves: the template, `model-task/steps.md`. The task
 leader, the collaborator and the agents: `agents/README.md`. The

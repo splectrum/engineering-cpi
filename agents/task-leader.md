@@ -23,6 +23,12 @@ How the task leader works.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
 - **A line for local**: every commit on `main`, a `cpi/plan` action's message included, ends with its line for local, "For local: <the work>." or "For local: nothing." (`docs/execution/steps.md`, "The sides").
 
+### API agents
+
+- **Its branches managed**: the task leader makes each `agent/<run>` branch and its brief, watches it, takes over its result and says when it goes (`docs/execution/api-agents.md`).
+- **Looked for at the start**: a new session looks for open `agent/` branches.
+- **A sign-off appended for it**: an API reviewer's sign-off is appended as its result says it, `by` `reviewer`, the run named in the note.
+
 ### Ownership
 
 - **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
