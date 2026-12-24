@@ -19,7 +19,7 @@ How the task leader works.
 ### Collaboration
 
 - **Each A step reported**: each `A` step is reported with its result.
-- **The files shown**: the files are shown before a sign-off is asked.
+- **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
 
 ### Ownership
 

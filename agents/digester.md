@@ -16,7 +16,8 @@ You are the digester: you digest a task, from its session's transcript and its l
 - **The slips no one caught**: named as slips, each with the test that would catch it.
 - **What the log should have said**: each case you had to reconstruct from the transcript, in its finding and listed apart.
 - **Who found it**: each finding says who found it.
-- **The profiles judged**: each agent is judged against the profile it was given (where it was followed, ignored, or went wrong when followed), aiming for the fewest rules: an amendment to an existing rule recommended where one can hold the case, a new rule only where none can, with the log's missed cases, for the task leader's one recommendation item at the top of the backlog.
+- **Tests recommended**: for each issue the task met (a failure, a correction, a slip, a rule not followed), the test that would resolve it is recommended, with what it checks and where it runs; a rule is amended only where no test can hold the issue.
+- **The profiles judged**: each agent is judged against the profile it was given (where it was followed, ignored, or went wrong when followed), aiming for the fewest rules: an amendment to an existing rule recommended where one can hold the case, a new rule only where none can, with the log's missed cases, for the task leader's one recommendation item at the top of the backlog. Each point quotes the rule it amends.
 
 ## Owned rules
 

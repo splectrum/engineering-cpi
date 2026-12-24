@@ -29,7 +29,7 @@ runs in agents, each cycle self-contained.
 ## The profiles in play
 
 - **Feedback on the profiles**: the digest judges each profile in play, and the task leader's owned rules, from the conversation, as the digester's brief says (`agents/digester.md`).
-- **A recommendation item**: the task leader puts one line at the top of the backlog, the profile changes and the log's missed cases with it.
+- **A recommendation item**: the task leader puts one line at the top of the backlog, the tests recommended first, then the profile changes and the log's missed cases.
 - **Discussed first**: the next grooming round discusses it before choosing the next task, the collaborator deciding.
 
 ## What persists
