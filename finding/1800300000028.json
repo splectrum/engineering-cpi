@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "89ed06f4-be21-48de-9212-4f097ffb4ed4/question/1",
+  "offset": 1800300000028,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "89ed06f4-be21-48de-9212-4f097ffb4ed4",
+    "timestamp": "2026-12-24T17:40:39.944Z",
+    "task": "api-agents",
+    "step": "api-agent-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Is your $200 the monthly API credit... or credits you bought?\" (first at 17:39:44): it stopped the work for four minutes and led to the claim that the runs needed another sign-in. The runs billed as Settled 8 had it, and the cost was in the results."
+  }
+}

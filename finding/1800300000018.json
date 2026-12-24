@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3aeacc5d-b01b-48b2-b8b2-6a58e35b28e6/decision/1",
+  "offset": 1800300000018,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "3aeacc5d-b01b-48b2-b8b2-6a58e35b28e6",
+    "timestamp": "2026-12-24T16:56:38.071Z",
+    "task": "api-agents",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"a branch per run, and the task leader manages the branches\": the proposal taken, the managing added by the human (Settled 2)."
+  }
+}

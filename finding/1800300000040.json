@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ec4fe4df-7c70-4c3e-8a9a-3ac6c3a8c4da/approval/1",
+  "offset": 1800300000040,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "ec4fe4df-7c70-4c3e-8a9a-3ac6c3a8c4da",
+    "timestamp": "2026-12-24T18:32:15.419Z",
+    "task": "api-agents",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Add that line\": api-agent-commands, the point deferred."
+  }
+}

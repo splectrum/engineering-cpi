@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f5e0f517-2ef7-4d6d-a37c-ec636da28bef/relay/1",
+  "offset": 1800300000000,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "f5e0f517-2ef7-4d6d-a37c-ec636da28bef",
+    "timestamp": "2026-12-24T12:19:32.727Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"no local ? what's next, clear?\": the task leader had just said the last task's last two steps were left for local, while local had already merged and closed it; the human brought the state. Test: the state of origin read before a message says what is left for local."
+  }
+}

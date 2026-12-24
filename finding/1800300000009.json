@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0956423e-3da5-481c-b2cc-b31aba6b35c3/relay/1",
+  "offset": 1800300000009,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "0956423e-3da5-481c-b2cc-b31aba6b35c3",
+    "timestamp": "2026-12-24T16:18:04.565Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Local picked it up\": the outcome of the dummy update, which local had no way yet to return on the repository."
+  }
+}

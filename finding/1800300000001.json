@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "1a96a89b-80c4-4d95-a932-3b0aa3d1650b/question/1",
+  "offset": 1800300000001,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "1a96a89b-80c4-4d95-a932-3b0aa3d1650b",
+    "timestamp": "2026-12-24T12:20:50.158Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "After the /clear the task leader asked whether to write the digest's changes the backlog already listed as \"Settled, to be carried out\", grooming being committed on main as it goes; the session stood still for three and a half hours until the answer."
+  }
+}

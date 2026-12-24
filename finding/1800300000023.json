@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3065e024-e802-4682-9145-42e301533fa2/slip/1",
+  "offset": 1800300000023,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "3065e024-e802-4682-9145-42e301533fa2",
+    "timestamp": "2026-12-24T17:14:10.944Z",
+    "task": "api-agents",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/Approved for what was seen",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The plan's approval asked on a summary and a path in the task's layer, the file itself not sent, as the new page was at 17:36:11; the same for the corrected plan at 17:24:15. No one reacted. Test: the checkpoint's note names the files shown, cpi/task/log refusing an `approved` that names none."
+  }
+}

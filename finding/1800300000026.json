@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "872bc525-40f7-4a95-9945-081d5072f855/slip/1",
+  "offset": 1800300000026,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "872bc525-40f7-4a95-9945-081d5072f855",
+    "timestamp": "2026-12-24T17:36:10.421Z",
+    "task": "api-agents",
+    "step": "api-agent-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The item's pages were committed and put to review without being run through the generic info and code rules, as in the task before; no one reacted. Test: the bag documentation-pages on the pages changed, run by the commit of main-update before a review starts."
+  }
+}

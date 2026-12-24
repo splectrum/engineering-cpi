@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f9e75b12-1415-4dd7-a76f-2f5a80de3188/slip/1",
+  "offset": 1800300000032,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "f9e75b12-1415-4dd7-a76f-2f5a80de3188",
+    "timestamp": "2026-12-24T17:49:49.294Z",
+    "task": "api-agents",
+    "step": "api-agent-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/No deviation from a signed-off page",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "After the pages' sign-off the task leader changed them (46e7191: a refusal's causes, a folder without a result, the dry run's answer), committed them under the sign-off's note and started the implementer on them, no reviewer having read them; the human was told, no one reacted. Changed after a sign-off again in 7b517de, 42701a7, de3fe79 and 9d64ab4, the last after the closing review. Test: at a commit line and at closing-review, main-update's pages compared with the commit the sign-off names, each one that differs reported."
+  }
+}

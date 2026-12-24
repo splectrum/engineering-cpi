@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c69a90d9-4c12-4890-917e-042517f815f6/decision/1",
+  "offset": 1800300000006,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "c69a90d9-4c12-4890-917e-042517f815f6",
+    "timestamp": "2026-12-24T15:58:10.781Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "An agent at the start of grooming \"to do sources update and tools refresh with all testing as required\", finished \"before starting a task\": the refresher, taken from task creation."
+  }
+}

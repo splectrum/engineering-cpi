@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "93e31d67-006e-44c0-bc31-bb5bb43d82ea/approval/1",
+  "offset": 1800300000036,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "93e31d67-006e-44c0-bc31-bb5bb43d82ea",
+    "timestamp": "2026-12-24T18:23:08.859Z",
+    "task": "api-agents",
+    "step": "script-trial",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I set $100 spending limit as an intermediate, 4.57 actual spend shown, trial successful, also the local watch\": the trial's checkpoint, with the limit chosen and the Console's figure, the same as the results' sum."
+  }
+}

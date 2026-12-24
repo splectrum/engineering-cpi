@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ca9ee311-462c-4418-ab49-59ea007915dc/slip/1",
+  "offset": 1800300000033,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "ca9ee311-462c-4418-ab49-59ea007915dc",
+    "timestamp": "2026-12-24T18:03:53.866Z",
+    "task": "api-agents",
+    "step": "agent-script",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A route when wanted",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 1 refused the script on three blocking points (no `run/` on the branch crashed it, a paid answer lost at the time limit, the folder removed with nothing on the branch) and the log has only a second `done`; the reviewer's brief had said \"Otherwise append nothing\". Again at script-trial's round 1. No one reacted. Test: cpi/task/check reporting a review line with a second `done` and no refused review between."
+  }
+}

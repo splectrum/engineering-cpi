@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d6e788f9-3e94-4271-94ea-4397df7036fc/question/1",
+  "offset": 1800300000039,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "d6e788f9-3e94-4271-94ea-4397df7036fc",
+    "timestamp": "2026-12-24T18:31:09.282Z",
+    "task": "api-agents",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review's point 6, whether API agents that may run commands become a backlog line: a deferral is the collaborator's decision."
+  }
+}

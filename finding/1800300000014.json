@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "686deaec-f138-45b7-a9d5-8b55d69ad432/decision/1",
+  "offset": 1800300000014,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "686deaec-f138-45b7-a9d5-8b55d69ad432",
+    "timestamp": "2026-12-24T16:47:28.397Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"we are going to set up api agents for claude actions next\": the next task, ahead of builder-logging, first in the backlog until then."
+  }
+}

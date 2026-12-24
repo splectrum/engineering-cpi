@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e18dcaa8-5efd-499f-80dd-c83dae4ad8d9/slip/1",
+  "offset": 1800300000022,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "e18dcaa8-5efd-499f-80dd-c83dae4ad8d9",
+    "timestamp": "2026-12-24T17:13:43.302Z",
+    "task": "api-agents",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Said as what it is",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The plan's Settled 6 recorded the budget as \"$200 in all, the collaborator's\"; \"in all\" was the task leader's, the human had said \"I have a $200 budget that I can use\", and it is a monthly credit. The same again at 18:23:16, the \"$100 spending limit\" written as a month's; the reviewer caught that one in the record, the log's checkpoint keeps it. Test: a reviewer's check, each Settled point against the human's message it quotes."
+  }
+}

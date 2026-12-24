@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "22d3b597-2079-4075-9eb3-65f7061569b9/correction/1",
+  "offset": 1800300000011,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "22d3b597-2079-4075-9eb3-65f7061569b9",
+    "timestamp": "2026-12-24T16:40:29.283Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/dispatcher.md#Role rules/The message for local",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The rule just written had local watch the task layers too; the human: \"I propose that local only reacts to main updates. You can request it to do work elsewhere in the message you leave for local.\""
+  }
+}

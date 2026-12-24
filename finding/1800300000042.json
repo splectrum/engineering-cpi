@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "21b23505-0a25-4cf5-9050-cbcfc8a6a1b8/slip/1",
+  "offset": 1800300000042,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "21b23505-0a25-4cf5-9050-cbcfc8a6a1b8",
+    "timestamp": "2026-12-24T18:32:53.629Z",
+    "task": "api-agents",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/`skipped`",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The N/A commit line after the skipped package steps is logged `done`: scripts/commit.js ran it and wrote so, a tool's deficiency. No one reacted. Test: commit.js on an N/A commit line, in scripts/test/layer.test.js, appending `skipped`."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5c5158ab-f909-490f-9381-108ecbe8993b/decision/1",
+  "offset": 1800300000021,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "5c5158ab-f909-490f-9381-108ecbe8993b",
+    "timestamp": "2026-12-24T17:12:30.721Z",
+    "task": "api-agents",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"let's do a test with plan reviewer first ... I have a $200 budget that I can use\": the first agent and the budget (Settled 5 and 6). The same message carried local's state, \"local is ready for API usage\", from which the task leader assumed a key file; local had a Console sign-in, and adapted by itself."
+  }
+}

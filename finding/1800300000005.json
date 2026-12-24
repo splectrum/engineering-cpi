@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "15edef7b-c507-4145-8fe8-0946167b5580/correction/1",
+  "offset": 1800300000005,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "15edef7b-c507-4145-8fe8-0946167b5580",
+    "timestamp": "2026-12-24T15:56:11.609Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The human, on the order proposed: \"shouldn't you do sources update first then?\" Five of the six clones checked then were behind, so the rules read in that grooming were old ones. Test: at the session's start, each clone of sources/ compared with its origin, a clone behind reported."
+  }
+}

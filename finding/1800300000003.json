@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "57d80d02-10a1-4efe-b427-b6354e8a3862/approval/1",
+  "offset": 1800300000003,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "57d80d02-10a1-4efe-b427-b6354e8a3862",
+    "timestamp": "2026-12-24T15:52:45.578Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/The rules and the profiles",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Merge local into main\": local's own draft of its profile, decided with the collaborator."
+  }
+}

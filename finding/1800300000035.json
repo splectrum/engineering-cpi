@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0e6fab82-af5a-43cd-a10b-da9e0e644919/question/1",
+  "offset": 1800300000035,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "0e6fab82-af5a-43cd-a10b-da9e0e644919",
+    "timestamp": "2026-12-24T18:16:31.575Z",
+    "task": "api-agents",
+    "step": "script-trial",
+    "concerns": "engineering-cpi/docs/execution/api-agents.md#The run",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The Console's spending limit, the plan's own point for the trial and only the human's to set; asked again at 18:20:08."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "69e0614b-b075-41ef-baf8-b2842f6dd971/decision/1",
+  "offset": 1800300000019,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "69e0614b-b075-41ef-baf8-b2842f6dd971",
+    "timestamp": "2026-12-24T16:58:07.475Z",
+    "task": "api-agents",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Watch the branch\": how cloud learns of a result, no relay by the human (Settled 3)."
+  }
+}

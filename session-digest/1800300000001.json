@@ -1,0 +1,32 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/46",
+  "offset": 1800300000001,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "start": "2026-12-24T18:01:04.286Z",
+    "end": "2026-12-24T18:33:11.482Z",
+    "tasks": [
+      "api-agents"
+    ],
+    "steps": [
+      "agent-script",
+      "commit",
+      "script-trial",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "cc7526f5-6438-4a67-98fe-9488d9416075",
+    "summary": "From the compaction on: the script's review refused on three points, the implementer's fixes and the sign-off; the trial through the script itself, a plan review returned by local's watch with nothing done by hand; the human's spending limit and approval; the closing review, its points taken in, one deferred to the backlog; the package steps skipped, no package being changed, and the layer left at main-update-merge for local. The digest's extract is begun. Nothing was lost over the compaction."
+  }
+}

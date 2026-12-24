@@ -1,0 +1,38 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/45",
+  "offset": 1800300000000,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "start": "2026-12-24T11:37:52.985Z",
+    "end": "2026-12-24T18:01:04.191Z",
+    "tasks": [
+      "builder-structure-and-test-improvements",
+      "api-agents"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "api-agent-pages",
+      "agent-script"
+    ],
+    "stepsAgain": [
+      "plan",
+      "commit",
+      "plan-review"
+    ],
+    "lastEvent": "32b89323-a2e3-4b5f-8273-1ac23d7dd91d",
+    "summary": "The last task's close, a /clear, then grooming on main: the digest's settled changes written, the refresher made and run, local turned from prompted to watching main, each commit carrying its line for local. Then api-agents opened and planned with the human, the plan reviewed by the account's agent and by API agents started by hand, its three rounds to the sign-off; the pages written and signed off through the API, one stop over which credit pays for the runs; the script written and its review begun. The human decided the design at plan and corrected the billing claim; from the plan's review on they carried nothing between cloud and local. Ends at a compaction, the summary made before its last events."
+  }
+}

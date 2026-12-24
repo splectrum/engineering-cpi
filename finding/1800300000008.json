@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0f1cafa1-e104-4d4c-b2ce-545d4ceee8d9/decision/1",
+  "offset": 1800300000008,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "0f1cafa1-e104-4d4c-b2ce-545d4ceee8d9",
+    "timestamp": "2026-12-24T16:13:15.539Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I have set local up to check for changes on this repo. Can you do an dummy update to test if it works?\": local reacts to the repository, minutes after a rule that it acts when prompted had been merged."
+  }
+}

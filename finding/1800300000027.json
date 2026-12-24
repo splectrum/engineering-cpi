@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "051220c1-186b-4cf5-9cf5-cb84f4f3f418/approval/1",
+  "offset": 1800300000027,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "051220c1-186b-4cf5-9cf5-cb84f4f3f418",
+    "timestamp": "2026-12-24T17:37:32.671Z",
+    "task": "api-agents",
+    "step": "api-agent-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Approve, review by API\": the pages; the new page was shown, the thirteen others summarised, as the checkpoint's note says."
+  }
+}

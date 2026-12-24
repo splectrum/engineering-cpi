@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "707cf9a9-e94b-4724-be3d-21be2fcd583b/correction/1",
+  "offset": 1800300000012,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "707cf9a9-e94b-4724-be3d-21be2fcd583b",
+    "timestamp": "2026-12-24T16:42:58.262Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Collaboration/A line for local",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The message for local had been put in a file on main; the human: \"leave a dummy message when you commit to main without a task for local. You can tell local the message when you commit to main\": the \"For local:\" line of each commit."
+  }
+}

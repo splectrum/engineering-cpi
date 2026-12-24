@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "13bfd853-d8f0-4a83-aac6-6fecfaa9b323/slip/1",
+  "offset": 1800300000034,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "13bfd853-d8f0-4a83-aac6-6fecfaa9b323",
+    "timestamp": "2026-12-24T18:11:39.672Z",
+    "task": "api-agents",
+    "step": "agent-script",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Round 2 went by message to round 1's reviewer, against \"a fresh run each round\"; it closed its own points well. Again at script-trial (18:24:22). The API rounds were each fresh. No one reacted; the same as in the task before. The rule is to be amended, not tested."
+  }
+}

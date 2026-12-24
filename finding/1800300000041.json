@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e7c73394-fe3d-4f63-a9a6-a58206c5246a/slip/1",
+  "offset": 1800300000041,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 46,
+    "event": "e7c73394-fe3d-4f63-a9a6-a58206c5246a",
+    "timestamp": "2026-12-24T18:32:30.308Z",
+    "task": "api-agents",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/`skipped`",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The N/A line package-test was never logged `skipped`, though the closing reviewer had named it and the task leader had taken the point in; the commit closed the line and reported \"no case\". Test: cpi/task/check, and the commit's report, naming an N/A line passed with no `skipped`."
+  }
+}

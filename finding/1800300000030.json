@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "64f32d5f-4005-405a-9dfc-aa7c57f7b10e/correction/1",
+  "offset": 1800300000030,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "64f32d5f-4005-405a-9dfc-aa7c57f7b10e",
+    "timestamp": "2026-12-24T17:45:46.109Z",
+    "task": "api-agents",
+    "step": "api-agent-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader told the human that the runs needed an API key; interrupted (17:45:14): \"wait - I am using from the $200 monthly credits now, that is working fine and no change needed.\" Settled 8 and four runs already returned said so. Test: none in code; the claim is checked against Settled and the last result."
+  }
+}

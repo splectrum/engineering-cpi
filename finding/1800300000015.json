@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bf5f10d8-816e-4fe7-bff7-742ebb67960d/correction/1",
+  "offset": 1800300000015,
+  "timestamp": "2026-12-24T18:40:37.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 45,
+    "event": "bf5f10d8-816e-4fe7-bff7-742ebb67960d",
+    "timestamp": "2026-12-24T16:50:19.633Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader had read \"api agents\" as the builder's own calls to claude; the human: \"I mean agents that run from the API and are managed by local\", with the code to run one, the handover and the result's return as the task."
+  }
+}
