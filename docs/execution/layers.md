@@ -190,7 +190,7 @@ CPI's `sources/`, ignored: working folders, not state, filled where
 absent at a session's start (`scripts/sources.sh`, through
 `scripts/session.sh`, its output `session.log`, its last line the
 outcome), brought up to date only by the planning list's sources
-update, before a task (`scripts/sources.sh --refresh`;
+update, at a grooming session's start (`scripts/sources.sh --refresh`;
 `docs/planning/cycle.md`), never in a task:
 
 - `code/`: every repository of `scripts/sources.json` cloned read-only

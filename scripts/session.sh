@@ -4,8 +4,7 @@
 # when its node_modules/ is absent, at their latest (npm install
 # --ignore-scripts --no-package-lock, its node_modules/.package-lock.json
 # removed after: no lockfile kept); present, kept as it is (refreshed, the
-# folder removed, when npm outdated shows them behind:
-# docs/planning/cycle.md); then
+# folder removed, by the refresher: agents/refresher.md); then
 # sources.sh without --refresh (sources/ filled where absent, nothing
 # present changed: the sources update is the planning list's); all they
 # write into sources/session.log, written anew, its last line the outcome:

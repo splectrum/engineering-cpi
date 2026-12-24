@@ -22,7 +22,8 @@ to this folder.
 ## The profiles
 
 - `task-leader.md`: a task led with the collaborator; its role rules, and the owned rules every profile takes its own from.
-- `task-creator.md`: the next task created once grooming is done: the steps before it run, the backlog's first entry taken up and its layer opened.
+- `refresher.md`: CPI's sources and tools brought up to date at a grooming session's start, and tested; finished before a task is created.
+- `task-creator.md`: the next task created once grooming is done and the refresher has finished: the backlog's first entry taken up and its layer opened.
 - `local.md`: a task's local lines run when prompted, push to ripple, main-update-merge and close; no decision.
 - `plan-reviewer.md`: a task's plan and step list reviewed cold, rule by rule, both sides reported.
 - `docs-reviewer.md`: each page checked against the plan and the rules, both sides reported.

@@ -10,21 +10,26 @@ collaborator; not logged, its commits on `main` its record
 
 ## Before a task
 
+- **Brought up to date**: the refresher (`agents/refresher.md`), started
+  by the task leader at the grooming session's start, the grooming going
+  on meanwhile: the sources update (`scripts/sources.sh --refresh`, the
+  planning list's alone, never a task's; `docs/execution/layers.md`,
+  "`sources/`"), the tools refreshed when `npm outdated` shows
+  `scripts/`'s packages behind, then CPI's script tests
+  (`scripts/test/README.md`); a failure a point of the grooming.
+- **While it runs**: `sources/` and `scripts/node_modules/` are its
+  alone: no `cpi/plan` action run, and what the grooming relies on in
+  `sources/` read after it.
 - **Grooming**: the backlog groomed ([README.md](README.md)), the
   digests' recommendations first; committed and pushed on `main` as it
   goes (the task leader with the collaborator).
 - **Task creation**: the task creator (`agents/task-creator.md`), fresh,
-  once grooming is done: the tools refreshed when `npm outdated`
-  shows `scripts/`'s packages behind (CPI's `scripts/node_modules/`
-  removed, `scripts/session.sh` installing them at their latest at the
-  next session's start); the
-  sources update (`scripts/sources.sh --refresh`, the planning list's
-  alone, never a task's; `docs/execution/layers.md`, "`sources/`");
-  CPI's script tests run (`scripts/test/README.md`), their outcomes
-  reported; the backlog's first entry taken up (`cpi/plan/take <label>`: [README.md](README.md),
-  "Pulling in"; committed on `main`) and its layer opened, its list
-  the template's (`open.js <label>`; `docs/execution/layers.md`,
-  "`task/<label>`"), checked out at `/home/user/<label>`.
+  once grooming is done and the refresher has finished, its failures
+  decided: the backlog's first entry taken up (`cpi/plan/take <label>`:
+  [README.md](README.md), "Pulling in"; committed on `main`) and its
+  layer opened, its list the template's (`open.js <label>`;
+  `docs/execution/layers.md`, "`task/<label>`"), checked out at
+  `/home/user/<label>`.
 - **Fired**: the task run down its list from there, the task leader
   logging its open line from the task creator's report
   (`docs/execution/steps.md`).

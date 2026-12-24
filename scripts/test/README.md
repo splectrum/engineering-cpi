@@ -2,7 +2,7 @@
 
 The scripts' own tests, plain Bare, each run directly from `scripts/`
 (`../sources/bin/bare test/<name>.test.js`), exit 0 passed; all run by
-the task creator at each task's creation (`agents/task-creator.md`). The scripts read
+the refresher at each grooming session's start (`agents/refresher.md`). The scripts read
 `base-engineering-cpi`'s module and the builder's from `sources/code/`;
 the tests run them from a scratch CPI whose `sources/` is a stand-in,
 every entry linked but those two modules, taken from `CPI_MODULE` and
