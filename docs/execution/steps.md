@@ -82,12 +82,16 @@ the next line is back on the first side, then the same.
 **Local, an agent watching the repository**: local does what only it can
 (`agents/local.md`, `local-close.md`, `local-upkeep.md`), when the repository gives it, each run started by its dispatcher (`agents/dispatcher.md`).
 
-- **The push is the handover**: a new commit on a task's layer or on
-  `main` makes local check; no message, no decision and no instruction
-  beside it.
-- **Its own lines only**: local runs when `cpi/task/next` gives a local
-  line, after the log's end or on `main` what `wip/`'s "Waiting" holds
-  for it (`docs/planning/cycle.md`), and otherwise does nothing.
+- **`main` alone watched**: a new commit on `main` makes local check;
+  a commit on a task's layer does not.
+- **The message for local**: the handover to local is an entry in
+  `wip/`'s "Waiting" (`wip/README.md`), committed on `main` by the task
+  leader once the layer is pushed: "- **For local**: `<label>` at
+  `<commit>`, run your lines from `cpi/task/next`."; work elsewhere is
+  asked for the same way.
+- **Removed when done**: local removes the entry and commits it on
+  `main`, once its work is done and pushed; that is its handover back. A failure leaves it
+  there.
 - **A hold**: a local line the collaborator wants to hold is marked `C`
   at plan.
 - **Its results**: in the log.
