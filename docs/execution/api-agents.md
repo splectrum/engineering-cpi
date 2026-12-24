@@ -67,7 +67,7 @@ cpi: cf1263d
 # Review ...
 ```
 
-- **An answer that came whole**: it is returned as `done`, also where the run had to be ended after it.
+- **An answer that came whole**: a success is returned as `done`, also where the run had to be ended after it.
 - **`outcome`**: `done`, `failed`, `refused` (nothing run), `cost-limit` or `time-limit`.
 - **`cost`**: in dollars, as Claude Code gives it.
 - **`time`**: in seconds, for the time limit to be judged by.
@@ -91,3 +91,8 @@ cpi: cf1263d
 - **Taken over**: the task leader keeps the answer where the work is before the branch goes, a task's `research/`, or outside a task what came of it on `main`.
 - **A sign-off**: a reviewer's is appended to the step log by the task leader (`steps.md`, "The log").
 - **Another run**: a failure is not run again by local; the task leader makes a new branch.
+
+## Known issues
+
+- **Known issue**: a script ended before its own time limit leaves its `claude` running, to its cost limit.
+- **Known issue**: an answer of Claude Code's that is a list with its result not last is returned as `failed`, without its cost.
