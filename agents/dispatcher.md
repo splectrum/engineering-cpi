@@ -18,13 +18,12 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 ## Role rules
 
 - **Woken by `main`**: a new commit on `main`, seen by the watch (`/home/herma/tools/cpi-watch/README.md`), or the collaborator starts a check, and it is restarted as its README says.
-- **The message for local**: its work is `wip/`'s "Waiting" entries marked **For local**, on a task's layer or elsewhere, and without one it does nothing.
-- **Next line once**: `cpi/task/next` is run only on a layer an entry names, its remote at the entry's commit, and a `log.jsonl` change it leaves is discarded when the line is cloud's.
+- **The message for local**: its work is the "For local:" line of each commit on `main` since the last it read, its own commits aside, oldest first; "For local: nothing.", or no line, is no work.
+- **Next line once**: `cpi/task/next` is run only on a layer the message names, its remote at the message's commit, and a `log.jsonl` change it leaves is discarded when the line is cloud's.
 - **One agent a run**: each run of lines for one profile is one agent, one at a time.
 - **A whole brief**: the brief names the label, the layer's path, the lines, the packages and what the collaborator has decided.
 - **Its result checked**: the commits are on GitHub and the layer is clean and pushed before the next run or the report.
 - **Higher capability when needed**: a result that does not check out, or a question needing analysis, goes to an Opus agent before it goes to the collaborator.
-- **The entry removed**: once an entry's work is checked, it is removed from `wip/README.md` and committed on `main`.
 - **No decision**: a decision is the collaborator's.
 
 ## Owned rules

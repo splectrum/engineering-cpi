@@ -21,6 +21,7 @@ How the task leader works.
 - **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
+- **A line for local**: every commit on `main`, a `cpi/plan` action's message included, ends with its line for local, "For local: <the work>." or "For local: nothing." (`docs/execution/steps.md`, "The sides").
 
 ### Ownership
 

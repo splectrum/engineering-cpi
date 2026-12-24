@@ -84,14 +84,15 @@ the next line is back on the first side, then the same.
 
 - **`main` alone watched**: a new commit on `main` makes local check;
   a commit on a task's layer does not.
-- **The message for local**: the handover to local is an entry in
-  `wip/`'s "Waiting" (`wip/README.md`), committed on `main` by the task
-  leader once the layer is pushed: "- **For local**: `<label>` at
-  `<commit>`, run your lines from `cpi/task/next`."; work elsewhere is
-  asked for the same way.
-- **Removed when done**: local removes the entry and commits it on
-  `main`, once its work is done and pushed; that is its handover back. A failure leaves it
-  there.
+- **The message for local**: every commit cloud makes on `main` ends its
+  message, above any attribution lines, with one line for local, its
+  work or none: "For local:
+  `<label>` at `<commit>`, run your lines from `cpi/task/next`." or "For
+  local: nothing."; work elsewhere is asked for the same way.
+- **The handover**: that line, on a commit on `main` made once the layer
+  is pushed, an empty one where `main` has no change of its own.
+- **Read in order**: local reads the line of each commit on `main` since
+  the last it read, its own aside.
 - **A hold**: a local line the collaborator wants to hold is marked `C`
   at plan.
 - **Its results**: in the log.
