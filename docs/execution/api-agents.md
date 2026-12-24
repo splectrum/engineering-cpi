@@ -5,7 +5,7 @@ An agent run on API credits, not the account's plan: asked for by the task leade
 ## What fits
 
 - **Read and report**: an API agent reads and answers, nothing else, so a profile that runs, writes or commits does not fit.
-- **The profiles that fit**: `plan-reviewer` and `docs-reviewer`.
+- **The profiles that fit**: `plan-reviewer` and `docs-reviewer`; the choice is the task leader's, the script taking any profile in `agents/`.
 
 ## The run's branch
 
@@ -75,7 +75,7 @@ cpi: cf1263d
 - **Empty**: `cost`, `time` and `model` where nothing ran or Claude Code gave none.
 - **`cpi`**: the commit of CPI's checkout that was read.
 - **Always returned**: every outcome is committed and pushed on the run's branch by the script.
-- **Not returned**: a branch not there, or neither at the commit given nor holding a result, and a commit or push refused, are the dispatcher's to report.
+- **Not returned**: a branch not there, or neither at the commit given nor holding a result, a result on it not of this form, and a commit or push refused or not seen on the branch, are the dispatcher's to report.
 - **No credential in it**: neither the result nor the script's output holds one.
 - **Run again**: a result is looked for first, on the branch, then in the folder kept; one on the branch is answered as it is, one in the folder is pushed, and the agent is not run.
 - **The folder kept**: where the commit or the push is refused the folder stays, the result in it, until a run again has pushed it.
