@@ -170,9 +170,7 @@ Forward only: the former format, numbered steps and lines named by their
 position, not read; past layers' logs left as they are.
 
 Appended by whoever did the step: the implementer an item's `done`, the
-researcher its run's, the reviewer each `signed-off` of its own (one that cannot write, an API
-agent, returns it in its result, the task leader appending it, `by`
-`reviewer`, its note naming the run: `api-agents.md`), the
+researcher its run's, the reviewer each `signed-off` of its own, the
 task leader the rest (the steps it runs, the scripts' and the
 collaborator's, a skip, a checkpoint, a sign-off with the collaborator,
 a failure's evaluation); a commit line's by `cpi/task/commit` itself; digest's
@@ -185,6 +183,10 @@ log", "The format checked"). A line appended by hand, from the layer's
 root: `cpi/task/log <event> <label> <by> <note>`, the action for entries
 made by hand, appended as given, refused only on its shape, no
 `--step` required ("The next line").
+
+**A reviewer that cannot write**, an API agent, returns its sign-off in
+its result: the task leader appends it, `by` `reviewer`, its note naming
+the run (`api-agents.md`).
 
 **The log's rules**, what no tool can see, the actors' own:
 

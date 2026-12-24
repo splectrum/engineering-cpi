@@ -23,7 +23,7 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 - **The message for local**: its work is the "For local:" line of each commit on `main` since the last it read, its own commits aside, oldest first; "For local: nothing.", or no line, is no work.
 - **Next line once**: `cpi/task/next` is run only on a layer the message names, its remote at the message's commit, and a `log.jsonl` change it leaves is discarded when the line is cloud's.
 - **One agent a run**: each run of lines for one profile is one agent, one at a time.
-- **An API agent's run**: `scripts/agent.js` is run once with the message's branch and commit, its result then seen on GitHub, and a run that could not return one is told to the collaborator, not run again.
+- **An API agent's run**: `scripts/agent.js` is run once with the message's branch and commit, its result then seen on GitHub, and a run that could not return one, or hangs past 40 minutes, is told to the collaborator.
 - **A whole brief**: the brief names the label, the layer's path, the lines, the packages and what the collaborator has decided.
 - **Its result checked**: the commits are on GitHub and the layer is clean and pushed before the next run or the report.
 - **Higher capability when needed**: a result that does not check out, or a question needing analysis, goes to an Opus agent before it goes to the collaborator.

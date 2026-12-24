@@ -14,7 +14,7 @@ An agent run on API credits, not the account's plan: asked for by the task leade
 - **What else is read**: what that commit lacks, such as a page's old version or a task's plan, is put in `run/` beside the brief.
 - **An earlier round left out**: what a cold reader must not see, such as an earlier review, is removed on the branch.
 - **The task leader's**: the task leader makes the branch, takes over its result and says when it goes.
-- **Deleted by local**: local deletes the branch and its folder when a message says so, cloud's git proxy refusing a deletion.
+- **Deleted by local**: local deletes the branch, and its folder where it is still there, when a message says so, cloud's git proxy refusing a deletion.
 
 ## The brief
 
@@ -36,13 +36,14 @@ Review the plan of ...
 ## The message
 
 - **To local**: the line of a commit on `main` (`steps.md`, "The sides"): "For local: run the API agent on `agent/<run>` at `<commit>`."
-- **To delete**: "For local: delete `agent/<run>` and its folder."
+- **To delete**: "For local: delete `agent/<run>`."
 
 ## The run
 
 - **The script**: local's dispatcher runs `scripts/agent.js agent/<run> <commit>` from CPI's checkout, itself, no agent between.
-- **A folder of its own**: the script checks the branch out in a folder it makes, and removes it once the result is pushed.
-- **Two folders read**: the agent sees that folder and CPI's checkout, `sources/` with it, and nothing outside them, by Claude Code's `--restricted`.
+- **A folder of its own**: the script checks the branch out as a worktree of CPI's checkout at `~/agent-runs/<run>`, and removes it once the result is pushed.
+- **Two folders read**: the agent sees that folder and CPI's checkout, `sources/` with it, by Claude Code's `--restricted`, which refuses every other.
+- **The one exception**: Claude Code's own temporary folder for the session stays readable, so the script puts nothing there and no credential is ever kept in a temporary folder.
 - **Three tools**: `Read`, `Grep` and `Glob`; anything else is refused, not asked.
 - **The sign-in**: the run is given the collaborator's Console sign-in by name, `ANTHROPIC_PROFILE`, `default` where local sets none.
 - **Never the account's plan**: Claude Code falls back to the account without a word, so the script refuses to run where that sign-in's credentials are not on the machine.
@@ -54,20 +55,35 @@ Review the plan of ...
 
 `run/result.md`, its head what happened, its text the agent's answer as it came, or why there is none:
 
+```
+---
+outcome: done
+cost: 0.87
+time: 114
+model: claude-opus-5-6
+cpi: cf1263d
+---
+# Review ...
+```
+
 - **`outcome`**: `done`, `failed`, `refused` (nothing run), `cost-limit` or `time-limit`.
-- **`cost`**: in dollars, as Claude Code gives it; empty where it gave none.
+- **`cost`**: in dollars, as Claude Code gives it.
 - **`time`**: in seconds.
 - **`model`**: the model that answered.
+- **Empty**: `cost`, `time` and `model` where nothing ran or Claude Code gave none.
 - **`cpi`**: the commit of CPI's checkout that was read.
-- **Always returned**: every outcome is committed and pushed on the run's branch by the script, so a watch never waits for nothing.
-- **The exception**: a branch that is not there, or not at the commit given, has nowhere to return to, and is the dispatcher's to report.
+- **Always returned**: every outcome is committed and pushed on the run's branch by the script.
+- **Not returned**: a branch not there, or neither at the commit given nor holding a result, and a push refused, are the dispatcher's to report.
 - **No credential in it**: neither the result nor the script's output holds one.
-- **Run again**: where a result is there the agent is not run again; a result not pushed is pushed, its folder kept until then.
+- **Run again**: a result is looked for first, on the branch, then in the folder kept; one on the branch is answered as it is, one in the folder is pushed, and the agent is not run.
+- **The folder kept**: where the push is refused the folder stays, the result in it, until a run again has pushed it.
 
 ## After it
 
-- **The dispatcher's check**: the result is on GitHub and the folder is gone; a push refused or a script that fell over is told to the collaborator.
-- **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, two hours at most, then looks and says so.
+- **The dispatcher's check**: the result is on GitHub and the folder is gone.
+- **A push refused**: the dispatcher tells the collaborator, and runs the script again on their word.
+- **A script that hangs**: after 40 minutes the dispatcher ends it and tells the collaborator.
+- **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, two hours at most, then looks, says so, and watches again or stops.
 - **A new session**: it looks for open `agent/` branches at its start.
 - **Taken over**: the task leader keeps the answer where the work is, a task's `research/`, before the branch goes.
 - **A sign-off**: a reviewer's is appended to the step log by the task leader (`steps.md`, "The log").
