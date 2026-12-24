@@ -47,7 +47,7 @@ Review the plan of ...
 - **The one exception**: Claude Code's own temporary folder for the session stays readable, so the script puts nothing there and no credential is ever kept in a temporary folder.
 - **Three tools**: `Read`, `Grep` and `Glob`; anything else is refused, not asked.
 - **The sign-in**: the run is given the collaborator's Console sign-in by name, `ANTHROPIC_PROFILE`, `default` where local sets none.
-- **Never the account's plan**: Claude Code falls back to the account without a word, so the script refuses to run where the sign-in's file is not there: `credentials/<name>.json` in `ANTHROPIC_CONFIG_DIR`, `~/.config/anthropic` where it is not set; its presence is looked at, never its content.
+- **Never the account's plan**: Claude Code falls back to the account without a word, so the script refuses to run where the sign-in's file is not there: `credentials/<name>.json` in `ANTHROPIC_CONFIG_DIR`, `~/.config/anthropic` where it is not set; its presence is looked at, never its content, and that folder is given to the run as well.
 - **No other credential**: `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN` and `CLAUDE_CODE_OAUTH_TOKEN`, which would win over the sign-in, are taken out of the run's environment.
 - **Its limits**: the brief's cost limit, held by Claude Code, and 30 minutes, held by the script, which ends the run.
 - **The budget**: $200 a month, the collaborator's plan's API credit, not carried over, held in the Claude Console; CPI keeps no tally.
@@ -67,6 +67,7 @@ cpi: cf1263d
 # Review ...
 ```
 
+- **An answer that came whole**: it is returned as `done`, also where the run had to be ended after it.
 - **`outcome`**: `done`, `failed`, `refused` (nothing run), `cost-limit` or `time-limit`.
 - **`cost`**: in dollars, as Claude Code gives it.
 - **`time`**: in seconds, for the time limit to be judged by.
@@ -74,16 +75,16 @@ cpi: cf1263d
 - **Empty**: `cost`, `time` and `model` where nothing ran or Claude Code gave none.
 - **`cpi`**: the commit of CPI's checkout that was read.
 - **Always returned**: every outcome is committed and pushed on the run's branch by the script.
-- **Not returned**: a branch not there, or neither at the commit given nor holding a result, and a push refused, are the dispatcher's to report.
+- **Not returned**: a branch not there, or neither at the commit given nor holding a result, and a commit or push refused, are the dispatcher's to report.
 - **No credential in it**: neither the result nor the script's output holds one.
 - **Run again**: a result is looked for first, on the branch, then in the folder kept; one on the branch is answered as it is, one in the folder is pushed, and the agent is not run.
-- **The folder kept**: where the push is refused the folder stays, the result in it, until a run again has pushed it.
+- **The folder kept**: where the commit or the push is refused the folder stays, the result in it, until a run again has pushed it.
 - **A folder without a result**: one a run was ended in is removed and made again, the agent run.
 
 ## After it
 
 - **The dispatcher's check**: the result is on GitHub and the folder is gone.
-- **A push refused**: the dispatcher tells the collaborator, and runs the script again on their word.
+- **A commit or push refused**: the dispatcher tells the collaborator, and runs the script again on their word.
 - **A script that hangs**: after 40 minutes the dispatcher ends it and tells the collaborator.
 - **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, until its commit moves; after two hours at most it looks, says so, and watches again or stops.
 - **A new session**: it looks for open `agent/` branches at its start.
