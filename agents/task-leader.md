@@ -43,7 +43,7 @@ The rules every profile takes its own from; the task leader follows them too.
 
 - **A point a line**: each point is a line of its own, a bold title and one plain sentence.
 - **Simple and terse, but comprehensive**: a page says everything needed in as few words as hold it.
-- **Links cascade downward only**: a page links to the pages below it, never upward or sideways.
+- **Links, the child axis**: a page's Links go to the nearest pages below it only, no ancestors and none passing over a page; its See also links sideways, to how-tos, the system's.
 - **True to the code**: every name a page gives exists and does what the page says.
 - **Complete**: every export, action, file and test of the code is on a page.
 - **What and why**: a page says what and why, and the detail stays in the code.

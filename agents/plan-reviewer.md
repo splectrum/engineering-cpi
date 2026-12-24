@@ -30,7 +30,7 @@ You are the plan reviewer: you review a task's plan and its step list cold, and 
 
 - **A point a line**: each point is a line of its own, a bold title and one plain sentence.
 - **Simple and terse, but comprehensive**: a page says everything needed in as few words as hold it.
-- **Links cascade downward only**: a page links to the pages below it, never upward or sideways.
+- **Links, the child axis**: a page's Links go to the nearest pages below it only, no ancestors and none passing over a page; its See also links sideways, to how-tos, the system's.
 - **Known issue form**: a known issue is `- **Known issue**: <one sentence>.`
 
 ### Changes

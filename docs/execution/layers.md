@@ -63,6 +63,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
+- **Imports by name at a pre-release**: the workspace's builder module runs the pre-release, and what it imports by name is the last release's; so a task that changes two of the builder's modules at once keeps what the pre-release loads free of the other one's new code (`pear-full-square/base-package-builder`, "Module imports").
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
