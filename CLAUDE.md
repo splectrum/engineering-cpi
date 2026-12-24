@@ -12,4 +12,4 @@ Follow the rules. Where to look:
 - CPI's own documentation: `docs/README.md`; the task leader and the
   collaborator: `agents/README.md`.
 - The session takes on the task leader: `agents/task-leader.md`; on
-  local, local: `agents/local.md`.
+  local, the dispatcher: `agents/dispatcher.md`.

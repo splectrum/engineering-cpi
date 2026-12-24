@@ -80,7 +80,7 @@ committed and pushed, and stops; the other starts by fetching it (a
 fast-forward, `git pull --ff-only`), then `cpi/task/next`, and runs on until
 the next line is back on the first side, then the same.
 **Local, an agent watching the repository**: local does what only it can
-(`agents/local.md`), when the repository gives it.
+(`agents/local.md`, `local-close.md`, `local-upkeep.md`), when the repository gives it, each run started by its dispatcher (`agents/dispatcher.md`).
 
 - **The push is the handover**: a new commit on a task's layer or on
   `main` makes local check; no message, no decision and no instruction
