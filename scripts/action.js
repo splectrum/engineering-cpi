@@ -17,6 +17,15 @@
 //           given, a string, the step log's step ('baseline', 'evaluate
 //           push'); without one, the step under way (below); a step's also
 //           ms; outside one, standard error only
+//   the streams  in a layer, each entry, whatever its level, also through
+//           base-package-builder-logging's log (lib/sources.js, logging) to
+//           headline.jsonl, { action, event, level, step }: action the
+//           target as given (cpi/task/next), event the entry's own name
+//           (answered), step log.jsonl's task_step, and on the boundary's
+//           entry outcome (ok, not ok, refused); and to detail.jsonl,
+//           { line }, a step's and the boundary's ms; each with the guid
+//           and time the module adds; no such module, or a file not opened: none, the
+//           run going on (docs/execution/layers.md, "The logs")
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
 //           its arguments, the outcome and the exit code, its ms the run's
@@ -38,7 +47,7 @@
 //           layer nothing new needed from the module (STEP alone), main's
 //           action.js running on sources/code/'s until the next sources
 //           update
-//   --log=<level>  the level kept, for the file and standard error alike:
+//   --log=<level>  the level kept, for log.jsonl and standard error alike:
 //           info by default; error and warn always, and the boundary's
 //           answered entry
 //   --json  the structure as is, one line; without it, rendered for a person
