@@ -19,13 +19,15 @@
 //           ms; outside one, standard error only
 //   the streams  in a layer, each entry, whatever its level, also through
 //           base-package-builder-logging's log (lib/sources.js, logging) to
-//           headline.jsonl, { action, event, level, step }: action the
-//           target as given (cpi/task/next), null for none, event the entry's own name
-//           (answered), step log.jsonl's task_step, and on the boundary's
-//           entry outcome (ok, not ok, refused); and to detail.jsonl,
-//           { line }, a step's and the boundary's ms; each with the guid
-//           and time the module adds; no such module: neither; a
-//           file not opened: that one not written; the run going on (docs/execution/layers.md, "The logs")
+//           headline.jsonl, { action, event, level, step }: action the target
+//           as given (cpi/task/next), null for none, event the entry's own
+//           name (answered), step as log.jsonl's task_step, of an entry before
+//           the first kept there the step under way as it is logged, and on the
+//           boundary's entry outcome (ok, not ok, refused); and to
+//           detail.jsonl, { line }, a step's and the boundary's ms; each with
+//           the guid and time the module adds; no such module, or one that
+//           does not load: neither; a file not opened: that one not written;
+//           the run going on (docs/execution/layers.md, "The logs")
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
 //           its arguments, the outcome and the exit code, its ms the run's
@@ -69,7 +71,7 @@
 import process from 'bare-process'
 import { existsSync, statSync, readFileSync, appendFileSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
-import { engineering } from './lib/sources.js'
+import { engineering, logging } from './lib/sources.js'
 
 // The run's own time: from here, the script's start, to its answer.
 const started = Date.now()
@@ -111,7 +113,7 @@ function done (a) {
   // the boundary: one info entry a run, what was asked and how it was answered
   const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
   // the boundary's entry kept whatever the level, its ms the run's own time
-  write('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`, Date.now() - started, true)
+  write('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`, Date.now() - started, outcome)
   console.log(own.json ? JSON.stringify(a) : rendered(a).join('\n'))
   process.exit(codeOf(a))
 }
@@ -135,9 +137,15 @@ const unitLine = u => `${u.unit}: ${u.ok ? 'passed' : 'failed'}, tests ${counted
 
 const layer = existsSync('steps.md')
 
+// The streams, in a layer: each to its own file.
+// catch: no such module, or one that does not load: no streams, the run going on
+const streams = layer ? await import(`${logging}/index.js`).catch(() => null) : null
+for (const s of ['headline', 'detail']) streams?.attach(s, streams.toFile(`${s}.jsonl`))
+
 // The exec: log and step only, each entry on standard error and, in a
 // layer, appended to its log.jsonl; kept to the level given, the
-// boundary's answered entry always.
+// boundary's answered entry, the one with an outcome, always; the streams
+// given every entry.
 // A target's protocol and action, as far as it reads, its events' prefix:
 // dotted, each name in camelCase (cpi/task/push-request,
 // cpi.task.pushRequest); a level or a step not given right: info, none, for
@@ -145,23 +153,30 @@ const layer = existsSync('steps.md')
 const named = target?.includes('/') ? target.split('/').map(n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())).join('.') : null
 const most = Math.max(LEVELS.includes(own.level) ? LEVELS.indexOf(own.level) : LEVELS.indexOf('info'), 1)
 const kept = lvl => LEVELS.indexOf(lvl) <= most
-function write (lvl, event, line, ms = null, always = false) {
-  if (!always && !kept(lvl)) return
+function write (lvl, event, line, ms = null, outcome = null) {
+  const keep = outcome !== null || kept(lvl)
+  const timed = ms === null ? {} : { ms }
+  streams?.log({ action: target ?? null, event, level: lvl, step: taskStep(keep), ...(outcome === null ? {} : { outcome }) }, { line, ...timed })
+  if (!keep) return
   const ev = [named, event].filter(Boolean).join('.')
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${ev}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
-  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: taskStep(), level: lvl, event: ev, line, ...(ms === null ? {} : { ms }) }) + '\n')
+  if (layer) appendFileSync('log.jsonl', JSON.stringify({ time: new Date().toISOString(), task_step: taskStep(keep), level: lvl, event: ev, line, ...timed }) + '\n')
 }
 // The task step its entries carry: the one given (a step not of its form,
-// what it refused, none); without one the step under way, read once, null
-// for cpi/task/next.
+// what it refused, none); without one the step under way, null for
+// cpi/task/next: read once, at the first entry kept, an entry before it, on
+// the streams alone, reading its own (an action may append to the step log
+// between the two).
 const STEPLESS = ['cpi/task/next']
 let underway
-function taskStep () {
+function taskStep (keep) {
   if (own.step !== null) return STEP.test(own.step) ? own.step : null
   if (STEPLESS.includes(target)) return null
-  if (underway === undefined) underway = underwayOf()
-  return underway
+  if (underway !== undefined) return underway
+  const now = underwayOf()
+  if (keep) underway = now
+  return now
 }
 // The step under way from the module's walk, its label with its pointer;
 // null with no position yet.
