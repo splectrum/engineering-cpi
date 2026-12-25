@@ -21,7 +21,7 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 
 - **Woken by `main`**: a new commit on `main`, seen by the watch (`/home/herma/tools/cpi-watch/README.md`), or the collaborator starts a check, and it is restarted as its README says.
 - **The message for local**: its work is the "For local:" line of each commit on `main` since the last it read, its own commits aside, oldest first; "For local: nothing.", or no line, is no work.
-- **Next line once**: `cpi/task/next` is run only on a layer the message names, its remote at the message's commit, and a `log.jsonl` change it leaves is discarded when the line is cloud's.
+- **Next line once**: `cpi/task/next` is run only on a layer the message names, its remote at the message's commit, and the change it leaves in the layer's three log files (`docs/execution/layers.md`, "The logs") is discarded when the line is cloud's.
 - **One agent a run**: each run of lines for one profile is one agent, one at a time.
 - **An API agent's run**: `scripts/agent.js` is run once with the message's branch and commit, one at a time, in the background, its time limit there above 40 minutes, its result then seen on GitHub, and a run that could not return one, or was ended by the dispatcher after hanging 40 minutes, is told to the collaborator.
 - **A whole brief**: the brief names the label, the layer's path, the lines, the packages and what the collaborator has decided.

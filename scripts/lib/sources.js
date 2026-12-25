@@ -19,3 +19,6 @@ export const builder = process.env.CPI_BUILDER || `${sources}/code/pear-full-squ
 // code/: a task's list and log read and walked (its index.js); a task
 // layer's copy when CPI_MODULE names it.
 export const engineering = process.env.CPI_MODULE || `${sources}/code/pear-full-square/base-engineering-cpi`
+// The logging module, from its clone in code/, where there is one; a task
+// layer's copy when CPI_LOGGING names it.
+export const logging = process.env.CPI_LOGGING || `${sources}/code/pear-full-square/base-package-builder-logging`

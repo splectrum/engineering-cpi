@@ -44,8 +44,8 @@ own `CLAUDE.md` says where to look in it.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed, then the branch deleted, its content in `main`.
-- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER` and `CPI_MODULE` naming the layer's builder and CPI module copies by absolute path.
-- **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_MODULE` the layer's module copy.
+- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` naming the layer's builder, CPI and logging module copies by absolute path.
+- **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` the layer's copy of each module the task changes.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
 
 ## `agent/<run>`
@@ -186,10 +186,17 @@ the handover between them: `steps.md`, "The sides". What each can do:
 
 ## The logs
 
-The layer's, gone with it, neither kept: `log.jsonl`, the tool runs'
-entries (`action.js`); beside it the step log, `steps.jsonl`, what was
-done (`steps.md`, "The log"). What of them persists, the digest
-extracts (`digest.md`).
+The layer's, gone with it, none kept: the three log files `action.js`
+writes, `log.jsonl`, `headline.jsonl` and `detail.jsonl`; beside them the
+step log, `steps.jsonl`, what was done (`steps.md`, "The log"). What of
+them persists, the digest extracts (`digest.md`).
+
+- **`log.jsonl`**: the tool runs' entries to the level kept, what the measure reads.
+- **`headline.jsonl`**: every entry's action, event, level and task step, whatever its level, and on a run's closing entry its outcome, `ok`, `not ok` or `refused`.
+- **`detail.jsonl`**: the same entry's text, with a step's or a run's ms.
+- **Linked**: an entry's two lines have the same `guid` and `time`, so what went wrong is found from its headline.
+- **The module of these two**: `headline.jsonl` and `detail.jsonl` are written through `pear-full-square/base-package-builder-logging`, two raw streams, fire and forget.
+- **The step log apart**: `steps.jsonl` is the task's state, not logging, and a failed write there stops the work.
 
 ## `sources/`
 
