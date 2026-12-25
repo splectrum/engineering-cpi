@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0ecd5c33-a50f-4d6c-acfb-954969de9d7a/decision/1",
+  "offset": 1800400000006,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "0ecd5c33-a50f-4d6c-acfb-954969de9d7a",
+    "timestamp": "2026-12-25T18:06:38.895Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"We probably can do with a 'stream logging module' for our requirements in general\": one module, the wrappers on it."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6ba5f836-8032-45ba-8033-204abf5716a7/relay/1",
+  "offset": 1800400000030,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "6ba5f836-8032-45ba-8033-204abf5716a7",
+    "timestamp": "2026-12-25T20:27:26.126Z",
+    "task": "builder-logging",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The handover",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"local is waiting\": the human carrying from local that it had no work, while the task leader watched the task's branch."
+  }
+}

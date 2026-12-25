@@ -1,0 +1,41 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/48",
+  "offset": 1800400000001,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "start": "2026-12-25T19:22:26.795Z",
+    "end": "2026-12-25T21:06:23.513Z",
+    "tasks": [
+      "builder-logging"
+    ],
+    "steps": [
+      "action-streams",
+      "commit",
+      "package-test",
+      "closing-review",
+      "module-repository",
+      "push",
+      "integrate",
+      "evaluate integrate",
+      "ignored-page",
+      "evaluate push",
+      "release",
+      "push-request",
+      "ripple",
+      "evaluate commit"
+    ],
+    "stepsAgain": [
+      "package-test",
+      "push",
+      "integrate"
+    ],
+    "lastEvent": "e87a59df-7c8c-4393-b145-02813c41c708",
+    "summary": "From the compaction on: action.js's fix signed off, package-test passed, the closing review stopped for the human's decision on what had been left out, then signed off; the module's repository created by the human, the task told as handed to local without its line, sent once the human said local was waiting. Local pushed; integrate failed on a judging test over a page the task had not changed, the page fixed as an item more; the second push failed on push.js taking the package as pushed already, the third went through to the release, the push request and the ripple; the commit after them failed on a negative duration in the tool log, repaired by hand. The human's proposal to take the release out of the task written down, the digest begun. No matter lost over the compaction was found."
+  }
+}

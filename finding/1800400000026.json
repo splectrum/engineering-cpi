@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c26fed9a-53ff-450b-884e-0979c3991297/decision/1",
+  "offset": 1800400000026,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "c26fed9a-53ff-450b-884e-0979c3991297",
+    "timestamp": "2026-12-25T20:23:14.392Z",
+    "task": "builder-logging",
+    "step": "closing-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"let's do another round of this dealing with what you left out\": metrics from the streams \"behind the scenes\", a failed write handled \"with a process 'using the log streams'\", both to discuss."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c26fed9a-53ff-450b-884e-0979c3991297/correction/1",
+  "offset": 1800400000027,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "c26fed9a-53ff-450b-884e-0979c3991297",
+    "timestamp": "2026-12-25T20:23:14.392Z",
+    "task": "builder-logging",
+    "step": "closing-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"You need to give me a description for the module repo\": the repository had been asked for since plan, its description not given with it; given at 20:23:43 in a long message, and asked for again at 20:24:36."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3f4b7bbf-947a-49b5-ba14-67e57c2eee3c/slip/1",
+  "offset": 1800400000021,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "3f4b7bbf-947a-49b5-ba14-67e57c2eee3c",
+    "timestamp": "2026-12-25T19:01:03.568Z",
+    "task": "builder-logging",
+    "step": "module-page",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The reviewer's sign-off of module-page \"straight to the file, not through cpi/task/log\", its shape checked by nothing: round 1's brief had not given it Bare (\"I found no working bare here\"). Said in its report, not in the log, no one reacted. Placed at module-page, where the act falls, its evidence just after."
+  }
+}

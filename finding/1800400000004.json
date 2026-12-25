@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2abc65d6-98e3-4ace-9340-fe9d6d59cd31/decision/1",
+  "offset": 1800400000004,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "2abc65d6-98e3-4ace-9340-fe9d6d59cd31",
+    "timestamp": "2026-12-25T17:58:56.191Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"what if we use streams for it (file handles)\": streams the way; the task leader had called the runtime \"more work\", saying it had not traced the code, and found it easy once traced."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0741a96c-ec6e-4716-af62-76c2544dd409/decision/1",
+  "offset": 1800400000008,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "0741a96c-ec6e-4716-af62-76c2544dd409",
+    "timestamp": "2026-12-25T18:15:35.762Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"do it in 'fire and forget' mode, i.e. don't do any reshaping or layout stuff\": objects piped, JSON at the output, a friendlier writer added where wanted."
+  }
+}

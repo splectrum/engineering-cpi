@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8e96b232-c438-4794-9ed8-10f6ec161eb6/decision/1",
+  "offset": 1800400000017,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "8e96b232-c438-4794-9ed8-10f6ec161eb6",
+    "timestamp": "2026-12-25T18:41:05.844Z",
+    "task": "builder-logging",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"yes, you can have your preferred log functions on top of the streams\": exec.log kept, its info split over both streams (Settled 5)."
+  }
+}

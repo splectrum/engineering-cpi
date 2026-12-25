@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "6ba5f836-8032-45ba-8033-204abf5716a7/correction/1",
+  "offset": 1800400000031,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "6ba5f836-8032-45ba-8033-204abf5716a7",
+    "timestamp": "2026-12-25T20:27:26.126Z",
+    "task": "builder-logging",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The handover",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "What \"local is waiting\" showed: the task told as handed over, but the commit on main (f191433) asked local only for the Waiting entry after the close, no \"`<label>` at `<commit>`, run your lines\"; the right line sent at 20:27:40 (7fe0922). The last task's handover, before the clear, had been right."
+  }
+}

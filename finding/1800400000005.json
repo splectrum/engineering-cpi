@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c96d73b3-441c-481d-a388-b29354ec9732/decision/1",
+  "offset": 1800400000005,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "c96d73b3-441c-481d-a388-b29354ec9732",
+    "timestamp": "2026-12-25T18:04:07.526Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"you can use guid for id to link the two\"; \"The detail of runtime is out of scope here\"; the handlers set up as global."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "98421948-a656-4224-aaef-e73682ae8752/decision/1",
+  "offset": 1800400000038,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "98421948-a656-4224-aaef-e73682ae8752",
+    "timestamp": "2026-12-25T21:05:36.708Z",
+    "task": "builder-logging",
+    "step": "evaluate commit",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I think we can split release build from pre-release ... Close the task on successful pre-release signoff, then local can run the release outside the task\": queued mid-turn, from the length of the tests asked about at 21:02:30; written as release-apart. On the workflow, not on the step it falls in."
+  }
+}

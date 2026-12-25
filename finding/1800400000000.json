@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d068fa18-b3a0-429a-a042-7fa8d8296f9d/correction/1",
+  "offset": 1800400000000,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "d068fa18-b3a0-429a-a042-7fa8d8296f9d",
+    "timestamp": "2026-12-24T19:29:35.240Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal/The clear",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"you should say: clear and then start grooming\": the task leader closed the last task asking \"Shall I start the grooming now?\", the clear named only as an option; the page put the clear before the next task, not that the task leader says it."
+  }
+}

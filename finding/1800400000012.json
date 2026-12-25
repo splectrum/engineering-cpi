@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "0fb5abaa-5d3c-41d9-b8fe-635c2d10ed7e/correction/1",
+  "offset": 1800400000012,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "0fb5abaa-5d3c-41d9-b8fe-635c2d10ed7e",
+    "timestamp": "2026-12-25T18:31:15.165Z",
+    "task": "builder-logging",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"you could see bear-for-pear as the code we do not expect to change\": the task leader had said those repositories are \"code from elsewhere that we adapted\", their READMEs, which say standalone modules, read only after."
+  }
+}

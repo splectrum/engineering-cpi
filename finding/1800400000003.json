@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e286a329-baaf-418a-a248-ea49c7f15227/decision/1",
+  "offset": 1800400000003,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "e286a329-baaf-418a-a248-ea49c7f15227",
+    "timestamp": "2026-12-25T17:57:05.963Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"So this is in fact three files. I want to make this a general pattern of logging of protocol action\": the steps as they are, a headline log, a detail log, fire and forget."
+  }
+}

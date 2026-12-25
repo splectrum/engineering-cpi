@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c49e96f8-fed9-40b6-80b9-f3fb6387f8ca/question/1",
+  "offset": 1800400000032,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "c49e96f8-fed9-40b6-80b9-f3fb6387f8ca",
+    "timestamp": "2026-12-25T20:37:27.829Z",
+    "task": "builder-logging",
+    "step": "evaluate integrate",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Shall I fix the page and test again, or just rerun integrate?\": what-and-why failing at integrate a page the task had not changed, passed at baseline and package-test; the evaluation's own question."
+  }
+}

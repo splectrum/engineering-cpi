@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "74cafb28-d20c-4a77-a076-6319d7fd6b90/correction/1",
+  "offset": 1800400000018,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "74cafb28-d20c-4a77-a076-6319d7fd6b90",
+    "timestamp": "2026-12-25T18:42:09.210Z",
+    "task": "builder-logging",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader"
+    ],
+    "what": "\"why is the dispatcher involved?\": taken in beyond a simple first version, then left out"
+  }
+}

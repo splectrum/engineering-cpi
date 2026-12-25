@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "53a68f31-0712-4e28-a77b-133053c55e80/decision/1",
+  "offset": 1800400000009,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "53a68f31-0712-4e28-a77b-133053c55e80",
+    "timestamp": "2026-12-25T18:20:00.994Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"we implement it in the base-package-builder package\": the module's owner."
+  }
+}

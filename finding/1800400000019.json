@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3d0789b7-c4a2-4b32-9431-3b0c93fa7f49/approval/1",
+  "offset": 1800400000019,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "3d0789b7-c4a2-4b32-9431-3b0c93fa7f49",
+    "timestamp": "2026-12-25T18:43:05.846Z",
+    "task": "builder-logging",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"approve the plan, commit it and start the review\": plan's checkpoint, on its summary and plan.md's path; Settled 7 to 13 were added after it, at plan-review."
+  }
+}

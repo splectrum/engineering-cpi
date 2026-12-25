@@ -1,0 +1,38 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/47",
+  "offset": 1800400000000,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "start": "2026-12-24T18:33:11.872Z",
+    "end": "2026-12-25T19:22:26.567Z",
+    "tasks": [
+      "api-agents",
+      "builder-logging"
+    ],
+    "steps": [
+      "digest",
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "module-page",
+      "cpi-pages",
+      "docs-review",
+      "module-code",
+      "action-streams"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "49ba70f9-40f8-4b00-8fd4-ac5cb0295dfc",
+    "summary": "From api-agents' digest: the two digests compared, their records and the recommendation written, the task merged and closed by local. A /clear after it (2026-12-24T19:30:24.303Z), nothing lost over it. Then the grooming, the refresher beside it: started on the digests' recommendations, turned by the human's questions on what of the log is seen into the design of one logging module, two raw streams, fire and forget; the recommendations put off to a later grooming. builder-logging created, planned with the human, its plan reviewed in three rounds, the package set up and its baseline run; the module's pages, CPI's pages and the documentation as a whole signed off, the module written and signed off, action.js's streams written and refused on one point. The segment ends at a compaction, that fix just asked of the implementer; the messages after the summary's own time were kept verbatim over it."
+  }
+}

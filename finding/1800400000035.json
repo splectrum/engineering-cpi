@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2f74ecb8-90de-4014-ba92-c3f707c7a487/slip/1",
+  "offset": 1800400000035,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "2f74ecb8-90de-4014-ba92-c3f707c7a487",
+    "timestamp": "2026-12-25T20:43:07.232Z",
+    "task": "builder-logging",
+    "step": "evaluate integrate",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/The words `the reviewer`",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Item 5's line written \"(the task leader, then the docs reviewer)\", without the words `the reviewer`, so cpi/task/next gave package-test before the sign-off was in. The item's reviewer named it in its report, not in its entry (\"none left open\"); nothing was changed."
+  }
+}

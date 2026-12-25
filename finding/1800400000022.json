@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "471e577f-3bf6-4d5f-8119-b065f26d9e1b/question/1",
+  "offset": 1800400000022,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "471e577f-3bf6-4d5f-8119-b065f26d9e1b",
+    "timestamp": "2026-12-25T19:03:24.061Z",
+    "task": "builder-logging",
+    "step": "cpi-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Is it fine with you to leave these three for later?\": memory output, metrics fields, secret check, left out by the task leader at plan-review (Settled 12), asked only once the reviewer found them credited to the human; asked again nine times, until 19:34 as \"not holding anything up\", where the rule makes it the collaborator's decision and a stop."
+  }
+}

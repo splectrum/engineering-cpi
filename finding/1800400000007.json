@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1f05d1ad-5de4-4f83-b95b-10bf761d3793/decision/1",
+  "offset": 1800400000007,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "1f05d1ad-5de4-4f83-b95b-10bf761d3793",
+    "timestamp": "2026-12-25T18:12:55.514Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"These stream should accept all - i.e no conditional logging in code (on level)\": filtering on the streams."
+  }
+}

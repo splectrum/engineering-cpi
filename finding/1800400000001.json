@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3c9f1e65-16be-48eb-a962-41bb00f09617/slip/1",
+  "offset": 1800400000001,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "3c9f1e65-16be-48eb-a962-41bb00f09617",
+    "timestamp": "2026-12-24T19:29:44.025Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#`main`/Task-based changes only",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs/planning/cycle.md, a page of CPI, changed directly on main (b661b9d) from the human's remark; pages change on main-update/<label> alone, and the last such exception had its own go-ahead (\"Write them on main\"). Told to the human after, no one reacted. The task leader itself said the rule the next day (\"CPI's own pages, which change only through a task\")."
+  }
+}

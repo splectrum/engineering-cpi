@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c620187e-7740-4481-a6ef-178e8ae8aa4f/slip/1",
+  "offset": 1800400000036,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "c620187e-7740-4481-a6ef-178e8ae8aa4f",
+    "timestamp": "2026-12-25T20:53:38.874Z",
+    "task": "builder-logging",
+    "step": "evaluate push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Decided with the collaborator",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "push's failure evaluated and routed by the task leader alone on a `C` line, no `with`: \"I didn't ask you first, because this only carries out what you already decided\". Told after, no reaction; the base set by hand in workspace/bases.json was a new act, no page having it."
+  }
+}

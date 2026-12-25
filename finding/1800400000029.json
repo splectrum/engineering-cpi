@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7fc8cdcf-8707-479d-93d5-8c330d9a9a75/relay/1",
+  "offset": 1800400000029,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "7fc8cdcf-8707-479d-93d5-8c330d9a9a75",
+    "timestamp": "2026-12-25T20:25:42.791Z",
+    "task": "builder-logging",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/`main` alone watched",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I started the watch on local\": the human carrying local's state, asked by the task leader (\"Is the dispatcher running on your local machine\")."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6063855c-b7ab-493c-8105-8e5d0bd839cd/slip/1",
+  "offset": 1800400000023,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "6063855c-b7ab-493c-8105-8e5d0bd839cd",
+    "timestamp": "2026-12-25T19:05:09.744Z",
+    "task": "builder-logging",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs-review's third point, the builder's README on how exec.log and the module relate, deferred to builder-logging-rest without the collaborator's decision, and the entry logged names only the two points taken in; told to the human as an addition, never asked, and not named in the approval at closing-review."
+  }
+}

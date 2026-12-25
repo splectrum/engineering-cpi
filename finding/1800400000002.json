@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "95c09105-f406-46ff-8ed2-dc96a78d9cbd/decision/1",
+  "offset": 1800400000002,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 47,
+    "event": "95c09105-f406-46ff-8ed2-dc96a78d9cbd",
+    "timestamp": "2026-12-25T17:52:26.687Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"what about two task activity append logs: 1. minimal operational and 2. detail\": the split of the log, in place of the task leader's proposal to repeat entries in the chat."
+  }
+}

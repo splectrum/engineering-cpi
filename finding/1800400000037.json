@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fecae831-ac37-4f5b-a219-316f5e0f06cb/slip/1",
+  "offset": 1800400000037,
+  "timestamp": "2026-12-25T21:13:43.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 48,
+    "event": "fecae831-ac37-4f5b-a219-316f5e0f06cb",
+    "timestamp": "2026-12-25T21:05:27.057Z",
+    "task": "builder-logging",
+    "step": "evaluate commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#A failure/Decided with the collaborator",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "commit's failure evaluated by the task leader alone on a `C` line, a tool-log entry rewritten by hand (ms -2214 to 0); its entry says \"told to the collaborator\" and nothing had been told by then; it was at 21:07:04, past this extract."
+  }
+}
