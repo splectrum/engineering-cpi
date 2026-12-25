@@ -20,12 +20,12 @@
 //   the streams  in a layer, each entry, whatever its level, also through
 //           base-package-builder-logging's log (lib/sources.js, logging) to
 //           headline.jsonl, { action, event, level, step }: action the
-//           target as given (cpi/task/next), event the entry's own name
+//           target as given (cpi/task/next), null for none, event the entry's own name
 //           (answered), step log.jsonl's task_step, and on the boundary's
 //           entry outcome (ok, not ok, refused); and to detail.jsonl,
 //           { line }, a step's and the boundary's ms; each with the guid
-//           and time the module adds; no such module, or a file not opened: none, the
-//           run going on (docs/execution/layers.md, "The logs")
+//           and time the module adds; no such module: neither; a
+//           file not opened: that one not written; the run going on (docs/execution/layers.md, "The logs")
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered (what of it reads): the target,
 //           its arguments, the outcome and the exit code, its ms the run's
