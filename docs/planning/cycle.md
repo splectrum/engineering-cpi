@@ -10,7 +10,7 @@ collaborator; not logged, its commits on `main` its record
 
 ## Before a task
 
-- **CPI's own tools released first**: where the last task changed a package CPI runs from its release, the builder or `base-engineering-cpi`, that release and then the sources update come before the next task is created; where the release fails, the next task is its fix.
+- **CPI's own tools released first**: where the last task changed a package CPI runs from its release, the builder or `base-engineering-cpi`, that release and then the sources update come before the next task is created, the grooming going on meanwhile; where the release fails, the next task is its fix.
 - **Brought up to date**: the refresher (`agents/refresher.md`), started
   by the task leader at the grooming session's start, the grooming going
   on meanwhile: the sources update (`scripts/sources.sh --refresh`, the
