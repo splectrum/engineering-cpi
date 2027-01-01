@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5af5b27e-addd-4940-a847-ac3906452a7e/question/1",
+  "offset": 1800600000005,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "5af5b27e-addd-4940-a847-ac3906452a7e",
+    "timestamp": "2027-01-01T16:13:34.269Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Shall I keep this task to CPI and put the builder's wrong `ok` in the backlog?\": package/test found, by trials, to answer ok on a run not passed; two ways given, CPI only the task leader's proposal. No page answered it. The plan was summed up in the message, plan.md neither shown nor its path given."
+  }
+}

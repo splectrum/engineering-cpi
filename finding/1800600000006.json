@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "20369f9f-0f40-47a1-811b-c40ab7f08699/decision/1",
+  "offset": 1800600000006,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "20369f9f-0f40-47a1-811b-c40ab7f08699",
+    "timestamp": "2027-01-01T16:14:12.177Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Keep it to CPI\": no package changed or released, the builder's own fix a backlog line, package-test-answer (Settled 1). It closed plan's checkpoint too, logged `decided`, not `approved`, its note saying the files were not shown; so a decision here, one finding, though it took the proposal as made."
+  }
+}

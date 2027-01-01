@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4e9c11b2-d230-4abc-a5e1-93276f8339bc/slip/1",
+  "offset": 1800600000008,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "4e9c11b2-d230-4abc-a5e1-93276f8339bc",
+    "timestamp": "2027-01-01T16:25:06.741Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "prerelease-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The pages sent to the docs reviewer without being run through the builder's generic info and code rules: haiccing/base-package-builder's README.md not opened by the task leader in the segment, the step's `done` silent on it. The same slip as at task-leader-freedom's execution-pages. The docs reviewer read those rules and reported them holding for the text changed, so nothing is left unchecked."
+  }
+}

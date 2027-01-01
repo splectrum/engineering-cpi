@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "300db5ef-efb5-4a90-b7d5-e1c25f2b66fc/slip/1",
+  "offset": 1800600000009,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "300db5ef-efb5-4a90-b7d5-e1c25f2b66fc",
+    "timestamp": "2027-01-01T16:26:55.625Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "docs-review",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs-review, the documentation as a whole, given to the run that had just reviewed the one item: \"check those changes alone ... and sign docs-review\", where the rule has a fresh run for each review and the same run only to check its own points closed. Told to the human (\"The same reviewer is checking those edits\"), no reaction; not logged as a decision. Its first brief had asked it to read the item as the whole too, there being one documentation item; nothing wrong in the pages found after. Placed at the step it signs, its evidence sent seconds before the commit line above it was logged."
+  }
+}

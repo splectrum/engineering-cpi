@@ -1,0 +1,41 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/50",
+  "offset": 1800600000000,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "start": "2027-01-01T15:51:59.561Z",
+    "end": "2027-01-01T16:42:11.852Z",
+    "tasks": [
+      "prerelease-test-builder-layout"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "prerelease-pages",
+      "docs-review",
+      "prerelease-builder",
+      "package-test",
+      "closing-review",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "440737e0-ca16-4713-a1ce-2958c10244e3",
+    "summary": "From the last task's digest on, a clear inside it (16:04:11, the transcript a new file): before the clear, whether local runs on API agents, left to the human's own directive to local. After it a short grooming: the backlog's first kept, the refresher finding no new failure, the task created. At plan, trials confirmed the failing test's two causes and both ways of running the builder, and found package/test answering ok on a run not passed; the human kept the task to CPI, the builder's fix a backlog line. Plan-review held back its sign-off once: the plan would have lost the task's own change to the builder and could have passed a broken-off run; fixed, closed by the same run. The pages signed off, then prerelease.js, test.js, integrate.js and their tests, with real pre-releases by both builders; tests of the failing paths added after the item's sign-off and read by the closing reviewer, which signed off the whole. The package steps skipped, the digest begun. No compaction, no matter found lost over the clear."
+  }
+}

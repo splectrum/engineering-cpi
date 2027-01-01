@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b0ed035b-849d-462a-a811-821830e8f845/question/1",
+  "offset": 1800600000003,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "b0ed035b-849d-462a-a811-821830e8f845",
+    "timestamp": "2027-01-01T16:04:50.860Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/README.md#/The next chosen",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Shall I keep `prerelease-test-builder-layout` as the next task?\": asked at the grooming, the backlog's order unchanged and the last digest without a recommendation; the page already has the next as the backlog's first."
+  }
+}

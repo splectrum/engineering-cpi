@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "30933713-7577-4ddc-9adc-de897adc7f5c/slip/1",
+  "offset": 1800600000010,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "30933713-7577-4ddc-9adc-de897adc7f5c",
+    "timestamp": "2027-01-01T16:35:32.240Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "prerelease-builder",
+    "concerns": "engineering-cpi/agents/task-leader.md#Changes/Documentation first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The failing-path cases of packages.test.js coded from page lines written minutes before and signed off by no one (\"its page line already written\"), where a change's pages are signed off before its code. The task leader named them to the closing reviewer as not read yet, who read both, put five faults in and found them true: resolved. Placed at the item it adds to, its line already signed off and logged `done` again after."
+  }
+}

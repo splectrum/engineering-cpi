@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8adc6eef-17d5-4179-8168-3fbfe475c4c5/question/1",
+  "offset": 1800600000001,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "8adc6eef-17d5-4179-8168-3fbfe475c4c5",
+    "timestamp": "2027-01-01T15:59:30.036Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/api-agents.md#What fits/The profiles that fit",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Should plan and docs reviews go through the API by default from the next task?\"; before the clear."
+  }
+}

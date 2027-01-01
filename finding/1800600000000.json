@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8ece6db8-e7b3-4309-aeac-4f3f11479ebb/correction/1",
+  "offset": 1800600000000,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "8ece6db8-e7b3-4309-aeac-4f3f11479ebb",
+    "timestamp": "2027-01-01T15:59:14.815Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/api-agents.md#What fits/The profiles that fit",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"But we decided to run local on api agents?\": no such decision found for local's own lines, the pages naming two reviewing profiles only; before the clear."
+  }
+}

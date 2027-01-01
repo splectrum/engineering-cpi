@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "20369f9f-0f40-47a1-811b-c40ab7f08699/slip/1",
+  "offset": 1800600000007,
+  "timestamp": "2027-01-01T16:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 50,
+    "event": "20369f9f-0f40-47a1-811b-c40ab7f08699",
+    "timestamp": "2027-01-01T16:14:12.177Z",
+    "task": "prerelease-test-builder-layout",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The plan step closed on a summary in the chat, plan.md and steps.md not shown; the checkpoint logged as decided and its note says so."
+  }
+}
