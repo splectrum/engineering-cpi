@@ -145,7 +145,8 @@ in the task, or a module created in a package (`package/create-module`), its mod
 `main`, a module another package carries keeping its own; a base
 package's base, once recorded, kept by `update.js`). An
 additional repository is set up at any time (`setup.js --also`), its
-base recorded; when, the task leader's.
+base recorded, or its copy taken at the base recorded already, a base
+package's; when, the task leader's.
 
 - **Known issue**: one key in `workspace/bases.json` serves a repository's copy and a base package's base, the two the same when the base package is also an additional repository.
 

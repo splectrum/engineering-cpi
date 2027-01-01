@@ -1,6 +1,6 @@
 ---
 name: local-close
-description: Runs a task's closing local lines, main-update-merge and close, the deletion of an API agent's branch, and wip/'s "Waiting" entries for local; given by the dispatcher.
+description: Runs a task's closing local lines, main-update-merge and close, a held release layer's close, the deletion of an API agent's branch, and wip/'s "Waiting" entries for local; given by the dispatcher.
 model: sonnet
 ---
 
