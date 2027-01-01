@@ -18,7 +18,7 @@
 // stopped, nothing copied; with --also refused. The list followed, the
 // module's walk and next line: the first package failing functionally,
 // integrate.js stopped, nothing signed off, publish.js refused, logged
-// failed, its evaluation then asked; the second's lines taken: a judged
+// failed, its failure then said; the second's lines taken: a judged
 // failure alone and a page with no verdict, integrated, its full report
 // with the sign-off, released, its notes naming them; the commit line then
 // next, closing both; nothing the layer ignores committed. The first then
@@ -225,7 +225,7 @@ try {
   r = bare(layer, 'publish.js', A)
   eq('its release: refused, nothing released', [r.status, existsSync(`${root}/created-base-a`)], [1, false])
   log('failed', 'integrate-base-a', 'a function not named')
-  eq('a failure: its evaluation said, until the next entry', next().value.evaluate, 'integrate-base-a')
+  eq('a failure: said, until the next entry', next().value.failed, 'integrate-base-a')
 
   // The second, its judged failures alone: released.
   const JUDGED = [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }]
