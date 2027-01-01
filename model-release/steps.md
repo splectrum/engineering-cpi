@@ -9,7 +9,7 @@ A release's step list, a line a step: in the template the two lines of a package
 - 4. [A local] release-<package>: `<org>/<package>`, just after its integrate; `--dry-run` first, then the run (`publish.js`)
 - [A local] commit: the layer committed and pushed (`commit.js`)
 - 5. [A local] ripple: the packages carrying a module changed since the release before noted (local)
-- 6. [A local] report: on `main`, what was released, a commit's message, and each failure's line at the backlog's top checked there (local)
+- 6. [A local] report: on `main`, one commit, its message what was released, a backlog line added for each judged failure, asking for the fix, and each failed package's line, added when it failed, checked there (local)
 - [A local] commit: the layer committed and pushed (`commit.js`)
 - [A local] close: the layer branch deleted, `task/release-<label>`; held, when a package failed, until the task leader has read the log and a "For local:" line asks for it; not logged (`close.js release-<label>`)
 

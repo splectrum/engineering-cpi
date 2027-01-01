@@ -60,14 +60,14 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **What is built**: each package at the commit its `signoff.package` names, the one its release is tagged at, an info commit after it left for the next.
 - **The full run**: integrate runs every test and judges every page, whatever package-test ran, and its report is pushed with `signoff.integration`.
 - **A package at a time**: each is integrated, then released, before the next (`base-docs-hdlc`, "Released on its own").
-- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them.
+- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result.
 - **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
 - **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
 - **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
 - **Its report**: local's commit on `main`, its message what was released, each judged failure's backlog line with it, a failed package's line already there, added at once.
 - **A task open on its package**: integrate pushes a sign-off and a report to the package's `main`, so such a task finds its base moved on at push ("Bases").
 - **No digest**: what persists of its log is its report.
-- **Its end**: the layer is deleted by local once all is released, or, with a failure, once the task leader has read the log and asks for it.
+- **Its end**: the layer is deleted by local once all is released, or, with a package failed, once the task leader has read the log and asks for it.
 
 ## `agent/<run>`
 
@@ -89,10 +89,10 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
-- **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task, and of the released builder's bundle in `sources/release/` otherwise.
+- **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task or the release, and of the released builder's bundle in `sources/release/` otherwise.
 - **A builder module elsewhere**: a builder module changed in another package's copy alone is built and tested there, and does not run the pre-release.
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
-- **What runs**: baseline and package-test run what changed since the package's last release, in `sources/release/`: every `script` test, the unit tests of the changed modules and of those that use them, and the changed pages judged, a judged test whole when its record or an example changed; integrate runs everything.
+- **What runs**: baseline and package-test run what changed since the package's last release, in `sources/release/`: every `script` test, a test of any other kind always, the unit tests of the changed modules and of those that use them, and the changed pages judged, a judged test whole when its record or an example changed; integrate runs everything.
 - **Without a release**: a package not yet released is run in full, its report in it.
 - **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package keeps its last release's full report until integrate writes the new one.
 - **Passed**: a pre-release passed when its answer is ok and its run's report is there, passed, naming the content of the bundle just built.

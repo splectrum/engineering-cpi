@@ -385,7 +385,9 @@ best; the happy path expected, and recovered when it did not hold.
 - **Picked up after**: by the reviews; what they miss, by the digest.
 - **On local**: local logs it, commits and pushes the layer, which hands
   it to cloud, and stops; the task leader resolves it, and a "For local:"
-  line sends local on, naming the step to run again ("The sides").
+  line sends local on, naming the step to run again ("The sides"); but
+  for a package's failure in a release (`layers.md`,
+  "`task/release-<label>`").
 - **An evaluation, when wanted**: a line added directly after the line
   failed (`cpi/task/route --evaluate` prints it), `- [A <side>] evaluate
   <label>: ...`, its entries' `step` `evaluate <label>`, its `done` with
