@@ -27,9 +27,11 @@
 //     (lib/repos.js's EMPTY_TREE), local's copy an empty clone
 // A main moved on from its base stops it, named: the copy brought up to
 // date first (rebase.js), but the base package's, a merge, the task
-// leader's. A package or a module whose main holds this task's push of
-// another copy, corrected since, stops it too, named, never taken as there
-// already: brought to its main by hand, the task leader's.
+// leader's. A package, a module or an additional repository whose main
+// holds this task's push of another copy, corrected since or put back to
+// its base, stops it too, named, never taken as there already: brought to
+// its main by hand, the task leader's.
+// A file's exec bit is part of its change, all through.
 // Then, in this order: each additional repository's change applied as a
 // diff (modules/node_modules/ left out: not in the copy), committed
 // (`<label>: info, ...`, but one whose code changed), pushed; each changed
@@ -76,7 +78,9 @@ const signedFull = git('rev-parse', `${signed}^{commit}`)
 const between = (a, b) => spawnSync('git', ['merge-base', '--is-ancestor', a, b]).status === 0
 if (!between(signedFull, 'HEAD')) { console.error(`${signed}: not in the layer's history`); process.exit(2) }
 const date = git('log', '-1', '--format=%cs', signedFull)
-const msg = `${label}: from engineering-cpi task/${label} at ${signedFull}`
+const FROM = `${label}: from engineering-cpi task/${label} at `
+const INFO_FROM = `${label}: info, from engineering-cpi task/${label} at `
+const msg = `${FROM}${signedFull}`
 const SIGNOFF = `${label}: signoff.package, `
 const tmp = run('mktemp', ['-d'])
 const slug = r => r.replace('/', '-')
@@ -101,7 +105,18 @@ function patchOf (repo, at, sub) {
   return patch
 }
 function already (repo, at, sub) {
-  return spawnSync('git', ['-C', at, 'apply', '-R', '--check', '-p1', patchOf(repo, at, sub)]).status === 0
+  return spawnSync('git', ['-C', at, 'apply', '-R', '--check', '-p1', patchOf(repo, at, sub)], { stdio: 'ignore' }).status === 0 && modesThere(repo, at, sub)
+}
+// The modes the change sets, each file's on main (the reverse patch checked
+// only warns of another exec bit).
+function modesThere (repo, at, sub) {
+  const fields = run('git', ['diff', '--raw', '-z', '--no-renames', base[repo], `${signedFull}:${sub}`, '--', '.', ':(exclude)modules/node_modules']).split('\0').filter(Boolean)
+  for (let k = 0; k < fields.length; k += 2) {
+    const [was, now] = fields[k].slice(1).split(' ')
+    if (was === now || now === '000000') continue
+    if (!run('git', ['-C', at, 'ls-tree', 'HEAD', '--', fields[k + 1]]).startsWith(`${now} `)) return false
+  }
+  return true
 }
 // Applied unless already there; true if it was.
 function applyDiff (repo, at, sub) {
@@ -115,11 +130,11 @@ const clone = r => { const at = copyOf(r); touched.push(at); return at }
 function changed (repo, sub) {
   try { return changesAgainst(baseRepo(repo, base[repo]), base[repo], sub, signedFull).length > 0 } catch (err) { fail(err.message) }
 }
-// This task's last push since the base on a repository's main, by its
-// commit's subject; null without one.
-function pushedBy (subject, repo, at) {
-  const r = read('git', ['-C', at, 'log', '--format=%H %s', 'HEAD', ...(base[repo] === EMPTY_TREE ? [] : [`^${base[repo]}`])], { stderr: 'ignore' })
-  const line = String(r.stdout).split('\n').find(l => l.slice(l.indexOf(' ') + 1).startsWith(subject))
+// This task's last push since the base on a repository's main on GitHub (as
+// last fetched), by its commit's subject, one of those given; null without one.
+function pushedBy (subjects, repo, at) {
+  const r = read('git', ['-C', at, 'log', '--format=%H %s', 'refs/remotes/origin/main', ...(base[repo] === EMPTY_TREE ? [] : [`^${base[repo]}`])], { stderr: 'ignore' })
+  const line = String(r.stdout).split('\n').find(l => subjects.some(s => l.slice(l.indexOf(' ') + 1).startsWith(s)))
   return line ? line.split(' ')[0] : null
 }
 // A commit this task pushed checked to hold this copy: one corrected since
@@ -128,6 +143,15 @@ function holding (repo, at, commit, sub) {
   let differs
   try { differs = changesAgainst(at, commit, sub, signedFull).map(c => c.path) } catch (err) { fail(err.message) }
   if (differs.length) fail(`${repo}: corrected after its push, its main holding this task's ${commit}, the copy changed since (${differs.join(', ')}); brought to its main by hand, the task leader's`)
+}
+// A module or an additional repository checked so, changed from its base or
+// not: its main fetched, local's copy otherwise as it is.
+function uncorrected (repo, sub) {
+  let at
+  try { at = baseRepo(repo, base[repo]) } catch (err) { fail(err.message) }
+  run('git', ['-C', at, 'fetch', '-q', '--prune', 'origin'])
+  const ours = pushedBy([FROM, INFO_FROM], repo, at)
+  if (ours) holding(repo, at, ours, sub)
 }
 // What was written in a repository's copy committed, and pushed unless
 // dry. -> its part of the answer.
@@ -160,7 +184,8 @@ async function baseFolders (pj) {
 }
 
 // The checks, before anything is pushed.
-// Each additional repository changed from its base: info only, but the code
+// Each additional repository, this task's push on its main of this copy;
+// each changed from its base: info only, but the code
 // allowed (lib/info.js's codeAllowed: the own third-party repositories'
 // and the builder package's); its main its base (with no commit, the empty
 // tree), or the change there already (a rerun). Its commit `info`, but the
@@ -169,6 +194,7 @@ const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
   const sub = `workspace/also/${r}`
+  uncorrected(r, sub)
   if (!changed(r, sub)) continue
   let code, coded
   try {
@@ -193,20 +219,20 @@ if (name) {
 }
 const pkgAt = name && clone(name)
 const pkgMain = name && run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
-const pkgPushed = name && pushedBy(SIGNOFF, name, pkgAt)
+const pkgPushed = name && pushedBy([SIGNOFF], name, pkgAt)
 if (pkgPushed) holding(name, pkgAt, run('git', ['-C', pkgAt, 'rev-parse', `${pkgPushed}^`]), dir)
 const pkgDone = Boolean(pkgPushed) && pkgPushed === pkgMain
 if (name && pkgMain !== pkgBase && !pkgDone) moved(name, pkgMain)
-// Its modules changed, each whole against its base.
+// Its modules, this task's push on a module's main of this copy; each
+// changed, whole against its base.
 const modulesAt = []
 for (const m of name ? carried(name, signedFull) : []) {
   if (!base[m]) fail(`${m}: no base in workspace/bases.json (update.js)`)
   const sub = `${dir}/modules/${m}`
+  uncorrected(m, sub)
   if (!changed(m, sub)) continue
   const at = clone(m)
   const main = mainOf(at)
-  const ours = pushedBy(`${label}: from engineering-cpi task/${label} at `, m, at)
-  if (ours) holding(m, at, ours, sub)
   if (main !== base[m] && !already(m, at, sub)) moved(m, main)
   modulesAt.push({ repo: m, at, sub })
 }
@@ -221,7 +247,7 @@ if (folders) {
 // the package last (its signoff.package the end of the push).
 const out = { package: name, signed: signedFull, dry, also: [] }
 for (const { repo, at, sub, coded } of alsoAt) {
-  out.also.push(applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, coded ? msg : `${label}: info, from engineering-cpi task/${label} at ${signedFull}`))
+  out.also.push(applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, coded ? msg : `${INFO_FROM}${signedFull}`))
 }
 if (name) out.modules = modulesAt.map(({ repo, at, sub }) => applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, msg))
 if (folders) {

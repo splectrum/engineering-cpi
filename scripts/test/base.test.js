@@ -5,7 +5,8 @@
 // additional repository's copy and its base in workspace/bases.json.
 // lib/info.js: the copy at its base told unchanged (a symlink in it, its
 // link text); changed in info and in
-// code, both told, in the working tree and at a commit; the own third-party
+// code, both told, in the working tree and at a commit, a file whose exec
+// bit alone changed too; the own third-party
 // repositories, a stand-in list's GitHub entries (CPI's
 // scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
 // alias and a spec with a commit none); theirs code allowed, no base asked
@@ -165,6 +166,12 @@ try {
   process.chdir(layer)
   eq('the copy at its base, a symlink in it', changesAgainst(copy, base, sub), [])
   eq('the copy at its base, at a commit', changesAgainst(copy, base, sub, 'HEAD'), [])
+  sh(`${layer}/${sub}`, 'chmod', ['+x', 'index.js', 'README.md'])
+  eq('an exec bit alone changed: a change, code by its path', [changesAgainst(copy, base, sub).map(c => c.path), codeAgainst(copy, base, sub)], [['README.md', 'index.js'], ['index.js']])
+  git(layer, 'commit', '-q', '-am', 'bits')
+  eq('an exec bit alone changed, at a commit', [changesAgainst(copy, base, sub, 'HEAD').map(c => c.path), changesAgainst(copy, base, sub, 'HEAD^')], [['README.md', 'index.js'], []])
+  sh(`${layer}/${sub}`, 'chmod', ['-x', 'index.js', 'README.md'])
+  git(layer, 'commit', '-q', '-am', 'bits back')
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'package.json': '{\n  "name": "base-docs-z",\n  "description": "z, said again",\n  "version": "1.0.0"\n}\n', 'docs/new.md': '# New\n' })
   eq('info changed: its changes', changesAgainst(copy, base, sub).map(c => c.path), ['README.md', 'docs/new.md', 'package.json'])
   eq('info changed: no code', codeAgainst(copy, base, sub), [])

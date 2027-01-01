@@ -42,7 +42,8 @@
 //     change (carriesCode) left out first, their base never read; repoOf
 //     baseRepo unless given, list LIST; a repository with no base throws
 // Paths and contents compared by their blob ids, a symlink's its link
-// text, as git stores it; a file's mode not.
+// text, as git stores it, and by their modes, git's: a file whose exec bit
+// alone changed is changed, code unless its path is info's.
 import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { read } from './run.js'
@@ -92,12 +93,13 @@ export function baseRepo (repo, commit) {
   return at
 }
 
-// A tree's files, path -> blob id: `git ls-tree -r -z`'s lines.
-const treeOf = text => new Map(text.split('\0').filter(Boolean).map(l => { const [meta, path] = l.split('\t'); return [path, meta.split(' ')[2]] }))
+// A tree's files, path -> its mode and blob id: `git ls-tree -r -z`'s lines.
+const treeOf = text => new Map(text.split('\0').filter(Boolean).map(l => { const [meta, path] = l.split('\t'); const [mode, , id] = meta.split(' '); return [path, `${mode} ${id}`] }))
 
 // The layer's folder: at a commit, its tree; else its working tree, each
 // file's blob id computed (git hash-object, a few hundred at a time; a
-// symlink's from its link text, not what it points to).
+// symlink's from its link text, not what it points to), its mode as git
+// takes it, the owner's exec bit.
 const lstat = p => { try { return lstatSync(p) } catch { return null } }
 function layerFiles (sub, at) {
   if (at) return treeOf(out('git', ['ls-tree', '-r', '-z', `${at}:${sub}`]))
@@ -105,13 +107,13 @@ function layerFiles (sub, at) {
     .map(p => [p, lstat(p)]).filter(([, st]) => st)
   const files = new Map()
   for (const [p] of paths.filter(([, st]) => st.isSymbolicLink())) {
-    files.set(p.slice(sub.length + 1), out('sh', ['-c', 'readlink -n -- "$1" | git hash-object --stdin', 'sh', p]).trim())
+    files.set(p.slice(sub.length + 1), '120000 ' + out('sh', ['-c', 'readlink -n -- "$1" | git hash-object --stdin', 'sh', p]).trim())
   }
-  const plain = paths.filter(([, st]) => !st.isSymbolicLink()).map(([p]) => p)
+  const plain = paths.filter(([, st]) => !st.isSymbolicLink())
   for (let k = 0; k < plain.length; k += 200) {
     const part = plain.slice(k, k + 200)
-    const ids = out('git', ['hash-object', '--', ...part]).trim().split('\n')
-    part.forEach((p, i) => files.set(p.slice(sub.length + 1), ids[i]))
+    const ids = out('git', ['hash-object', '--', ...part.map(([p]) => p)]).trim().split('\n')
+    part.forEach(([p, st], i) => files.set(p.slice(sub.length + 1), `${st.mode & 0o100 ? '100755' : '100644'} ${ids[i]}`))
   }
   return files
 }
