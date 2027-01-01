@@ -1,38 +1,44 @@
-// Integration tests (the model task's integrate), local, after the push: a
-// changed package of the task pre-released from the task's workspace into
+// Integration tests (a release's integrate, model-release/steps.md), local,
+// in a release's layer (docs/execution/layers.md, "`task/release-<label>`"):
+// a package released pre-released in full, every test and every page judged,
+// from the layer's workspace into
 // workspace/build/, and the packages whose minimal install includes it, but
 // itself, deployed from there and their runtime tests (deployed) run; all
-// passing, the release sign-off, signoff.integration, written into the
-// package's repository and pushed. A task's packages each so, a run each,
-// in push's order; workspace/build/ rebuilt by each run, the package's own
-// build: run again just before its publish.js (release). Run from the layer's root, on haicc's Bare
+// passing, or but for judged failures alone, the release sign-off,
+// signoff.integration, written into the package's repository with the full
+// report, in one commit, and pushed. A release's packages each so, a run
+// each, in its list's order, its publish.js (release) just after, before
+// the next: workspace/build/ rebuilt by each run, the package's own
+// build. Run from the layer's root, on haicc's Bare
 // (sources/haicc/bare/bin/bare). --dry-run first: the packages it will deploy,
 // each with whether it has a deployed set, how many will run; nothing run or
 // written. An empty set is not by accident: the run says so and signs off.
 // sources/ as it is, never brought up to date here (the sources update the
 // planning list's: docs/planning/cycle.md).
-//   its main         the commit push pushed, read from the package's
-//                    repository itself: local's own copy (lib/repos.js's
-//                    copyOf, synced with GitHub), the one push.js pushed
-//                    from; not sources/code/
+//   its main         its signoff.package, the signed-off commit, and that
+//                    commit's files, read from the
+//                    package's repository itself: local's own copy
+//                    (lib/repos.js's copyOf, synced with GitHub), the one
+//                    push.js pushed from; not sources/code/
 //   workspace/build/ seeded from sources/release/ with the bundles, entries
 //                    and addons of every package in the lists of those it
 //                    deploys and of the changed one; then the pre-release
 //                    (lib/prerelease.js, the workspace its root, by the same
 //                    builder as at package-test: a build only from the
-//                    layer's repositories); one not passed stops it, said
-//   the workspace package, pre-released, compared with its main
+//                    layer's repositories); one not passed stops it, said,
+//                    but for judged failures alone (its judgedIn), given in
+//                    the answer's judged: [{ page, why, verdict }]
+//   the workspace package, pre-released, compared with the signed-off
+//   commit, an info commit after it left for the next release
 //   (lib/modules.js's differing: node_modules, .git, a top-level record or
 //   log left out, a link's text and an exec bit compared; test-reports/ and
 //   package.json's signoff left out here): a difference stops it, the files
 //   named; package-test pushed what the pre-release writes, so none is expected
-//   movedOn: each carried module whose repository's main in code/ is no
-//   longer its recorded base in workspace/bases.json (moved on: said, not
-//   built in; the task's own changed module, sent later by push request,
-//   not moved on)
+//   movedOn: each carried module whose copy differs from its repository's
+//   main in code/ (lib/modules.js's same): said, not built in
 //   each deployed set's last line kept in the result
 // A package with no bundle (no modules/: base-linux-haicc, an installer):
-// no pre-release; its workspace compared with its main as is.
+// no pre-release, no report; its workspace compared as is.
 // haiccing's packages only.
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
@@ -40,11 +46,11 @@ import { existsSync } from 'bare-fs'
 import { run, read, inLayer, fail } from './lib/run.js'
 import { sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
-import { copyOf } from './lib/repos.js'
+import { copyOf, writeTree } from './lib/repos.js'
 import { seedBuild, preRelease } from './lib/prerelease.js'
-import { bases } from './lib/layer.js'
+import { carried } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
-import { differing } from './lib/modules.js'
+import { differing, same } from './lib/modules.js'
 
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const dry = process.argv.includes('--dry-run')
@@ -57,8 +63,8 @@ const build = `${work}/build`
 
 if (!existsSync(`${work}/${name}/package.json`)) fail(`${name}: not in the workspace (setup.js)`)
 
-// The package's main, the commit push pushed: local's own copy, synced with
-// GitHub. The signed-off commit there; done already for it?
+// The package's main: local's own copy, synced with GitHub. The signed-off
+// commit there; done already for it?
 const main = copyOf(name)
 const pj = readJson(`${main}/package.json`)
 const commit = pj.signoff?.package?.commit
@@ -78,24 +84,26 @@ const bundled = existsSync(`${work}/${name}/modules`)
 let pre = null
 if (bundled) {
   seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
-  const { ok, content, why } = preRelease(work, name)
-  if (!ok) fail(`${name}: the pre-release ${why}`)
-  pre = { ok, content }
+  const { ok, content, judged, why } = preRelease(work, name)
+  if (!ok && !judged) fail(`${name}: the pre-release ${why}`)
+  pre = { ok, content, judged: judged ?? [] }
 }
 
-// The workspace package, as pre-released, against its main
+// The workspace package, as pre-released, against the signed-off commit
 const ws = `${work}/${name}`
-const diffs = differing(main, ws)
+const tmp = run('mktemp', ['-d'])
+const signed = `${tmp}/signed`
+writeTree(main, commit, signed)
+const diffs = differing(signed, ws)
   .filter(f => f !== 'package.json' && !f.split('/').includes('test-reports'))
 const plain = f => { const j = readJson(f); delete j.signoff; return JSON.stringify(j) }
-if (plain(`${main}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
-if (diffs.length) fail(`${name}: the workspace differs from its main: ${diffs.join('; ')}`)
+if (plain(`${signed}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
+run('rm', ['-rf', tmp])
+if (diffs.length) fail(`${name}: the workspace differs from its signed-off commit ${commit}: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in
-const recorded = bases()
-const movedOn = Object.keys(recorded).filter(m => existsSync(`${ws}/modules/${m}`) && existsSync(`${code}/${m}/.git`))
+const movedOn = carried(name).filter(m => existsSync(`${code}/${m}/.git`) && !same(`${ws}/modules/${m}`, `${code}/${m}`))
   .map(m => ({ module: m, main: run('git', ['-C', `${code}/${m}`, 'rev-parse', 'HEAD']) }))
-  .filter(m => m.main !== recorded[m.module])
 
 // Each deployed set, from workspace/build/
 const results = []
@@ -109,8 +117,8 @@ const failed = results.filter(r => r.ran && !r.ok)
 const none = results.filter(r => !r.ran).map(r => r.package)
 if (failed.length) { console.log(JSON.stringify({ package: name, commit, results, ok: false })); process.exit(1) }
 
-// The release sign-off
+// The release sign-off, the full report with it
 const label = run('git', ['symbolic-ref', '--short', 'HEAD']).slice('task/'.length)
 const date = new Date().toISOString().slice(0, 10)
-const signoff = pushSignoff({ repo: name, key: 'integration', value: { date, commit }, message: `${label}: signoff.integration, ${commit}${affected.length ? '' : ' (no package\'s minimal install includes it)'}` })
-console.log(JSON.stringify({ package: name, commit, pre, results, none, movedOn, empty: affected.length === 0, ok: true, signoff }))
+const signoff = pushSignoff({ repo: name, key: 'integration', value: { date, commit }, message: `${label}: signoff.integration, ${commit}${affected.length ? '' : ' (no package\'s minimal install includes it)'}`, report: bundled ? ws : null })
+console.log(JSON.stringify({ package: name, commit, pre: pre && { ok: pre.ok, content: pre.content }, judged: pre?.judged ?? [], results, none, movedOn, empty: affected.length === 0, ok: true, signoff }))

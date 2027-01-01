@@ -1,0 +1,242 @@
+// A release's layer, from its opening to its close, on stand-ins as
+// packages.test.js's: a scratch CPI in local's tree (test/cpi.js), every
+// repository a scratch one, GitHub's URLs read as a folder of bare
+// repositories (git's url.<base>.insteadOf), CPI's own among them, its main
+// holding this checkout's model-task/ and model-release/; a stand-in
+// released builder, a bundle in the scratch sources/release/, writing a
+// package's report as the file mode-<package> says; a stand-in gh first on
+// PATH, its creates recorded; nothing released.
+// The template (model-release/steps.md) opened for two packages: the list
+// read by base-engineering-cpi's module, its lines in order, each package's
+// two and a commit line after them, the packages in the order given, no
+// placeholder of a package left; the layer's files the template's, its log
+// empty. open.js --release refused: no package, one given twice, one not
+// <org>/<package>, a malformed label; a label starting release- without the
+// flag a task's, from model-task/, packages without the flag refused.
+// setup.js --release: both packages, each at its signed-off commit, its
+// base, a later info commit left out; again nothing; one without a sign-off
+// stopped, nothing copied; with --also refused. The list followed, the
+// module's walk and next line: the first package failing functionally,
+// integrate.js stopped, nothing signed off, publish.js refused, logged
+// failed, its evaluation then asked; the second's lines taken: a judged
+// failure alone and a page with no verdict, integrated, its full report
+// with the sign-off, released, its notes naming them; the commit line then
+// next, closing both; nothing the layer ignores committed. close.js
+// release-x: the branch gone.
+// Exit 0 passed, 1 not, each failure a line.
+//   bare test/release.test.js   (from scripts/; CPI_MODULE, CPI_BUILDER: test/cpi.js)
+import process from 'bare-process'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync, symlinkSync, unlinkSync } from 'bare-fs'
+import { spawnSync } from 'bare-subprocess'
+import Bundle from 'bare-bundle'
+import { scratchCpi, moduleOf, SCRIPTS } from './cpi.js'
+
+const { readList, readLog, append, walk, nextIn, named } = await moduleOf()
+
+const failures = []
+const fail = why => failures.push(why)
+const eq = (what, got, want) => { if (JSON.stringify(got) !== JSON.stringify(want)) fail(`${what}: ${JSON.stringify(got)}, not ${JSON.stringify(want)}`) }
+const has = (what, text, part) => { if (!String(text).includes(part)) fail(`${what}: "${String(text).trim()}" without "${part}"`) }
+
+const root = mkdtempSync(`${process.env.TMPDIR || '/tmp'}/release-test-`)
+const env = {
+  ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])),
+  PATH: `${root}/bin:${process.env.PATH}`,
+  GIT_CONFIG_COUNT: '1',
+  GIT_CONFIG_KEY_0: `url.file://${root}/origins/.insteadOf`,
+  GIT_CONFIG_VALUE_0: 'https://github.com/',
+  GIT_AUTHOR_NAME: 'test',
+  GIT_AUTHOR_EMAIL: 'test@example.invalid',
+  GIT_COMMITTER_NAME: 'test',
+  GIT_COMMITTER_EMAIL: 'test@example.invalid'
+}
+const sh = (cwd, cmd, args) => {
+  const r = spawnSync(cmd, args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  if (r.status !== 0) throw new Error(`${cmd} ${args.join(' ')}: ${String(r.stderr).trim()}`)
+  return String(r.stdout).trim()
+}
+const git = (cwd, ...args) => sh(cwd, 'git', args)
+const write = (dir, files) => { for (const [p, t] of Object.entries(files)) { mkdirSync(`${dir}/${p}`.slice(0, `${dir}/${p}`.lastIndexOf('/')), { recursive: true }); writeFileSync(`${dir}/${p}`, t) } }
+const read = f => readFileSync(f, 'utf8')
+const json = f => JSON.parse(read(f))
+
+// The released builder, a stand-in: the package's bundle and entry, then its
+// full report and answer: passed, functional (a script's unit) or judged (a
+// judged unit's two pages, one with no verdict).
+const RELEASED = `import { readFileSync, writeFileSync, mkdirSync } from 'file://${SCRIPTS}/node_modules/bare-fs/index.js'
+const [target, pkg, ...flags] = Bare.argv.slice(2)
+const name = pkg.split('/').at(-1)
+const out = flags.find(f => f.startsWith('--out=')).slice('--out='.length)
+const mode = readFileSync('${root}/mode-' + name, 'utf8')
+const built = JSON.parse(readFileSync(out + '/haiccing/manifest.json', 'utf8'))
+built.packages['haiccing/' + name] = { file: 'haiccing/' + name + '.bundle', content: name + '-built', addons: [] }
+writeFileSync(out + '/haiccing/' + name + '.bundle', name)
+writeFileSync(out + '/haiccing/manifest.json', JSON.stringify(built))
+const ok = mode === 'passed'
+const n = { passed: ok ? 1 : 0, total: 1 }
+const failure = (test, message) => ({ test, asserts: [{ message, actual: null, expected: null }] })
+const unit = mode === 'judged'
+  ? { unit: 'x/atomic/rules/what', failures: [failure('README.md', 'what: it retells the code'), failure('docs/a.md', 'what: no verdict: no answer')] }
+  : { unit: 'x/atomic/code/rules', failures: ok ? [] : [failure('rules', 'a function not named')] }
+mkdirSync(pkg + '/test-reports/full', { recursive: true })
+writeFileSync(pkg + '/test-reports/full/full.json', JSON.stringify({ ok, content: name + '-built', units: [{ ok, tests: n, asserts: n, ...unit }] }))
+console.log(JSON.stringify({ target, ok, message: 'Pre-released: 1 package, ' + mode + '.', attachments: [] }))
+Bare.exit(ok ? 0 : 1)
+`
+
+try {
+  // gh, a stand-in: its creates recorded, a file each, none there yet.
+  write(root, { 'bin/gh': `#!/bin/sh\n[ "$1 $2" = "release create" ] || exit 1\nprintf '%s\\n' "$@" > "${root}/created-$(basename "$5")"\n` })
+  sh(root, 'chmod', ['+x', `${root}/bin/gh`])
+
+  // The origins: CPI's, its templates; the packages, each its signed-off
+  // commit, its signoff.package, then an info commit; base-c not signed off.
+  const origin = repo => {
+    const work = `${root}/work/${repo}`
+    git(root, 'init', '-q', '--bare', '-b', 'main', `${root}/origins/${repo}`)
+    git(root, 'init', '-q', '-b', 'main', work)
+    git(work, 'remote', 'add', 'origin', `${root}/origins/${repo}`)
+    return work
+  }
+  const commit = (work, files, message) => {
+    write(work, files)
+    git(work, 'add', '-A')
+    git(work, 'commit', '-q', '-m', message)
+    git(work, 'push', '-q', 'origin', 'main')
+    return git(work, 'rev-parse', 'HEAD')
+  }
+  const CPI = 'splectrum/engineering-cpi'
+  const main = origin(CPI)
+  for (const m of ['model-task', 'model-release']) sh(root, 'cp', ['-a', `${SCRIPTS}/../${m}`, `${main}/${m}`])
+  commit(main, {}, 'the templates')
+  const pj = (name, signed = null) => JSON.stringify({ name, status: 'active', signoff: { package: signed && { commit: signed }, integration: null, regression: null } }, null, 2) + '\n'
+  const A = 'haiccing/base-a'
+  const B = 'haiccing/base-b'
+  const C = 'haiccing/base-c'
+  const signedAt = {}
+  for (const n of [A, B, C]) {
+    const pkg = n.split('/')[1]
+    const work = origin(n)
+    signedAt[n] = commit(work, {
+      'package.json': pj(pkg),
+      'README.md': `# ${pkg}\n`,
+      'modules/README.md': '# modules/\n',
+      'test/x/atomic/rules/what.json': '{ "handler": "pear-full-square/base-package-builder-test/byAgent" }\n',
+      'test/x/atomic/code/rules.json': '{ "handler": "pear-full-square/base-package-builder-test/script" }\n'
+    }, 'the change')
+    if (n === C) continue
+    commit(work, { 'package.json': pj(pkg, signedAt[n]) }, 'signoff.package')
+    commit(work, { 'README.md': `# ${pkg}, said later\n` }, 'info')
+  }
+  const head = repo => git(root, 'ls-remote', `${root}/origins/${repo}`, 'main').split(/\s/)[0]
+  const mainOf = (repo, ...a) => git(root, '--git-dir', `${root}/origins/${repo}`, ...a)
+  const branches = () => git(root, 'ls-remote', '--heads', `${root}/origins/${CPI}`).split('\n').map(l => l.split('refs/heads/')[1])
+
+  // Local's tree, the scratch CPI in it, its released builder the stand-in.
+  const cpi = scratchCpi(`${root}/tree/${CPI}`)
+  git(cpi, 'init', '-q')
+  writeFileSync(`${cpi}/scripts/third-party.json`, JSON.stringify({ dependencies: {} }, null, 2) + '\n')
+  const release = `${cpi}/sources/release`
+  const realRelease = new URL('../../sources/release', import.meta.url).pathname
+  unlinkSync(release)
+  mkdirSync(`${release}/haiccing`, { recursive: true })
+  for (const e of readdirSync(realRelease).filter(e => e !== 'haiccing')) symlinkSync(`${realRelease}/${e}`, `${release}/${e}`)
+  for (const e of readdirSync(`${realRelease}/haiccing`).filter(e => e !== 'base-package-builder.bundle')) symlinkSync(`${realRelease}/haiccing/${e}`, `${release}/haiccing/${e}`)
+  const bundle = new Bundle()
+  bundle.write('/main.js', RELEASED, { main: true })
+  writeFileSync(`${release}/haiccing/base-package-builder.bundle`, bundle.toBuffer())
+  const bare = (cwd, name, ...args) => {
+    const r = spawnSync(process.execPath, [`${cpi}/scripts/${name}`, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
+    const out = String(r.stdout).trim()
+    let j = null
+    // catch: no JSON line, none
+    try { j = JSON.parse(out.split('\n').at(-1)) } catch {}
+    return { status: r.status, out, err: String(r.stderr).trim(), json: j }
+  }
+  const ok = (what, r) => { if (r.status !== 0) fail(`${what}: exit ${r.status}, ${r.err || r.out}`); return r }
+
+  // open.js --release.
+  for (const args of [['--release', 'x'], ['--release', 'x', A, A], ['--release', 'x', 'base-a'], ['--release', 'Bad_Label', A], ['x', A], ['--release']]) eq(`open.js ${args.join(' ')}: refused`, bare(main, 'open.js', ...args).status, 2)
+  eq('refused: nothing pushed', branches(), ['main'])
+  eq('a label starting release-, no flag: a task\'s', [ok('open.js release-y', bare(main, 'open.js', 'release-y')).json?.branch, mainOf(CPI, 'show', 'task/release-y:steps.md')], ['task/release-y', read(`${main}/model-task/steps.md`).trim()])
+  eq('open.js --release, its branch', ok('open.js --release', bare(main, 'open.js', '--release', 'x', B, A)).json?.branch, 'task/release-x')
+  eq('open.js --release again: there', [bare(main, 'open.js', '--release', 'x', A).status, branches()], [1, ['main', 'task/release-x', 'task/release-y']])
+  git(main, 'push', '-q', 'origin', '--delete', 'task/release-x')
+  ok('open.js --release, in the order tested', bare(main, 'open.js', '--release', 'x', A, B))
+
+  // The layer, and its list: read by the module.
+  const layer = `${root}/layer`
+  git(root, 'clone', '-q', '-b', 'task/release-x', `${root}/origins/${CPI}`, layer)
+  eq('its files the template\'s, its log empty', [git(layer, 'ls-files').split('\n'), read(`${layer}/steps.jsonl`)], [[...git(main, 'ls-files', 'model-release').split('\n').map(f => f.slice('model-release/'.length)), 'steps.jsonl'].sort(), ''])
+  const list = readList(`${layer}/steps.md`)
+  eq('its lines, each package\'s in order', list.map(l => `${l.number ?? '-'} ${named(l)}`), ['1 open', '2 setup', '- commit', '3 integrate-base-a', '4 release-base-a', '- commit', '3 integrate-base-b', '4 release-base-b', '- commit', '5 ripple', '6 report', '- commit', '- close'])
+  eq('its lines: local\'s all, no placeholder of a package', list.filter(l => l.side !== 'local' || l.directive !== 'A' || /<(org|package)>/.test(l.text)).map(named), [])
+  eq('a package\'s lines name it', list.filter(l => l.text.includes(`\`${B}\``)).map(named), ['integrate-base-b', 'release-base-b'])
+
+  // The list followed as cpi/task/next does: the next line, a line logged.
+  const next = () => { const w = walk(list, readLog(`${layer}/steps.jsonl`)); return nextIn({ list, w }, 'cpi/task/route') }
+  const log = (event, step, note) => append(`${layer}/steps.jsonl`, { event, step, by: 'task-leader', note })
+  log('done', 'open', 'opened')
+  eq('after open: setup', next().value.step, 'setup')
+
+  // setup.js --release.
+  eq('setup.js --release --also: refused', bare(layer, 'setup.js', A, '--release', '--also').status, 2)
+  let r = bare(layer, 'setup.js', C, '--release')
+  eq('not signed off: stopped, nothing copied', [r.status, existsSync(`${layer}/workspace/${C}`)], [1, false])
+  has('not signed off, said', r.err, `${C}: no signoff.package on its main`)
+  for (const n of [A, B]) ok(`setup.js ${n}`, bare(layer, 'setup.js', n, '--release'))
+  eq('each at its signed-off commit, its base, the later info left out', [json(`${layer}/workspace/bases.json`), [A, B].map(n => read(`${layer}/workspace/${n}/README.md`))], [{ [A]: signedAt[A], [B]: signedAt[B] }, ['# base-a\n', '# base-b\n']])
+  eq('again: nothing done', [ok('setup.js again', bare(layer, 'setup.js', A, '--release')).json?.commit, read(`${layer}/workspace/${A}/README.md`)], [signedAt[A], '# base-a\n'])
+  log('done', 'setup', 'both set up')
+  eq('after setup: the commit line', next().value.step, 'commit')
+  r = ok('commit.js, setup', bare(layer, 'commit.js'))
+  eq('commit.js: its line closes open and setup', r.json?.closes, ['open', 'setup'])
+
+  // The first package, failing functionally.
+  writeFileSync(`${root}/mode-base-a`, 'functional')
+  writeFileSync(`${root}/mode-base-b`, 'judged')
+  eq('next: the first package\'s integrate', next().value.step, 'integrate-base-a')
+  const aMain = head(A)
+  eq('integrate.js base-a --dry-run', [ok('integrate.js base-a --dry-run', bare(layer, 'integrate.js', A, '--dry-run')).json?.commit, existsSync(`${layer}/workspace/build`)], [signedAt[A], false])
+  r = bare(layer, 'integrate.js', A)
+  eq('a functional failure: stopped, nothing signed off', [r.status, r.out, head(A)], [1, '', aMain])
+  has('a functional failure, said', r.err, `${A}: the pre-release not passed: Pre-released: 1 package, functional.`)
+  r = bare(layer, 'publish.js', A)
+  eq('its release: refused, nothing released', [r.status, existsSync(`${root}/created-base-a`)], [1, false])
+  log('failed', 'integrate-base-a', 'a function not named')
+  eq('a failure: its evaluation said, until the next entry', next().value.evaluate, 'integrate-base-a')
+
+  // The second, its judged failures alone: released.
+  const JUDGED = [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }]
+  r = ok('integrate.js base-b', bare(layer, 'integrate.js', B))
+  eq('integrate.js base-b: its judged failures, signed off', [r.json?.judged, JSON.parse(mainOf(B, 'show', 'main:package.json')).signoff.integration?.commit], [JUDGED, signedAt[B]])
+  eq('its full report with the sign-off, the later info kept', [mainOf(B, 'diff', '--name-only', 'main^', 'main').split('\n'), mainOf(B, 'show', 'main:README.md')], [['package.json', 'test-reports/full/full.json'], '# base-b, said later'])
+  log('done', 'integrate-base-b', 'integrated, two judged failures')
+  eq('next: the second package\'s release', next().value.step, 'release-base-b')
+  eq('publish.js base-b --dry-run', [ok('publish.js base-b --dry-run', bare(layer, 'publish.js', B, '--dry-run')).json?.judged, existsSync(`${root}/created-base-b`)], [JUDGED, false])
+  ok('publish.js base-b', bare(layer, 'publish.js', B))
+  const created = existsSync(`${root}/created-base-b`) ? read(`${root}/created-base-b`) : ''
+  has('its release, at the signed-off commit', created, `release\ncreate\nr-${signedAt[B].slice(0, 7)}\n-R\n${B}\n--target\n${signedAt[B]}\n--latest\n`)
+  has('its notes', created, `${B} released at ${signedAt[B]}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer\n`)
+  log('done', 'release-base-b', 'released')
+  eq('next: the commit line', next().value.step, 'commit')
+  r = ok('commit.js, the packages', bare(layer, 'commit.js'))
+  eq('commit.js: its line closes the second\'s', r.json?.closes, ['integrate-base-b', 'release-base-b'])
+  eq('next: ripple', next().value.step, 'ripple')
+
+  // Nothing the layer ignores committed: the build, the root, its modules.
+  eq('the root and the build there', ['build', 'package.json', 'pear-full-square', 'node_modules'].map(n => existsSync(`${layer}/workspace/${n}`)), [true, true, true, true])
+  eq('nothing ignored committed', git(layer, 'ls-files', '--cached', '--ignored', '--exclude-standard'), '')
+  eq('the packages and the bases committed, all of it pushed', [git(layer, 'ls-tree', '--name-only', 'origin/task/release-x', 'workspace/').split('\n'), git(layer, 'status', '--porcelain')], [['workspace/README.md', 'workspace/bases.json', 'workspace/haiccing'], ''])
+
+  // close.js as it is.
+  eq('close.js release-x: its branch gone', [ok('close.js release-x', bare(main, 'close.js', 'release-x')).json?.deleted, branches()], [true, ['main', 'task/release-y']])
+} catch (err) {
+  fail(err.message)
+} finally {
+  rmSync(root, { recursive: true, force: true })
+}
+
+for (const f of failures) console.log(`not ok: ${f}`)
+console.log(failures.length ? `release: ${failures.length} failed` : 'release: ok')
+if (failures.length) Bare.exit(1)

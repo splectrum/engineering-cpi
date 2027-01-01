@@ -4,13 +4,18 @@
 // package/test over the workspace as its root, the task's module changes
 // kept, by the task's builder or the released one, the
 // third-party code planning's root's as its sources update left it, the
-// task's own copies laid over it), its full set run from the bundle; the
+// task's own copies laid over it), what changed since its last release in
+// sources/release/ run from the bundle (docs/execution/layers.md, "What
+// runs"); in full where it has no release, or by a builder that does not
+// know a changed run (run: 'changed' or 'full'); the
 // list the package's;
 // what the builder writes into the package (its module copies,
-// modules/README.md, third-party.json, test-reports/)
+// modules/README.md, third-party.json, and its report where the package has
+// no release, a changed run's in workspace/build/)
 // is pushed with it, so local's integrate.js finds the workspace as its
-// main. Its totals, from the report (test-reports/full/full.json), why with
-// them when it did not pass; no report written: the builder's answer said,
+// main. Its totals, from the report, the builder's answer with them
+// (said: what was left out named in it), why when it did not pass, a
+// judged failure too; no report written: the builder's answer said,
 // exit 1. A task's
 // packages each so, a run each, in the plan's order (workspace/build/ and
 // the root written again by each run). Run from the layer's root, on
@@ -43,9 +48,9 @@ const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filte
   .filter(m => !same(`${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`)).map(m => `${m} (${p})`))
 if (unequal.length) fail(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`)
 seedBuild(`${work}/build`, name.split('/')[0], listOf(work, name).filter(p => p !== name))
-const pre = preRelease(work, name)
+const pre = preRelease(work, name, { changed: true })
 const res = pre.report
 if (!res) fail(`${name}: the pre-release ${pre.why}`)
-const sum = k => res.units.reduce((n, u) => n + u[k].passed, 0) + '/' + res.units.reduce((n, u) => n + u[k].total, 0)
-console.log(JSON.stringify({ package: name, ok: pre.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit), ...(pre.ok ? {} : { why: pre.why }) }))
+const sum = k => res.units.reduce((n, u) => n + (u[k]?.passed ?? 0), 0) + '/' + res.units.reduce((n, u) => n + (u[k]?.total ?? 0), 0)
+console.log(JSON.stringify({ package: name, ok: pre.ok, run: pre.run, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit), said: pre.said, ...(pre.ok ? {} : { why: pre.why }) }))
 process.exit(pre.ok ? 0 : 1)

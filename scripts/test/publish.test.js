@@ -19,9 +19,10 @@
 // its entry and addons (upload); run again, nothing made nor added. A package of the task (a scratch layer, task/x, its workspace and
 // build/; its repository's main, local's own copy, signed off for package
 // and integration): its dry run, the plan, nothing made; a report not
-// current, refused; its release on its own repository, r-<signed-off
+// current, refused, one with a functional failure too; its release on its own repository, r-<signed-off
 // commit, 7>, its entry with that commit, its bundle and addons; again,
-// there. No sources.sh run (a stand-in recording a call). Every temporary
+// there. With judged failures alone, before it: its dry run naming them,
+// released, its notes each page and why, one with no verdict apart. No sources.sh run (a stand-in recording a call). Every temporary
 // folder removed. Exit 0 passed, 1 not, each failure a line.
 //   bare test/publish.test.js   (from scripts/; CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
@@ -209,11 +210,28 @@ try {
   const t1 = `r-${signed.slice(0, 7)}`
   const before = calls().length
   r = publish(layer, 'haiccing/base-one', '--dry-run')
-  eq('a package, dry run: the plan', r.json, { package: 'haiccing/base-one', commit: signed, dry: true, repo: 'haiccing/base-one', tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], there: false, done: false })
+  eq('a package, dry run: the plan', r.json, { package: 'haiccing/base-one', commit: signed, dry: true, repo: 'haiccing/base-one', tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], judged: [], there: false, done: false })
   eq('a package, dry run: gh only asked', calls().slice(before), [`release view ${t1} -R haiccing/base-one`])
   writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: 'another', units: [] }))
   r = publish(layer, 'haiccing/base-one')
   eq('a report not current: refused, named', [r.status, r.err.includes('its report is stale')], [1, true])
+  // a report not passed: a functional failure in it, refused; its judged
+  // ones alone, released, in the notes
+  const unit = (name, ...failed) => ({ unit: `base-one/atomic/rules/${name}`, ok: false, tests: { passed: 0, total: 1 }, asserts: { passed: 0, total: 1 }, failures: failed.map(([test, message]) => ({ test, asserts: [{ message, actual: null, expected: null }] })) })
+  write(`${layer}/workspace/haiccing/base-one/test/base-one/atomic/rules`, { 'what.json': '{ "handler": "pear-full-square/base-package-builder-test/byAgent" }\n', 'code.json': '{ "handler": "pear-full-square/base-package-builder-test/script" }\n' })
+  const judged = unit('what', ['README.md', 'what: it retells the code'], ['docs/a.md', 'what: no verdict: no answer'])
+  const notPassed = (...units) => writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: false, content: built.content, units }))
+  notPassed(judged, unit('code', ['rules', 'no']))
+  r = publish(layer, 'haiccing/base-one')
+  eq('a functional failure: refused, nothing made', [r.status, r.err.includes('its report is failed, not current and passed, a functional failure in it'), existsSync(made('haiccing/base-one', t1))], [1, true, false])
+  notPassed(judged)
+  r = publish(layer, 'haiccing/base-one', '--dry-run')
+  eq('only judged failures, dry run: named', r.json?.judged, [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }])
+  r = publish(layer, 'haiccing/base-one')
+  eq('only judged failures: released, its notes', [r.status, readFileSync(env.GH_LOG, 'utf8').includes(`--notes haiccing/base-one released at ${signed}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer `)], [0, true])
+  // that release taken away, for the passed one
+  rmSync(made('haiccing/base-one', t1), { recursive: true })
+  writeFileSync(env.GH_TAGS, readFileSync(env.GH_TAGS, 'utf8').replace(`haiccing/base-one ${t1}\n`, ''))
   writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))
   r = publish(layer, 'haiccing/base-one')
   eq('a package: released', [r.status, r.err, r.json?.done], [0, '', true])
@@ -225,7 +243,7 @@ try {
   }
   eq('a package: target its commit, latest', (calls().find(c => c.startsWith(`release create ${t1} -R haiccing/base-one`)) || '').includes(`--target ${signed} --latest`), true)
   r = publish(layer, 'haiccing/base-one')
-  eq('a package again: there, nothing made', [r.json?.there, calls().filter(c => c.startsWith('release create')).length], [true, 3])
+  eq('a package again: there, nothing made', [r.json?.there, calls().filter(c => c.startsWith('release create')).length], [true, 4])
   eq('no sources.sh', existsSync(`${root}/sources-sh-called`), false)
   leftover('a package')
 } catch (err) {

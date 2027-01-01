@@ -21,6 +21,9 @@
 //     among them, to be moved aside first
 //   pushCopy(at): pushed to main; a refused push fetched and merged, then
 //     pushed again, never forced
+//   writeTree(at, tree, to): a tree's files (a commit's, or a folder's at
+//     one, <commit>:<path>) of the repository at at, written into the
+//     folder to, made; its checkout and index as they are
 //   resetCopy(at): back to origin/main (after a dry run); with no commit on
 //     GitHub, empty again, main unborn
 // A run that stops leaves each copy it was handed back so.
@@ -91,6 +94,14 @@ export function pushCopy (at) {
   g(at, 'fetch', '-q', 'origin', 'main')
   g(at, 'merge', '-q', '--no-edit', 'origin/main')
   if (!push()) fail(`${at}: the push refused, after a merge too`)
+}
+
+export function writeTree (at, tree, to) {
+  const env = { ...Object.fromEntries(Object.keys(process.env).map(k => [k, process.env[k]])), GIT_INDEX_FILE: `${to}.index` }
+  run('mkdir', ['-p', to])
+  run('git', ['-C', at, 'read-tree', tree], { env })
+  run('git', ['-C', at, 'checkout-index', '-a', `--prefix=${to}/`], { env })
+  run('rm', ['-f', `${to}.index`])
 }
 
 export const resetCopy = at => back(at, (...args) => g(at, ...args))

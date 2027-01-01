@@ -1,15 +1,21 @@
-// Push (push), local: the signed-off change of a package of the task
-// and of the additional repositories, each into its repository, each
-// against its base in workspace/bases.json (lib/layer.js): the copy at the
-// signed-off commit against its repository at that commit. With
-// --also-only, no package: the additional repositories alone. A task's
-// packages each so, a run each, in the plan's order; the additional
+// Push (push), local: the signed-off change of a package of the task, of
+// its modules and base folders, and of the additional repositories, each
+// into its repository, each against its base in workspace/bases.json
+// (lib/layer.js): the copy at the signed-off commit against its repository
+// at that commit (docs/execution/layers.md, "Modules at push", "Bases").
+// With --also-only, no package: the additional repositories alone. A
+// task's packages each so, a run each, in the plan's order; the additional
 // repositories pushed with the first, found there already by the others
-// (as at a rerun). Its modules apart: a changed module goes by push request
-// after release, from the package's release (cpi/task/push-request).
+// (as at a rerun), a module two packages carry so too.
 // Everything is checked before anything is pushed:
 //   the package: its main its base, or this task's signoff.package there
 //     already (a rerun)
+//   each module it carries changed from its base, whole: its main its base,
+//     or the change there already
+//   the base folders (package.json's base; the builder's lib/generic.js:
+//     the package's owned folders left alone, a page's ## See also not
+//     compared), changed from the base package's at its base: its main its
+//     base, or the folders there already
 //   each additional repository changed: its change info only (lib/info.js's
 //     additionalCode; the own third-party repositories, their code too,
 //     the builder package's code too; push the boundary: no code in an
@@ -19,11 +25,14 @@
 //     setup.js --also --new) as at its base, git's empty tree
 //     (lib/repos.js's EMPTY_TREE), local's copy an empty clone
 // A main moved on from its base stops it, named: the copy brought up to
-// date first (rebase.js).
-// Then: the package's change applied as a diff, then its signoff.package
-// naming its pushed commit; each additional repository's change applied
-// as a diff (modules/node_modules/ left out: not in the copy), committed
-// (`<label>: info, ...`, but one whose code changed), pushed. A change's
+// date first (rebase.js), but the base package's, a merge, the task
+// leader's.
+// Then, in this order: each additional repository's change applied as a
+// diff (modules/node_modules/ left out: not in the copy), committed
+// (`<label>: info, ...`, but one whose code changed), pushed; each changed
+// module's so, always as code; the base folders written into the base
+// package, committed, pushed; the package's change, then its
+// signoff.package naming its pushed commit, the push's end. A change's
 // diff: from its base, fetched into
 // the layer from local's copy (objects only; the empty tree never), to the
 // copy at the signed-off commit; from the empty tree, the whole copy,
@@ -33,6 +42,8 @@
 // GitHub, the change applied, committed, pushed), never a scratch clone nor
 // sources/. Run from the layer's root; --dry-run: everything but the push,
 // each copy then back to origin/main (with no commit on GitHub, empty again).
+// Its answer a JSON line: also, modules and, where its folders changed,
+// base, each { repo, commit, already }.
 //   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
 //   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
 import process from 'bare-process'
@@ -40,9 +51,10 @@ import { openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer, fail } from './lib/run.js'
 import { writeSignoff } from './lib/signoff.js'
-import { bases, additional } from './lib/layer.js'
+import { builder } from './lib/sources.js'
+import { bases, additional, carried } from './lib/layer.js'
 import { changesAgainst, codeAgainst, baseRepo, carriesCode, codeAllowed } from './lib/info.js'
-import { copyOf, pushCopy, resetCopy, mainOf } from './lib/repos.js'
+import { copyOf, pushCopy, resetCopy, mainOf, writeTree } from './lib/repos.js'
 
 const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
 const args = process.argv.slice(2)
@@ -64,7 +76,7 @@ const date = git('log', '-1', '--format=%cs', signedFull)
 const msg = `${label}: from engineering-cpi task/${label} at ${signedFull}`
 const tmp = run('mktemp', ['-d'])
 const slug = r => r.replace('/', '-')
-const moved = (r, main) => fail(`${r}: its main ${main} moved on from its base ${base[r]}; the copy brought up to date first: rebase.js ${r}`)
+const moved = (r, main, next = `the copy brought up to date first: rebase.js ${r}`) => fail(`${r}: its main ${main} moved on from its base ${base[r]}; ${next}`)
 
 // A repository's change: the diff from its base (fetched into the layer
 // from local's copy, objects only; the empty tree, held by every
@@ -99,6 +111,36 @@ const clone = r => { const at = copyOf(r); touched.push(at); return at }
 function changed (repo, sub) {
   try { return changesAgainst(baseRepo(repo, base[repo]), base[repo], sub, signedFull).length > 0 } catch (err) { fail(err.message) }
 }
+// What was written in a repository's copy committed, and pushed unless
+// dry. -> its part of the answer.
+function committed (repo, at, message) {
+  run('git', ['-C', at, 'add', '-A'])
+  run('git', ['-C', at, 'commit', '-q', '-m', message])
+  if (!dry) pushCopy(at)
+  const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
+  console.error(`${repo}: ${dry ? 'would push' : 'pushed'} ${commit}`)
+  return { repo, commit, already: false }
+}
+
+// The package's base folders at the signed-off commit, where they changed
+// from its base package's at its base: { repo, at, there(), write() },
+// there whether its copy has them already; null without a base package or a change.
+async function baseFolders () {
+  const pj = JSON.parse(git('show', `${signedFull}:${dir}/package.json`))
+  if (!pj.base) return null
+  const repo = pj.base
+  if (!base[repo]) fail(`${repo}: no base in workspace/bases.json (update.js)`)
+  const { filesOf, changes, writeChanges } = await import(`${builder}/lib/generic.js`)
+  const filesAt = (at, tree, to) => { writeTree(at, tree, to); return filesOf(to) }
+  let was
+  try { was = filesAt(baseRepo(repo, base[repo]), base[repo], `${tmp}/base`) } catch (err) { fail(err.message) }
+  const files = filesAt('.', `${signedFull}:${dir}`, `${tmp}/package`)
+  const any = d => d.added.length + d.removed.length + d.changed.length > 0
+  if (!any(changes(files, was, pj.owns))) return null
+  const at = clone(repo)
+  const now = () => changes(files, filesOf(at), pj.owns)
+  return { repo, at, there: () => !any(now()), write: () => writeChanges(at, files, now()) }
+}
 
 // The checks, before anything is pushed.
 // Each additional repository changed from its base: info only, but the code
@@ -130,18 +172,35 @@ const pkgAt = name && clone(name)
 const pkgMain = name && run('git', ['-C', pkgAt, 'rev-parse', 'HEAD'])
 const pkgDone = name && pkgMain !== pkgBase && run('git', ['-C', pkgAt, 'log', '-1', '--format=%s']).startsWith(`${label}: signoff.package, `)
 if (name && pkgMain !== pkgBase && !pkgDone) moved(name, pkgMain)
+// Its modules changed, each whole against its base.
+const modulesAt = []
+for (const m of name ? carried(name, signedFull) : []) {
+  if (!base[m]) fail(`${m}: no base in workspace/bases.json (update.js)`)
+  const sub = `${dir}/modules/${m}`
+  if (!changed(m, sub)) continue
+  const at = clone(m)
+  const main = mainOf(at)
+  if (main !== base[m] && !already(m, at, sub)) moved(m, main)
+  modulesAt.push({ repo: m, at, sub })
+}
+// Its base folders, the base package's main.
+const folders = name && await baseFolders()
+if (folders) {
+  const main = mainOf(folders.at)
+  if (main !== base[folders.repo] && !folders.there()) moved(folders.repo, main, `the package's base folders changed in the task: a merge, the task leader's`)
+}
 
-// The pushes: the additional repositories, the package last (its
-// signoff.package the end of the push).
+// The pushes: the additional repositories, the modules, the base folders,
+// the package last (its signoff.package the end of the push).
 const out = { package: name, signed: signedFull, dry, also: [] }
 for (const { repo, at, sub, coded } of alsoAt) {
-  if (applyDiff(repo, at, sub)) { out.also.push({ repo, already: true }); continue }
-  run('git', ['-C', at, 'add', '-A'])
-  run('git', ['-C', at, 'commit', '-q', '-m', coded ? msg : `${label}: info, from engineering-cpi task/${label} at ${signedFull}`])
-  if (!dry) pushCopy(at)
-  const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
-  console.error(`${repo}: ${dry ? 'would push' : 'pushed'} ${commit}`)
-  out.also.push({ repo, commit, already: false })
+  out.also.push(applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, coded ? msg : `${label}: info, from engineering-cpi task/${label} at ${signedFull}`))
+}
+if (name) out.modules = modulesAt.map(({ repo, at, sub }) => applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, msg))
+if (folders) {
+  const { repo, at, there, write } = folders
+  if (there()) out.base = { repo, already: true }
+  else { write(); out.base = committed(repo, at, msg) }
 }
 if (!name) out.pushed = null
 else if (pkgDone) out.pushed = { already: true, signoff: pkgMain }

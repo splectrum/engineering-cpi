@@ -1,6 +1,6 @@
 // Two folders compared as is (a module's copies, test.js; a carried module
 // against its repository, push.js, update.js, integrate.js; a workspace
-// package against its main, integrate.js): CPI's own walk and filter,
+// package against its signed-off commit, integrate.js): CPI's own walk and filter,
 // reading into the repositories as they are, what is not the repository's
 // left out (haiccing/base-package-builder, "Modules"): node_modules and .git
 // anywhere, what a run leaves at a module's top, a record/ or a log.
