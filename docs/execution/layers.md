@@ -19,7 +19,8 @@ interface", "Its planning, outside that rule"): the backlog's grooming;
 a task taken up, its `wip/` block, its line and the lines it pulls in
 beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
-`sources.json` (`scripts/sources-list.js`). A task open meanwhile finds
+`sources.json` (`scripts/sources-list.js`); and local's, a release's
+report, its commit and a failure's backlog line ("`task/release-<label>`"). A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
 repository (`rebase.js`, "Bases"); a patch onto a moved `main`
 never.
@@ -48,6 +49,24 @@ own `CLAUDE.md` says where to look in it.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` the layer's copy of each module the task changes.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
 
+## `task/release-<label>`
+
+A release's layer, apart from any task: what was pushed, tested in full and released.
+
+- **Why apart**: a task ends after its push, and its packages are released after its close, several tasks' in one release where it suits, overnight for one.
+- **Its form**: a branch made from `main`'s `model-release/`, its own list and log, run with the step tools as a task's layer is (`open.js --release`); told by how it was opened, not by its name.
+- **Asked for**: a "For local:" line on `main` names the label, the packages in their order and, where it matters, when (`steps.md`, "The sides").
+- **Run by local**: local opens it, runs it and closes it; the task leader follows its log.
+- **What is built**: each package at the commit its `signoff.package` names, the one its release is tagged at, an info commit after it left for the next.
+- **The full run**: integrate runs every test and judges every page, whatever package-test ran, and its report is pushed with `signoff.integration`.
+- **A package at a time**: each is integrated, then released, before the next (`base-docs-hdlc`, "Released on its own").
+- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them.
+- **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
+- **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
+- **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
+- **Its report**: local's commit on `main`, its message what was released, and the failures' backlog lines with it.
+- **Its end**: the layer is deleted by local once all is released, or, with a failure, once the task leader has read the log and asks for it.
+
 ## `agent/<run>`
 
 An API agent's run, its brief and its result, transient
@@ -57,8 +76,8 @@ An API agent's run, its brief and its result, transient
 
 `workspace/`: the packages the task works on, each copied in as is at
 `<org>/<name>` (`setup.js`), code in each and in every module it
-carries, a carried module's change going by push request to its own
-repository after release (`cpi/task/push-request`); the
+carries, a carried module's change going to its own
+repository at push ("Modules at push"); the
 additional repositories, info only, but the own
 third-party repositories, every GitHub entry of CPI's one list
 (`scripts/third-party.json`, read by `scripts/lib/info.js`), and the
@@ -71,15 +90,20 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task, and of the released builder's bundle in `sources/release/` otherwise.
 - **A builder module elsewhere**: a builder module changed in another package's copy alone is built and tested there, and does not run the pre-release.
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
-- **Passed**: a pre-release passed when its answer is ok and the package has a full report, passed, naming the content of the bundle just built.
-- **The last report removed**: the last full report is removed before the run, so a report there is this run's.
-- **Known issue**: a full report cut off while it is written stops the pre-release with a JSON error in place of its reason.
+- **What runs**: package-test runs what changed since the package's last release, in `sources/release/`: every `script` test, the unit tests of the changed modules and of those that use them, and the changed pages judged; baseline and integrate run everything.
+- **Without a release**: a package not yet released is run in full.
+- **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package keeps its last release's full report until integrate writes the new one.
+- **Passed**: a pre-release passed when its answer is ok and its run's report is there, passed, naming the content of the bundle just built.
+- **The report read too**: the report tells a judged failure from another, and the builder released before this answered ok on a run not passed.
+- **An older builder**: one that does not know a changed run runs everything, its full report read as such.
+- **The last report removed**: the run's last report is removed before it, so a report there is this run's.
+- **Known issue**: a report cut off while it is written stops the pre-release with a JSON error in place of its reason.
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
-  packages carry: its copies equal (`test.js` checks), sent by push request
-  with the first package of the task that carries it (push-request). Written by `test.js` at baseline
+  packages carry: its copies equal (`test.js` checks), pushed
+  with the first package of the task that carries it. Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, `package.json`, the third-party code below) and
@@ -104,7 +128,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
   at push.
 - **A module's own `.gitignore`** applies here too: a file a module
   tracks that its `.gitignore` matches is not committed in the layer,
-  and its push request would delete it from the module's repository.
+  and its push would delete it from the module's repository.
 - **Known issue**: a module's own `.gitignore` matching a file it tracks is not handled, no carried module having such a file yet.
 
 ## Bases
@@ -129,7 +153,8 @@ base recorded; when, the task leader's.
   `push.js`, the boundary, and `rebase.js`, never at a commit; the own
   third-party repositories' and the builder package's code allowed
   ("The workspace").
-- **The push** (push, `push.js`): each repository's change, from its base
+- **The push** (push, `push.js`): each repository's change, a changed
+  module's and the base package's among them ("Modules at push"), from its base
   to the copy at the signed-off commit, applied in local's own copy;
   each `main` at its base first, or the change there already (a rerun).
 - **A base moved on**: a repository's `main` moved from its base,
@@ -154,18 +179,19 @@ base recorded; when, the task leader's.
   moved aside first, else it stops: commits not on GitHub), a dry run
   leaving it empty again; a rerun finds the change there (`main`'s tree the copy's).
 
-## Push requests
+## Modules at push
 
-- **The push request** (push-request, `cpi/task/push-request`): each
-  changed module and the base folders, from the package's release built
-  at release, written into local's copies by the builder, each committed
-  and pushed to its `main`.
-- **A module moved on**: a module's repository moved on since the
-  package took it stops the push request, naming it.
+- **With the package**: each changed module and the package's base folders go to their own repositories at push, from the package's copy at the signed-off commit (`push.js`).
+- **Why**: each `main` then holds the same pushed state, so the next task's update finds the change.
+- **A module**: its copy is its repository as is, so its change is the whole folder against its base in `workspace/bases.json`.
+- **The base folders**: those the base package owns, compared as the builder compares them (`lib/generic.js`), the package's owned folders left alone.
+- **Moved on**: a module's or the base package's `main` moved on from its base stops the push, named, before anything is pushed.
+- **Taken before its release**: another package may take the module at its next update, before the full run.
+- **CPI's own tools**: CPI's scripts run a changed builder or logging module from `sources/code/` from the next sources update, whether released or not.
 - **A conflict**: raised by the task leader at plan, as the plan's creator, where
   a folder the package owns hides a base package's folder and a merge is
   in play (`bundle/base-diff` at file level, each flagged file compared
-  by hand); a merge task of its own, never the push request's.
+  by hand); a merge task of its own, never the push's.
 
 ## Cloud and local
 

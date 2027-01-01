@@ -105,10 +105,13 @@ that ran its last line, or the one it was handed to; the other writes
 nothing, and a layer diverged from its remote, or a push refused, stops
 a run, nothing merged, never forced.
 
-- **Local's run, push to ripple**: each step a dry run first where it
-  has one, each package in the plan's order; its report the log, each
+- **Local's run, push**: a dry run first, each package in the plan's order; its report the log, each
   step's line its outcome in words, not only hashes, and its commits;
   the layer pushed, it and the `wip/` block kept, handed over to cloud.
+- **A release**: apart from the task, asked for by the same line once the
+  task's packages are pushed, "For local: release `<org>/<package>`, ...
+  as `task/release-<label>`.", its list `model-release/steps.md`
+  (`layers.md`, "`task/release-<label>`").
 - **The digest**, cloud, before close, while the layer is there
   (`digest.md`); its `done` and its commit line, the log's end ("The
   log"), the handover to local.
@@ -274,7 +277,7 @@ and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
 own packages only: another package's copies come to their modules at
-its next task's update; the ripple notes the packages carrying a
+its next task's update; a release's ripple notes the packages carrying a
 changed module, nothing more.
 
 ## Commit points
@@ -289,7 +292,7 @@ start), the lines it closes.
   the items (in the task's copy, one after each item's line),
   closing-review, digest (the log's end, the handover to local for
   close: "The log"), and the last line on a side before a side change
-  (ripple; the handover, "The sides"); its side that line's.
+  (push; the handover, "The sides"); its side that line's.
 - **Added or removed by the task leader**, in the task's copy: at plan,
   reviewed at plan-review, and with a route's lines ("Plan resets"); the
   sequence the task leader's, no tool's.

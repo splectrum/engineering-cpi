@@ -25,7 +25,7 @@ to this folder; some also run on API credits, by local
 - `refresher.md`: CPI's sources and tools brought up to date at a grooming session's start, and tested; finished before a task is created.
 - `task-creator.md`: the next task created once grooming is done and the refresher has finished: the backlog's first entry taken up and its layer opened.
 - `dispatcher.md`: the local session; each run of local lines given to an agent, its profile and model by the lines, an API agent run by its script, and each checked.
-- `local.md`: a task's release lines, push to ripple; no decision.
+- `local.md`: a task's push and a release, from its open to its close; no decision.
 - `local-close.md`: a task's closing lines, main-update-merge and close, an API agent's branch deleted, and local's waiting entries.
 - `local-upkeep.md`: `sources/` pruned and refreshed, and Codeberg brought up to date.
 - `plan-reviewer.md`: a task's plan and step list reviewed cold, rule by rule, both sides reported.

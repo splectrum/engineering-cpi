@@ -10,8 +10,8 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 
 | Lines | Profile | Model |
 |---|---|---|
-| push, integrate, release, push-request, ripple and their commit line | `local.md` | Opus |
-| main-update-merge, close, `wip/`'s "Waiting" entries | `local-close.md` | Sonnet |
+| a task's push and its commit line; a release, every line of `task/release-<label>` | `local.md` | Opus |
+| a task's main-update-merge and close, a held release layer's close, `wip/`'s "Waiting" entries | `local-close.md` | Sonnet |
 | `sources/` prune and refresh, the Codeberg pass | `local-upkeep.md` | Sonnet |
 | an API agent (`docs/execution/api-agents.md`) | none: the dispatcher runs `scripts/agent.js` itself | the brief's profile's |
 | an API agent's branch to delete | `local-close.md` | Sonnet |
