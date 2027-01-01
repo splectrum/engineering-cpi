@@ -189,9 +189,9 @@ base recorded; when, the task leader's.
 - **Why**: each `main` then holds the same pushed state, so the next task's update finds the change.
 - **A module**: its copy is its repository as is, so its change is the whole folder against its base in `workspace/bases.json`.
 - **The base folders**: those the base package owns, compared as the builder compares them (`lib/generic.js`), the package's owned folders left alone.
-- **A file's exec bit**: a change of it is a change, pushed with the rest.
+- **A file's exec bit**: a change of it is a change, pushed with the rest; a base folder's from the released builder that compares it on.
 - **Moved on**: a module's or the base package's `main` moved on from its base stops the push, named, before anything is pushed.
-- **Corrected after its push**: a package, a module or an additional repository changed again once pushed, or put back to its base, stops the push, named, never taken as there already; brought to its `main` by hand, the task leader's.
+- **Corrected after its push**: a package, a module, a base package's folders or an additional repository changed again once pushed, or put back to its base, stops the push, named, never taken as there already; brought to its `main` by hand, the task leader's.
 - **A module brought up**: `rebase.js` brings its `main`'s change into the package's copy, never `update.js`, which would replace the task's change; then package-test and closing-review again.
 - **A base package moved on**: where its folders changed in the task, a merge, the task leader's.
 - **Taken before its release**: another package may take the module at its next update, before the full run.
