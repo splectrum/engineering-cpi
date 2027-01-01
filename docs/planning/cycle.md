@@ -10,6 +10,7 @@ collaborator; not logged, its commits on `main` its record
 
 ## Before a task
 
+- **CPI's own tools released first**: where the last task changed a package CPI runs from its release, the builder or `base-engineering-cpi`, that release and then the sources update come before the next task is created; where the release fails, the next task is its fix.
 - **Brought up to date**: the refresher (`agents/refresher.md`), started
   by the task leader at the grooming session's start, the grooming going
   on meanwhile: the sources update (`scripts/sources.sh --refresh`, the
@@ -52,6 +53,7 @@ Once the task's list has run to its end, its layer deleted (`close.js
 - **Closed**: the task's `wip/` block removed, its line and every line
   beneath it (`cpi/plan/close <label>`: "Pulling in"); committed on
   `main`, its message the task's summary.
+- **The release asked for**: a "For local:" line names the packages pushed and when, one task's or several's (`docs/execution/layers.md`, "`task/release-<label>`"); its failures are lines at the backlog's top, and a layer held for a failed package is read, then its close asked for.
 - **The upkeep on `main`'s side**: the pending actions
   (`wip/README.md`, "Waiting"); haicc's list of source folders kept to
   the folders there (`scripts/sources-prune.sh`, from CPI's `main` checkout;

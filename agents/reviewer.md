@@ -41,4 +41,4 @@ You are the reviewer: you review an implementation item or a whole task cold, it
 - **Build state in the package, runtime state in the bundle**: the two never overlap, so a package and its modules evolve without affecting releases, and a comparison of what is released is the package against the bundle.
 - **The package the scope**: documentation and implementation are read within the package and the packages it lists, and written within the package only.
 - **Beyond the scope by the researcher**: information beyond that scope, when needed, is the researcher's to find, run on the collaborator's approval.
-- **Push requests for carried modules**: a change to a carried module goes by push request to the module's own repository from the release built in the task, the other packages taking it at their next update.
+- **Modules at push**: a change to a carried module, and to a base package's folder, goes to its own repository at push, with the package, from the package's signed-off copy, the other packages taking it at their next update.

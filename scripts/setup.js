@@ -5,6 +5,13 @@
 // each, in the plan's order. Run again: its modules/node_modules/
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.
+// --release, in a release's layer: the package at the commit its main's
+// signoff.package names (the one its release is tagged at, an info commit
+// after it left for the next: docs/execution/layers.md,
+// "`task/release-<label>`"), that commit its base; one without it stopped;
+// run again, nothing done.
+// A base recorded but no copy there (a base package's, update.js having
+// recorded it): the copy taken at that base.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
 // "The flow"; the own third-party repositories and the builder package,
 // their code too: lib/info.js), copied as is but its .git and
@@ -21,10 +28,11 @@
 // package).
 // Set up at any time, its base recorded; when, the task leader's (the
 // sequence).
-//   bare <cpi>/scripts/setup.js <org>/<name> [--also [--new]]
+//   bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
 import { run, inLayer, fail } from './lib/run.js'
+import { readJson } from './lib/sources.js'
 import { bases, setBase, ALSO, packages } from './lib/layer.js'
 import { CPI } from './lib/info.js'
 import { EMPTY_TREE, mainOf } from './lib/repos.js'
@@ -32,7 +40,8 @@ import { EMPTY_TREE, mainOf } from './lib/repos.js'
 const name = process.argv.slice(2).find(a => !a.startsWith('--'))
 const also = process.argv.includes('--also')
 const fresh = process.argv.includes('--new')
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || (fresh && !also)) { console.error('bare <cpi>/scripts/setup.js <org>/<name> [--also [--new]]'); process.exit(2) }
+const release = process.argv.includes('--release')
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || (fresh && !also) || (release && also)) { console.error('bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]]'); process.exit(2) }
 inLayer()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
@@ -45,17 +54,26 @@ if (also) {
   if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: a package of the task or a module one carries, updated within the package, not --also`); process.exit(2) }
 }
 const base = bases()[name]
-if (existsSync(dir) && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
-if (also && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
+const there = existsSync(dir)
+if (there && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
+if ((also || release) && base && there) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
 const tmp = run('mktemp', ['-d'])
 if (base) {
+  // at its base; the empty tree never fetched, its copy empty
   run('git', ['init', '-q', `${tmp}/p`])
-  run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', `https://github.com/${name}`, base])
-  run('git', ['-C', `${tmp}/p`, 'checkout', '-q', 'FETCH_HEAD'])
+  if (base !== EMPTY_TREE) run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', `https://github.com/${name}`, base])
+  if (base !== EMPTY_TREE) run('git', ['-C', `${tmp}/p`, 'checkout', '-q', 'FETCH_HEAD'])
 } else run('git', ['clone', '-q', '--depth', '1', `https://github.com/${name}`, `${tmp}/p`])
-const commit = fresh ? EMPTY_TREE : mainOf(`${tmp}/p`)
-if (commit === EMPTY_TREE && !fresh) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
-if (base) {
+// A release's: at its signed-off commit.
+if (release && !base) {
+  const signed = readJson(`${tmp}/p/package.json`).signoff?.package?.commit
+  if (!signed) { run('rm', ['-rf', tmp]); fail(`${name}: no signoff.package on its main, nothing to release`) }
+  run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', 'origin', signed])
+  run('git', ['-C', `${tmp}/p`, 'checkout', '-q', signed])
+}
+const commit = base ?? (fresh ? EMPTY_TREE : mainOf(`${tmp}/p`))
+if (commit === EMPTY_TREE && !fresh && !base) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
+if (there) {
   run('rm', ['-rf', `${dir}/modules/node_modules`])
   run('cp', ['-a', `${tmp}/p/modules/node_modules`, `${dir}/modules/`])
 } else {
@@ -67,4 +85,4 @@ if (base) {
   setBase(name, commit)
 }
 run('rm', ['-rf', tmp])
-console.log(JSON.stringify({ name, also, commit, restored: Boolean(base) }))
+console.log(JSON.stringify({ name, also, commit, restored: there }))

@@ -1,0 +1,5 @@
+workspace/build/
+workspace/package.json
+workspace/node_modules
+workspace/pear-full-square/
+workspace/*/*/modules/node_modules/

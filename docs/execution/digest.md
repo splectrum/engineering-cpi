@@ -5,7 +5,7 @@ A task's digest, how it is done; why: it is among a task's outputs
 
 ## When
 
-digest, cloud, after local's run (push to ripple) and before close, the layer's
+digest, cloud, after local's push and before close, the layer's
 deletion: from the session's transcript and the layer's logs, read
 while the layer is there (`layers.md`, "The logs"). Done, its `done`
 line in the step log once the records are committed ("The two
