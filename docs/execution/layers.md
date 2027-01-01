@@ -4,8 +4,8 @@ Where a task's work lives.
 
 ## `main`
 
-The permanent state: the backlog (`backlog/`), the template
-(`model-task/`), the tasks in progress (`wip/`), the record of the work.
+The permanent state: the backlog (`backlog/`), the templates
+(`model-task/`, `model-release/`), the tasks in progress (`wip/`), the record of the work.
 
 **Task-based changes only** (from the task after `step-log`; the rule:
 `base-docs-hdlc`, "CPI's interface"), CPI's detail: a task's changes
@@ -65,6 +65,8 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
 - **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
 - **Its report**: local's commit on `main`, its message what was released, and the failures' backlog lines with it.
+- **A task open on its package**: integrate pushes a sign-off and a report to the package's `main`, so such a task finds its base moved on at push ("Bases").
+- **No digest**: what persists of its log is its report.
 - **Its end**: the layer is deleted by local once all is released, or, with a failure, once the task leader has read the log and asks for it.
 
 ## `agent/<run>`
@@ -90,8 +92,8 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task, and of the released builder's bundle in `sources/release/` otherwise.
 - **A builder module elsewhere**: a builder module changed in another package's copy alone is built and tested there, and does not run the pre-release.
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
-- **What runs**: package-test runs what changed since the package's last release, in `sources/release/`: every `script` test, the unit tests of the changed modules and of those that use them, and the changed pages judged; baseline and integrate run everything.
-- **Without a release**: a package not yet released is run in full.
+- **What runs**: baseline and package-test run what changed since the package's last release, in `sources/release/`: every `script` test, the unit tests of the changed modules and of those that use them, and the changed pages judged, a judged test whole when its record or an example changed; integrate runs everything.
+- **Without a release**: a package not yet released is run in full, its report in it.
 - **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package keeps its last release's full report until integrate writes the new one.
 - **Passed**: a pre-release passed when its answer is ok and its run's report is there, passed, naming the content of the bundle just built.
 - **The report read too**: the report tells a judged failure from another, and the builder released before this answered ok on a run not passed.
@@ -165,7 +167,7 @@ base recorded; when, the task leader's.
   again; committed at the next commit line. Found at push, a
   failure, the task leader's to resolve (`steps.md`, "A failure"): an
   additional repository's change, info, committed, then push again, its
-  `push.js` given that commit; a package's, back through package-test and
+  `push.js` given that commit; a package's or a module's, back through package-test and
   closing-review first.
 - **A new repository's request**: the task leader gives the person its name, its description, and what its first commit holds.
 - **A new repository** (created by a person, no commit yet, or to be,
@@ -186,6 +188,8 @@ base recorded; when, the task leader's.
 - **A module**: its copy is its repository as is, so its change is the whole folder against its base in `workspace/bases.json`.
 - **The base folders**: those the base package owns, compared as the builder compares them (`lib/generic.js`), the package's owned folders left alone.
 - **Moved on**: a module's or the base package's `main` moved on from its base stops the push, named, before anything is pushed.
+- **A module brought up**: `rebase.js` brings its `main`'s change into the package's copy, never `update.js`, which would replace the task's change; then package-test and closing-review again.
+- **A base package moved on**: where its folders changed in the task, a merge, the task leader's.
 - **Taken before its release**: another package may take the module at its next update, before the full run.
 - **CPI's own tools**: CPI's scripts run a changed builder or logging module from `sources/code/` from the next sources update, whether released or not.
 - **A conflict**: raised by the task leader at plan, as the plan's creator, where

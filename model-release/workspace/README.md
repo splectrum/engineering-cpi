@@ -1,7 +1,6 @@
 # workspace/
 
-The task's package at `<org>/<name>`, its additional repositories at
-`also/<org>/<name>`, each copied in as is, and `bases.json`, each one's
-base; `tombstones/` where the task deletes a module's file. Its rules:
-`engineering-cpi`'s `docs/execution/layers.md`, "The workspace" and
-"Bases".
+The release's packages at `<org>/<name>`, each copied in at its
+signed-off commit, and `bases.json`, that commit each one's base. Its
+rules: `engineering-cpi`'s `docs/execution/layers.md`,
+"`task/release-<label>`" and "The workspace".

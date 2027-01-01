@@ -1,6 +1,6 @@
 # Steps
 
-A release's step list, a line a step: in the template the two lines of a package written once, `<package>` in its place; in the release's copy written at open for each package given, in their order. The line's format and how the list runs: `engineering-cpi`'s `docs/execution/steps.md`.
+A release's step list, a line a step: in the template the two lines of a package and the commit line after them written once, `<package>` in its place; in the release's copy written at open for each package given, in their order. The line's format and how the list runs: `engineering-cpi`'s `docs/execution/steps.md`.
 
 - 1. [A local] open: `task/release-<label>`, the model copied in, each package's lines written (`open.js --release`)
 - 2. [A local] setup: each package, at the commit its `signoff.package` names, into `workspace/` (`setup.js --release`)
@@ -8,10 +8,10 @@ A release's step list, a line a step: in the template the two lines of a package
 - 3. [A local] integrate-<package>: `<org>/<package>`, its full run, every test and every page judged, and the packages that include it deployed and tested; `--dry-run` first, then the run (`integrate.js`)
 - 4. [A local] release-<package>: `<org>/<package>`, just after its integrate; `--dry-run` first, then the run (`publish.js`)
 - [A local] commit: the layer committed and pushed (`commit.js`)
-- 5. [A local] ripple: the packages carrying a module changed since the release before noted
-- 6. [A local] report: on `main`, what was released, a commit's message, and each failure a line at the backlog's top
+- 5. [A local] ripple: the packages carrying a module changed since the release before noted (local)
+- 6. [A local] report: on `main`, what was released, a commit's message, and each failure's line at the backlog's top checked there (local)
 - [A local] commit: the layer committed and pushed (`commit.js`)
-- [A local] close: the layer branch deleted, `task/release-<label>`; held, when a package failed, until the task leader has read the log and a "For local:" line asks for it; not logged (`close.js`)
+- [A local] close: the layer branch deleted, `task/release-<label>`; held, when a package failed, until the task leader has read the log and a "For local:" line asks for it; not logged (`close.js release-<label>`)
 
 ## Notes
 

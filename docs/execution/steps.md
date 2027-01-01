@@ -108,8 +108,8 @@ a run, nothing merged, never forced.
 - **Local's run, push**: a dry run first, each package in the plan's order; its report the log, each
   step's line its outcome in words, not only hashes, and its commits;
   the layer pushed, it and the `wip/` block kept, handed over to cloud.
-- **A release**: apart from the task, asked for by the same line once the
-  task's packages are pushed, "For local: release `<org>/<package>`, ...
+- **A release**: apart from the task, asked for by the same line after
+  the task's close, "For local: release `<org>/<package>`, ...
   as `task/release-<label>`.", its list `model-release/steps.md`
   (`layers.md`, "`task/release-<label>`").
 - **The digest**, cloud, before close, while the layer is there
