@@ -285,7 +285,9 @@ under way may be another's.
 update and baseline deal with what has moved on before the items:
 each package's modules and its base folders brought in from
 sources as is, before test, its baseline tested; what fails there is
-a task of its own, done first; this one waits. The third-party code
+a task of its own, done first; this one waits. A package not yet on the
+new builder, `haiccing/base-package-builder` its base, is brought onto it
+in its update line, before its baseline. The third-party code
 and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
