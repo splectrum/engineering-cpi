@@ -54,10 +54,15 @@
 // package last; mod-a, unchanged, left alone; again, all there. base-b's
 // dry run then: the shared module there already, every copy back; mod-b's
 // main moved on, stopped, named, nothing pushed, brought up by rebase.js,
-// pushed; rebase.js on the shared module, both packages' copies, one
+// pushed, broken off after the modules by an origin refusing the package,
+// the module corrected then, stopped, named, a file changed or one taken
+// away, and run again; again with its main moved on, this copy in it;
+// rebase.js on the shared module, both packages' copies, one
 // conflicting, nothing written in either. base-c's base folders changed:
 // the dry run; its base package moved on, stopped, a merge; pushed before
-// the package, the folder it owns left alone; again, there. integrate.js
+// the package, the folder it owns left alone; again, there; without its
+// signoff refused, nothing pushed; corrected after its push, stopped,
+// named. integrate.js
 // base-a after its push, no sources.sh: its main the pushed commit, from
 // local's own copy; first a pre-release not passed, the stand-in told to,
 // stopping it, said, nothing signed off; a workspace change not pushed
@@ -118,10 +123,12 @@ const BUILDER = {
 // changed run's report beside the bundle, what was left out said; its
 // bare-fs these scripts' own.
 const RELEASED = `import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'file://${SCRIPTS}/node_modules/bare-fs/index.js'
+import Bundle from 'file://${SCRIPTS}/node_modules/bare-bundle/index.js'
 const [target, pkg, ...flags] = Bare.argv.slice(2)
 const manifest = flags.find(f => f.startsWith('--out=')).slice('--out='.length) + '/haiccing/manifest.json'
 const built = JSON.parse(readFileSync(manifest, 'utf8'))
-built.packages['haiccing/' + pkg.split('/').at(-1)] = { content: 'stand-in' }
+const file = 'haiccing/' + pkg.split('/').at(-1) + '.bundle'
+built.packages['haiccing/' + pkg.split('/').at(-1)] = { file, content: 'stand-in' }
 writeFileSync(manifest, JSON.stringify(built))
 const mode = existsSync('${root}/mode') ? readFileSync('${root}/mode', 'utf8') : 'passed'
 const ok = ['passed', 'changed'].includes(mode)
@@ -133,6 +140,10 @@ if (mode !== 'no report') {
     ? { unit: 'base-a/atomic/rules/what', ok, tests: { passed: 0, total: 1 }, asserts: { passed: 0, total: 1 }, failures: [{ test: 'README.md', asserts: [{ message: 'what: it retells the code', actual: null, expected: null }] }] }
     : { unit: 'stand-in', ok, tests: { passed: ok ? 1 : 0, total: 1 }, asserts: { passed: 2, total: 2 } }
   writeFileSync(at + '.json', JSON.stringify({ ok, content: 'stand-in', units: [unit] }))
+  const b = new Bundle()
+  b.write('/main.js', '', { main: true })
+  if (mode !== 'changed') b.write('/test-reports/full/full.json', readFileSync(at + '.json'))
+  writeFileSync(manifest.slice(0, -'haiccing/manifest.json'.length) + file, b.toBuffer())
 }
 console.log(JSON.stringify({ target, ok: true, message: 'Pre-released: 1 package, ' + mode + '.' + (mode === 'changed' ? '\\nLeft out: x' : ''), attachments: [] }))
 `
@@ -487,8 +498,40 @@ try {
   git(layer, 'add', '-A')
   git(layer, 'commit', '-q', '-m', 'In push: brought up')
   pushed()
-  r = ok('push.js base-b', bare(layer, 'push.js', 'haiccing/base-b', git(layer, 'rev-parse', 'HEAD')))
-  eq('base-b pushed: mod-b, then the package', [r.json?.modules?.map(a => [a.repo, a.already]), pushed(), git(root, '--git-dir', `${root}/origins/pear-full-square/mod-b`, 'rev-parse', 'main^{tree}')], [[['pear-full-square/mod-b', false]], ['pear-full-square/mod-b', 'haiccing/base-b'], git(layer, 'rev-parse', `HEAD:workspace/haiccing/base-b/modules/pear-full-square/mod-b`)])
+  // broken off after the modules, the package's push refused; its module
+  // corrected then: a file changed, or one it added taken away again (the
+  // rest of its change there), stopped, named, no rebase.js; undone, run
+  // again: the module there already, the package pushed.
+  const bSigned = git(layer, 'rev-parse', 'HEAD')
+  const refusing = `${root}/origins/haiccing/base-b/hooks/pre-receive`
+  write(`${root}/origins/haiccing/base-b`, { 'hooks/pre-receive': '#!/bin/sh\nexit 1\n' })
+  sh(root, 'chmod', ['+x', refusing])
+  r = bare(layer, 'push.js', 'haiccing/base-b', bSigned)
+  eq('a push broken off after the modules: stopped, mod-b pushed, the package\'s copy back', [r.status, pushed(), copiesOf()[2]], [1, ['pear-full-square/mod-b'], ['', true]])
+  rmSync(refusing)
+  const PUSHED_B = head('pear-full-square/mod-b')
+  const corrected = (commit, edit) => { edit(); git(layer, 'add', '-A'); git(layer, 'commit', '-q', '-m', commit); return git(layer, 'rev-parse', 'HEAD') }
+  for (const [what, file, edit] of [
+    ['a file changed', 'index.js', () => write(modB, { 'index.js': 'export default 2\n' })],
+    ['a file it added taken away', 'package.json', () => rmSync(`${modB}/package.json`)]
+  ]) {
+    r = bare(layer, 'push.js', 'haiccing/base-b', corrected(`mod-b corrected, ${what}`, edit))
+    eq(`a module corrected after its push, ${what}: stopped, nothing pushed, no rebase.js`, [r.status, r.out, pushed(), r.err.includes('rebase.js')], [1, '', [], false])
+    has(`a module corrected after its push, ${what}: said`, r.err, `pear-full-square/mod-b: corrected after its push, its main holding this task's ${PUSHED_B}, the copy changed since (${file})`)
+    corrected('undone', () => git(layer, 'checkout', '-q', bSigned, '--', 'workspace/haiccing/base-b'))
+  }
+  r = ok('push.js base-b', bare(layer, 'push.js', 'haiccing/base-b', bSigned))
+  eq('base-b run again: mod-b there, then the package', [r.json?.modules?.map(a => [a.repo, a.already]), pushed(), git(root, '--git-dir', `${root}/origins/pear-full-square/mod-b`, 'rev-parse', 'main^{tree}')], [[['pear-full-square/mod-b', true]], ['haiccing/base-b'], git(layer, 'rev-parse', `HEAD:workspace/haiccing/base-b/modules/pear-full-square/mod-b`)])
+
+  // mod-b moved on by another after the push, this copy in it: there already.
+  git(modBWork, 'pull', '-q', `${root}/origins/pear-full-square/mod-b`, 'main')
+  write(modBWork, { 'NOTES.md': '# Notes\n' })
+  git(modBWork, 'add', '-A')
+  git(modBWork, 'commit', '-q', '-m', 'another\'s')
+  git(modBWork, 'push', '-q', `${root}/origins/pear-full-square/mod-b`, 'main')
+  pushed()
+  r = ok('push.js base-b again', bare(layer, 'push.js', 'haiccing/base-b', bSigned))
+  eq('base-b again, mod-b moved on with this copy in it: all there', [r.json?.modules, r.json?.pushed?.already, pushed()], [[{ repo: 'pear-full-square/mod-b', already: true }], true, []])
 
   // base-c: its base folders changed in the task, a file changed, one
   // added, one removed; the folder it owns, in its base too, and its root's
@@ -501,6 +544,12 @@ try {
   git(layer, 'commit', '-q', '-m', 'base-c changed')
   const cSigned = git(layer, 'rev-parse', 'HEAD')
   const rootMain = head(ROOT)
+  // without its signoff: refused with the checks, nothing pushed.
+  const cJson = read(`${c}/package.json`)
+  r = bare(layer, 'push.js', 'haiccing/base-c', corrected('base-c without its signoff', () => write(c, { 'package.json': JSON.stringify({ ...JSON.parse(cJson), signoff: undefined }, null, 2) + '\n' })))
+  eq('a package without its signoff: refused, nothing pushed', [r.status, r.out, pushed()], [1, '', []])
+  has('a package without its signoff, said', r.err, 'haiccing/base-c: its package.json has no signoff.package to write')
+  corrected('its signoff back', () => write(c, { 'package.json': cJson }))
   r = ok('push.js base-c --dry-run', bare(layer, 'push.js', 'haiccing/base-c', cSigned, '--dry-run'))
   eq('base-c in the dry run: its base package, nothing pushed, its copy back', [[r.json?.base?.repo, r.json?.base?.already], r.json?.modules, pushed(), git(`${root}/tree/${ROOT}`, 'rev-parse', 'HEAD'), git(`${root}/tree/${ROOT}`, 'status', '--porcelain')], [[ROOT, false], [], [], rootMain, ''])
   git(rootWork, 'commit', '-q', '--allow-empty', '-m', 'moved on again')
@@ -518,6 +567,14 @@ try {
   eq('the base package: its folders the package\'s, what the package owns and its root\'s files its own', [rootOf('diff', '--name-status', rootMain, 'main').split('\n'), rootOf('show', 'main:docs/guide.md'), rootOf('show', 'main:own/base.md'), rootOf('show', 'main:README.md')], [['M\tdocs/guide.md', 'A\tdocs/more.md', 'D\tlib/x.js', 'A\tlib/y.js'], '# Guide, by the task', 'the base\'s own', '# base-root'])
   r = ok('push.js base-c again', bare(layer, 'push.js', 'haiccing/base-c', cSigned))
   eq('base-c again: there already, nothing pushed', [r.json?.base, r.json?.pushed?.already, pushed()], [{ repo: ROOT, already: true }, true, []])
+  // corrected after its push: a page changed, or one it added taken away.
+  const PUSHED_C = git(root, '--git-dir', `${root}/origins/haiccing/base-c`, 'rev-parse', 'main^')
+  for (const [file, edit] of [['README.md', () => write(c, { 'README.md': '# base-c, corrected\n' })], ['docs/more.md', () => rmSync(`${c}/docs/more.md`)]]) {
+    r = bare(layer, 'push.js', 'haiccing/base-c', corrected('base-c corrected', edit))
+    eq(`the package corrected after its push, ${file}: stopped, nothing pushed`, [r.status, r.out, pushed()], [1, '', []])
+    if (!/haiccing\/base-c: corrected after its push, its main holding this task's [0-9a-f]{40}\^?, the copy changed since/.test(r.err) || !r.err.includes(PUSHED_C) || !r.err.includes(`(${file})`)) fail(`the package corrected after its push, ${file}, said: ${r.err}`)
+    corrected('undone', () => git(layer, 'checkout', '-q', cSigned, '--', 'workspace/haiccing/base-c'))
+  }
 
   // lib/repos.js on a repository with no commit: a child script takes its
   // empty clone (copyOf), commits in it, then exits.

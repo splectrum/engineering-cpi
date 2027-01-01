@@ -11,7 +11,7 @@
 // two and a commit line after them, the packages in the order given, no
 // placeholder of a package left; the layer's files the template's, its log
 // empty. open.js --release refused: no package, one given twice, one not
-// <org>/<package>, a malformed label; a label starting release- without the
+// haiccing's, a malformed label; a label starting release- without the
 // flag a task's, from model-task/, packages without the flag refused.
 // setup.js --release: both packages, each at its signed-off commit, its
 // base, a later info commit left out; again nothing; one without a sign-off
@@ -64,13 +64,13 @@ const json = f => JSON.parse(read(f))
 // full report and answer: passed, functional (a script's unit) or judged (a
 // judged unit's two pages, one with no verdict).
 const RELEASED = `import { readFileSync, writeFileSync, mkdirSync } from 'file://${SCRIPTS}/node_modules/bare-fs/index.js'
+import Bundle from 'file://${SCRIPTS}/node_modules/bare-bundle/index.js'
 const [target, pkg, ...flags] = Bare.argv.slice(2)
 const name = pkg.split('/').at(-1)
 const out = flags.find(f => f.startsWith('--out=')).slice('--out='.length)
 const mode = readFileSync('${root}/mode-' + name, 'utf8')
 const built = JSON.parse(readFileSync(out + '/haiccing/manifest.json', 'utf8'))
 built.packages['haiccing/' + name] = { file: 'haiccing/' + name + '.bundle', content: name + '-built', addons: [] }
-writeFileSync(out + '/haiccing/' + name + '.bundle', name)
 writeFileSync(out + '/haiccing/manifest.json', JSON.stringify(built))
 const ok = mode === 'passed'
 const n = { passed: ok ? 1 : 0, total: 1 }
@@ -80,6 +80,10 @@ const unit = mode === 'judged'
   : { unit: 'x/atomic/code/rules', failures: ok ? [] : [failure('rules', 'a function not named')] }
 mkdirSync(pkg + '/test-reports/full', { recursive: true })
 writeFileSync(pkg + '/test-reports/full/full.json', JSON.stringify({ ok, content: name + '-built', units: [{ ok, tests: n, asserts: n, ...unit }] }))
+const b = new Bundle()
+b.write('/main.js', name, { main: true })
+b.write('/test-reports/full/full.json', readFileSync(pkg + '/test-reports/full/full.json'))
+writeFileSync(out + '/haiccing/' + name + '.bundle', b.toBuffer())
 console.log(JSON.stringify({ target, ok, message: 'Pre-released: 1 package, ' + mode + '.', attachments: [] }))
 Bare.exit(ok ? 0 : 1)
 `
@@ -156,7 +160,7 @@ try {
   const ok = (what, r) => { if (r.status !== 0) fail(`${what}: exit ${r.status}, ${r.err || r.out}`); return r }
 
   // open.js --release.
-  for (const args of [['--release', 'x'], ['--release', 'x', A, A], ['--release', 'x', 'base-a'], ['--release', 'Bad_Label', A], ['x', A], ['--release']]) eq(`open.js ${args.join(' ')}: refused`, bare(main, 'open.js', ...args).status, 2)
+  for (const args of [['--release', 'x'], ['--release', 'x', A, A], ['--release', 'x', 'base-a'], ['--release', 'x', A, 'splectrum/base-d'], ['--release', 'Bad_Label', A], ['x', A], ['--release']]) eq(`open.js ${args.join(' ')}: refused`, bare(main, 'open.js', ...args).status, 2)
   eq('refused: nothing pushed', branches(), ['main'])
   eq('a label starting release-, no flag: a task\'s', [ok('open.js release-y', bare(main, 'open.js', 'release-y')).json?.branch, mainOf(CPI, 'show', 'task/release-y:steps.md')], ['task/release-y', read(`${main}/model-task/steps.md`).trim()])
   eq('open.js --release, its branch', ok('open.js --release', bare(main, 'open.js', '--release', 'x', B, A)).json?.branch, 'task/release-x')

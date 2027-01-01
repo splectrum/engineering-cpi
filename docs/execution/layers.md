@@ -100,6 +100,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The report read too**: the report tells a judged failure from another, and the builder released before this answered ok on a run not passed.
 - **An older builder**: one that does not know a changed run runs everything, its full report read as such.
 - **The last report removed**: the run's last report is removed before it, so a report there is this run's.
+- **Known issue**: a builder released before `--changed` takes the package's last full report away as it starts, so its run broken off leaves none; the report is put back by git.
 - **A report cut off**: one cut off while it is written is no report, the run broken off.
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
@@ -190,6 +191,8 @@ base recorded; when, the task leader's.
 - **The base folders**: those the base package owns, compared as the builder compares them (`lib/generic.js`), the package's owned folders left alone.
 - **Moved on**: a module's or the base package's `main` moved on from its base stops the push, named, before anything is pushed.
 - **Corrected after its push**: a package or a module changed again once pushed stops the push, named, never taken as there already; brought to its `main` by hand, the task leader's.
+- **Known issue**: a module put back to its base after a push broken off past the modules counts as unchanged, its pushed change left on its `main`, nothing said.
+- **Known issue**: an additional repository's change partly taken back after its push is read as there already.
 - **A module brought up**: `rebase.js` brings its `main`'s change into the package's copy, never `update.js`, which would replace the task's change; then package-test and closing-review again.
 - **A base package moved on**: where its folders changed in the task, a merge, the task leader's.
 - **Taken before its release**: another package may take the module at its next update, before the full run.

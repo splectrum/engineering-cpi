@@ -21,23 +21,27 @@
 // What runs: in full, or, with changed, what changed since the package's
 // last release in sources/release/ (package/test's --changed), its report
 // then in build/, reports/<org>/<package>/test-reports/changed/, never in
-// the package, whose last release's full report stays; a package without a
+// the package, whose last full report is left where it is, so a run killed
+// loses nothing; a package without a
 // release, and a builder that does not know --changed, run in full, the
 // report in the package and read as such (run: 'changed' or 'full').
-// The outcome (preRelease): the run's last report removed first, so one
-// there is this run's (in a changed run the package's full report put back
-// where the run wrote none). Passed, all four: a report there, naming the
-// content of the bundle just built (build/'s manifest), its ok, the
-// builder's answer ok; the answer alone does not tell (the builder released
-// before, ok on a run not passed). Otherwise why says which: refused or
-// broken off, no report written; not passed, each with the answer.
-// Known issue: a report cut off while it is written stops the script with
-// a JSON error in place of its reason (docs/execution/layers.md).
+// The outcome (preRelease): a report there is this run's: a full run's last
+// one, and the last changed one, removed first; in a changed run a full
+// report this run's when its bytes are not the last one's. One that does not
+// read, cut off while it was written, is none. Passed, all four: a report
+// there, naming the content of the bundle just built (build/'s manifest),
+// its ok, the builder's answer ok; the answer alone does not tell (the
+// builder released before, ok on a run not passed). Otherwise why says
+// which: refused or broken off, no report written; not passed, each with
+// the answer.
 // A failure told by its test (judgedIn): one of a test judged by an agent,
 // its unit's record in the package, test/<unit>.json, naming a handler
 // .../byAgent, each failed test of it ended with its result; every other
 // functional: another handler's, a unit or a test that ended with no
-// result, a run broken off, its report with no failed unit.
+// result, a run broken off, its report with no failed unit. Released as
+// tested (judgedOf): judged failures let a package through only when its
+// bundle in build/ holds that very report, its content the same; a
+// pre-release refused after its report was written is functional.
 // The root, the workspace (workspaceRoot): every module of sources/code/'s
 // root copied to workspace/pear-full-square/ (a module the package comes to
 // need found there), each the package carries the package's copy alone (the
@@ -64,7 +68,10 @@
 //     the bundle's, report the run's report as data, null when none was
 //     written, said the builder's answer's message, null when it gave
 //     none, why null when passed; judged where judged failures alone kept
-//     it from passing, judgedIn's list, else null
+//     a full run from passing, judgedOf's list, else null
+//   judgedOf(work, name, report) -> judgedIn's list, null too when the
+//     package's bundle in build/ is not released as tested; report the
+//     package's full report
 //   judgedIn(pkg, report) -> [{ page, why, verdict }, ...], a not passed
 //     report's failures, a page each (an example of the rule by its name),
 //     when every one is a judged test's, verdict false where the agent gave
@@ -72,12 +79,13 @@
 import process from 'bare-process'
 import { writeFileSync, readFileSync, existsSync, symlinkSync, readdirSync, lstatSync, readlinkSync, unlinkSync, renameSync } from 'bare-fs'
 import { run, read, fail } from './run.js'
-import { sources, readJson, entriesOf } from './sources.js'
+import { sources, readJson, entriesOf, bundleOf } from './sources.js'
 import { carried as carriedBy, packages } from './layer.js'
 import { packedCopy, readList, githubOf } from './third-party.js'
 
 const release = `${sources}/release`
 const BUILDER = 'haiccing/base-package-builder'
+const FULL = 'test-reports/full/full'
 
 export function seedBuild (build, org, packages) {
   const released = entriesOf(release, org)
@@ -179,23 +187,29 @@ function builderOf (work) {
   return `${work}/${BUILDER}/main.js`
 }
 
+// A file's bytes, null where it is not.
+const bytesOf = f => existsSync(f) ? readFileSync(f) : null
+// A report's bytes as data, null where there are none, or cut off.
+// catch: a report that does not read: none
+const reportIn = bytes => { try { return bytes && JSON.parse(bytes.toString()) } catch { return null } }
+
 export function preRelease (work, name, { changed = false } = {}) {
+  const [org] = name.split('/')
   const pkg = `${work}/${name}`
-  const full = `${pkg}/test-reports/full/full`
+  const full = `${pkg}/${FULL}`
   const reports = `${work}/build/reports/${name}`
   const builder = builderOf(work)
   const top = workspaceRoot(name)
-  const last = [`${full}.json`, `${full}.md`].filter(f => existsSync(f)).map(f => [f, readFileSync(f)])
-  run('rm', ['-rf', ...last.map(([f]) => f), reports])
+  run('rm', ['-rf', reports, ...(changed ? [] : [`${full}.json`, `${full}.md`])])
+  const last = bytesOf(`${full}.json`)
   const answer = request(builder, 'package/test', pkg, `--out=${work}/build`, `--root=${top}`, '--force', ...(changed ? [`--changed=${release}`] : []))
-  const content = readJson(`${work}/build/${name.split('/')[0]}/manifest.json`).packages[name]?.content ?? null
-  // the changed run's report, or the full one's, whichever was written
-  const ran = changed && !existsSync(`${full}.json`) ? 'changed' : 'full'
-  const at = ran === 'changed' ? `${reports}/test-reports/changed/changed.json` : `${full}.json`
-  const report = existsSync(at) ? readJson(at) : null
-  if (ran === 'changed') for (const [f, bytes] of last) { run('mkdir', ['-p', f.slice(0, f.lastIndexOf('/'))]); writeFileSync(f, bytes) }
+  const content = readJson(`${work}/build/${org}/manifest.json`).packages[name]?.content ?? null
+  // the full run's report, where this run wrote one; else the changed one's
+  const wrote = bytesOf(`${full}.json`)
+  const ran = changed && (!wrote || last?.equals(wrote)) ? 'changed' : 'full'
+  const report = reportIn(ran === 'full' ? wrote : bytesOf(`${reports}/test-reports/changed/changed.json`))
   const why = whyNot(answer, report, content)
-  const judged = why !== null && answer && report?.content === content && !report.ok ? judgedIn(pkg, report) : null
+  const judged = why !== null && answer && report && !report.ok && ran === 'full' ? judgedOf(work, name, report) : null
   return { package: name, ok: why === null, run: ran, content, report, judged, said: answer?.message ?? null, why }
 }
 
@@ -209,8 +223,8 @@ function whyNot (answer, report, content) {
 }
 
 // A judged test's failure: each of its failed tests, ended with its result,
-// its assert the agent's verdict, or its message saying there was none.
-const NO_VERDICT = /^(?:[\w-]+: )?(?:\S+\.md: )?no verdict\b/
+// its assert the agent's verdict, or, in by-agent's form, <rule>: no
+// verdict: <why>, an example's name after the rule, that there was none.
 const byAgent = (pkg, unit) => existsSync(`${pkg}/test/${unit}.json`) && readJson(`${pkg}/test/${unit}.json`).handler.endsWith('/byAgent')
 const ended = u => u.tests && u.failures?.length > 0 && u.failures.every(f => !f.died && f.asserts?.length > 0)
 export function judgedIn (pkg, report) {
@@ -218,6 +232,17 @@ export function judgedIn (pkg, report) {
   if (!failed.length || !failed.every(u => byAgent(pkg, u.unit) && ended(u))) return null
   return failed.flatMap(u => u.failures.map(f => {
     const said = f.asserts.map(a => a.message)
-    return { page: f.test, why: said.join('; '), verdict: !said.some(m => NO_VERDICT.test(m)) }
+    const example = /^example (.+)$/.exec(f.test)?.[1]
+    const none = `${u.unit.split('/').at(-1)}: ${example ? `${example}: ` : ''}no verdict:`
+    return { page: f.test, why: said.join('; '), verdict: !said.some(m => m.startsWith(none)) }
   }))
+}
+
+export function judgedOf (work, name, report) {
+  const entry = entriesOf(`${work}/build`, name.split('/')[0])[name]
+  if (entry?.content !== report.content) return null
+  const key = `/${FULL}.json`
+  const bundle = bundleOf(`${work}/build`, entry)
+  if (!bundle.exists(key) || !bundle.read(key).equals(readFileSync(`${work}/${name}/${FULL}.json`))) return null
+  return judgedIn(`${work}/${name}`, report)
 }

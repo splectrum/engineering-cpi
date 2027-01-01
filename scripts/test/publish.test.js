@@ -22,12 +22,14 @@
 // current, refused, one with a functional failure too; its release on its own repository, r-<signed-off
 // commit, 7>, its entry with that commit, its bundle and addons; again,
 // there. With judged failures alone, before it: its dry run naming them,
-// released, its notes each page and why, one with no verdict apart. No sources.sh run (a stand-in recording a call). Every temporary
+// released, its notes each page and why, a rule's example and one with no verdict
+// each apart; the build not holding that report, refused. No sources.sh run (a stand-in recording a call). Every temporary
 // folder removed. Exit 0 passed, 1 not, each failure a line.
 //   bare test/publish.test.js   (from scripts/; CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
 import { writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync, mkdirSync, readdirSync, symlinkSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
+import Bundle from 'bare-bundle'
 import { SCRIPTS, BUILDER } from './cpi.js'
 
 const failures = []
@@ -219,17 +221,30 @@ try {
   // ones alone, released, in the notes
   const unit = (name, ...failed) => ({ unit: `base-one/atomic/rules/${name}`, ok: false, tests: { passed: 0, total: 1 }, asserts: { passed: 0, total: 1 }, failures: failed.map(([test, message]) => ({ test, asserts: [{ message, actual: null, expected: null }] })) })
   write(`${layer}/workspace/haiccing/base-one/test/base-one/atomic/rules`, { 'what.json': '{ "handler": "pear-full-square/base-package-builder-test/byAgent" }\n', 'code.json': '{ "handler": "pear-full-square/base-package-builder-test/script" }\n' })
-  const judged = unit('what', ['README.md', 'what: it retells the code'], ['docs/a.md', 'what: no verdict: no answer'])
-  const notPassed = (...units) => writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: false, content: built.content, units }))
-  notPassed(judged, unit('code', ['rules', 'no']))
+  const judged = unit('what', ['README.md', 'what: it retells the code'], ['docs/a.md', 'what: no verdict: no answer'], ['docs/b.md', 'what: no verdict is said there'], ['example bad-1.md', 'what: bad-1.md: judged to hold, breaking the rule'])
+  // the report written, the build's bundle holding it, or not
+  const plain = readFileSync(`${build}/haiccing/base-one.bundle`)
+  const notPassed = (units, held = true) => {
+    const text = JSON.stringify({ ok: false, content: built.content, units })
+    writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, text)
+    const b = new Bundle()
+    b.write('/main.js', '', { main: true })
+    if (held) b.write('/test-reports/full/full.json', text)
+    writeFileSync(`${build}/haiccing/base-one.bundle`, b.toBuffer())
+  }
+  notPassed([judged, unit('code', ['rules', 'no'])])
   r = publish(layer, 'haiccing/base-one')
   eq('a functional failure: refused, nothing made', [r.status, r.err.includes('its report is failed, not current and passed, a functional failure in it'), existsSync(made('haiccing/base-one', t1))], [1, true, false])
-  notPassed(judged)
-  r = publish(layer, 'haiccing/base-one', '--dry-run')
-  eq('only judged failures, dry run: named', r.json?.judged, [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }])
+  notPassed([judged], false)
   r = publish(layer, 'haiccing/base-one')
-  eq('only judged failures: released, its notes', [r.status, readFileSync(env.GH_LOG, 'utf8').includes(`--notes haiccing/base-one released at ${signed}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer `)], [0, true])
-  // that release taken away, for the passed one
+  eq('only judged failures, the build not holding the report: refused, nothing made', [r.status, existsSync(made('haiccing/base-one', t1))], [1, false])
+  notPassed([judged])
+  r = publish(layer, 'haiccing/base-one', '--dry-run')
+  eq('only judged failures, dry run: named', r.json?.judged, [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }, { page: 'docs/b.md', why: 'what: no verdict is said there', verdict: true }, { page: 'example bad-1.md', why: 'what: bad-1.md: judged to hold, breaking the rule', verdict: true }])
+  r = publish(layer, 'haiccing/base-one')
+  eq('only judged failures: released, its notes', [r.status, readFileSync(env.GH_LOG, 'utf8').includes(`--notes haiccing/base-one released at ${signed}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n- docs/b.md: what: no verdict is said there\n\nExamples of a rule an agent did not judge as their names say:\n\n- example bad-1.md: what: bad-1.md: judged to hold, breaking the rule\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer `)], [0, true])
+  // that release taken away, its bundle put back, for the passed one
+  writeFileSync(`${build}/haiccing/base-one.bundle`, plain)
   rmSync(made('haiccing/base-one', t1), { recursive: true })
   writeFileSync(env.GH_TAGS, readFileSync(env.GH_TAGS, 'utf8').replace(`haiccing/base-one ${t1}\n`, ''))
   writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))

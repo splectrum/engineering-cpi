@@ -26,7 +26,7 @@
 //                    (lib/prerelease.js, the workspace its root, by the same
 //                    builder as at package-test: a build only from the
 //                    layer's repositories); one not passed stops it, said,
-//                    but for judged failures alone (its judgedIn), given in
+//                    but for judged failures alone (its judgedOf), given in
 //                    the answer's judged: [{ page, why, verdict }]
 //   the workspace package, pre-released, compared with the signed-off
 //   commit, an info commit after it left for the next release

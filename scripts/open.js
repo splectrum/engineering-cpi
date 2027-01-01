@@ -4,11 +4,11 @@
 // model-release/ (docs/execution/layers.md, "`task/release-<label>`"), its
 // step list the template's, the lines naming <package> and the commit line
 // after them written for each package given, in their order; one given
-// twice refused. Told by the flag, never by the label.
+// twice, or not haiccing's (integrate.js's and publish.js's alone), refused. Told by the flag, never by the label.
 // The label's form the module's LABEL (base-engineering-cpi, from its clone
 // in sources/code/: lib/sources.js, engineering), as commit.js reads it.
 //   bare <cpi>/scripts/open.js <label>
-//   bare <cpi>/scripts/open.js --release <label> <org>/<package>...
+//   bare <cpi>/scripts/open.js --release <label> haiccing/<package>...
 import process from 'bare-process'
 import { writeFileSync } from 'bare-fs'
 import { git, run, fail } from './lib/run.js'
@@ -20,9 +20,9 @@ const args = process.argv.slice(2)
 const release = args.includes('--release')
 const [label, ...names] = args.filter(a => a !== '--release')
 const given = release
-  ? names.length > 0 && names.every(n => /^[a-z0-9-]+\/[a-z0-9-]+$/.test(n)) && new Set(names).size === names.length
+  ? names.length > 0 && names.every(n => /^haiccing\/[a-z0-9-]+$/.test(n)) && new Set(names).size === names.length
   : !names.length
-if (!label || !LABEL.test(label) || !given) { console.error('bare <cpi>/scripts/open.js <label>\n  bare <cpi>/scripts/open.js --release <label> <org>/<package>..., each package once'); process.exit(2) }
+if (!label || !LABEL.test(label) || !given) { console.error('bare <cpi>/scripts/open.js <label>\n  bare <cpi>/scripts/open.js --release <label> haiccing/<package>..., each package once'); process.exit(2) }
 const branch = release ? `task/release-${label}` : `task/${label}`
 const model = release ? 'model-release' : 'model-task'
 
