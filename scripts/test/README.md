@@ -5,7 +5,8 @@ The scripts' own tests, plain Bare, each run directly from `scripts/`
 the refresher at each grooming session's start (`agents/refresher.md`). The scripts read
 `base-engineering-cpi`'s module, the builder's and the logging module from
 `sources/code/`; the tests run them from a scratch CPI whose `sources/` is
-a stand-in, every entry linked but those three modules, taken from
+a stand-in, every entry linked but those three modules (and, in
+`packages.test.js`, its `release/`), taken from
 `CPI_MODULE`, `CPI_BUILDER` and `CPI_LOGGING` when set (a module copy, a
 task layer's, before its repository has it), else `sources/code/`'s clones
 (`cpi.js`), the logging module left out where there is none; `sources/`
