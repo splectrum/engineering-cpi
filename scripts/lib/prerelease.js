@@ -2,27 +2,33 @@
 // cloud's package testing (test.js, package-test) and local's integration
 // (integrate.js, integrate): build/ seeded from sources/release/ with the
 // bundles, entries and addons of the packages given (base-boot-boot's
-// added: a test set boots with it), then base-package-builder's
-// package-test.js over the workspace package, the workspace its root and
-// the builder the root's (the task's copy, below: a task's change to the
-// builder the one run; its imports by name planning's root's, through
-// the workspace's node_modules). A build is only ever from the layer's
-// repositories, never from sources/code/ alone (baseline, package-test, integrate). It
+// added: a test set boots with it), then the builder's package/test
+// requested over the workspace package, the workspace its root. A build is
+// only ever from the layer's repositories, never from sources/code/ alone
+// (baseline, package-test, integrate). It
 // writes into the package what the builder generates (its module copies,
 // modules/README.md, third-party.json, test-reports/), so what is pushed is
-// what is released. Its line returned, parsed (ok false: a unit failed);
-// no line, the script stopped. The modules read from sources/code/ when
-// run: never run before sources/code/ is filled (sources.sh).
+// what is released. Never run before sources/ is filled (sources.sh): the
+// root's modules read from its code/, the released builder from its release/.
+// The builder (builderOf): the task's, its workspace main.js, when
+// haiccing/base-package-builder is a package of the task, else the released
+// bundle; a builder module changed in another package's copy alone never
+// runs it. The task's is assembled first, by the released one
+// (package/assemble), from its own root: an assembly takes every module
+// from the root it is given, and its main.js runs on modules/node_modules/,
+// never committed. An assembly refused stops the script, its answer said.
+// The outcome (preRelease): the last full report removed first, so one there
+// is this run's. Passed, all four: the builder's answer ok, a full report
+// there, naming the content of the bundle just built (build/'s manifest),
+// its ok; the answer alone does not tell (ok on a run not passed). Otherwise
+// why says which: refused, broken off, not passed, each with the answer.
 // The root, the workspace (workspaceRoot): every module of sources/code/'s
 // root copied to workspace/pear-full-square/ (a module the package comes to
 // need found there), each the package carries the package's copy alone (the
-// task's change kept; the copy is the module's repository as is); the
-// builder module (pear-full-square/base-package-builder), where a package of
-// the task carries it, the task's copy (the first of them, its copies equal:
-// test.js), building every package of the task. The modules are
-// pear-full-square's: another organisation's stops it. The modules a
-// package carries listed by lib/layer.js's carried, from the current
-// folder's workspace/, the layer's root.
+// task's change kept; the copy is the module's repository as is). The
+// modules are pear-full-square's: another organisation's stops it. The
+// modules a package carries listed by lib/layer.js's carried, from the
+// current folder's workspace/, the layer's root.
 // Its third-party code planning's (sources/code/node_modules/, as the
 // planning list's sources update left it: no npm, nothing fetched in a
 // task), linked; a layer's own copy of an own third-party repository (a
@@ -37,8 +43,9 @@
 // it; one whose file is not there said (stderr), nothing removed.
 //   seedBuild(build, org, packages)
 //   workspaceRoot(name) -> the root, the current folder's workspace/
-//   preRelease(work, name, root) -> { package, report, ok, content }
-//     root: workspaceRoot's
+//   preRelease(work, name) -> { package, ok, content, report, why }: its
+//     root made, the builder run; content the bundle's, report the full
+//     report as data, null when none was written, why null when passed
 import process from 'bare-process'
 import { writeFileSync, existsSync, symlinkSync, readdirSync, lstatSync, readlinkSync, unlinkSync, renameSync } from 'bare-fs'
 import { run, read, fail } from './run.js'
@@ -47,7 +54,7 @@ import { carried as carriedBy, packages } from './layer.js'
 import { packedCopy, readList, githubOf } from './third-party.js'
 
 const release = `${sources}/release`
-const BUILDER = 'pear-full-square/base-package-builder'
+const BUILDER = 'haiccing/base-package-builder'
 
 export function seedBuild (build, org, packages) {
   const released = entriesOf(release, org)
@@ -77,13 +84,9 @@ export function workspaceRoot (name) {
     run('mkdir', ['-p', `${work}/${m}`])
     run('sh', ['-c', `cp -a "${code}/${m}/." "${work}/${m}/" && rm -rf "${work}/${m}/.git"`])
   }
-  // The task's builder, building every package of the task: the copy of
-  // the first package carrying it (the package's own, where it does).
-  const builderOf = [name, ...packages().filter(p => p !== name)].find(p => carriedBy(p).includes(BUILDER))
   // A carried module the package's copy alone, not on top of its clone:
   // the copy is the module's repository as is.
   const copies = carried.map(m => [m, `${pkg}/modules/${m}`])
-  if (builderOf && !carried.includes(BUILDER)) copies.push([BUILDER, `${work}/${builderOf}/modules/${BUILDER}`])
   for (const [m, from] of copies) {
     run('rm', ['-rf', `${work}/${m}`])
     run('mkdir', ['-p', `${work}/${m}`])
@@ -136,8 +139,41 @@ export function workspaceRoot (name) {
 // A relative link's target from its folder, absolute.
 const absolute = (dir, to) => `${dir}/${to}`.split('/').reduce((out, p) => p === '..' ? out.slice(0, -1) : p === '.' ? out : [...out, p], []).join('/')
 
-export function preRelease (work, name, root) {
-  const pre = read(process.execPath, [`${root}/pear-full-square/base-package-builder/package-test.js`, `${work}/${name}`, `--out=${work}/build`, `--root=${root}`, '--force'], { stderr: 'inherit' })
-  const line = String(pre.stdout).trim().split('\n').at(-1)
-  try { return JSON.parse(line) } catch { fail(`${name}: the pre-release failed: ${line}`) }
+// The builder requested, its answer its last line, { target, ok, message,
+// attachments }; null when it gave none (it broke off).
+function request (builder, target, pkg, ...flags) {
+  const r = read(process.execPath, [builder, target, pkg, ...flags], { stderr: 'inherit' })
+  // catch: no answer line: none
+  try { return JSON.parse(String(r.stdout).trim().split('\n').at(-1)) } catch { return null }
+}
+
+// The builder running the task's pre-releases: a file Bare runs.
+function builderOf (work) {
+  const released = `${release}/${BUILDER}.bundle`
+  if (!packages().includes(BUILDER)) return released
+  const answer = request(released, 'package/assemble', `${work}/${BUILDER}`, `--root=${workspaceRoot(BUILDER)}`)
+  if (!answer?.ok) fail(`${BUILDER}: the task's builder not assembled: ${answer?.message ?? 'broken off, no answer'}`)
+  return `${work}/${BUILDER}/main.js`
+}
+
+export function preRelease (work, name) {
+  const pkg = `${work}/${name}`
+  const full = `${pkg}/test-reports/full/full`
+  run('rm', ['-f', `${full}.json`, `${full}.md`])
+  const builder = builderOf(work)
+  const answer = request(builder, 'package/test', pkg, `--out=${work}/build`, `--root=${workspaceRoot(name)}`, '--force')
+  const content = readJson(`${work}/build/${name.split('/')[0]}/manifest.json`).packages[name]?.content ?? null
+  const report = existsSync(`${full}.json`) ? readJson(`${full}.json`) : null
+  const why = whyNot(answer, report, content)
+  return { package: name, ok: why === null, content, report, why }
+}
+
+// Why a pre-release did not pass, the builder's answer said; null: passed.
+function whyNot (answer, report, content) {
+  if (!answer) return 'broken off, the builder gave no answer'
+  if (!answer.ok) return `refused: ${answer.message}`
+  if (!report) return `broken off, no report written: ${answer.message}`
+  if (report.content !== content) return `not passed, its report names another content (${report.content}, built ${content}): ${answer.message}`
+  if (!report.ok) return `not passed: ${answer.message}`
+  return null
 }

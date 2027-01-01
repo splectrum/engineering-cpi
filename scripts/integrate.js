@@ -18,8 +18,9 @@
 //   workspace/build/ seeded from sources/release/ with the bundles, entries
 //                    and addons of every package in the lists of those it
 //                    deploys and of the changed one; then the pre-release
-//                    (lib/prerelease.js, the workspace its root, as package-test
-//                    ran it: a build only from the layer's repositories)
+//                    (lib/prerelease.js, the workspace its root, by the same
+//                    builder as at package-test: a build only from the
+//                    layer's repositories); one not passed stops it, said
 //   the workspace package, pre-released, compared with its main
 //   (lib/modules.js's differing: node_modules, .git, a top-level record or
 //   log left out, a link's text and an exec bit compared; test-reports/ and
@@ -40,7 +41,7 @@ import { run, read, inLayer, fail } from './lib/run.js'
 import { sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
 import { copyOf } from './lib/repos.js'
-import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
+import { seedBuild, preRelease } from './lib/prerelease.js'
 import { bases } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
 import { differing } from './lib/modules.js'
@@ -77,8 +78,9 @@ const bundled = existsSync(`${work}/${name}/modules`)
 let pre = null
 if (bundled) {
   seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))
-  pre = preRelease(work, name, workspaceRoot(name))
-  if (!pre.ok) fail(`${name}: the pre-release failed: ${JSON.stringify(pre)}`)
+  const { ok, content, why } = preRelease(work, name)
+  if (!ok) fail(`${name}: the pre-release ${why}`)
+  pre = { ok, content }
 }
 
 // The workspace package, as pre-released, against its main

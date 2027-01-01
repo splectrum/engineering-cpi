@@ -2,8 +2,7 @@
 // local's tree (test/cpi.js), every repository a scratch one: GitHub's
 // URLs read as a folder of bare repositories (git's url.<base>.insteadOf).
 // The repositories: haiccing/base-a, a package carrying
-// pear-full-square/base-package-builder (a stand-in builder, its
-// package-test.js writing a passing report), its principal, and
+// pear-full-square/base-package-builder (a stand-in), its principal, and
 // pear-full-square/mod-a; haiccing/base-b,
 // a new package, empty but its LICENSE; pear-full-square/mod-b, its
 // principal to be, empty but its LICENSE; haiccing/base-docs-z, info;
@@ -33,11 +32,15 @@
 // base-b made in the task (a clone of base-a's module, its principal
 // added): update.js --bases, its principal at its main, the shared
 // module's base kept, run again nothing. test.js (the scratch CPI's
-// third-party list empty): each package, a run each, its report's totals
+// third-party list empty; its released builder a stand-in bundle writing a
+// passing report, in its own sources/release/, the real one's other entries
+// linked, never written): each package, a run each, its report's totals
 // (test-reports/full/full.json);
 // base-b's copy of the shared module made different, refused, both named
 // (the new repository's info check against the empty tree passing, the
-// builder package's code too).
+// builder package's code too); the stand-in told to, base-a's pre-release
+// without a report (the last one, passed, in place before it), the builder's
+// answer said, then one not passed, its line saying why, each exit 1.
 // push.js: base-a's dry run, local's copy of the old repository in
 // place: stopped, named, untouched; moved aside; base-b's dry run first,
 // its modules apart, the builder package's code too, any of it (index.js);
@@ -49,7 +52,9 @@
 // its modules apart, the package pushed in the dry run, the additional
 // repositories there already; every copy back after it. integrate.js
 // base-a after its push, no sources.sh: its main the pushed commit, from
-// local's own copy; a workspace change not pushed stopped, named, nothing
+// local's own copy; first a pre-release not passed, the stand-in told to,
+// stopping it, said, nothing signed off; a workspace change not pushed
+// stopped, named, nothing
 // signed off; undone, signoff.integration naming the pushed commit, the
 // carried modules' clones in sources/code/ (the builder's at its recorded
 // base, the task's changed module, not moved on; mod-a's main moved from
@@ -59,8 +64,9 @@
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/packages.test.js   (from scripts/; CPI_MODULE, CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync, symlinkSync } from 'bare-fs'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync, symlinkSync, unlinkSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
+import Bundle from 'bare-bundle'
 import { scratchCpi, SCRIPTS, BUILDER as BUILDER_COPY } from './cpi.js'
 
 const failures = []
@@ -94,10 +100,26 @@ const LICENSE = 'MIT\n'
 const BUILDER = {
   'package.json': JSON.stringify({ name: 'base-package-builder', type: 'module', dependencies: {} }, null, 2) + '\n',
   'README.md': '# base-package-builder\n\nA stand-in.\n',
-  // its bare-fs these scripts' own (the root's third-party code none)
-  'package-test.js': `import { writeFileSync, mkdirSync } from '${SCRIPTS}/node_modules/bare-fs/index.js'\n` + "const pkg = Bare.argv[2]\nmkdirSync(`${pkg}/test-reports/full`, { recursive: true })\nwriteFileSync(`${pkg}/test-reports/full/full.json`, JSON.stringify({ ok: true, units: [{ unit: 'stand-in', ok: true, tests: { passed: 1, total: 1 }, asserts: { passed: 2, total: 2 } }] }))\nconsole.log(JSON.stringify({ package: pkg, report: 'full', ok: true, content: 'stand-in' }))\n",
   LICENSE
 }
+// The released builder, a stand-in: package/test writing the bundle's entry
+// and a passing report naming its content; told otherwise by the file mode
+// (answering, below), a report not passed or none, its answer ok as the real
+// one's; its bare-fs these scripts' own.
+const RELEASED = `import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'file://${SCRIPTS}/node_modules/bare-fs/index.js'
+const [target, pkg, ...flags] = Bare.argv.slice(2)
+const manifest = flags.find(f => f.startsWith('--out=')).slice('--out='.length) + '/haiccing/manifest.json'
+const built = JSON.parse(readFileSync(manifest, 'utf8'))
+built.packages['haiccing/' + pkg.split('/').at(-1)] = { content: 'stand-in' }
+writeFileSync(manifest, JSON.stringify(built))
+const mode = existsSync('${root}/mode') ? readFileSync('${root}/mode', 'utf8') : 'passed'
+const ok = mode === 'passed'
+if (mode !== 'no report') {
+  mkdirSync(pkg + '/test-reports/full', { recursive: true })
+  writeFileSync(pkg + '/test-reports/full/full.json', JSON.stringify({ ok, content: 'stand-in', units: [{ unit: 'stand-in', ok, tests: { passed: ok ? 1 : 0, total: 1 }, asserts: { passed: 2, total: 2 } }] }))
+}
+console.log(JSON.stringify({ target, ok: true, message: 'Pre-released: 1 package, ' + mode + '.', attachments: [] }))
+`
 const pkgJson = (name, modules, principal) => JSON.stringify({ name, description: name, modules, principal, status: 'active', pending: [], signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n'
 
 try {
@@ -144,6 +166,17 @@ try {
   // local's CPI a git checkout (lib/repos.js's isLocal)
   git(cpi, 'init', '-q')
   writeFileSync(`${cpi}/scripts/third-party.json`, JSON.stringify({ dependencies: {} }, null, 2) + '\n')
+  // Its sources/release/ its own, the real one's entries linked but the
+  // builder's bundle, the stand-in.
+  const release = `${cpi}/sources/release`
+  const realRelease = new URL('../../sources/release', import.meta.url).pathname
+  unlinkSync(release)
+  mkdirSync(`${release}/haiccing`, { recursive: true })
+  for (const e of readdirSync(realRelease).filter(e => e !== 'haiccing')) symlinkSync(`${realRelease}/${e}`, `${release}/${e}`)
+  for (const e of readdirSync(`${realRelease}/haiccing`).filter(e => e !== 'base-package-builder.bundle')) symlinkSync(`${realRelease}/haiccing/${e}`, `${release}/haiccing/${e}`)
+  const released = new Bundle()
+  released.write('/main.js', RELEASED, { main: true })
+  writeFileSync(`${release}/haiccing/base-package-builder.bundle`, released.toBuffer())
   const bare = (cwd, name, ...args) => {
     const r = spawnSync(process.execPath, [`${cpi}/scripts/${name}`, ...args], { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
@@ -152,6 +185,11 @@ try {
     return { status: r.status, out, err: String(r.stderr).trim(), json: j }
   }
   const ok = (what, r) => { if (r.status !== 0) fail(`${what}: exit ${r.status}, ${r.err || r.out}`); return r }
+  // A script run, the stand-in released builder told a mode for it alone.
+  const answering = (mode, name, ...args) => {
+    writeFileSync(`${root}/mode`, mode)
+    try { return bare(layer, name, ...args) } finally { unlinkSync(`${root}/mode`) }
+  }
   const layer = `${root}/layer`
   git(root, 'init', '-q', '-b', 'task/x', layer)
   write(layer, { 'steps.md': '# Steps\n\n- 6. [C cloud] setup: the packages (`setup.js`)\n', 'steps.jsonl': '', '.gitignore': read(new URL('../../model-task/.gitignore', import.meta.url).pathname) })
@@ -260,6 +298,14 @@ try {
     r = ok(`test.js ${p}`, bare(layer, 'test.js', p))
     eq(`test.js ${p}, its totals`, [r.json?.package, r.json?.ok, r.json?.units, r.json?.tests, r.json?.asserts], [p, true, 1, '1/1', '2/2'])
   }
+  // base-a's pre-release without a report, its last one, passed, in place;
+  // then one not passed: each exit 1, said.
+  r = answering('no report', 'test.js', 'haiccing/base-a')
+  eq('test.js, no report: exit 1, no line', [r.status, r.out], [1, ''])
+  has('test.js, no report, the builder\'s answer said', r.err, 'haiccing/base-a: the pre-release broken off, no report written: Pre-released: 1 package, no report.')
+  r = answering('not passed', 'test.js', 'haiccing/base-a')
+  eq('test.js, not passed: exit 1, its line, why', [r.status, r.json?.ok, r.json?.tests, r.json?.failed, r.json?.why], [1, false, '0/1', ['stand-in'], 'not passed: Pre-released: 1 package, not passed.'])
+  rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
   // base-b's copy of the shared module different: refused, both named.
   write(`${b}/${shared}`, { 'index.js': 'export const changed = false\n' })
   r = bare(layer, 'test.js', 'haiccing/base-b')
@@ -313,6 +359,13 @@ try {
   writeFileSync(`${cpi}/scripts/sources.sh`, `echo called >> "${root}/sources-sh-called"\n`)
   const aMain = head('haiccing/base-a')
   const aSigned = JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.package.commit
+  // A pre-release not passed, the workspace its main: stopped, said,
+  // nothing signed off.
+  r = answering('not passed', 'integrate.js', 'haiccing/base-a')
+  eq('integrate.js, not passed: exit 1, no line', [r.status, r.out], [1, ''])
+  has('integrate.js, not passed, said', r.err, 'haiccing/base-a: the pre-release not passed: Pre-released: 1 package, not passed.')
+  eq('integrate.js, not passed: nothing signed off, its main as before', [head('haiccing/base-a'), JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.integration], [aMain, null])
+  rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
   write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a, not pushed\n' })
   r = bare(layer, 'integrate.js', 'haiccing/base-a')
   if (r.status !== 1) fail(`integrate.js, a change not pushed: exit ${r.status}, not 1 (${r.err})`)
