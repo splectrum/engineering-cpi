@@ -62,6 +62,8 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **A package at a time**: each is integrated, then released, before the next (`base-docs-hdlc`, "Released on its own").
 - **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result.
 - **Released as tested**: judged failures let a package through only when its bundle in `workspace/build/` holds that report, its content the same; a pre-release refused after its report was written is functional.
+- **Third-party code**: signed off as a module, by its own tests, so its moving on is no reason to test a package again.
+- **Known issue**: a package's repository names its third-party code without versions, so a retried release whose third-party code moved on in `sources/` since is stopped, its content not its report's; left open until it is needed.
 - **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
 - **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
 - **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
