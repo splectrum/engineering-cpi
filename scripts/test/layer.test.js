@@ -463,6 +463,12 @@ try {
     eq('an entry\'s guid, on both', details?.map(d => d.guid), heads?.map(h => h.guid))
     eq('an entry\'s time, on both', details?.map(d => d.time), heads?.map(h => h.time))
     eq('a guid an entry', new Set(heads?.map(h => h.guid)).size, 3)
+    // A step: its ms on its entry, and on the run's.
+    const timing = new Bundle()
+    timing.write('/main.mjs', "export async function run (target, { exec }) { await exec.step('done', 'a step', async () => 1, 'info'); return { target, ok: true, message: 'done', attachments: [] } }", { main: true })
+    const timed = place('timed', true, timing)
+    ok('action.js, a step', bare(timed, 'action.js', 't.bundle', 'a/b'))
+    eq('a step\'s ms in detail.jsonl', linesOf(`${timed}/detail.jsonl`)?.map(d => [d.line.split(':')[0], Number.isInteger(d.ms)]), [['a step', true], ['a/b', true]])
     // A failed run, its outcome.
     refused('action.js x/fail', bare(on, 'action.js', 't.bundle', 'x/fail'), 1)
     eq('a failed run\'s outcome', linesOf(`${on}/headline.jsonl`)?.at(-1).outcome, 'not ok')
@@ -483,7 +489,7 @@ try {
     const off = place('off', false)
     ok('action.js outside a layer', bare(off, 'action.js', 't.bundle', 'a/b'))
     eq('outside a layer, no file', [existsSync(`${off}/headline.jsonl`), existsSync(`${off}/detail.jsonl`)], [false, false])
-    for (const d of [on, shut, moved, off]) noLog(d)
+    for (const d of [on, timed, shut, moved, off]) noLog(d)
   }
 
   // lib/layer.js's listings, from a layer's root: carried(pkg, at) and
