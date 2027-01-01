@@ -24,11 +24,13 @@
 // position's label (no position yet, the task's), and pushed.
 // The report for the lines it closes (the module's report, with the tool
 // log's runs: docs/execution/list.md, "Maintenance"), printed on stderr,
-// never written into the log.
+// never written into the log; a log.jsonl that cannot be read said there,
+// its bad line named, the report made without it, the commit going on.
 // No info-only check: test.js's and push.js's, push the boundary.
 // A refused push is a second writer (one writer at a time): stopped,
-// nothing merged, never forced. Only a refused push, a list or log not of
-// its format and its usage stop it: the why said, exit 1 (its usage 2).
+// nothing merged, never forced. Only a refused push, a list or log
+// (steps.md, steps.jsonl) not of its format and its usage stop it: the why
+// said, exit 1 (its usage 2).
 // Run from the layer's root. Its answer a JSON line on stdout, { closes,
 // committed, head }, closes the labels closed (or null).
 //   bare <cpi>/scripts/commit.js ["<note>"]
@@ -47,13 +49,19 @@ const given = args[0] === undefined ? null : args[0].trim()
 if (args.length > 1 || given === '' || args.some(a => a.startsWith('--'))) { console.error(USAGE); process.exit(2) }
 inLayer()
 
-let list, events, tool, w
+let list, events, w
 try {
   list = readList(LIST)
   events = readLog(LOG)
-  tool = existsSync(TOOL_LOG) ? parseToolLog(readFileSync(TOOL_LOG, 'utf8'), TOOL_LOG) : []
   w = walk(list, events)
 } catch (err) { fail(err.message) }
+
+// The tool log, the report's only: one that cannot be read said, the
+// report made without it.
+let tool = []
+try {
+  if (existsSync(TOOL_LOG)) tool = parseToolLog(readFileSync(TOOL_LOG, 'utf8'), TOOL_LOG)
+} catch (err) { console.error(`${err.message}; the report made without the tool log`) }
 
 // The commit line: the position, a commit line done, run again; else the
 // next one, its done to append; else none, nothing appended.

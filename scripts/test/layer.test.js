@@ -12,7 +12,8 @@
 // note given or the last closed line's, committed `Step <labels>: <note>`
 // and pushed; a sign-off awaited closed as it is; the report printed on
 // stderr, not logged: a review with no signed-off, a C line without its
-// checkpoint, each said, committed all the same; a late sign-off and a
+// checkpoint, each said, committed all the same; a bad line in log.jsonl,
+// said, committed and pushed, exit 0; a late sign-off and a
 // checkpoint after the commit placed above, by their labels, a checkpoint
 // before it on its line; an entry whose label is no line (a profile's
 // sign-off) with the step under way, the commit going on; code in an
@@ -176,6 +177,15 @@ try {
   writeFileSync(ylog, readFileSync(ylog, 'utf8') + JSON.stringify({ time: new Date().toISOString(), event: 'done', step: 'commit', by: 'task-leader', signedOff: true, note: 'an old commit' }) + '\n')
   y = ok('commit.js, an old signedOff in the log', bare(ylayer, 'commit.js'))
   eq('the old entry read, ignored', [y.json?.closes, y.json?.committed, readLog(ylog).length, yremote()], [['open', 'plan'], true, 5, 'Step open, plan: an old commit'])
+
+  // A bad line in the tool log: said on stderr, the report made without
+  // it, the line closed, committed and pushed.
+  append(ylog, { event: 'done', step: 'plan-review', by: 'task-leader', note: 'the plan reviewed' })
+  writeFileSync(`${ylayer}/log.jsonl`, JSON.stringify({ time: new Date().toISOString(), task_step: 'plan-review', level: 'info', event: 'x', line: 'x' }) + '\nnot json\n')
+  y = ok('commit.js, a bad line in log.jsonl', bare(ylayer, 'commit.js'))
+  eq('a bad line in log.jsonl, committed', [y.json?.closes, y.json?.committed, ylast()?.step, yremote()], [['plan-review'], true, 'commit', 'Step plan-review: the plan reviewed'])
+  has('the bad line named', y.err, 'log.jsonl:2: ')
+  has('the report made without it', y.err, 'plan-review: a review, no signed-off')
 
   // Cloud's checkout of the layer, and local's.
   const cloud = `${root}/cloud`

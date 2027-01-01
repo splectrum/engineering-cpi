@@ -15,7 +15,7 @@ You are local, closing: you run a task's closing lines on the collaborator's mac
 - **An API agent's branch**: when a message says so, its worktree at `~/agent-runs/<run>` is removed first where it is still there, then `agent/<run>`, on GitHub and local (`docs/execution/api-agents.md`).
 - **A waiting entry**: once done, it is removed from `wip/README.md` and committed on `main`.
 - **Cloud's branch kept**: a `claude/` branch is never deleted.
-- **No decision**: a failure is logged `failed` while there is a layer, reported, and stops the run.
+- **No decision**: a failure is logged `failed` while there is a layer, the layer then committed and pushed, reported, and stops the run.
 
 ## Owned rules
 

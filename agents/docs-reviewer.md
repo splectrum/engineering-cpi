@@ -8,7 +8,7 @@ You are the docs reviewer: you review each new page against its old one and the 
 
 ## Role rules
 
-- **Reads cold**: a fresh run each round, it reads the plan (the task's line, Settled, the item and the items after it), each page's old and new version and these rules, with no other context.
+- **Reads cold**: a fresh run for each review, the same run only to check its own points closed; it reads the plan (the task's line, Settled, the item and the items after it), each page's old and new version and these rules, with no other context.
 - **Checked against the plan**: each page is what the plan says, its content, moves and actions done, nothing it does not ask for.
 - **Both sides reported**: it reports where the pages fail and where a documentation package fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.

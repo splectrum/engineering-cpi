@@ -21,7 +21,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The format checked**: the list and the log being files the task leader may edit by hand, each line of the list's format is checked at each read, and each entry of the log's shape ("The headline log") at `append`, where it enters.
 - **Checked again**: the scripts' reads (`readLog`) check each entry again, the protocols' (`parseEntries`, through `readLayerOver`, `readFromOver`) do not, `cpi/task/check` checking it itself.
 - **Not of the format**: a line or entry not of its format is a failure, named by its line.
-- **The walk places**: the walk places and does not judge, each entry placed at the first line naming it from the position down, as labels repeat and execution goes only down the list.
+- **The walk places**: the walk places and does not judge, each entry placed at the first line naming it from the position down, as labels repeat and the next line is never above the position.
 - **Then above**: an entry naming no line at or below the position is placed at the nearest line naming it above the position, the position not moved by it.
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
 - **No line, the step under way**: an entry whose label is no line of the list is placed with the step under way, the position, its line's state not changed by it.
@@ -45,7 +45,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 
 - **What it says**: the headline log says in the log what a digest would otherwise reconstruct from the transcript.
 - **Shape checked**: each entry's shape is checked (`checkEvent`), its place and who wrote it not judged.
-- **Optional**: `with` and `checkpoint` are optional, a missing one the digester's to note, a `C` line with no checkpoint with the collaborator also the report's ("Maintenance").
+- **Optional**: `with` and `checkpoint` are optional, a `C` line with no checkpoint with the collaborator also the report's ("Maintenance").
 - **Who signed off**: a `signed-off`'s `by` says who signed off.
 - **With the collaborator**: `with: "collaborator"` says the collaborator took part, on any entry.
 - **A checkpoint**: a `C` line's checkpoint is an entry of its own, placed by its label on the `C` line it closes, event `checkpoint`, its `outcome` `approved` or `decided` (by the task leader, its writer, not judged).
@@ -128,3 +128,5 @@ A task's list and log: their format, how they are walked, the next line, the lis
 ## Known issues
 
 - **Known issue**: many points run long, the step logic carrying too much in each.
+- **Known issue**: a failure needs no evaluation ("A failure", `steps.md`), and the tools here still ask for one, print it `C` and report its absence, stopping nothing.
+- **Known issue**: `cpi/task/commit`, as released, still stops on a `log.jsonl` that cannot be read, `scripts/commit.js` going on.
