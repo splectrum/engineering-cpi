@@ -26,7 +26,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
 - **No line, the step under way**: an entry whose label is no line of the list is placed with the step under way, the position, its line's state not changed by it.
 - **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart, the researcher's run apart.
-- **The researcher's run apart**: the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
+- **The researcher's run apart**: the researcher's `done`, the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
 - **A free entry**: a `note` is placed with the step under way whatever its word, a line's label too, no line's state and not the position changed by it.
 - **A wait placed**: a `waiting` is placed by its label as a checkpoint is, no line's state and not the position changed by it.
 - **A checkpoint placed**: a checkpoint is placed by its label as any entry, its line's state not changed by it.
@@ -37,7 +37,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Commits and routes**: commit and route lines are lines like any other, walked as any other.
 - **Its limit**: as the walk places from the position down, the position included, a line repeated directly below the position, nothing between, is not reached, each entry naming it landing on the position; above only when none is at or below.
 - **Managing it**: the limit is the task leader's to manage, so a plan's item is done again in place, never routed to its own copy while open.
-- **A failure's route**: it is added after the failed line's evaluation where there is one, the evaluation the line between, else directly after the failed line.
+- **A failure's route**: it is added after the failed line's evaluation where there is one, the evaluation the line between, else directly after the failed line, its lines reached once that line's `done` is logged.
 - **A failure resolved**: a `failed` is resolved by its line's `done`, no evaluation needed, the walk going on from there.
 - **A failure evaluated**: where the task leader wants one, a failure's evaluation is a line added directly after it, `- [A <side>] evaluate <label>: <label>'s failure; resume, route or halt (the task leader)`.
 - **The evaluation's line**: its pointer is the failed line's label, the line it names the nearest above it with that label (a second evaluation of the same line the same again), its side the failed line's.
@@ -107,6 +107,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Its use**: the digester's at digest (CPI's `docs/execution/digest.md`, "What persists"), it answers where a task's time and failures go, per step, read beside the autonomy measure.
 - **Its time**: a step's time, `timeMs`, is from the step log's times, each entry's time since the entry before it, the step's it is placed on, an entry placed with the step under way that step's.
 - **A wait's time**: the time from a `waiting` to the entry after it is `waitMs` of the step the `waiting` is placed on, in no step's `timeMs`.
+- **The total**: its `timeMs` is the work and its `waitMs` the waits, the two together the span from its `from` to its `to`.
 - **Summed**: it is summed over the step's entries and over its lines (a step again after a route), the log's first entry none.
 - **A checkpoint's time**: a checkpoint's time is its step's.
 - **The tool log**: a step's tool runs are from the tool log, two files CPI's `scripts/action.js` writes (`layers.md`, "The logs"): `headline.jsonl`, an entry's `{ action, event, level, step, outcome, guid, time }`, `step` a label with its pointer, as the step log's, and `detail.jsonl`, its `{ line, ms, guid, time }`.

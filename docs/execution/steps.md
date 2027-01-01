@@ -182,7 +182,7 @@ position, not read; past layers' logs left as they are.
 Appended by whoever did the step: the task creator open's, the
 implementer an item's `done`, the
 researcher its run's, the reviewer each `signed-off` of its own, the
-task leader the rest (the steps it runs, the scripts' and the
+task leader the rest (the notes, the steps it runs, the scripts' and the
 collaborator's, a skip, a checkpoint, a sign-off with the collaborator,
 a failure's evaluation); a commit line's by `commit.js` itself; digest's
 `done`, `by` `digester`, the task leader's too, once it has compared the
@@ -319,7 +319,7 @@ start), the lines it closes.
   last commit with it, and pushed (a refused push stops it, a second
   writer: "The sides"; not merged, as a refused push is elsewhere).
 - **Nothing refused**: the commit goes on whatever the lines it closes
-  hold, and with a headline log that cannot be read, its bad line said
+  hold, and with a `headline.jsonl` that cannot be read, its bad line said
   and the report made without it.
 - **The report printed**: the one report for the lines it closes
   (`list.md`, "Maintenance", "Its cases"), none of it written into the

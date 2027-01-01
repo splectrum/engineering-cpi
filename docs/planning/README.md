@@ -45,7 +45,7 @@ changes (`docs/execution/layers.md`, "The workspace"):
 - **A label once**: a label in the backlog twice is refused, its lines named.
 - **`wip/`'s lines**: a task's line, ``- `<label>`: ...``, has the lines it pulls in beneath it, indented two spaces, each as it was in the backlog.
 - **The block**: a task and the lines beneath it are its block.
-- **`cpi/plan/take <label>`**: before the task, the task's line and each it pulls in move from the backlog to the end of `wip/`, the pulled-in beneath it in the clause's order.
+- **`cpi/plan/take <label> --message=<text>`**: before the task, the task's line and each it pulls in move from the backlog to the end of `wip/`, the pulled-in beneath it in the clause's order.
 - **Take refused**: a label, the task's or one it pulls in, not in the backlog is refused, and the task in `wip/` already, nothing is done.
 - **`cpi/plan/pull <label> <item>`**: a backlog line is pulled into a task in progress, moved beneath it after the lines there, the task's line unchanged.
 - **`cpi/plan/close <label>`**: after the task, the task's block is removed from `wip/`, its line and every line beneath it.
