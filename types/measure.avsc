@@ -115,7 +115,16 @@
                 "long"
               ],
               "default": null,
-              "doc": "the time spent on the step, in ms, from the task's step log (steps.jsonl): each of its entries' time since the entry before it, summed over its entries and its lines (a step again after a route); the log's first entry none; a step run by a script other than action.js has this only; measured at 16, the digest, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
+              "doc": "the time spent on the step, in ms, from the task's step log (steps.jsonl): each of its entries' time since the entry before it, summed over its entries and its lines (a step again after a route); the log's first entry none; a wait apart, waitMs, from the records measured by it on; a step run by a script other than action.js has this only; measured at 16, the digest, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
+            },
+            {
+              "name": "waitMs",
+              "type": [
+                "null",
+                "long"
+              ],
+              "default": null,
+              "doc": "the time waited for the collaborator in the step, in ms: from each waiting entry of the task's step log to the entry after it, in no step's timeMs; null where not measured (the records made before it, step-tools-freedom's own among them, its measure the action before it)"
             },
             {
               "name": "runs",
@@ -124,7 +133,7 @@
                 "int"
               ],
               "default": null,
-              "doc": "its tool runs: the task's tool log (log.jsonl, action.js's) answered entries, one a run, their task_step the step; the runs with no step (task_step null: cpi/next's, the dispatcher's, and action.js's own refusals before a step was taken) no step's; measured at 16, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
+              "doc": "its tool runs: the task's tool log (action.js's: headline.jsonl, its ms in detail.jsonl by guid; log.jsonl in the records before those) answered entries, one a run, their step the step; the runs with no step (step null: cpi/next's, the dispatcher's, and action.js's own refusals before a step was taken) no step's; measured at 16, so 16 and the steps after it partial or none; null where not measured (the records made before it)"
             },
             {
               "name": "runsMs",
