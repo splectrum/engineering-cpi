@@ -21,7 +21,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The format checked**: the list and the log being files the task leader may edit by hand, each line of the list's format is checked at each read, and each entry of the log's shape ("The headline log") at `append`, where it enters.
 - **Checked again**: the scripts' reads (`readLog`) check each entry again, the protocols' (`parseEntries`, through `readLayerOver`, `readFromOver`) do not, `cpi/task/check` checking it itself.
 - **Not of the format**: a line or entry not of its format is a failure, named by its line.
-- **The walk places**: the walk places and does not judge, each entry placed at the first line naming it from the position down, as labels repeat and the next line is always further down.
+- **The walk places**: the walk places and does not judge, each entry placed at the first line naming it from the position down, as labels repeat and the next line is never above the position.
 - **Then above**: an entry naming no line at or below the position is placed at the nearest line naming it above the position, the position not moved by it.
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
 - **No line, the step under way**: an entry whose label is no line of the list is placed with the step under way, the position, its line's state not changed by it.

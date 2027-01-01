@@ -48,9 +48,9 @@ plan-review with the plan.
 - **Nothing at or above the position changed** from plan-review on:
   lines added directly after it, by the task leader, a route ("Plan
   resets"), a failure's evaluation ("A failure") or a commit line
-  ("Commit points"); the next line is always further
-  down, a line above run again only where it stands ("Plan resets"). What was done
-  is the log's ("The log").
+  ("Commit points"); the next line is never above
+  the position, a line above run again only where it stands ("Plan
+  resets"). What was done is the log's ("The log").
 
 ## The directives
 
