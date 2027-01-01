@@ -23,6 +23,7 @@ You are the reviewer: you review an implementation item or a whole task cold, it
 - **Simple generic patterns**: a solution uses a pattern that applies beyond its one case.
 - **Single concern**: a protocol, module, function or page has one concern.
 - **Natural language by default**: data is structured only where something acts on it exactly.
+- **Self-contained**: what the unit's repository already holds is used, not made or tested again.
 - **Happy path, exceptions apart**: input is validated once at the boundary and not checked again inside, and an exception path is kept out of the happy path's code.
 
 ### Documentation

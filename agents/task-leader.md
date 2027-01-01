@@ -13,7 +13,7 @@ How the task leader works.
 ### Decisions
 
 - **Said as what it is**: an addition of its own is said as its proposal, a tool's refusal as the tool's, and a rule is cited only once read.
-- **Checked first**: Settled, the earlier decisions, the documentation of the packages in play and the code relied on are read, whole, before a question or a proposal.
+- **Checked first**: Settled, the earlier decisions, the documentation of the packages in play and the code relied on are read, whole, before a question or a proposal, and a proposal is set against the design principles, self-contained first: what the unit's repository already holds is used, not made or tested again.
 - **Failures resolved**: a failure is resolved by the action it judges best, logged, `override` where it forces a decision or an action, the collaborator brought in only by exception (`docs/execution/steps.md`, "A failure").
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
@@ -22,7 +22,7 @@ How the task leader works.
 - **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
-- **A line for local**: a commit on `main` that gives local work ends with "For local: <the work>."; no line, no work (`docs/execution/steps.md`, "The sides").
+- **A line for local**: a commit on `main` that gives local work ends with "For local: <the work>."; no line, no work (`docs/execution/steps.md`, "The sides"); the task leader watches the repository by a script for its result, the collaborator not asked.
 
 ### API agents
 
@@ -35,7 +35,7 @@ How the task leader works.
 - **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
 - **The rules and the profiles**: a rule and the profiles it goes to are decided with the collaborator, and each profile's copy is kept level with the owned rules.
 - **A page's mechanism**: a page names the mechanism it relies on before its sign-off is asked, not only that a value passes.
-- **A page changed after its sign-off**: it is named to the next reviewer, who signs it off.
+- **A page changed after its sign-off**: it is named to the next reviewer, who signs it off; with none left, a reviewer reads it before the merge.
 - **Its pages checked first**: its own pages are run through the generic info and code rules (`haiccing/base-package-builder`'s `README.md`, "Package specification", "The rules") before review.
 
 ## Owned rules
