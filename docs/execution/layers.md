@@ -61,6 +61,7 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **The full run**: integrate runs every test and judges every page, whatever package-test ran, and its report is pushed with `signoff.integration`.
 - **A package at a time**: each is integrated, then released, before the next (`base-docs-hdlc`, "Released on its own").
 - **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result.
+- **Released as tested**: judged failures let a package through only when its bundle in `workspace/build/` holds that report, its content the same; a pre-release refused after its report was written is functional.
 - **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
 - **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
 - **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
@@ -94,12 +95,12 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
 - **What runs**: baseline and package-test run what changed since the package's last release, in `sources/release/`: every `script` test, a test of any other kind always, the unit tests of the changed modules and of those that use them, and the changed pages judged, a judged test whole when its record or an example changed; integrate runs everything.
 - **Without a release**: a package not yet released is run in full, its report in it.
-- **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package keeps its last release's full report until integrate writes the new one.
+- **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package's last full report is left where it is, a changed run broken off or killed too, until integrate writes the new one.
 - **Passed**: a pre-release passed when its answer is ok and its run's report is there, passed, naming the content of the bundle just built.
 - **The report read too**: the report tells a judged failure from another, and the builder released before this answered ok on a run not passed.
 - **An older builder**: one that does not know a changed run runs everything, its full report read as such.
 - **The last report removed**: the run's last report is removed before it, so a report there is this run's.
-- **Known issue**: a report cut off while it is written stops the pre-release with a JSON error in place of its reason.
+- **A report cut off**: one cut off while it is written is no report, the run broken off.
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
@@ -188,6 +189,7 @@ base recorded; when, the task leader's.
 - **A module**: its copy is its repository as is, so its change is the whole folder against its base in `workspace/bases.json`.
 - **The base folders**: those the base package owns, compared as the builder compares them (`lib/generic.js`), the package's owned folders left alone.
 - **Moved on**: a module's or the base package's `main` moved on from its base stops the push, named, before anything is pushed.
+- **Corrected after its push**: a package or a module changed again once pushed stops the push, named, never taken as there already; brought to its `main` by hand, the task leader's.
 - **A module brought up**: `rebase.js` brings its `main`'s change into the package's copy, never `update.js`, which would replace the task's change; then package-test and closing-review again.
 - **A base package moved on**: where its folders changed in the task, a merge, the task leader's.
 - **Taken before its release**: another package may take the module at its next update, before the full run.
