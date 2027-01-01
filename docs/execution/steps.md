@@ -163,8 +163,7 @@ found, `digest-2026-12`):
   one entry the walk does not place, its research line closing on the
   task leader's `done` (`list.md`, "The researcher's run apart").
 
-`with`, `checkpoint` and the researcher's run optional, a missing one
-the digester's to note (`agents/digester.md`); a `C` line with no
+`with`, `checkpoint` and the researcher's run optional; a `C` line with no
 checkpoint with the collaborator also the report's.
 Forward only: the former format, numbered steps and lines named by their
 position, not read; past layers' logs left as they are.
@@ -193,9 +192,9 @@ the run (`api-agents.md`).
 - **Each step's outcome**: with enough in its words to evaluate the step
   that was executed, true when it is written.
 - **Free beside it**: anything else worth knowing is an entry too, any
-  word its label and any text its note, `done decision`, its line's state
-  and the list's position unchanged by it (`list.md`, "List and log", No
-  line, the step under way).
+  word that labels no line its `step` and any text its note (`done
+  decision ...`), no line's state and not the list's position changed by
+  it (`list.md`, "List and log", No line, the step under way).
 - **`override`**: the label of an entry where the task leader forces a
   decision or an action, its note what and why.
 - **A failure**: logged `failed` when it happens, then resolved ("A
