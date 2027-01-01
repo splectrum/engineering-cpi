@@ -133,12 +133,11 @@ base recorded; when, the task leader's.
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
-  again; committed at the next commit line. Found at push, a failure, the
-  collaborator deciding (`steps.md`, "A failure"): an additional
-  repository's change, info, a rerun of push after `rebase.js`, its
-  route `commit, push`, the commit line committing the change before the
-  rerun, whose `push.js` is given that commit; a package's, a plan
-  reset, back through package-test and closing-review.
+  again; committed at the next commit line. Found at push, a
+  failure, the task leader's to resolve (`steps.md`, "A failure"): an
+  additional repository's change, info, committed, then push again, its
+  `push.js` given that commit; a package's, back through package-test and
+  closing-review first.
 - **A new repository's request**: the task leader gives the person its name, its description, and what its first commit holds.
 - **A new repository** (created by a person, no commit yet, or to be,
   in place of the one there now: `setup.js --also --new`): its copy the

@@ -54,12 +54,12 @@ plan-review with the plan.
 ## The directives
 
 - **`C`, collaborative**: waits for the collaborator; a checkpoint, the
-  collaborator approving the outcome, is one; documentation items the
-  collaborator joins to one go-ahead the exception ("The log's
-  rules", One go-ahead for several).
-- **`A`, autonomous**: run, stopped on a failure and for a decision
-  that is the collaborator's (a finding deferred to the backlog, a
-  failure's route).
+  collaborator approving the outcome, is one, for one line or for
+  several together.
+- **`A`, autonomous**: run by the task leader, which takes the action it
+  judges best, a failure's among them ("A failure"); stopped only for the
+  collaborator's exception there, and for a finding within the task's
+  scope deferred to the backlog.
 - **`N/A`**, the task's copy only: skipped, said so.
 
 The template's directives are defaults, a task's marking its own: how
@@ -84,11 +84,11 @@ the next line is back on the first side, then the same.
 
 - **`main` alone watched**: a new commit on `main` makes local check;
   a commit on a task's layer does not.
-- **The message for local**: every commit cloud makes on `main` ends its
-  message, above any attribution lines, with one line for local, its
-  work or none: "For local:
-  `<label>` at `<commit>`, run your lines from `cpi/task/next`." or "For
-  local: nothing."; work elsewhere is asked for the same way.
+- **The message for local**: local acts only on an explicit
+  instruction, a line in the message of a commit cloud makes on `main`,
+  above any attribution lines: "For local: `<label>` at `<commit>`, run
+  your lines from `cpi/task/next`."; work elsewhere is asked for the same
+  way; no line, no work.
 - **The handover**: that line, on a commit on `main` made once the layer
   is pushed, an empty one where `main` has no change of its own.
 - **Read in order**: local reads the line of each commit on `main` since
@@ -128,8 +128,8 @@ its position; `by` the actor (`task-leader`, `implementer`, `reviewer`,
 - **`done`**: the line done; the researcher's run a `done` on its
   research line, `by` `researcher`; a commit line's by the commit
   itself (`commit.js`, "Commit points"); a failure's
-  evaluation's with its `outcome`, `resume`, `route` or `halt` ("A
-  failure");
+  evaluation's, where there is one, with its `outcome`, `resume`, `route`
+  or `halt` ("A failure");
 - **`skipped`**: an `N/A` line, and only it;
 - **`signed-off`**: the sign-off ("An item done"), a review line's
   done, a fix's `done` before or after it never reopening it, on a line whose action names
@@ -188,25 +188,20 @@ made by hand, appended as given, refused only on its shape, no
 its result: the task leader appends it, `by` `reviewer`, its note naming
 the run (`api-agents.md`).
 
-**The log's rules**, what no tool can see, the actors' own:
+**What it holds**, the task leader's own to judge:
 
-- **Approved for what was seen**: a checkpoint `approved` only for what
+- **Each step's outcome**: with enough in its words to evaluate the step
+  that was executed, true when it is written.
+- **Free beside it**: anything else worth knowing is an entry too, any
+  word its label and any text its note, `done decision`, its line's state
+  and the list's position unchanged by it (`list.md`, "List and log", No
+  line, the step under way).
+- **`override`**: the label of an entry where the task leader forces a
+  decision or an action, its note what and why.
+- **A failure**: logged `failed` when it happens, then resolved ("A
+  failure").
+- **Approved for what was seen**: a checkpoint is `approved` only for what
   the collaborator has seen.
-- **One go-ahead for several**: at a documentation item's stop, the
-  collaborator may decide that it and the documentation items after it
-  go on to one go-ahead at the last one's stop, that decision an entry
-  of its own on that line, a `done`, `with: "collaborator"`, not a
-  checkpoint; the go-ahead, for the pages the collaborator has seen, a
-  checkpoint logged then on each line it covers, its note naming the
-  lines; until then each earlier line's commit reports it `a C line, no
-  checkpoint with the collaborator`, as expected.
-- **A decision an entry of its own**: a decision inside an item or an
-  `A` step logged as an entry of its own, not only in `plan.md`'s
-  Settled.
-- **A failure when it happens**: a failure logged `failed` when it
-  happens, before its evaluation is decided.
-- **An untraced difference failed**: a difference no tool traces logged
-  `failed`, not `done`.
 
 Opened empty with the layer (`open.js`, at open), its first entry
 open's. A line's commit: "Commit points". The log ends at the commit
@@ -241,17 +236,16 @@ it says, each line by its label:
   commit the last commit line's, a rerun of push its route's: "A
   failure"); a line on the other side, the handover ("The sides"); a
   `C` line, stopped for the collaborator, but for one a go-ahead for
-  several covers, the task leader going on, the tool not seeing it
-  ("The log's rules"); close, the last line, run and
+  several covers, the task leader going on, the tool not seeing it;
+  close, the last line, run and
   never logged ("The log");
 - **a sign-off line next** (its action naming `the reviewer`): its
   sign-off awaited, the sign-off its done; a review line whose entries
   hold no `signed-off` yet, a fix's `done` among them, its sign-off
   awaited, said so;
 - **a failure** the position's, no evaluation after it yet: the
-  failure to evaluate, its evaluation printed by `cpi/task/route
-  --evaluate` for the task leader to add ("A failure"); an evaluation's
-  `halt` the position's: halted, until a new evaluation is added after
+  failure to evaluate, which the task leader need not do ("A failure");
+  an evaluation's `halt` the position's: halted, until a new evaluation is added after
   it; an evaluation naming no line above it, said so;
 - **the list's end**.
 
@@ -309,7 +303,8 @@ start), the lines it closes.
   last commit with it, and pushed (a refused push stops it, a second
   writer: "The sides"; not merged, as a refused push is elsewhere).
 - **Nothing refused**: the commit goes on whatever the lines it closes
-  hold.
+  hold, and with a `log.jsonl` that cannot be read, its bad line said and
+  the report made without it.
 - **The report printed**: the one report for the lines it closes
   (`list.md`, "Maintenance", "Its cases"), none of it written into the
   log.
@@ -344,72 +339,58 @@ line ("The log"), once every blocking point is closed.
 
 ## Plan resets
 
-A loop-back is a plan reset, a route, the task leader's, decided with
-the collaborator (a failure, or what a review finds): its item added to
-`plan.md`, the next number; its lines added by the task leader once the
-route is decided, directly after the position (`cpi/task/route` prints
-them, from the route the line carries or one given, `--route`; writing
-nothing), an `item <n>` among them the plan's item's line (`- 9.<n>.
-[...] <label>: plan.md's item <n>; route: <label> (...)`, its directive,
-side and action the last item line's); each other line, a label, the
-list's last line with it, as is; its commit lines with them, as the
-template's ("Commit points"). The step reset at keeps its line, passed
-by the log; the walk goes on into the route's lines.
+Going back to an earlier step is the task leader's: the lines run again
+where they stand, each logged again, or a route, added when it wants one.
 
-- **A route each review step carries**, the last clause of its what,
-  `; route: <label>, ...` (`list.md`, "Maintenance"): plan-review `plan, commit, plan-review`; an item its
-  own label (the items' `item n`), done again after its failure's
-  evaluation, the evaluation the line between; closing-review `commit,
-  item n, package-test, closing-review`, a reset through package-test
-  and closing-review again.
-- **closing-review back to the items**: a change the closing review
-  finds within the task's scope (its packages or an additional
-  repository), closing-review logged `failed` by the task leader, its
-  note the change found; its evaluation, the outcome `route` ("A
-  failure"), the route closing-review carries; implemented, reviewed and
-  signed off as its item's line, then package-test and closing-review
-  again.
-- **A finding within the task's scope, at any review**, taken in: by a
-  route, or at an item's review in place; deferred to the backlog only
-  on the collaborator's decision, logged, a `done`, `with:
-  "collaborator"`.
-- **A route when wanted**: a route is added whenever the task leader
-  wants one, nothing required before it, the log saying what happened
-  (a review without a sign-off its blocking points in its note, an item
-  sent back done again in place: `list.md`, "List and log", "Its
-  limit"); the results, read at the digest, judge the decision.
+- **A review without a sign-off**: what it found is fixed and reviewed
+  again on the review's own line, which stays the next until its
+  `signed-off`; by a fresh run, or by the same run only to check its own
+  points closed; nothing logged `failed`, what the round found a free
+  entry ("The log").
+- **A change closing-review finds**: within the task's scope (its
+  packages or an additional repository), it is made, reviewed and signed
+  off on its item's line, then package-test again where code changed, then
+  closing-review.
+- **A finding within the task's scope, at any review**, taken in;
+  deferred to the backlog only on the collaborator's decision.
+- **A new item**: added to `plan.md`, the next number, and to the list, a
+  route.
+- **A route**: lines added directly after the position, or after a
+  failure's evaluation, from the route the line carries or one given
+  (`cpi/task/route` prints them, writing nothing): an `item <n>` the
+  plan's item's line (`- 9.<n>. [...] <label>: plan.md's item <n>; route:
+  <label> (...)`, its directive, side and action the last item line's); a
+  label the list's last line with it, as is; its commit lines with them
+  ("Commit points"). The walk goes on into them.
+- **The route a review line carries**, the last clause of its what, `;
+  route: <label>, ...` (`list.md`, "Maintenance"): plan-review `plan,
+  commit, plan-review`; an item its own label; closing-review `commit,
+  item n, package-test, closing-review`.
 
 ## A failure
 
-A step failing: its `failed` line, its note what failed, appended by
-whoever ran it; `cpi/task/next` then says its evaluation, not the next line,
-the layer and the `wip/` block kept. Evaluated, an exception path apart
-from the list's happy path:
+A step that fails is logged `failed`, its note what failed, by whoever
+ran it, and is the task leader's to resolve, by the action it judges
+best; the happy path expected, and recovered when it did not hold.
 
-1. **Its evaluation added**, directly after the line failed, by the task
-   leader (`cpi/task/route --evaluate` prints it): `- [C <side>]
-   evaluate <label>: <label>'s failure; resume, route or halt (the task
-   leader with the collaborator)`, its label `evaluate`, its pointer the
-   failed line's label (the line it names the nearest above it with that
-   label; a second evaluation of the same line the same again), its side
-   the failed line's; its entries' `step` `evaluate <label>`.
-2. **Decided with the collaborator**, its `done`, `by` `task-leader`,
-   with its `outcome`:
-   - `resume`: on to the next line, a transient failure passed;
-   - `route`: first the route's lines added after it (`cpi/task/route`
-     prints them: a rerun, the failed line again; a plan reset's, "Plan
-     resets"), a commit first among them where the failure's state is
-     kept; then its `done` logged;
-   - `halt`: stopped, the layer and `wip/` kept, until a new evaluation
-     is added after it.
+- **Resolved**: the step's `done` is logged once it holds, its note how;
+  a step above run again for it is logged again first; the next line then
+  follows, no evaluation and no route needed.
+- **The collaborator, by exception**: when the task leader cannot resolve
+  it, or the action is irreversible, outward-facing or changes what was
+  agreed (`base-docs-hdlc`, "Autonomy").
+- **Picked up after**: by the reviews; what they miss, by the digest.
+- **On local**: local logs it, commits and pushes the layer and stops;
+  the task leader resolves it, and a "For local:" line sends local on
+  ("The sides").
+- **An evaluation, when wanted**: a line added directly after the line
+  failed (`cpi/task/route --evaluate` prints it), `- [A <side>] evaluate
+  <label>: ...`, its entries' `step` `evaluate <label>`, its `done` with
+  its `outcome`: `resume`, on to the next line; `route`, its lines added
+  after it first; `halt`, stopped, the layer and `wip/` kept, until a new
+  evaluation is added after it.
 
-The evaluation `C` by default, its directive widened later as
-"Autonomy by step" says.
-
-- **A rerun of push after `rebase.js`** (a base moved on:
-  `layers.md`, "Bases"): the route `commit, push`, its commit line
-  committing the copy's change, push's failure closed; the rerun's
-  `push.js` given that commit, the last `Step push, evaluate push:` one.
+- **Known issue**: the released tools still ask for an evaluation after a failure, print it `C` and report a line resolved without one as `unevaluated`, stopping nothing.
 
 ## Autonomy by step
 
@@ -440,8 +421,8 @@ their order, this task's last, a step's `byStep` entry in each, by its
   review.
 - **A slip**: a slip (`slips`) does not reset the count, what counts
   being that an issue is picked up.
-- **A slip's test**: each slip gets a corrective action and a better
-  test to catch it, the digest naming that test.
+- **A slip's test**: a test or an amended rule is recommended only for
+  what went wrong and was not resolved.
 - **Demotion**, `A` to `C`, proposed on a correction there again
   (`corrections` above 0).
 
