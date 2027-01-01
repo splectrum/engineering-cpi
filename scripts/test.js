@@ -1,15 +1,17 @@
 // Package testing (the model task's package-test), cloud: a package of the
 // task, its pre-release (lib/prerelease.js: workspace/build/ seeded from
-// sources/release/ with its list's packages, then base-package-builder's
-// package-test.js over the workspace as its root: lib/prerelease.js's
-// workspaceRoot, the task's module changes kept, the task's builder, the
+// sources/release/ with its list's packages, then the builder's
+// package/test over the workspace as its root, the task's module changes
+// kept, by the task's builder or the released one, the
 // third-party code planning's root's as its sources update left it, the
 // task's own copies laid over it), its full set run from the bundle; the
 // list the package's;
 // what the builder writes into the package (its module copies,
 // modules/README.md, third-party.json, test-reports/)
 // is pushed with it, so local's integrate.js finds the workspace as its
-// main. Its totals, from the report (test-reports/full/full.json). A task's
+// main. Its totals, from the report (test-reports/full/full.json), why with
+// them when it did not pass; no report written: the builder's answer said,
+// exit 1. A task's
 // packages each so, a run each, in the plan's order (workspace/build/ and
 // the root written again by each run). Run from the layer's root, on
 // haicc's Bare (sources/haicc/bare/bin/bare), after sources.sh.
@@ -25,9 +27,8 @@ import process from 'bare-process'
 import { inLayer, fail } from './lib/run.js'
 import { additionalCode } from './lib/info.js'
 import { additional, bases, packages, carried } from './lib/layer.js'
-import { readJson } from './lib/sources.js'
 import { listOf } from './lib/packages.js'
-import { seedBuild, workspaceRoot, preRelease } from './lib/prerelease.js'
+import { seedBuild, preRelease } from './lib/prerelease.js'
 import { same } from './lib/modules.js'
 
 const name = process.argv[2]
@@ -42,8 +43,9 @@ const unequal = packages().filter(p => p !== name).flatMap(p => carried(p).filte
   .filter(m => !same(`${work}/${name}/modules/${m}`, `${work}/${p}/modules/${m}`)).map(m => `${m} (${p})`))
 if (unequal.length) fail(`${name}: module copies not equal across the task's packages: ${unequal.join(', ')}`)
 seedBuild(`${work}/build`, name.split('/')[0], listOf(work, name).filter(p => p !== name))
-const pre = preRelease(work, name, workspaceRoot(name))
-const res = readJson(`${work}/${name}/test-reports/full/full.json`)
+const pre = preRelease(work, name)
+const res = pre.report
+if (!res) fail(`${name}: the pre-release ${pre.why}`)
 const sum = k => res.units.reduce((n, u) => n + u[k].passed, 0) + '/' + res.units.reduce((n, u) => n + u[k].total, 0)
-console.log(JSON.stringify({ package: name, ok: pre.ok && res.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit) }))
-process.exit(pre.ok && res.ok ? 0 : 1)
+console.log(JSON.stringify({ package: name, ok: pre.ok, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit), ...(pre.ok ? {} : { why: pre.why }) }))
+process.exit(pre.ok ? 0 : 1)

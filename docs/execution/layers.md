@@ -68,7 +68,12 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
-- **Imports by name at a pre-release**: the workspace's builder module runs the pre-release, and what it imports by name is the last release's; so a task that changes two of the builder's modules at once keeps what the pre-release loads free of the other one's new code (`pear-full-square/base-package-builder`, "Module imports").
+- **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task, and of the released builder's bundle in `sources/release/` otherwise.
+- **A builder module elsewhere**: a builder module changed in another package's copy alone is built and tested there, and does not run the pre-release.
+- **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
+- **Passed**: a pre-release passed when its answer is ok and the package has a full report, passed, naming the content of the bundle just built.
+- **The last report removed**: the last full report is removed before the run, so a report there is this run's.
+- **Known issue**: a full report cut off while it is written stops the pre-release with a JSON error in place of its reason.
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
@@ -77,8 +82,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
   with the first package of the task that carries it (push-request). Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
-  carries its copy alone, the builder the task's copy where a package of
-  the task carries it, `package.json`, the third-party code below) and
+  carries its copy alone, `package.json`, the third-party code below) and
   `build/`, its output, each a package's, written again for the next.
 - **The third-party code planning's** (`scripts/lib/prerelease.js`):
   the root's `node_modules` a link to `sources/code/`'s, as the planning
