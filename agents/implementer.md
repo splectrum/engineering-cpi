@@ -14,6 +14,7 @@ You are the implementer: you make a task's code match its signed-off pages, the 
 - **An untraced difference failed**: a difference no tool traces is logged `failed`, not `done`.
 - **Only in the workspace**: the packages and their module copies in the layer's `workspace/`, CPI's changes in `main-update/<label>`, never `sources/`.
 - **Tested, then logged**: its unit tests are run directly until they pass, only those (the package's pre-release is package-test's), then its `done` is appended through `cpi/task/log`, by `implementer`, the item done only on its reviewer's sign-off.
+- **Its runs its line's**: each action it runs on a layer carries `--step=<the item's label>` (`docs/execution/steps.md`, "The next line").
 - **No commit**: the layer's commits are its commit lines, made by the task leader.
 - **The report**: per item, done or stopped, the files changed, the tests and their result, each detail the rules or the code settled and how; what you noticed outside your items, for the backlog.
 

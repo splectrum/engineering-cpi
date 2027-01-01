@@ -228,12 +228,11 @@ the handover between them: `steps.md`, "The sides". What each can do:
 
 ## The logs
 
-The layer's, gone with it, none kept: the three log files `action.js`
-writes, `log.jsonl`, `headline.jsonl` and `detail.jsonl`; beside them the
-step log, `steps.jsonl`, what was done (`steps.md`, "The log"). What of
+The layer's, gone with it, none kept: the two log files `action.js`
+writes, `headline.jsonl` and `detail.jsonl`; beside them the step log, `steps.jsonl`, what was done (`steps.md`, "The log"). What of
 them persists, the digest extracts (`digest.md`).
 
-- **`log.jsonl`**: the tool runs' entries to the level kept, what the measure reads.
+- **The tool log**: the two together, what the measure and the report read (`list.md`, "Measure").
 - **`headline.jsonl`**: every entry's action, event, level and task step, whatever its level, and on a run's closing entry its outcome, `ok`, `not ok` or `refused`.
 - **`detail.jsonl`**: the same entry's text, with a step's or a run's ms.
 - **Linked**: an entry's two lines have the same `guid` and `time`, so what went wrong is found from its headline.
