@@ -10,6 +10,8 @@
 // after it left for the next: docs/execution/layers.md,
 // "`task/release-<label>`"), that commit its base; one without it stopped;
 // run again, nothing done.
+// A base recorded but no copy there (a base package's, update.js having
+// recorded it): the copy taken at that base.
 // --also: an additional repository (info only: base-docs-hdlc, "Validation",
 // "The flow"; the own third-party repositories and the builder package,
 // their code too: lib/info.js), copied as is but its .git and
@@ -52,24 +54,26 @@ if (also) {
   if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: a package of the task or a module one carries, updated within the package, not --also`); process.exit(2) }
 }
 const base = bases()[name]
-if (existsSync(dir) && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
-if ((also || release) && base) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
+const there = existsSync(dir)
+if (there && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
+if ((also || release) && base && there) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
 const tmp = run('mktemp', ['-d'])
 if (base) {
+  // at its base; the empty tree never fetched, its copy empty
   run('git', ['init', '-q', `${tmp}/p`])
-  run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', `https://github.com/${name}`, base])
-  run('git', ['-C', `${tmp}/p`, 'checkout', '-q', 'FETCH_HEAD'])
+  if (base !== EMPTY_TREE) run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', `https://github.com/${name}`, base])
+  if (base !== EMPTY_TREE) run('git', ['-C', `${tmp}/p`, 'checkout', '-q', 'FETCH_HEAD'])
 } else run('git', ['clone', '-q', '--depth', '1', `https://github.com/${name}`, `${tmp}/p`])
 // A release's: at its signed-off commit.
-if (release) {
+if (release && !base) {
   const signed = readJson(`${tmp}/p/package.json`).signoff?.package?.commit
   if (!signed) { run('rm', ['-rf', tmp]); fail(`${name}: no signoff.package on its main, nothing to release`) }
   run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', 'origin', signed])
   run('git', ['-C', `${tmp}/p`, 'checkout', '-q', signed])
 }
-const commit = fresh ? EMPTY_TREE : mainOf(`${tmp}/p`)
-if (commit === EMPTY_TREE && !fresh) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
-if (base) {
+const commit = base ?? (fresh ? EMPTY_TREE : mainOf(`${tmp}/p`))
+if (commit === EMPTY_TREE && !fresh && !base) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
+if (there) {
   run('rm', ['-rf', `${dir}/modules/node_modules`])
   run('cp', ['-a', `${tmp}/p/modules/node_modules`, `${dir}/modules/`])
 } else {
@@ -81,4 +85,4 @@ if (base) {
   setBase(name, commit)
 }
 run('rm', ['-rf', tmp])
-console.log(JSON.stringify({ name, also, commit, restored: Boolean(base) }))
+console.log(JSON.stringify({ name, also, commit, restored: there }))

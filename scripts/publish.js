@@ -16,7 +16,7 @@
 //     (lib/repos.js's copyOf, synced with GitHub). Refused without
 //     signoff.integration for the signed-off commit, or with a report not
 //     current and passed (base-package-builder's lib/report.js), but for
-//     judged failures alone (lib/prerelease.js's judgedOf: the build
+//     judged failures alone (lib/prerelease.js's builtOf: the build
 //     holding that report): released, each named in its notes, its page and
 //     why, a rule's failed example and a page with no verdict each apart. Its
 //     bundle and addons as the build wrote them (not checked again).
@@ -45,10 +45,10 @@ import process from 'bare-process'
 import { writeFileSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, read, inLayer, fail } from './lib/run.js'
-import { cpi, sources, readJson, entriesOf, builder } from './lib/sources.js'
+import { cpi, sources, readJson, entriesOf } from './lib/sources.js'
 import { listedPackages } from './lib/packages.js'
 import { copyOf } from './lib/repos.js'
-import { judgedOf } from './lib/prerelease.js'
+import { builtOf } from './lib/prerelease.js'
 
 const USAGE = 'bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] | <org> --split [--dry-run]'
 const args = process.argv.slice(2)
@@ -142,11 +142,8 @@ if (!existsSync(`${ws}/modules`)) {
   process.exit(0)
 }
 
-const entry = entriesOf(build, org)[name]
+const { entry, report, judged } = await builtOf(`${process.cwd()}/workspace`, name)
 if (!entry) fail(`${arg}: not in workspace/build/ (integrate.js)`)
-const { statusOf, reportOf } = await import(`${builder}/lib/report.js`)
-const report = statusOf(ws, entry.content)
-const judged = report === 'current' ? [] : report === 'failed' ? judgedOf(`${process.cwd()}/workspace`, name, reportOf(ws)) : null
 if (!judged) fail(`${arg}: its report is ${report}, not current and passed${report === 'failed' ? ', a functional failure in it, or not the one its build holds' : ''}`)
 // The notes: what is released, then the judged failures.
 const listed = (heading, of) => of.length ? ['', heading, '', ...of.map(j => `- ${j.page}: ${j.why}`)] : []

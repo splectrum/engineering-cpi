@@ -37,8 +37,16 @@
 //   movedOn: each carried module whose copy differs from its repository's
 //   main in code/ (lib/modules.js's same): said, not built in
 //   each deployed set's last line kept in the result
+// Done already: its signoff.integration at the signed-off commit, its
+// repository then holding all a release needs. Without its build in
+// workspace/build/, one publish.js takes (lib/prerelease.js's builtOf: another
+// package integrated since, or another release's layer), built again from
+// there, built said in the answer: its full report the main's, its content
+// the one that report names, else stopped (lib/prerelease.js's
+// buildAgain); nothing tested, deployed, committed or pushed.
 // A package with no bundle (no modules/: base-linux-haicc, an installer):
-// no pre-release, no report; its workspace compared as is.
+// no pre-release, no report; its workspace compared as is; done already by
+// its sign-off alone.
 // haiccing's packages only.
 //   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
 import process from 'bare-process'
@@ -47,7 +55,7 @@ import { run, read, inLayer, fail } from './lib/run.js'
 import { sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
 import { copyOf, writeTree } from './lib/repos.js'
-import { seedBuild, preRelease } from './lib/prerelease.js'
+import { seedBuild, preRelease, buildAgain, builtOf } from './lib/prerelease.js'
 import { carried } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
 import { differing, same } from './lib/modules.js'
@@ -64,12 +72,20 @@ const build = `${work}/build`
 if (!existsSync(`${work}/${name}/package.json`)) fail(`${name}: not in the workspace (setup.js)`)
 
 // The package's main: local's own copy, synced with GitHub. The signed-off
-// commit there; done already for it?
+// commit there; done already for it? Its build then there to release, or
+// built again.
 const main = copyOf(name)
 const pj = readJson(`${main}/package.json`)
 const commit = pj.signoff?.package?.commit
 if (!commit) fail(`${name}: no signoff.package on its main`)
-if (pj.signoff?.integration?.commit === commit) { console.log(JSON.stringify({ package: name, commit, already: true })); process.exit(0) }
+const bundled = existsSync(`${work}/${name}/modules`)
+if (pj.signoff?.integration?.commit === commit) {
+  const missing = bundled && !(await builtOf(work, name)).judged
+  const why = missing && !dry ? buildAgain(work, name, main) : null
+  if (why) fail(`${name}: integrated at ${commit}, its build not made again: ${why}`)
+  console.log(JSON.stringify({ package: name, commit, already: true, ...(missing ? dry ? { dry, toBuild: true } : { built: true } : {}) }))
+  process.exit(0)
+}
 
 // The packages whose minimal install includes it, but itself: the active
 // packages whose list names it.
@@ -80,7 +96,6 @@ const willRun = affected.filter(a => a.deployed).length
 if (dry) { console.log(JSON.stringify({ package: name, commit, dry: true, affected, willRun })); process.exit(0) }
 
 // workspace/build/ seeded from the release, then the pre-release into it
-const bundled = existsSync(`${work}/${name}/modules`)
 let pre = null
 if (bundled) {
   seedBuild(build, org, [...affected.flatMap(a => listOf(code, a.package)), ...listOf(code, name)].filter(p => p !== name))

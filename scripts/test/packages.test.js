@@ -28,6 +28,7 @@
 // builder, named; base-c: --bases, its base package's base recorded; its
 // base folders brought up by package/base-update, the folder it owns and its
 // root's files kept, the base package's base kept as --bases recorded it;
+// that base package set up --also then, its copy at that base, again nothing;
 // again the same, none recorded then, its main recorded.
 // base-b made in the task (a clone of base-a's module, its principal
 // added): update.js --bases, its principal at its main, the shared
@@ -321,6 +322,15 @@ try {
   const c = `${layer}/workspace/haiccing/base-c`
   eq('base-c: its base folders written', r.json, { package: 'haiccing/base-c', moved: [], base: { repo: ROOT, commit: head(ROOT), files: ['Added: docs/README.md', 'Added: docs/guide.md', 'Added: lib/run.sh', 'Added: lib/x.js', 'Removed: lib/old.js'] }, noteRemoved: false })
   eq('base-c: the base\'s folders, its own kept, its base package\'s base kept', [read(`${c}/docs/guide.md`), existsSync(`${c}/lib/old.js`), read(`${c}/own/notes.md`), existsSync(`${c}/own/base.md`), read(`${c}/README.md`), bases()[ROOT], rootBase === head(ROOT)], ['# Guide, moved on\n', false, 'its own\n', false, '# base-c\n', rootBase, false])
+  // the base package --also after its base is recorded, its main moved on
+  // since: its copy at that base; again, nothing. Then taken away.
+  const alsoRootOf = () => readdirSync(`${layer}/workspace/also/${ROOT}`).sort()
+  r = ok('setup.js --also a base package, its base recorded', bare(layer, 'setup.js', ROOT, '--also'))
+  eq('a base package --also: its copy at its recorded base', [r.json, alsoRootOf(), read(`${layer}/workspace/also/${ROOT}/docs/guide.md`), bases()[ROOT]], [{ name: ROOT, also: true, commit: rootBase, restored: false }, ['LICENSE', 'README.md', 'docs', 'lib', 'own', 'package.json'], '# Guide\n', rootBase])
+  write(`${layer}/workspace/also/${ROOT}`, { 'README.md': '# base-root, by the task\n' })
+  r = ok('setup.js --also a base package again', bare(layer, 'setup.js', ROOT, '--also'))
+  eq('a base package --also again: nothing done', [r.json?.commit, read(`${layer}/workspace/also/${ROOT}/README.md`), bases()[ROOT]], [rootBase, '# base-root, by the task\n', rootBase])
+  rmSync(`${layer}/workspace/also/${ROOT}`, { recursive: true })
   // again, its base package's base not recorded: its main recorded
   writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [ROOT]: undefined }, null, 2) + '\n')
   r = ok('update.js base-c again', bare(layer, 'update.js', 'haiccing/base-c'))
@@ -658,9 +668,8 @@ try {
   // base-e pushed, base-d's push not stopping it; base-d run again.
   const [D, E] = ['haiccing/base-d', 'haiccing/base-e']
   const d = `${layer}/workspace/${D}`
-  // set up before the packages, its base not recorded (with one, setup.js
-  // --also takes it as set up), recorded at its main
-  writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [ROOT]: undefined }, null, 2) + '\n')
+  // its base its main, as at the next task's update
+  writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [ROOT]: head(ROOT) }, null, 2) + '\n')
   ok('setup.js --also the base package', bare(layer, 'setup.js', ROOT, '--also'))
   for (const p of [D, E]) {
     origin(p, { LICENSE, 'README.md': `# ${p}\n`, 'package.json': JSON.stringify({ name: p.split('/')[1], base: ROOT, owns: ['own'], status: 'active', signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n' })
