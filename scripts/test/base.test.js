@@ -276,7 +276,7 @@ try {
   // push.js goes on with that commit.
   const failure = 'push: main moved on; rebase.js'
   append(`${layer}/steps.jsonl`, { event: 'failed', step: 'push', by: 'task-leader', note: failure })
-  write(layer, { 'steps.md': `${LIST}- [C local] evaluate push: push's failure; resume, route or halt (the task leader with the collaborator)\n${COMMIT('local')}${PUSH}` })
+  write(layer, { 'steps.md': `${LIST}- [A local] evaluate push: push's failure; resume, route or halt (the task leader)\n${COMMIT('local')}${PUSH}` })
   append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
   r = bare(layer, 'commit.js')
   if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)

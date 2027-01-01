@@ -44,13 +44,13 @@ label, its pointer aside, its `group` its number's first part where it
 has one, a task's items under 9) and the defaults it proposes
 promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
 step"); each step's time, tool runs and failures, read beside them
-(`measure.byStep`'s `timeMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
+(`measure.byStep`'s `timeMs`, `waitMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
 from `cpi/task/measure` (`base-engineering-cpi`) over the layer's list, step
-log and `log.jsonl`: the tool log `action.js`'s only, a run's time its
+log and tool log: the tool log `action.js`'s only, a run's time its
 own (its `answered` entry's `ms`), a step another script ran its time
 its span alone; every run in a layer without `--step`, a wrapper's
 refusal among them, its step under way's;
-the runs with no step (`task_step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed)) not kept;
+the runs with no step (`step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed)) not kept;
 measured at digest, so digest and the steps after it partial or none;
 each field's doc its definition (`types/measure.avsc`: `step`'s
 description, `group`); past records left as they are. Both committed at digest,

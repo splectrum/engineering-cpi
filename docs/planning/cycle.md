@@ -26,14 +26,13 @@ collaborator; not logged, its commits on `main` its record
   goes (the task leader with the collaborator).
 - **Task creation**: the task creator (`agents/task-creator.md`), fresh,
   once grooming is done and the refresher has finished, its failures
-  decided: the backlog's first entry taken up (`cpi/plan/take <label>`:
+  decided: the backlog's first entry taken up (`cpi/plan/take <label> --message=<text>`:
   [README.md](README.md), "Pulling in"; committed on `main`) and its
   layer opened, its list the template's (`open.js <label>`;
   `docs/execution/layers.md`, "`task/<label>`"), checked out at
-  `/home/user/<label>`.
-- **Fired**: the task run down its list from there, the task leader
-  logging its open line from the task creator's report
-  (`docs/execution/steps.md`).
+  `/home/user/<label>`, its open line logged by the task creator.
+- **Fired**: the task run down its list from there by the task leader, on
+  the task creator's report (`docs/execution/steps.md`).
 
 ## During
 

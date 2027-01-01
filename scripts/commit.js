@@ -23,9 +23,10 @@
 // given, its message, or without one `In <label>: what is new`, the
 // position's label (no position yet, the task's), and pushed.
 // The report for the lines it closes (the module's report, with the tool
-// log's runs: docs/execution/list.md, "Maintenance"), printed on stderr,
-// never written into the log; a log.jsonl that cannot be read said there,
-// its bad line named, the report made without it, the commit going on.
+// log's headlines: docs/execution/list.md, "Maintenance"), printed on
+// stderr, never written into the log; a headline.jsonl that cannot be read
+// said there, its bad line named, the report made without it, the commit
+// going on.
 // No info-only check: test.js's and push.js's, push the boundary.
 // A refused push is a second writer (one writer at a time): stopped,
 // nothing merged, never forced. Only a refused push, a list or log
@@ -56,8 +57,8 @@ try {
   w = walk(list, events)
 } catch (err) { fail(err.message) }
 
-// The tool log, the report's only: one that cannot be read said, the
-// report made without it.
+// The tool log's headlines, the report's only: a file that cannot be read
+// said, the report made without it.
 let tool = []
 try {
   if (existsSync(TOOL_LOG)) tool = parseToolLog(readFileSync(TOOL_LOG, 'utf8'), TOOL_LOG)

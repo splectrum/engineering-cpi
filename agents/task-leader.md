@@ -22,6 +22,7 @@ How the task leader works.
 - **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
+- **A question logged**: a question put to the collaborator in a task is logged `waiting` on its line as it is put, so the wait is not the step's work (`docs/execution/steps.md`, "The log").
 - **A line for local**: a commit on `main` that gives local work ends with "For local: <the work>."; no line, no work (`docs/execution/steps.md`, "The sides"); the task leader watches the repository by a script for its result, the collaborator not asked.
 
 ### API agents
