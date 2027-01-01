@@ -129,3 +129,4 @@ A task's list and log: their format, how they are walked, the next line, the lis
 
 - **Known issue**: many points run long, the step logic carrying too much in each.
 - **Known issue**: a failure needs no evaluation ("A failure", `steps.md`), and the tools here still ask for one, print it `C` and report its absence, stopping nothing.
+- **Known issue**: `cpi/task/commit`, as released, still stops on a `log.jsonl` that cannot be read, `scripts/commit.js` going on.
