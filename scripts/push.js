@@ -31,6 +31,10 @@
 // repository whose main holds this task's push of another copy, corrected
 // since or put back to its base, stops it too, named, never taken as there
 // already: brought to its main by hand, the task leader's.
+// A base package an additional repository too: a base-folder file its copy
+// changed from its base, in a folder the package carries and not the same
+// there, stops it, named, where the package's base folders are pushed: the
+// package's older one never written over it.
 // A file's exec bit is part of its change, all through.
 // Then, in this order: each additional repository's change applied as a
 // diff (modules/node_modules/ left out: not in the copy), committed
@@ -180,7 +184,10 @@ function committed (repo, at, message) {
 // change. This package's push of them on the base package's main first
 // checked to hold them, changed from its base or not: as the builder
 // compares them, and each file it wrote still in the copy (a folder the
-// copy no longer carries is not compared).
+// copy no longer carries is not compared). The base package an additional
+// repository too, and the package's folders changed: each base-folder file
+// its copy changed, one removed too, the same in the package, as the builder
+// compares them, a folder the package does not carry left alone.
 async function baseFolders (pj) {
   if (!pj.base) return null
   const repo = pj.base
@@ -199,6 +206,12 @@ async function baseFolders (pj) {
     if (differs.size) corrected(`${repo}: ${name}'s base folders corrected after their push`, ours, [...differs].sort())
   }
   if (!any(changes(files, was, pj.owns))) return null
+  if (additional(signedFull).includes(repo)) {
+    const theirs = filesAt('.', `${signedFull}:workspace/also/${repo}`, `${tmp}/also`)
+    const older = new Set(all(changes(files, theirs, pj.owns)))
+    const differs = all(changes(theirs, was, pj.owns, true)).filter(p => older.has(p)).sort()
+    if (differs.length) fail(`${repo}: changed as an additional repository in base folders ${name} holds otherwise (${differs.join(', ')}); the same in both first, nothing pushed`)
+  }
   const at = clone(repo)
   const now = () => changes(files, filesOf(at), pj.owns)
   return { repo, at, there: () => !any(now()), write: () => writeChanges(at, files, now()) }

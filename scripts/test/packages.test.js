@@ -68,7 +68,11 @@
 // moved on without the bit stopped; again, there; without its
 // signoff refused, nothing pushed; corrected after its push, stopped,
 // named. The base package an additional repository too, two packages more
-// on it: one's push broken off after the base package, its two commits told
+// on it: a base-folder file it changed or removed and the package did not,
+// stopped, named, its See also alone or the same change in both passed, as a package
+// whose base folders are unchanged or that does not carry the folder, the
+// change kept on its main;
+// one's push broken off after the base package, its two commits told
 // apart, its base folders corrected or put back to their base, stopped,
 // named, the other package's push not, then run again, nothing changed,
 // all there. push.js from a CPI not in local's tree: stopped, nothing
@@ -202,7 +206,7 @@ try {
   // base-c, a package naming its base, base-root, without modules/: its
   // folder own/ owned, its lib/ holding a file the base no longer has.
   const ROOT = 'haiccing/base-root'
-  const rootWork = origin(ROOT, { LICENSE, 'README.md': '# base-root\n', 'package.json': JSON.stringify({ name: 'base-root', owns: ['docs', 'lib', 'own'] }, null, 2) + '\n', 'docs/guide.md': '# Guide\n', 'lib/run.sh': 'echo run\n', 'lib/x.js': 'export default 1\n', 'own/base.md': 'the base\'s own\n' })
+  const rootWork = origin(ROOT, { LICENSE, 'README.md': '# base-root\n', 'package.json': JSON.stringify({ name: 'base-root', owns: ['docs', 'lib', 'own'] }, null, 2) + '\n', 'docs/README.md': '# docs/\n', 'docs/guide.md': '# Guide\n', 'lib/run.sh': 'echo run\n', 'lib/x.js': 'export default 1\n', 'own/base.md': 'the base\'s own\n' })
   origin('haiccing/base-c', { LICENSE, 'README.md': '# base-c\n', 'package.json': JSON.stringify({ name: 'base-c', base: ROOT, owns: ['own'], status: 'active', signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n', 'own/notes.md': 'its own\n', 'lib/old.js': 'export default 0\n' })
   // The new repositories, created with no commit.
   // base-docs-new's old repository, with commits; base-docs-empty, none.
@@ -315,7 +319,7 @@ try {
   git(rootWork, 'push', '-q', `${root}/origins/${ROOT}`, 'main')
   r = ok('update.js base-c', bare(layer, 'update.js', 'haiccing/base-c'))
   const c = `${layer}/workspace/haiccing/base-c`
-  eq('base-c: its base folders written', r.json, { package: 'haiccing/base-c', moved: [], base: { repo: ROOT, commit: head(ROOT), files: ['Added: docs/guide.md', 'Added: lib/run.sh', 'Added: lib/x.js', 'Removed: lib/old.js'] }, noteRemoved: false })
+  eq('base-c: its base folders written', r.json, { package: 'haiccing/base-c', moved: [], base: { repo: ROOT, commit: head(ROOT), files: ['Added: docs/README.md', 'Added: docs/guide.md', 'Added: lib/run.sh', 'Added: lib/x.js', 'Removed: lib/old.js'] }, noteRemoved: false })
   eq('base-c: the base\'s folders, its own kept, its base package\'s base kept', [read(`${c}/docs/guide.md`), existsSync(`${c}/lib/old.js`), read(`${c}/own/notes.md`), existsSync(`${c}/own/base.md`), read(`${c}/README.md`), bases()[ROOT], rootBase === head(ROOT)], ['# Guide, moved on\n', false, 'its own\n', false, '# base-c\n', rootBase, false])
   // again, its base package's base not recorded: its main recorded
   writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [ROOT]: undefined }, null, 2) + '\n')
@@ -659,28 +663,55 @@ try {
   writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [ROOT]: undefined }, null, 2) + '\n')
   ok('setup.js --also the base package', bare(layer, 'setup.js', ROOT, '--also'))
   for (const p of [D, E]) {
-    origin(p, { LICENSE, 'README.md': `# ${p}\n`, 'package.json': JSON.stringify({ name: p.split('/')[1], base: ROOT, owns: [], status: 'active', signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n' })
+    origin(p, { LICENSE, 'README.md': `# ${p}\n`, 'package.json': JSON.stringify({ name: p.split('/')[1], base: ROOT, owns: ['own'], status: 'active', signoff: { package: null, integration: null, regression: null } }, null, 2) + '\n' })
     recorded(p)
     ok(`setup.js ${p}`, bare(layer, 'setup.js', p))
     ok(`update.js ${p}`, bare(layer, 'update.js', p))
   }
   const dSet = corrected('base-d and base-e set up', () => {})
+  // the additional repository's copy changes docs/more.md, base-d the same,
+  // base-e, its base folders unchanged, not, and adds docs/apart/, a folder
+  // neither carries: both stay on its main through each push
+  const SAID = '# More, by the base\n'
+  const kept = () => [rootOf('show', 'main:docs/more.md'), rootOf('show', 'main:docs/apart/b.md')]
+  const KEPT = [SAID.trim(), '# B']
   const dSigned = corrected('base-d changed', () => {
-    write(d, { 'docs/guide.md': '# Guide, by base-d\n', 'docs/deep/a.md': '# A\n' })
+    write(d, { 'docs/guide.md': '# Guide, by base-d\n', 'docs/deep/a.md': '# A\n', 'docs/more.md': SAID })
     for (const p of [D, E]) write(`${layer}/workspace/${p}`, { 'README.md': `# ${p}, changed\n` })
-    write(`${layer}/workspace/also/${ROOT}`, { 'README.md': '# base-root, changed\n' })
+    write(`${layer}/workspace/also/${ROOT}`, { 'README.md': '# base-root, changed\n', 'own/base.md': 'the base\'s own, changed\n', 'docs/more.md': SAID, 'docs/apart/b.md': '# B\n' })
   })
   pushed()
+  // the additional repository's copy changing or removing a base-folder file
+  // base-d holds otherwise, its base folders changed: stopped, named, nothing pushed; a page's
+  // ## See also alone, or the same change in both: passed, and so, above,
+  // a file in the folder base-d owns or in one it does not carry.
+  const alsoRoot = `${layer}/workspace/also/${ROOT}`
+  const AGAIN = '# More, by the base, again\n'
+  for (const [what, passes, edit] of [
+    ['changed', false, () => write(alsoRoot, { 'docs/more.md': AGAIN })],
+    ['removed', false, () => rmSync(`${alsoRoot}/docs/more.md`)],
+    ['its See also alone', true, () => write(alsoRoot, { 'docs/README.md': '# docs/\n\n## See also\n\n- [Guide](guide.md)\n' })],
+    ['the same in both', true, () => { for (const at of [alsoRoot, d]) write(at, { 'docs/more.md': AGAIN }) }]
+  ]) {
+    r = bare(layer, 'push.js', D, corrected(`the base package's docs/, ${what}`, edit), ...(passes ? ['--dry-run'] : []))
+    if (passes) eq(`a base-folder file the additional repository changed, ${what}: passed`, [r.status, r.json?.also?.find(a => a.repo === ROOT)?.already, r.json?.base?.already, pushed()], [0, false, false, []])
+    else {
+      eq(`a base-folder file the additional repository ${what}, the package not: stopped, nothing pushed`, [r.status, r.out, pushed()], [1, '', []])
+      has(`a base-folder file the additional repository ${what}: said`, r.err, `${ROOT}: changed as an additional repository in base folders ${D} holds otherwise (docs/more.md)`)
+    }
+    corrected('undone', () => git(layer, 'checkout', '-q', dSigned, '--', 'workspace'))
+  }
   write(`${root}/origins/${D}`, { 'hooks/pre-receive': '#!/bin/sh\nexit 1\n' })
   sh(root, 'chmod', ['+x', `${root}/origins/${D}/hooks/pre-receive`])
   r = bare(layer, 'push.js', D, dSigned)
   eq('base-d broken off after its base package: that one pushed twice, each commit its own subject', [r.status, pushed(), rootOf('log', '-2', '--format=%s', 'main').split('\n')], [1, [ROOT, ROOT], [`x: base folders of ${D}, from engineering-cpi task/x at ${dSigned}`, `x: info, from engineering-cpi task/x at ${dSigned}`]])
   rmSync(`${root}/origins/${D}/hooks/pre-receive`)
+  eq('base-d\'s push: the additional repository\'s change kept, in a folder base-d does not carry too', kept(), KEPT)
   const PUSHED_D = head(ROOT)
   for (const [what, files, edit] of [
     ['a file changed', 'docs/guide.md', () => write(d, { 'docs/guide.md': '# Guide, corrected\n' })],
     ['a folder they added taken away', 'docs/deep/a.md', () => rmSync(`${d}/docs/deep`, { recursive: true })],
-    ['put back to their base', 'docs/deep/a.md, docs/guide.md', () => { rmSync(`${d}/docs/deep`, { recursive: true }); git(layer, 'checkout', '-q', dSet, '--', `workspace/${D}/docs`) }]
+    ['put back to their base', 'docs/deep/a.md, docs/guide.md, docs/more.md', () => { rmSync(`${d}/docs/deep`, { recursive: true }); git(layer, 'checkout', '-q', dSet, '--', `workspace/${D}/docs`) }]
   ]) {
     r = bare(layer, 'push.js', D, corrected(`base-d's base folders corrected, ${what}`, edit))
     eq(`base folders corrected after their push, ${what}: stopped, nothing pushed, no rebase.js`, [r.status, r.out, pushed(), r.err.includes('rebase.js')], [1, '', [], false])
@@ -689,6 +720,7 @@ try {
   }
   r = ok('push.js base-e', bare(layer, 'push.js', E, dSigned))
   eq('base-e, its base folders as the base\'s, base-d\'s pushed there: pushed', [r.json?.base, r.json?.also?.find(a => a.repo === ROOT), pushed()], [undefined, { repo: ROOT, already: true }, [E]])
+  eq('base-e, its base folders unchanged, a file of them the additional repository\'s change: pushed, that change kept', [kept(), read(`${layer}/workspace/${E}/docs/more.md`)], [KEPT, '# More\n'])
   r = ok('push.js base-d run again', bare(layer, 'push.js', D, dSigned))
   eq('base-d run again, nothing changed: its base package there, then the package', [r.json?.base, r.json?.also?.every(a => a.already), pushed()], [{ repo: ROOT, already: true }, true, [D]])
 
