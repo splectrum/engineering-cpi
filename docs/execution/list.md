@@ -26,7 +26,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Below a halt**: when the position is halted, the walk places from the line below it, a halt ending its line until a new evaluation is added after it.
 - **No line, the step under way**: an entry whose label is no line of the list is placed with the step under way, the position, its line's state not changed by it.
 - **Nothing turned away**: every entry is placed, the walk throwing on none and keeping none apart, the researcher's run and a `note` before any step apart.
-- **The researcher's run apart**: the researcher's `done`, the one entry the walk does not place, kept in the log, its research line closing on the task leader's `done`.
+- **The researcher's run apart**: the researcher's `done` is not placed by the walk, kept in the log, its research line closing on the task leader's `done`.
 - **A free entry**: a `note` is placed with the step under way whatever its word, a line's label too, no line's state and not the position changed by it; before any step is under way, it has no line, its time its own word's in the measure.
 - **A wait placed**: a `waiting` is placed by its label as a checkpoint is, no line's state and not the position changed by it.
 - **A checkpoint placed**: a checkpoint is placed by its label as any entry, its line's state not changed by it.

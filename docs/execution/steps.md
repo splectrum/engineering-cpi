@@ -170,8 +170,8 @@ found, `digest-2026-12`):
 - **A line closed without its sign-off or its checkpoint**, said by the
   report (`cpi/task/check`, the commit), not the log (`list.md`,
   "Maintenance").
-- **The researcher's run**: its own entry, on its research line, the
-  one entry the walk does not place, its research line closing on the
+- **The researcher's run**: its own entry, on its research line, not
+  placed by the walk, its research line closing on the
   task leader's `done` (`list.md`, "The researcher's run apart").
 
 `with`, `checkpoint` and the researcher's run optional; a `C` line with no
