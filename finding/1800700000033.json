@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "319b440b-790f-4a19-a2bf-5e88645b3d3a/decision/1",
+  "offset": 1800700000033,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "319b440b-790f-4a19-a2bf-5e88645b3d3a",
+    "timestamp": "2027-01-01T19:03:39.205Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"A module should have all the test it requires for sign-off as module - specially third party. So it is an non issue. Don't record exact versions for now, leave that gap.\": neither of the two ways; the gap a known issue (Settled 19)."
+  }
+}

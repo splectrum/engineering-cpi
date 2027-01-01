@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "027878a6-4db2-45e5-9808-05882277f354/correction/1",
+  "offset": 1800700000030,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "027878a6-4db2-45e5-9808-05882277f354",
+    "timestamp": "2027-01-01T19:00:22.283Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"pre-release must push all code changes to repo, it is just release that is missing\": the answer to that question, turning it down: at release nothing is left to test."
+  }
+}

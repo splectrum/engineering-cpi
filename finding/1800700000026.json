@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f87af4d9-a90b-4a83-a3a9-d1a9c7ab7543/correction/1",
+  "offset": 1800700000026,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "f87af4d9-a90b-4a83-a3a9-d1a9c7ab7543",
+    "timestamp": "2027-01-01T18:53:06.897Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"self-containment caught you out again\": the same point named as the rule missed, and not for the first time; logged as `feedback` for the digest."
+  }
+}

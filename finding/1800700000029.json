@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7995ca20-8ff2-41c4-af5f-70e6aa5c30e4/question/1",
+  "offset": 1800700000029,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "7995ca20-8ff2-41c4-af5f-70e6aa5c30e4",
+    "timestamp": "2027-01-01T18:59:52.470Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"If third-party code has moved by a later retry, should it run the full test and then release?\": the full test again, the way already turned down for the package's own code."
+  }
+}

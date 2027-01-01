@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a99e21a6-1a10-4b30-9a7a-77a58717b4d1/question/1",
+  "offset": 1800700000015,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "a99e21a6-1a10-4b30-9a7a-77a58717b4d1",
+    "timestamp": "2027-01-01T17:23:05.723Z",
+    "task": "release-apart",
+    "step": "plan-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Work",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Shall I add `base-docs-hdlc` to this task, pages only, so its release rule allows agent-judged failures?\": a page a decision makes untrue, asked about where the documentation has the decision written into the page that owns it. The step's own line brings the collaborator in for a plan fault only."
+  }
+}

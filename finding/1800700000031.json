@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "03b2c926-f157-4787-87d2-60780b580076/question/1",
+  "offset": 1800700000031,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "03b2c926-f157-4787-87d2-60780b580076",
+    "timestamp": "2027-01-01T19:00:47.210Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"How should the package's repository hold its third-party code: as exact versions, or as the code itself?\": both ways a change to the builder, in a task at its closing review."
+  }
+}

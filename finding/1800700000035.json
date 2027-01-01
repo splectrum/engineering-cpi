@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ba4e91ef-c6d3-487d-a607-2180bfe0c2f2/correction/1",
+  "offset": 1800700000035,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "ba4e91ef-c6d3-487d-a607-2180bfe0c2f2",
+    "timestamp": "2027-01-01T19:12:33.991Z",
+    "task": "release-apart",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"why not run a check script?\": against \"I can't see local's progress from here unless I check, so tell me when the push is done\", which would have made the human the relay. No page says how cloud learns that local is done; the watch is written for API agents only (docs/execution/api-agents.md, \"The watch\"). A watch run from then on."
+  }
+}

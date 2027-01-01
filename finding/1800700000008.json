@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "06064186-c713-4762-8d58-6ec01d1a3832/question/1",
+  "offset": 1800700000008,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "06064186-c713-4762-8d58-6ec01d1a3832",
+    "timestamp": "2027-01-01T17:10:23.598Z",
+    "task": "release-apart",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Whether a release may go out when only agent-judged pages failed."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "279d4d79-3baf-4ed3-a130-a0162d9172f0/slip/1",
+  "offset": 1800700000036,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "279d4d79-3baf-4ed3-a130-a0162d9172f0",
+    "timestamp": "2027-01-01T19:14:01.264Z",
+    "task": "release-apart",
+    "step": "push",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/A page changed after its sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs/execution/layers.md, \"A task on its own tools\", changed at 0f13423 after the closing review's sign-off at d68e511, committed and handed to local, no reviewer named or asked; up to the segment's end no one had read it, and main-update-merge is next to take it to `main`. Not resolved."
+  }
+}

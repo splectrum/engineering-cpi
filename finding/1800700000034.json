@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "afe53ccb-55f6-437d-8944-b84eece73083/slip/1",
+  "offset": 1800700000034,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "afe53ccb-55f6-437d-8944-b84eece73083",
+    "timestamp": "2027-01-01T19:10:04.124Z",
+    "task": "release-apart",
+    "step": "push",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The handover told local to run push.js from a worktree, against layers.md, \"A task on its own tools\", which its own list's line cites; push.js refused, nothing sent, one failed entry and a second handover."
+  }
+}

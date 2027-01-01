@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4f466a99-32a1-4ab6-8f7c-47db3ce49b28/slip/1",
+  "offset": 1800700000024,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "4f466a99-32a1-4ab6-8f7c-47db3ce49b28",
+    "timestamp": "2027-01-01T18:28:13.503Z",
+    "task": "release-apart",
+    "step": "push-modules",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"This is the fourth review round on `push.js` ... always around shared base folders\": the same seam found again past the second round, and no smaller task proposed; argued as different cases, a choice promised only should a further one come. The next round closed it."
+  }
+}

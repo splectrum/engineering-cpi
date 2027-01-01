@@ -1,0 +1,43 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/51",
+  "offset": 1800700000000,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "start": "2027-01-01T16:53:40.206Z",
+    "end": "2027-01-01T19:16:57.852Z",
+    "tasks": [
+      "release-apart"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "execution-pages",
+      "builder-pages",
+      "practice-page",
+      "docs-review",
+      "changed-run",
+      "test-answer",
+      "push-modules",
+      "release-layer",
+      "release-scripts",
+      "package-test",
+      "closing-review",
+      "push"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "1a42511e-238e-4a0a-add5-1ce4d2360fa5",
+    "summary": "From a clear on, a new transcript, to the start of the digest. A short grooming: the backlog's first kept, two lines pulled in beside the one already there, the refresher finding no failure, the task created. At plan the human decided four points one at a time (a release's own layer, modules pushed with the package, judged failures alone released, base-engineering-cpi left out) and approved the rest together. Plan-review held its sign-off back once, and a question on base-docs-hdlc brought the correction that decisions go into the existing pages. The pages signed off as a whole, then the code by two implementers: the changed-only test run, package/test's answer, push.js sending modules and base folders, the release's layer and its scripts. Here a compaction (17:55:18, automatic), the work going on from the log and the agents' reports, no matter found lost over it. push.js went through round after round over shared base folders; three cases the task leader had put off alone were taken back in by it. Package-test passed on what changed. The closing review found that a release could not be retried once its build was gone; the human corrected the way out, on self-containment, in four messages, and left the exact versions of third-party code a gap. Push was refused at first, the handover against its page, then done by local: the additional repository, two modules, the package. The release itself is not in the segment: it runs after the close, in its own layer."
+  }
+}

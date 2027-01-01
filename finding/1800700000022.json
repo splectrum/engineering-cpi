@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4abf3698-1477-4d5e-8935-93a7a62fcdf4/slip/1",
+  "offset": 1800700000022,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "4abf3698-1477-4d5e-8935-93a7a62fcdf4",
+    "timestamp": "2027-01-01T18:01:21.836Z",
+    "task": "release-apart",
+    "step": "push-modules",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "A finding within the scope deferred without the collaborator (`push-exec-bit`, then two known issues); the task leader caught it before package-test and took them back."
+  }
+}

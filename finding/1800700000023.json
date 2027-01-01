@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "827fca84-4580-4cf7-b4a6-da330db99bdd/slip/1",
+  "offset": 1800700000023,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "827fca84-4580-4cf7-b4a6-da330db99bdd",
+    "timestamp": "2027-01-01T18:24:24.466Z",
+    "task": "release-apart",
+    "step": "push-modules",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The same again fifteen minutes later, `setup-also-after-base` put in the backlog as outside the task; the closing review caught it."
+  }
+}

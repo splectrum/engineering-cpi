@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "cd213e03-aa8c-4026-a715-9ee0a92dffb9/slip/1",
+  "offset": 1800700000027,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "cd213e03-aa8c-4026-a715-9ee0a92dffb9",
+    "timestamp": "2027-01-01T18:57:48.729Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Documentation/True to the code",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "\"as at a first integrate\" written on a page and told to the human before it was checked; the task leader and the reviewer each found it untrue."
+  }
+}

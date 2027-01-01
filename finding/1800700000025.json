@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4abcaf1d-5b3f-4777-a8bb-4c41b1ae67f0/correction/1",
+  "offset": 1800700000025,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "4abcaf1d-5b3f-4777-a8bb-4c41b1ae67f0",
+    "timestamp": "2027-01-01T18:52:04.775Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"two faults: the release can be retried because the package repo is up to date\": the retry had been designed on the build left in the first run's layer, and a second full test proposed where it was gone; the package's repository already holds the tested content (Settled 18). Found as a fault by the closing reviewer, its way out corrected by the human."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "aa1b083d-e9d1-40fa-9caa-275c5dc89924/slip/1",
+  "offset": 1800700000013,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "aa1b083d-e9d1-40fa-9caa-275c5dc89924",
+    "timestamp": "2027-01-01T17:18:15.344Z",
+    "task": "release-apart",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Plan's checkpoint asked with plan.md shown but not the task's step list, steps.md, which was written only after the approval; and seven settled points brought in one question, where the rule brings one. The log's checkpoint entry says the first part; no one reacted. Nothing wrong came of it: plan-review read the list."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "67c8e0de-3797-4379-95bc-e1558ddd5b27/correction/1",
+  "offset": 1800700000028,
+  "timestamp": "2027-01-01T19:25:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 51,
+    "event": "67c8e0de-3797-4379-95bc-e1558ddd5b27",
+    "timestamp": "2027-01-01T18:59:16.816Z",
+    "task": "release-apart",
+    "step": "closing-review",
+    "concerns": "haiccing/base-docs-hdlc/README.md#Principles/Self-contained",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"third party no exception because repo would have been updated already\": against \"Third-party code is the exception\", where a retry stopped on third-party code moved on. The principle was written; where a package's third-party code stands in it was on no page. The same message also said a first release stops for it, which the code does not do; the task leader corrected that itself."
+  }
+}
