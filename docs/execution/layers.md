@@ -64,7 +64,7 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
 - **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
 - **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
-- **Its report**: local's commit on `main`, its message what was released, and the failures' backlog lines with it.
+- **Its report**: local's commit on `main`, its message what was released, each judged failure's backlog line with it, a failed package's line already there, added at once.
 - **A task open on its package**: integrate pushes a sign-off and a report to the package's `main`, so such a task finds its base moved on at push ("Bases").
 - **No digest**: what persists of its log is its report.
 - **Its end**: the layer is deleted by local once all is released, or, with a failure, once the task leader has read the log and asks for it.
