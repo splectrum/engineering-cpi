@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8a12f211-18a9-493f-8a5d-059374c02d08/slip/1",
+  "offset": 1800800000021,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "8a12f211-18a9-493f-8a5d-059374c02d08",
+    "timestamp": "2027-01-01T20:25:55.647Z",
+    "task": "step-tools-freedom",
+    "step": "package-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The package's pages given to the docs reviewer without being run through the builder's generic rules: five lines of that README's \"Package specification\" printed, no documentation-pages run, the `done` silent on it. A repeat from the tasks before. The reviewer ran the check, all passed, so nothing came of it."
+  }
+}

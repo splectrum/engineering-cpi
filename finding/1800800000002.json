@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3a31d6dd-c716-462e-a08d-1fe11ecc5db5/question/1",
+  "offset": 1800800000002,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "3a31d6dd-c716-462e-a08d-1fe11ecc5db5",
+    "timestamp": "2027-01-01T19:42:27.516Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/digest.md#The profiles in play/Discussed first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The last digest's recommendations: three amendments to rules already there, and plan-review, closing-review and push kept A against the count; said again half a minute later with the release's news."
+  }
+}

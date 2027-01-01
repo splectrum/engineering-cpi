@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "9d85deaf-f51d-4d60-b1bf-5e145ae45ba5/correction/1",
+  "offset": 1800800000020,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "9d85deaf-f51d-4d60-b1bf-5e145ae45ba5",
+    "timestamp": "2027-01-01T20:11:38.974Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"we discussed this pattern when we implemented the builder functionality\": queued while the task leader worked. The plan as just rewritten (287488f) also kept generated output back from push and changed push.js for it, against \"Pushed as it is\" in the builder's README; put right at 29e5c8a and logged as `feedback`. A part of those pages had been read eleven minutes before, by a search, not whole."
+  }
+}

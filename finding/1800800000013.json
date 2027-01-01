@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f0671343-5608-44da-a01a-fafbe1e80552/question/1",
+  "offset": 1800800000013,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "f0671343-5608-44da-a01a-fafbe1e80552",
+    "timestamp": "2027-01-01T20:04:26.523Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Modules at push/With the package",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Where to repair the builder's test that fails in every package built on it, found by the plan review (B6): \"where to fix it is yours to decide\", the repair proposed being to skip the test. The pages have a base changed in the package's copy and sent from it; the rule's text was not given."
+  }
+}

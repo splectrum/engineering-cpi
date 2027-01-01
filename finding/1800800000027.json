@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c3eb01f2-b478-45f8-b29b-ba813d1d3cf1/slip/1",
+  "offset": 1800800000027,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "c3eb01f2-b478-45f8-b29b-ba813d1d3cf1",
+    "timestamp": "2027-01-01T21:06:02.219Z",
+    "task": "step-tools-freedom",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Modules at push",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The push line named its deletions in general; five files were in no text, which would have stopped local; caught by the closing review."
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/52",
+  "offset": 1800800000000,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "start": "2027-01-01T19:16:58.408Z",
+    "end": "2027-01-01T21:18:33.757Z",
+    "tasks": [
+      "step-tools-freedom"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "package-pages",
+      "execution-pages",
+      "docs-review",
+      "builder-copy",
+      "unused-out",
+      "step-tools",
+      "cpi-scripts",
+      "package-test",
+      "closing-review",
+      "push"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "b97af21a-8e8a-4e65-bce8-d5927dcfc9ce",
+    "summary": "From the last task's digest to the start of this one's. First the close of release-apart: its two digests, its main-update merged, the builder's release handed to local; then a grooming, which the human had go on without waiting for the release: three profile rules amended, three lines pulled in beside the backlog's first. Here a compaction (19:45:11), and a second in the task, at update (20:21:36); nothing was found lost over either. At plan the human had the eleven unused actions taken out and approved the rest. Plan-review found, by trying the plan, a builder's test that fails in every package built on it; the way to repair it took the human three corrections and a decision: the builder's copy repaired in the package, merged into the builder's own afterwards, its old way in phased out, all packages moved to the new builder. The package moved to the new builder's layout, its failures at baseline those the plan had. The pages signed off, then the code by two implementers side by side: the builder's copy, the unused actions out, the step tools on the free log, CPI's two scripts. Package-test passed; the closing review had push's deletions named before it signed off, then local pushed the package. Its release is not in the segment."
+  }
+}

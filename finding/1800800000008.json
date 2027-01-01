@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d35b4905-fbab-4f5d-ad6d-37e1251fb123/question/1",
+  "offset": 1800800000008,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "d35b4905-fbab-4f5d-ad6d-37e1251fb123",
+    "timestamp": "2027-01-01T19:49:13.149Z",
+    "task": "step-tools-freedom",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Whether the eleven actions CPI does not use, copies of its scripts, come out of base-engineering-cpi: found by reading the code for the plan."
+  }
+}

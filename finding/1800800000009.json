@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bb56faa4-647d-4257-bf12-1385bf882a8e/decision/1",
+  "offset": 1800800000009,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "bb56faa4-647d-4257-bf12-1385bf882a8e",
+    "timestamp": "2027-01-01T19:50:25.322Z",
+    "task": "step-tools-freedom",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Take them out\": made from the scripts again when cpi-switch-over comes (Settled 1)."
+  }
+}

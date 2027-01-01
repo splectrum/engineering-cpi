@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "10b990f5-3d25-4a42-95c0-55bda63dc7f9/correction/1",
+  "offset": 1800800000019,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "10b990f5-3d25-4a42-95c0-55bda63dc7f9",
+    "timestamp": "2027-01-01T20:10:57.907Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": "haiccing/base-package-builder/modules/pear-full-square/base-package-builder/README.md#Push and update/A merge",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"you update the copy of the builder in base-engineering-cpi to finish this task. Afterwards you merge the changes to the base builder package.\": against the separate builder task; the way the builder's pages already had."
+  }
+}

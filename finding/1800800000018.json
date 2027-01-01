@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "edab0506-acf5-40d3-9466-0470fa14b730/question/1",
+  "offset": 1800800000018,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "edab0506-acf5-40d3-9466-0470fa14b730",
+    "timestamp": "2027-01-01T20:09:33.891Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/layers.md#Modules at push/A base package of the task",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Whether a small builder task comes first, this one waiting: put on the ground that one task cannot push both packages, where the page has a task with a base package and one based on it, and the change made in the copy."
+  }
+}

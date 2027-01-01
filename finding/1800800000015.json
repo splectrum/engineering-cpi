@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "108f0ec6-09f5-459a-9cf4-4f5cc09f4837/correction/1",
+  "offset": 1800800000015,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "108f0ec6-09f5-459a-9cf4-4f5cc09f4837",
+    "timestamp": "2027-01-01T20:07:33.749Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"why do the other packages don't get the builder functionality?\": after interrupting the work. \"They do get it; I described that wrongly\": only run.js, an older way in, is missing. The repair turned from skipping the test to running it through package/test."
+  }
+}

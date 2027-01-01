@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b0699ae2-bf5a-4381-859c-b3010c0ca32f/approval/1",
+  "offset": 1800800000007,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "b0699ae2-bf5a-4381-859c-b3010c0ca32f",
+    "timestamp": "2027-01-01T19:48:04.998Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Close the grooming\": the task created after it."
+  }
+}

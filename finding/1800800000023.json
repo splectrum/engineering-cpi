@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "307818a0-5bd8-4c48-ba1d-d5acf06f2eaa/slip/1",
+  "offset": 1800800000023,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "307818a0-5bd8-4c48-ba1d-d5acf06f2eaa",
+    "timestamp": "2027-01-01T20:31:21.461Z",
+    "task": "step-tools-freedom",
+    "step": "commit",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/A page changed after its sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "docs-review's three points written into the pages after its sign-off (steps.md, the backlog, a test page), and the implementers started seconds later, one of them coding from a page so changed, no reviewer named for it. The closing review read them all. Resolved. Placed by the log's position: docs-review was signed off, its commit line next."
+  }
+}

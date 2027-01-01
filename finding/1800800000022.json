@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "145e5b34-34c5-419e-b5b9-c26e7604b30f/slip/1",
+  "offset": 1800800000022,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "145e5b34-34c5-419e-b5b9-c26e7604b30f",
+    "timestamp": "2027-01-01T20:28:18.115Z",
+    "task": "step-tools-freedom",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The first round without a sign-off fixed and sent back with no free entry in the log, here, at package-pages and again at closing-review; only plan-review's has one. The plan reviewer had named the same as a point not blocking. The later sign-offs' notes do name the points closed, so the steps can still be evaluated."
+  }
+}

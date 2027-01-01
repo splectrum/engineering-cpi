@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "720942b4-1d39-442b-835b-fc3da6e6465e/question/1",
+  "offset": 1800800000006,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "720942b4-1d39-442b-835b-fc3da6e6465e",
+    "timestamp": "2027-01-01T19:47:26.781Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Whether to close the grooming, the release out, the refresher's run clean, no further point."
+  }
+}

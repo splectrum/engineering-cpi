@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "4ec9f069-1939-4fb5-b6ff-a2b31fae6417/slip/1",
+  "offset": 1800800000024,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "4ec9f069-1939-4fb5-b6ff-a2b31fae6417",
+    "timestamp": "2027-01-01T20:37:20.269Z",
+    "task": "step-tools-freedom",
+    "step": "builder-copy",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/Each step's outcome",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The reviewer logged its sign-off with \"code-rules' five lines the other items'\" while its run had given 75 problems, and looked into them only afterwards: most came from its own scratch folder. The explanation stands in its report alone, no second entry in the log. The sign-off itself held: a later full run passed. Placed at its item, already signed off."
+  }
+}

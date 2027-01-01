@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "583b387c-cd15-48dd-a1b6-5e9802e58064/question/1",
+  "offset": 1800800000004,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "583b387c-cd15-48dd-a1b6-5e9802e58064",
+    "timestamp": "2027-01-01T19:45:33.985Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The next task: step-tools-freedom, already the first real one in the backlog, with three more lines pulled in (test-env-restore, task-creator-actor, measure-runs-apart)."
+  }
+}

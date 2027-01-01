@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d18cad03-a4b5-44b7-89f1-df3cb55f714b/decision/1",
+  "offset": 1800800000017,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "d18cad03-a4b5-44b7-89f1-df3cb55f714b",
+    "timestamp": "2027-01-01T20:09:02.050Z",
+    "task": "step-tools-freedom",
+    "step": "plan-review",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"if it is an older (deprecated) file, then it should not be required and phased out. All packages that are build should use the new builder\": run.js goes, every package moves to the new builder (Settled 11 and 12)."
+  }
+}

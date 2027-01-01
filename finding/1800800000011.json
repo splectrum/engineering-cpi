@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f2e52a6d-ae69-4385-84e8-705addd10ed2/slip/1",
+  "offset": 1800800000011,
+  "timestamp": "2027-01-01T21:30:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 52,
+    "event": "f2e52a6d-ae69-4385-84e8-705addd10ed2",
+    "timestamp": "2027-01-01T19:54:41.569Z",
+    "task": "step-tools-freedom",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Six proposals of the task leader's, among them how waiting is recognised, announced before as an open point of its own, put to the human inside the plan's one approval, where a question brings one point. The same as at the last task's plan. Nothing came of it: each was told as a proposal and the plan shown."
+  }
+}
