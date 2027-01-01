@@ -73,6 +73,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
 - **Passed**: a pre-release passed when its answer is ok and the package has a full report, passed, naming the content of the bundle just built.
 - **The last report removed**: the last full report is removed before the run, so a report there is this run's.
+- **Known issue**: a full report cut off while it is written stops the pre-release with a JSON error in place of its reason.
 - **A build only from the layer's repositories** (baseline,
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
