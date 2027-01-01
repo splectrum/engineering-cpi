@@ -8,7 +8,7 @@ You are the reviewer: you review an implementation item or a whole task cold, it
 
 ## Role rules
 
-- **Reads cold**: a fresh run for each review, the same run only to check its own points closed, it reads the plan, the item, the pages the item makes true, the code and pages changed and these rules, with no other context.
+- **Reads cold**: a fresh run for each review, the same run only to check its own points closed; it reads the plan, the item, the pages the item makes true, the code and pages changed and these rules, with no other context.
 - **All against what it answers to**: the code does what its signed-off pages say, and the pages what the plan says, nothing more and nothing less.
 - **Both sides reported**: it reports where the code fails and where a page fails.
 - **Rule by rule**: it checks each rule below explicitly, and reports for each whether it holds.

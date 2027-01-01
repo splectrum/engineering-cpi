@@ -48,7 +48,8 @@ plan-review with the plan.
 - **Nothing at or above the position changed** from plan-review on:
   lines added directly after it, by the task leader, a route ("Plan
   resets"), a failure's evaluation ("A failure") or a commit line
-  ("Commit points"); execution goes only on down the list. What was done
+  ("Commit points"); the next line is always further
+  down, a line above run again only where it stands ("Plan resets"). What was done
   is the log's ("The log").
 
 ## The directives
@@ -232,8 +233,8 @@ it says, each line by its label:
   `N/A` line `skipped`, wherever its side): a script's command the task
   leader's to make, its arguments from the layer (the package, each in
   the plan's order; the label the branch's; `push.js`'s signed-off
-  commit the last commit line's, a rerun of push its route's: "A
-  failure"); a line on the other side, the handover ("The sides"); a
+  commit the last commit line's, a rerun of push the commit holding the
+  fix: `layers.md`, "Bases"); a line on the other side, the handover ("The sides"); a
   `C` line, stopped for the collaborator, but for one a go-ahead for
   several covers, the task leader going on, the tool not seeing it;
   close, the last line, run and
@@ -379,9 +380,9 @@ best; the happy path expected, and recovered when it did not hold.
   it, or the action is irreversible, outward-facing or changes what was
   agreed (`base-docs-hdlc`, "Autonomy").
 - **Picked up after**: by the reviews; what they miss, by the digest.
-- **On local**: local logs it, commits and pushes the layer and stops;
-  the task leader resolves it, and a "For local:" line sends local on
-  ("The sides").
+- **On local**: local logs it, commits and pushes the layer, which hands
+  it to cloud, and stops; the task leader resolves it, and a "For local:"
+  line sends local on, naming the step to run again ("The sides").
 - **An evaluation, when wanted**: a line added directly after the line
   failed (`cpi/task/route --evaluate` prints it), `- [A <side>] evaluate
   <label>: ...`, its entries' `step` `evaluate <label>`, its `done` with
