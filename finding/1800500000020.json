@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "35ec3557-d5f7-4041-a9d9-3c6196313848/slip/1",
+  "offset": 1800500000020,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "35ec3557-d5f7-4041-a9d9-3c6196313848",
+    "timestamp": "2027-01-01T15:35:42.397Z",
+    "task": "task-leader-freedom",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/layers.md#The workspace",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "A mistyped command left an empty file, sources/code/haiccing/.x, in sources/, and hung for two minutes; found, told and removed in the step. Resolved."
+  }
+}

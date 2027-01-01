@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "917e505c-2ce8-4b8c-83b4-a35659279cad/question/1",
+  "offset": 1800500000009,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "917e505c-2ce8-4b8c-83b4-a35659279cad",
+    "timestamp": "2027-01-01T15:17:20.900Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Collaboration/Finish the discussion before building",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Is this reading right?\": the human's direction put back in the task leader's words before anything was written, as the rule asks."
+  }
+}

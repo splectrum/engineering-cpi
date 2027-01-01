@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "29b5c85d-b96b-40e6-a7d0-46adef99e571/question/1",
+  "offset": 1800500000015,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "29b5c85d-b96b-40e6-a7d0-46adef99e571",
+    "timestamp": "2027-01-01T15:30:11.001Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Should a task end after push, with the release run by local outside it?\": release-apart worked out from the human's earlier direction, its costs given."
+  }
+}

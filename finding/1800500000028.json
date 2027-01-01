@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f8e1f97f-f36c-4ddf-bcab-098c67653de7/slip/1",
+  "offset": 1800500000028,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "f8e1f97f-f36c-4ddf-bcab-098c67653de7",
+    "timestamp": "2027-01-01T15:45:28.306Z",
+    "task": "task-leader-freedom",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Items 1 and 2 given to review without being run through the builder's generic info and code rules: no read of that README in the segment, only template.test.js run. The review then found a dead pointer and a contradiction in steps.md, both fixed; whether those rules hold was never checked (the next finding)."
+  }
+}

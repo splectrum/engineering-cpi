@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2d4cdb2d-620f-41b0-9ee7-4b7a20ccb8bf/slip/1",
+  "offset": 1800500000030,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "2d4cdb2d-620f-41b0-9ee7-4b7a20ccb8bf",
+    "timestamp": "2027-01-01T15:48:48.723Z",
+    "task": "task-leader-freedom",
+    "step": "commit-script",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Item 3's review and the closing review given to one run, as items 1 and 2 had been to one docs reviewer, where the rule, and the task's own line, have a fresh run for each review. Decided by the task leader, logged with its reason (`decision`, not `override`) and told to the human, no reaction; both reviews were done and signed off apart. Its effect: item 3's non-blocking point could not be closed before closing-review."
+  }
+}

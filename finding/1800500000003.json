@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "2b04ddf6-ff66-4bb6-b49d-2135d31d0630/relay/1",
+  "offset": 1800500000003,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "relay",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "2b04ddf6-ff66-4bb6-b49d-2135d31d0630",
+    "timestamp": "2027-01-01T15:04:57.375Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/`main` alone watched",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I will give the explicit instruction to local now.\": the human carrying the new rule to local by hand, the wording given by the task leader."
+  }
+}

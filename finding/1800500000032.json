@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bebe8050-b5b8-46b1-8ea8-1fb5028e1c79/slip/2",
+  "offset": 1800500000032,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "bebe8050-b5b8-46b1-8ea8-1fb5028e1c79",
+    "timestamp": "2027-01-01T15:51:03.578Z",
+    "task": "task-leader-freedom",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The reviewer's point on item 3, a log.jsonl with its last line unended not in the test, left by the task leader alone (\"not tested apart, the same catch\"), where the rule has it fixed, a known issue, or deferred on the collaborator's decision. Logged with its reason, not told to the human by the segment's end; the code handles the case by the same catch."
+  }
+}

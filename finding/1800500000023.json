@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "68b36ef0-9c0b-47ca-bd91-f1fae1a77839/question/1",
+  "offset": 1800500000023,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "68b36ef0-9c0b-47ca-bd91-f1fae1a77839",
+    "timestamp": "2027-01-01T15:37:46.879Z",
+    "task": "task-leader-freedom",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/The log's rules",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Shall I plan it that way: free entries in place of the log's rules, in CPI's pages and the one script, with no package release?\": after the human's \"can you add entries to the task log 'free style' as task leader?\", tried by a dry run."
+  }
+}

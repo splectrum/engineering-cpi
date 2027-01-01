@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "ca74fc6d-8c11-4a9a-b581-a970a850cf40/approval/1",
+  "offset": 1800500000025,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "ca74fc6d-8c11-4a9a-b581-a970a850cf40",
+    "timestamp": "2027-01-01T15:40:22.263Z",
+    "task": "task-leader-freedom",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"keep this task to CPI pages / script with no package release\": the scope as proposed; setup to baseline and package-test to ripple N/A."
+  }
+}

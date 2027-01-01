@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "227bd65a-44db-4358-aa03-6543b40a91e8/question/1",
+  "offset": 1800500000026,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "227bd65a-44db-4358-aa03-6543b40a91e8",
+    "timestamp": "2027-01-01T15:41:14.311Z",
+    "task": "task-leader-freedom",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The directives/`C`, collaborative",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Do you approve the plan?\": plan's checkpoint, the three items summed up, plan.md's path given, two proposals of the task leader's named as its own."
+  }
+}

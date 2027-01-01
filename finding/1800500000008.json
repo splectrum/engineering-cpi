@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "97c4370d-189a-4814-ae56-3a2952acaff5/correction/1",
+  "offset": 1800500000008,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "97c4370d-189a-4814-ae56-3a2952acaff5",
+    "timestamp": "2027-01-01T15:17:06.839Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#Autonomy/Autonomy first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"the problems you describe are because of over management. There should be freedom for the task leader to take the action it judges best to solve an issue ... Happy path implementation\": against three proposals in a row of a check or a change for each past slip. The page then said the opposite (a failure decided with the collaborator); the task came from it."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "dbb69f70-eaac-4d34-8736-2c8669b489a2/question/1",
+  "offset": 1800500000017,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "dbb69f70-eaac-4d34-8736-2c8669b489a2",
+    "timestamp": "2027-01-01T15:30:55.814Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Task creation",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Shall I close the grooming and have `task-leader-freedom` created?\": told with it that the task carries a package release, which the task leader took back at plan after running the tools."
+  }
+}

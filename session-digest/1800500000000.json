@@ -1,0 +1,41 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/49",
+  "offset": 1800500000000,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "start": "2026-12-26T20:14:30.456Z",
+    "end": "2027-01-01T15:51:27.278Z",
+    "tasks": [
+      "task-leader-freedom"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "execution-pages",
+      "profiles",
+      "commit-script",
+      "closing-review",
+      "package-test",
+      "push",
+      "integrate",
+      "release",
+      "push-request",
+      "ripple"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "89d18058-54b1-47a2-8e5e-47d1d67d4bdf",
+    "summary": "From the clear on: the grooming, the refresher run beside it, its one failure put off to a task of its own. The task leader brought the last digest's recommendations one by one, a check or a change for each past slip, until the human stopped it as over management: the task leader free to resolve an issue as it judges best, the reviews picking up a failure, the digest what they miss. Four backlog lines became the one task, release-apart was settled (a task ending at push), and the task was created. At plan the released tools, run on a scratch list, were found to allow the freedom already, so the task was kept to CPI's pages and profiles and scripts/commit.js, no package and no release, with a free log and `override` from the human. The plan approved, plan-review and the docs review each held back their sign-off once, their points fixed and closed by the same run; the implementer changed commit.js with its test, and one run reviewed it and closed the whole. The package steps skipped, local not yet called on, the digest begun. No compaction inside the segment, and no matter lost over the clear was found."
+  }
+}

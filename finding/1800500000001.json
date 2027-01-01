@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ea8bef63-a2e3-4f94-b808-b381d12ee8f6/correction/1",
+  "offset": 1800500000001,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "ea8bef63-a2e3-4f94-b808-b381d12ee8f6",
+    "timestamp": "2027-01-01T14:59:31.000Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The sides/The message for local",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"can you make action on local conditional to an explicit directive? No directive, no local action\": in place of the check proposed. The dispatcher's profile already took no line as no work; steps.md still asked for a line on every commit."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1086c307-66ce-4655-9dfb-32c25f90a515/correction/1",
+  "offset": 1800500000010,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "1086c307-66ce-4655-9dfb-32c25f90a515",
+    "timestamp": "2027-01-01T15:19:49.888Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"failure should be picked up by the reviews. If that fails, then digest should pick that up.\": the reading put back had only the digest looking back, the reviews left out; the order taken into the task's line."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bebe8050-b5b8-46b1-8ea8-1fb5028e1c79/slip/1",
+  "offset": 1800500000031,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "bebe8050-b5b8-46b1-8ea8-1fb5028e1c79",
+    "timestamp": "2027-01-01T15:51:03.578Z",
+    "task": "task-leader-freedom",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The commit lines after execution-pages and after commit-script passed with nothing logged, neither run nor removed from the list at plan: item 3's `done` and sign-off went in with the commit \"Step package-test, closing-review\", which does not name commit-script, and the report said \"no case\". Everything was committed and pushed in the end."
+  }
+}

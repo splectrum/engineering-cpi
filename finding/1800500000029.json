@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "437e61be-6eb5-43f6-9c7c-2b21d9e9385a/slip/1",
+  "offset": 1800500000029,
+  "timestamp": "2027-01-01T15:55:14.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 49,
+    "event": "437e61be-6eb5-43f6-9c7c-2b21d9e9385a",
+    "timestamp": "2027-01-01T15:46:58.944Z",
+    "task": "task-leader-freedom",
+    "step": "execution-pages",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/The package's generic rules",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The docs reviewer's round 1 report: \"The builder's generic info rules: not checked separately, because I did not open `base-package-builder`'s `README.md`\". It then signed off both items, its notes silent on it, profiles' \"Nothing left open\"; the task leader did not take it up and the closing reviewer did not see it. Left undone; no fault in the pages shown by it. The log should have said it: the sign-offs cannot be evaluated on this from the log."
+  }
+}
