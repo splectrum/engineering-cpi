@@ -13,7 +13,7 @@
 # answered entry's too (lib/log.sh), taken from the work itself, never read
 # back from the log. A session.log that cannot be written: the work done all
 # the same, its output on stderr, the outcome failed, saying so (stderr gone
-# too, sources.sh is cut off: a known issue). Exits 0
+# too, the work is cut off: a known issue). Exits 0
 # whatever happened, so the session always starts (approved by the
 # collaborator, task-leader-tools).
 #   sh <cpi>/scripts/session.sh
