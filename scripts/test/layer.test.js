@@ -338,7 +338,7 @@ try {
   logs.write('/main.mjs', "export async function run (target, { exec }) { exec.log('debug', 'seen', 'a detail'); exec.log('info', 'said', 'a line'); return { target, ok: target !== 'x/fail', message: 'done', attachments: [] } }", { main: true })
   const placed = (name, list = true, bundle = logs) => {
     mkdirSync(`${root}/${name}`)
-    if (list) writeFileSync(`${root}/${name}/steps.md`, LIST)
+    if (list) { writeFileSync(`${root}/${name}/steps.md`, LIST); writeFileSync(`${root}/${name}/steps.jsonl`, '') }
     writeFileSync(`${root}/${name}/t.bundle`, bundle.toBuffer())
     return `${root}/${name}`
   }

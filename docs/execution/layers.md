@@ -249,7 +249,7 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **Every run logged**: each script of `scripts/` and each action run through `action.js` writes what it did into a pair.
 - **No strings attached**: the tool log changes no line's state and no next line.
 - **The protocol chooses the pair**: a `cpi/plan` run logs into backlog management's pair, wherever it is run from; every other run into the layer it is run from, and where it is run from none, into backlog management's.
-- **In a layer**: a run is in one when `steps.md` is in the folder it is run from.
+- **In a layer**: a run is in one when its step log, `steps.jsonl`, is in the folder it is run from, which `main`'s templates do not have.
 - **Which is which**: `cpi/plan` are `session.sh`, `sources.sh` (`sources.js` with it), `sources-prune.sh`, `sources-list.js`, `platform-state.js`, `open.js`, `close.js` and `agent.js`; `cpi/task` are `setup.js`, `update.js`, `test.js`, `rebase.js`, `commit.js`, `push.js`, `integrate.js`, `release-signoff.js` and `publish.js`.
 - **A layer's pair**: at the layer's root, gone with it, the digest extracting what persists (`digest.md`).
 - **Backlog management's pair**: in `backlog/`, tracked by git, of the CPI checkout the script itself is in: from a worktree of `main-update/<label>`, that branch's, reaching `main` at its merge.
@@ -261,7 +261,7 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **A run's entries**: `started`, before its work, with its arguments; a `finding` each, what it noticed and went on from; `answered`, its outcome, why where not `ok`, and its ms.
 - **A run refused**: one refused on its usage, before its work, has an `answered` alone, `refused`.
 - **Their level**: `info` for `started` and `answered`, `warn` for a `finding`.
-- **A session's outcome**: `session.sh` exits 0 whatever happened, so its `answered` has its last line's outcome, `not ok` where that is `failed`.
+- **A session's outcome**: `session.sh` exits 0 whatever happened, so its `answered` has its work's outcome, its last line's, `not ok` where that is `failed`.
 - **A run cut off**: it has a `started` and no `answered`.
 - **A commit's entry**: `commit.js` writes its `started`, with its message, into what it commits, and an `answered` only when it stops, so the layer is clean after it.
 - **The action**: a script's is its protocol and its name, `cpi/task/test`, `cpi/plan/open`.

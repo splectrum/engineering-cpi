@@ -204,6 +204,7 @@ try {
   built.addons = [ownAddon]
   write(layer, {
     'steps.md': '# Steps\n',
+    'steps.jsonl': '',
     'workspace/haiccing/base-one/package.json': json({ name: 'base-one', signoff: S }),
     'workspace/haiccing/base-one/modules/README.md': '# modules/\n',
     'workspace/haiccing/base-one/test-reports/full/full.json': JSON.stringify({ ok: true, content: built.content, units: [] }),

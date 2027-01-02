@@ -145,6 +145,10 @@ function onBare () {
   }
   r = bare(cpi, 'test.js', 'haiccing/base-a')
   refused('test.js outside a layer', 'cpi/task/test', r.plan, 'not a task layer\'s root')
+  // main's template has a list and no step log: no layer, nothing written in it
+  r = bare(`${cpi}/model-task`, 'commit.js', 'a message')
+  refused('commit.js in main\'s model-task/', 'cpi/task/commit', r.plan, 'not a task layer\'s root')
+  eq('commit.js in main\'s model-task/: nothing written there', readdirSync(`${cpi}/model-task`), ['steps.md'])
   git(cpi, 'checkout', '-q', '-b', 'aside')
   r = bare(cpi, 'sources-list.js')
   refused('sources-list.js, not on main', 'cpi/plan/sources-list', r.plan, 'exit 2; not on main')
@@ -291,7 +295,7 @@ how()
 
   // A pair that cannot be written, a folder in each one's place.
   const shut = `${root}/shut`
-  write(shut, { 'steps.md': LIST })
+  write(shut, { 'steps.md': LIST, 'steps.jsonl': '' })
   git(shut, 'init', '-q', '-b', 'task/shut')
   for (const f of PAIR) mkdirSync(`${shut}/${f}`)
   const w = spawned(shut, process.execPath, [`${cpi}/scripts/update.js`, A])

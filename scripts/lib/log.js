@@ -20,7 +20,8 @@
 //   logFor(action, step) -> entry(level, event, line, { ms, outcome }), the
 //     entries of an action, its pair chosen by its protocol: backlog/ of the
 //     CPI checkout this is in for cpi/plan, wherever it is run from; else the
-//     layer it is run from (steps.md in that folder), and where none,
+//     layer it is run from (steps.jsonl in that folder, which main's templates
+//     have not), and where none,
 //     backlog/. In a layer each names the step given, or the step under way
 //     as it is written; none for cpi/task/next, run between steps
 //   isStep(step)  a step's form, <label>[ <pointer>], the module's STEP
@@ -52,7 +53,7 @@ function underway () {
 }
 
 export function logFor (action, step = null) {
-  const layer = !isPlan(action) && existsSync('steps.md')
+  const layer = !isPlan(action) && existsSync('steps.jsonl')
   const stepOf = () => {
     if (!layer) return null
     if (step !== null) return engine && isStep(step) ? step : null
