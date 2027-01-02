@@ -10,9 +10,10 @@ log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
 
 ## The log
 
-- **What it holds**: what ran around the tasks, every `cpi/plan` script and action, is in backlog management's log pair, `backlog/headline.jsonl` and `backlog/detail.jsonl` (`docs/execution/layers.md`, "The logs").
+- **What it holds**: what ran around the tasks is in backlog management's log pair, in `backlog/` (`docs/execution/layers.md`, "The logs").
 - **Committed by who ran something**: whoever ran a script or an action on `main` ends with its lines committed, with a change of its own where it has one.
 - **Then pulled, then pushed**: `git pull --no-rebase --no-edit`, both sides' lines kept, then `git push`; a pull before the commit is refused once the other side has added lines.
+- **Before a merge too**: a branch is merged into `main` with the lines committed first, the merge refused otherwise where the branch has lines of its own.
 - **The session's**: what `session.sh` wrote goes with the first such commit after it.
 - **The refresher's**: it commits nothing, its lines the task leader's to commit.
 

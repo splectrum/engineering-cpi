@@ -46,7 +46,7 @@ own `CLAUDE.md` says where to look in it.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed, then the branch deleted, its content in `main`.
-- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` naming the layer's builder, CPI and logging module copies by absolute path, where the step needs them; never from a worktree, local's scripts finding its tree of copies from the clone's place; the branch held by a worktree, its commit checked out detached.
+- **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` naming the layer's builder, CPI and logging module copies by absolute path, where the step needs them; never from a worktree, local's scripts finding its tree of copies from the clone's place; the branch held by a worktree, its commit checked out detached; the lines its runs wrote into `backlog/`'s log pair ("The logs") committed and pushed to the branch before the clone goes back to `main` (`git push origin HEAD:main-update/<label>`), a fetch and a merge of the branch first where the push is refused.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` the layer's copy of each module the task changes.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
 
@@ -235,6 +235,7 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **Every run logged**: each script of `scripts/` and each action run through `action.js` writes what it did into a pair.
 - **No strings attached**: the tool log changes no line's state and no next line.
 - **The protocol chooses the pair**: a `cpi/plan` run logs into backlog management's pair, wherever it is run from; every other run into the layer it is run from, and where it is run from none, into backlog management's.
+- **In a layer**: a run is in one when `steps.md` is in the folder it is run from.
 - **Which is which**: `cpi/plan` are `session.sh`, `sources.sh` (`sources.js` with it), `sources-prune.sh`, `sources-list.js`, `platform-state.js`, `open.js`, `close.js` and `agent.js`; `cpi/task` are `setup.js`, `update.js`, `test.js`, `rebase.js`, `commit.js`, `push.js`, `integrate.js`, `release-signoff.js` and `publish.js`.
 - **A layer's pair**: at the layer's root, gone with it, the digest extracting what persists (`digest.md`).
 - **Backlog management's pair**: in `backlog/`, tracked by git, of the CPI checkout the script itself is in: from a worktree of `main-update/<label>`, that branch's, reaching `main` at its merge.
@@ -244,10 +245,13 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **`detail.jsonl`**: the same entry's text, with a step's or a run's ms.
 - **Linked**: an entry's two lines have the same `guid` and `time`, so what went wrong is found from its headline.
 - **A run's entries**: `started`, before its work, with its arguments; a `finding` each, what it noticed and went on from; `answered`, its outcome, why where not `ok`, and its ms.
+- **A run refused**: one refused on its usage, before its work, has an `answered` alone, `refused`.
+- **Their level**: `info` for `started` and `answered`, `warn` for a `finding`.
+- **A session's outcome**: `session.sh` exits 0 whatever happened, so its `answered` has its last line's outcome, `not ok` where that is `failed`.
 - **A run cut off**: it has a `started` and no `answered`.
 - **A commit's entry**: `commit.js` writes its `started`, with its message, into what it commits, and an `answered` only when it stops, so the layer is clean after it.
 - **The action**: a script's is its protocol and its name, `cpi/task/test`, `cpi/plan/open`.
-- **The step**: a run in a layer names the step given, `--step=<label>`, or the step under way; a `cpi/plan` run and one outside a layer name none.
+- **The step**: a run in a layer names the step given, `--step=<label>`, or the step under way, none where there is none (`list.md`, "Between steps"); a `cpi/plan` run and one outside a layer name none.
 - **Written by**: the scripts on Bare through `pear-full-square/base-package-builder-logging`, two raw streams, fire and forget; the `sh` scripts, which run before it is there, the same shape by themselves.
 - **Never in the way**: a log that cannot be written stops no run.
 - **The step log apart**: `steps.jsonl` is the task's state, not logging, and a failed write there stops the work.

@@ -14,7 +14,7 @@ You are local, on upkeep: you keep the collaborator's machine and the Codeberg m
 - **Codeberg errors**: a 5xx is transient, so after one on a create the repository is checked for before a retry.
 - **Irreversible asked first**: a delete, rename or forced push waits for the collaborator's go-ahead.
 - **Others' work left**: uncommitted changes in a local copy are left as they are, `backlog/`'s log pair in CPI's apart.
-- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
+- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log"), before the Codeberg pass where CPI is in it.
 - **No decision**: a failure is reported and stops the run.
 
 ## Owned rules
