@@ -33,3 +33,12 @@
 {"line":"cpi/plan/open release-layer-points: ok, exit 0","ms":2449,"guid":"60bcc7b7-fa93-449a-92c8-1d813985560b","time":"2027-01-02T12:13:10.653Z"}
 {"line":"cpi/plan/platform-state","guid":"60d3d9b2-f445-434c-817b-a0f2045b94d1","time":"2027-01-02T12:13:47.931Z"}
 {"line":"cpi/plan/platform-state: ok, exit 0","ms":1116,"guid":"fad3db81-7a0a-4ddd-91c4-8e857982ac40","time":"2027-01-02T12:13:49.047Z"}
+{"line":"cpi/plan/close release-layer-points","guid":"d3c034bf-de77-4190-bbec-1b2324299a18","time":"2027-01-02T12:46:13.244Z"}
+{"line":"cpi/plan/close release-layer-points: ok, exit 0","ms":2376,"guid":"f523459d-95cd-48bc-9caf-a10cbd7bced7","time":"2027-01-02T12:46:15.619Z"}
+{"line":"cpi/plan/close release-layer-points --message=release-layer-points closed: the release list without its ripple step, the release layer's checkout in open and close, the refresher's report kept as its commit's message, one point a question; no package, no release\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>","guid":"0c0640d9-5c06-401b-9c9e-dd41c05803d4","time":"2027-01-02T12:46:18.398Z"}
+{"line":"The backlog and wip/README.md read, valid.","ms":1,"guid":"6b795bc8-858f-4e7b-8313-b4bc3f7116b9","time":"2027-01-02T12:46:18.428Z"}
+{"line":"wip/README.md written.","ms":0,"guid":"68c18b56-c4ca-431b-ab8f-1476b1b90466","time":"2027-01-02T12:46:18.429Z"}
+{"line":"wip/README.md committed, 5b10f3fd.","ms":13,"guid":"3245ca9a-9ee9-46e2-bd91-889c5f9470eb","time":"2027-01-02T12:46:18.442Z"}
+{"line":"Pushed to origin's main.","ms":1572,"guid":"f4dc305f-63e2-40b8-8f94-cbeabc7ce516","time":"2027-01-02T12:46:20.015Z"}
+{"line":"Closed: release-layer-points's block removed from wip/, with the 2 lines beneath it: task-layer-tools, dumb-scripts-recommendations; committed 5b10f3fd, pushed.","guid":"a885cdb1-e47a-4ec2-bb03-163a34f137f7","time":"2027-01-02T12:46:20.015Z"}
+{"line":"cpi/plan/close release-layer-points --message=release-layer-points closed: the release list without its ripple step, the release layer's checkout in open and close, the refresher's report kept as its commit's message, one point a question; no package, no release\n\nCo-Authored-By: Claude Sonnet 5.6 <noreply@anthropic.com>: ok, exit 0; Closed: release-layer-points's block removed from wip/, with the 2 lines beneath it: task-layer-tools, dumb-scripts-recommendations; committed 5b10f3fd, pushed.","ms":1653,"guid":"3e6dde25-1b07-4465-b519-93e46ed72446","time":"2027-01-02T12:46:20.015Z"}
