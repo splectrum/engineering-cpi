@@ -22,3 +22,12 @@
 {"action":"cpi/plan/next","event":"backlog","level":"verbose","step":null,"guid":"4d8b9bde-c87c-412f-a629-0c8dba26e2ff","time":"2027-01-02T12:12:43.047Z"}
 {"action":"cpi/plan/next","event":"said","level":"info","step":null,"guid":"a5b8fa33-402c-49c5-b412-f39769ffe758","time":"2027-01-02T12:12:43.048Z"}
 {"action":"cpi/plan/next","event":"answered","level":"info","step":null,"outcome":"ok","guid":"307a3223-f530-41be-99e6-1faab0e7c752","time":"2027-01-02T12:12:43.048Z"}
+{"action":"cpi/plan/take","event":"started","level":"info","step":null,"guid":"3813afde-9dc4-48e7-bdb0-065feb97e7b2","time":"2027-01-02T12:13:02.814Z"}
+{"action":"cpi/plan/take","event":"read","level":"verbose","step":null,"guid":"2de3d1bb-aecf-4d2a-94e2-c119351b3190","time":"2027-01-02T12:13:02.850Z"}
+{"action":"cpi/plan/take","event":"write","level":"verbose","step":null,"guid":"85f7073e-bb10-425c-9aae-4c02a01a4fed","time":"2027-01-02T12:13:02.852Z"}
+{"action":"cpi/plan/take","event":"commit","level":"verbose","step":null,"guid":"280d3cdd-e726-4374-bb2e-960b5fa3f402","time":"2027-01-02T12:13:02.989Z"}
+{"action":"cpi/plan/take","event":"push","level":"verbose","step":null,"guid":"8b252695-f031-4cf8-8fef-6bfc48613f01","time":"2027-01-02T12:13:05.020Z"}
+{"action":"cpi/plan/take","event":"taken","level":"info","step":null,"guid":"8f08c55c-c912-48ee-8963-602be8ac4572","time":"2027-01-02T12:13:05.021Z"}
+{"action":"cpi/plan/take","event":"answered","level":"info","step":null,"outcome":"ok","guid":"4d5c2ce2-e09f-4923-b760-a05986674571","time":"2027-01-02T12:13:05.021Z"}
+{"action":"cpi/plan/open","event":"started","level":"info","step":null,"guid":"c7296896-36ee-4eb9-b6cc-404acd9397fe","time":"2027-01-02T12:13:08.205Z"}
+{"action":"cpi/plan/open","event":"answered","level":"info","step":null,"outcome":"ok","guid":"60bcc7b7-fa93-449a-92c8-1d813985560b","time":"2027-01-02T12:13:10.653Z"}
