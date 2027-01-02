@@ -259,6 +259,7 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **`detail.jsonl`**: the same entry's text, with a step's or a run's ms.
 - **Linked**: an entry's two lines have the same `guid` and `time`, so what went wrong is found from its headline.
 - **A run's entries**: `started`, before its work, with its arguments; a `finding` each, what it noticed and went on from; `answered`, its outcome, why where not `ok`, and its ms.
+- **A finding, then a stop**: a run stopped after a finding gives no answer, the finding in the log alone.
 - **A run refused**: one refused on its usage, before its work, has an `answered` alone, `refused`.
 - **Their level**: `info` for `started` and `answered`, `warn` for a `finding`.
 - **A session's outcome**: `session.sh` exits 0 whatever happened, so its `answered` has its work's outcome, its last line's, `not ok` where that is `failed`.
