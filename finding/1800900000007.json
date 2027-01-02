@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "08f6345a-61a8-4561-a098-8cf2ed8909f5/slip/1",
+  "offset": 1800900000007,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "08f6345a-61a8-4561-a098-8cf2ed8909f5",
+    "timestamp": "2027-01-02T06:06:56.089Z",
+    "task": "builder-copy-merge",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/A question logged",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The question on unknown names, still open, put to the human again with no new `waiting`: the one logged at its first asking had ended at the note on the generated files, so the wait until the human's answer, a minute and a half, counts as plan's work."
+  }
+}

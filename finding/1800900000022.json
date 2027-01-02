@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "787b26c6-c230-45bc-8f0b-90d7bdaf6401/slip/1",
+  "offset": 1800900000022,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "787b26c6-c230-45bc-8f0b-90d7bdaf6401",
+    "timestamp": "2027-01-02T06:52:22.096Z",
+    "task": "builder-copy-merge",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A finding within the task's scope, at any review",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review's two last points, a dry run of `/` and its uncaught throw said on no page of the package, put into slash-callers' backlog line by the task leader alone, minutes after it had named this rule to the human; the review had just written \"Deferring them there is the collaborator's decision\". The line was changed on main-update after its last sign-off, no reviewer named. Resolved after the segment: the human asked and having it dealt with at the grooming, the line read by a reviewer before the merge. Placed at the review's line, its commit already run and push next."
+  }
+}

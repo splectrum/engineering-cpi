@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3149e64c-39a1-4ae3-992a-2d05adf8e53a/decision/1",
+  "offset": 1800900000008,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "3149e64c-39a1-4ae3-992a-2d05adf8e53a",
+    "timestamp": "2027-01-02T06:08:25.357Z",
+    "task": "builder-copy-merge",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"requesting for an item that doesn't exist should generate a response that says so. I wouldn't call it refusal, just the right response\": neither of the two ways offered; not ok, without `refused` (Settled 4), applied by the task leader to a bag and a test too after plan-review (Settled 5), and told."
+  }
+}

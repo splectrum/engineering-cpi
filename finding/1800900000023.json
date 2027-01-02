@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7d2c54b0-c997-4f7b-86e4-75c89376b187/slip/1",
+  "offset": 1800900000023,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "7d2c54b0-c997-4f7b-86e4-75c89376b187",
+    "timestamp": "2027-01-02T06:52:51.323Z",
+    "task": "builder-copy-merge",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/digest.md#When",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The digest started while local pushed, where the page has it after local's push, so push's result falls outside what it reads. Said to the human (\"I don't need to sit that one out either\"), drawn from a word on the release, and written in no page. Push's result read before the records were committed; the page left to the grooming."
+  }
+}

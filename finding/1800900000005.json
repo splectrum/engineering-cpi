@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "938ebcf1-be12-4091-8ad7-6a0bf58377eb/correction/1",
+  "offset": 1800900000005,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "938ebcf1-be12-4091-8ad7-6a0bf58377eb",
+    "timestamp": "2027-01-02T06:06:41.091Z",
+    "task": "builder-copy-merge",
+    "step": "plan",
+    "concerns": "pear-full-square/base-package-builder/README.md#Structural components/Generated output",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"so it didn't repair itself, these are generated files\": the task leader had said \"The builder repairs itself\"; the human first asked what that meant, and the explanation itself had to take the words back. The page had the files as generated, in one line among the rules for links."
+  }
+}

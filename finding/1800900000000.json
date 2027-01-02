@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3f68350f-d998-4f82-b82d-fccbbc6726ca/question/1",
+  "offset": 1800900000000,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "3f68350f-d998-4f82-b82d-fccbbc6726ca",
+    "timestamp": "2027-01-01T21:28:27.047Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether plan stays with the human and plan-review autonomous, against the count of the last digest, as recommended; put again with the release's news and with the refresher's, the human away."
+  }
+}

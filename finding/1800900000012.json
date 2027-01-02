@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "eadfd5df-aaa6-405f-8d1d-d0961d478222/slip/1",
+  "offset": 1800900000012,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "eadfd5df-aaa6-405f-8d1d-d0961d478222",
+    "timestamp": "2027-01-02T06:18:09.741Z",
+    "task": "builder-copy-merge",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Documentation/True to the code",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Who reads `refused` or exit 2 for a name: nothing ... (plan-review's search)\" written into plan.md's Found, where that review had named base-engineering-cpi's principal test as reading `refused`, unaffected. The closing review found it untrue: that test would take a \"No such action\" for a handler reached. Resolved as a backlog line, dry-run-reached; the plan's sentence left."
+  }
+}

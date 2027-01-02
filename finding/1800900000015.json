@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6ad89fbb-4b25-416d-bc0e-7a2540004465/slip/1",
+  "offset": 1800900000015,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "6ad89fbb-4b25-416d-bc0e-7a2540004465",
+    "timestamp": "2027-01-02T06:36:16.717Z",
+    "task": "builder-copy-merge",
+    "step": "commit",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "programs-out's commit line run on the implementer's `done`, to give its reviewer a commit to read from; the report said \"programs-out: a review, no signed-off\" and the work went on; the same at no-such-action and modules-page. Each was signed off later, without a change, so nothing came of it; no-such-action's and programs-out's sign-offs stand in later items' commits. commit.js, given a note, takes the next commit line as done: it has no way to commit an item for its review without closing it."
+  }
+}

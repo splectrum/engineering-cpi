@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "aaee9f44-4321-48ec-bdae-5a4041d5a7dd/correction/1",
+  "offset": 1800900000019,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "aaee9f44-4321-48ec-bdae-5a4041d5a7dd",
+    "timestamp": "2027-01-02T06:46:50.180Z",
+    "task": "builder-copy-merge",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/CPI's own tools released first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"if you push to local for the release then don't wait for completion. This was decided previously.\": queued on the task leader's saying it would start the digest once local's push is through. The release's wait was decided in the last task and written at its digest. The task leader told push and release apart, and would wait for neither."
+  }
+}

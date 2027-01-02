@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "58a45e68-539e-44dd-b6cd-8aaf8124327e/slip/1",
+  "offset": 1800900000018,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "58a45e68-539e-44dd-b6cd-8aaf8124327e",
+    "timestamp": "2027-01-02T06:42:01.033Z",
+    "task": "builder-copy-merge",
+    "step": "modules-page",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"I'll leave it out of this task\": the reviewer's point that a package carrying nothing cannot be assembled put off by the task leader alone, and no-such-action's point on `/` left unsaid, closing-review started with both open. The closing review named the rule; the task leader took both back in and said so to the human. Resolved. Placed at its item, the log past its commit."
+  }
+}

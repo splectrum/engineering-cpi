@@ -1,0 +1,40 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/53",
+  "offset": 1800900000000,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "start": "2027-01-01T21:18:41.751Z",
+    "end": "2027-01-02T06:52:51.323Z",
+    "tasks": [
+      "step-tools-freedom",
+      "builder-copy-merge"
+    ],
+    "steps": [
+      "open",
+      "plan",
+      "commit",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "builder-pages",
+      "cpi-pages",
+      "docs-review",
+      "programs-out",
+      "no-such-action",
+      "modules-page",
+      "package-test",
+      "closing-review"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "7d2c54b0-c997-4f7b-86e4-75c89376b187",
+    "summary": "From the last task's digest to the start of this one's. First step-tools-freedom's two digests compared and committed, a compaction in the middle of it (21:25:38, automatic), its close by local and the release of base-engineering-cpi, fired off and not waited for; the refresher's run clean; a short grooming, the human keeping plan with them and plan-review autonomous and closing it the next morning, the task creator opening the task. At plan the change was tried on a scratch copy; the human had \"repairs itself\" put right, the generated files documented more clearly, and what does not exist answered as such instead of refused, then approved the plan. Plan-review went three rounds over pages the new answers made untrue, a missing bag's answer added in between. The pages were signed off item by item and as a whole, then the code written by one implementer, item after item, each committed and then reviewed from an export: the builder's old programs out, the new answers, the page of the modules. Here a second compaction (06:39:26, automatic); nothing was found lost over either. The closing review signed off but named two points left open, which were taken in, reviewed and tested again; its last two points went to the backlog without the human. Push was handed to local and the digest started beside it; push's result is not in the segment."
+  }
+}

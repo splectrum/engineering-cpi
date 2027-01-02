@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e64fbf50-4c28-40d8-8284-252dcb93afd6/slip/1",
+  "offset": 1800900000017,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "e64fbf50-4c28-40d8-8284-252dcb93afd6",
+    "timestamp": "2027-01-02T06:40:41.673Z",
+    "task": "builder-copy-merge",
+    "step": "modules-page",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "modules-page given to the run that had reviewed programs-out, and after the closing review no-such-action's and cpi-pages' changes too, neither its own points; the two documentation items before were one docs reviewer's run as well. The rule has a fresh run for each review, the same run only for its own points. No reviewer said so. Nothing seen to have come of it: the closing review, fresh, read all. Placed at its item."
+  }
+}

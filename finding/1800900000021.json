@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "01c12922-5618-4072-9f4d-e67e6b50fa17/slip/1",
+  "offset": 1800900000021,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "01c12922-5618-4072-9f4d-e67e6b50fa17",
+    "timestamp": "2027-01-02T06:49:46.931Z",
+    "task": "builder-copy-merge",
+    "step": "package-test",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A change closing-review finds",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "package-test started again on the closing review's two points while their reviews ran (\"I run package-test meanwhile\"), where the change is signed off on its item's line first. Its `done` was logged after the sign-offs, the code unchanged by them: nothing came of it."
+  }
+}

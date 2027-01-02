@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "fbd72975-fad8-4e40-8c5c-cc93ec62005e/slip/1",
+  "offset": 1800900000014,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "fbd72975-fad8-4e40-8c5c-cc93ec62005e",
+    "timestamp": "2027-01-02T06:28:55.741Z",
+    "task": "builder-copy-merge",
+    "step": "builder-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "The pages written to make clear what is generated said it wrongly in places (the Links under modules/, \"the rest by hand\"); caught by the docs reviewer's first round."
+  }
+}

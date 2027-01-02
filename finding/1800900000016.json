@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "55a55456-f6c0-4d83-a65d-238211535971/slip/1",
+  "offset": 1800900000016,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "55a55456-f6c0-4d83-a65d-238211535971",
+    "timestamp": "2027-01-02T06:39:14.012Z",
+    "task": "builder-copy-merge",
+    "step": "no-such-action",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log/Each step's outcome",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The implementer's `done` names the tests that pass and not that documentation-rules fails on the item's page: \"My log entry names only the bags that pass, not this failure\", said in its report alone. The log shows it only in the commit's note, \"rewritten after the judge\": what the log should have said."
+  }
+}

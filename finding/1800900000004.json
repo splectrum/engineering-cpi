@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4e105f4a-01dc-47e3-b9c2-93d177521ce8/question/1",
+  "offset": 1800900000004,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "4e105f4a-01dc-47e3-b9c2-93d177521ce8",
+    "timestamp": "2027-01-02T05:30:16.839Z",
+    "task": "builder-copy-merge",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Whether every package refuses a name it does not know, with an error, once run.js is out, or stays silent: found by running a package without run.js, which says nothing and exits 0. Put three times, as the human's messages between came to the generated files."
+  }
+}

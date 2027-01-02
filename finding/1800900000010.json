@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "a941eba9-b44e-41e5-975c-9177682c3baf/slip/1",
+  "offset": 1800900000010,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "a941eba9-b44e-41e5-975c-9177682c3baf",
+    "timestamp": "2027-01-02T06:09:30.446Z",
+    "task": "builder-copy-merge",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "\"Four choices of mine that you approve with the plan\": four proposals put inside the plan's one approval, where a question brings one point. The same as at the last two tasks' plans. Nothing came of it: each told as a proposal, the plan shown."
+  }
+}

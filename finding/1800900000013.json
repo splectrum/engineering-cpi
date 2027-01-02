@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e6f94305-185a-402c-8b2a-ce680b753b56/slip/1",
+  "offset": 1800900000013,
+  "timestamp": "2027-01-02T07:00:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 53,
+    "event": "e6f94305-185a-402c-8b2a-ce680b753b56",
+    "timestamp": "2027-01-02T06:24:24.930Z",
+    "task": "builder-copy-merge",
+    "step": "builder-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The pages run through documentation-pages before their review, the judged what-and-why rule only as a dry run. The docs reviewer passed it on its own reading, twice, and had the answers' exact words put on dispatcher/README.md; the rule's judge, run by the implementer, then failed that section for copying out the literal messages. Rewritten by the task leader, named to the next reviewer and judged again there: resolved. The same judge had passed the unchanged page minutes before, so its verdict varies: the tool's deficiency, apart from the rule."
+  }
+}
