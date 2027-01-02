@@ -21,7 +21,8 @@
 //   copyOf(repo) -> its copy, at its place (placeOf), cloned if not there;
 //     clean, on main, synced with origin/main (fetched, pruned,
 //     fast-forwarded); a repository
-//     with no commit, its copy an empty clone; a copy with local changes
+//     with no commit, its copy an empty clone; a copy with local changes,
+//     a file its main ignores no more among them,
 //     or commits not on GitHub stops it, named (never reset): a copy of a
 //     repository whose name a new, empty one took (its origin/main pruned)
 //     among them, to be moved aside first
@@ -33,9 +34,9 @@
 //   resetCopy(at): back to origin/main (after a dry run); with no commit on
 //     GitHub, empty again, main unborn
 // A run that stops, or that a throw nothing caught ends, leaves each copy it
-// was handed back so.
+// was handed back so, a file git does not track but was there before it kept.
 import process from 'bare-process'
-import { existsSync, realpathSync } from 'bare-fs'
+import { existsSync, realpathSync, rmSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, read, fail, atEnd } from './run.js'
 import { cpi } from './sources.js'
@@ -68,20 +69,23 @@ export function mainOf (at, ref = 'HEAD') {
 
 // A copy back to origin/main, its tracked files and main; with no
 // origin/main (no commit on GitHub), to the empty tree, main unborn; then
-// what is untracked removed, the run's own: copyOf took the copy clean.
+// each file git does not track removed but those there when copyOf handed
+// the copy out (ignored ones, whatever main ignores since): the run's own.
+const others = at => String(read('git', ['-C', at, 'ls-files', '--others', '-z']).stdout).split('\0').filter(Boolean)
 const back = (at, git) => {
   if (mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE) git('reset', '-q', '--hard', 'origin/main')
   else { git('read-tree', '-u', '--reset', EMPTY_TREE); git('update-ref', '-d', 'refs/heads/main') }
-  git('clean', '-fdq')
+  for (const f of others(at)) if (!handed.get(at).has(f)) rmSync(`${at}/${f}`, { recursive: true, force: true })
 }
 
 // The copies handed out: a run that stops (any exit but 0) leaves none of
 // its writes in them, each back (copyOf took them clean and synced, so
-// what is there is the run's own).
-const handed = new Set()
+// what is there is the run's own); each with the files git did not track
+// in it then.
+const handed = new Map()
 atEnd(code => {
   if (code === 0) return
-  for (const at of handed) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
+  for (const at of handed.keys()) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
 })
 
 export function copyOf (repo) {
@@ -91,7 +95,8 @@ export function copyOf (repo) {
     run('git', ['clone', '-q', `https://github.com/${repo}`, at])
   }
   const stop = why => fail(`${repo} (${at}): ${why}`)
-  if (g(at, 'status', '--porcelain')) stop('local changes; not touched')
+  const changed = () => g(at, 'status', '--porcelain', '--untracked-files=normal')
+  if (changed()) stop('local changes; not touched')
   if (g(at, 'symbolic-ref', '--short', 'HEAD') !== 'main') stop('not on main; not touched')
   // origin fetched, pruned: no origin/main on a repository with no commit,
   // a stale one (the name taken by a new repository) dropped.
@@ -99,7 +104,9 @@ export function copyOf (repo) {
   const origin = mainOf(at, 'refs/remotes/origin/main')
   if (mainOf(at) !== EMPTY_TREE && (origin === EMPTY_TREE || g(at, 'rev-list', '--count', `${origin}..HEAD`) !== '0')) stop('commits not on GitHub; not touched')
   if (origin !== EMPTY_TREE) g(at, 'merge', '-q', '--ff-only', origin)
-  handed.add(at)
+  // A file ignored until main dropped its rule: the run would commit it.
+  if (changed()) stop('files its main ignores no more; not touched')
+  if (!handed.has(at)) handed.set(at, new Set(others(at)))
   return at
 }
 

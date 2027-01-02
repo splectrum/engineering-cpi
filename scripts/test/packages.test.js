@@ -949,6 +949,31 @@ try {
   has('a sign-off\'s push refused: said', r.err, `${eCopy}: the push refused; stopped, nothing merged`)
   r = ok('a sign-off run again', bare(root, 'sign.js'))
   eq('a sign-off run again: on the other\'s commit, pushed', [r.json, git(root, '--git-dir', `${root}/origins/${E}`, 'rev-parse', 'main^')], [head(E), theirs])
+  // A file there that git ignores: kept by a run that stops, its own writes
+  // gone; main no longer ignoring it, or git told not to say what is
+  // untracked: stopped, the file kept.
+  const gitignore = (text, message) => {
+    git(eWork, 'pull', '-q', `${root}/origins/${E}`, 'main')
+    write(eWork, { '.gitignore': text })
+    git(eWork, 'add', '-A')
+    git(eWork, 'commit', '-q', '-m', message)
+    git(eWork, 'push', '-q', `${root}/origins/${E}`, 'HEAD:main')
+  }
+  gitignore('mine.md\n', 'mine.md ignored')
+  git(eCopy, 'pull', '-q', '--ff-only', 'origin', 'main')
+  write(eCopy, { 'mine.md': '# Mine\n' })
+  const mine = () => [read(`${eCopy}/mine.md`), existsSync(`${eCopy}/a.md`), existsSync(`${eCopy}/untracked.md`)]
+  const KEPT_MINE = ['# Mine\n', false, false]
+  for (const how of ['1', 'throw']) {
+    r = bare(root, 'child.js', E, how)
+    eq(`an ignored file, a run ended by ${how}: kept, the run's own gone`, [r.status === 0, mine(), git(eCopy, 'status', '--porcelain'), git(eCopy, 'rev-parse', 'HEAD')], [false, KEPT_MINE, '', head(E)])
+  }
+  gitignore('other.md\n', 'mine.md ignored no more')
+  r = bare(root, 'child.js', E, 'throw')
+  eq('a file main ignores no more: stopped, kept', [r.status, r.err, mine()], [1, `${E} (${eCopy}): files its main ignores no more; not touched`, KEPT_MINE])
+  git(eCopy, 'config', 'status.showUntrackedFiles', 'no')
+  r = bare(root, 'child.js', E, 'throw')
+  eq('an untracked file, git told not to say it: stopped, kept', [r.status, r.err, mine()], [1, `${E} (${eCopy}): local changes; not touched`, KEPT_MINE])
 } catch (err) {
   fail(err.message)
 } finally {
