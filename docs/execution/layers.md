@@ -48,6 +48,7 @@ own `CLAUDE.md` says where to look in it.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
 - **Committed with the task**: committed and pushed by the task leader, by hand, when there is something to review, hand over or keep.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed, then the branch deleted, its content in `main`.
+- **Known issue**: CPI's change lands on `main` by hand, where every other repository's goes by push, until CPI runs on bundles.
 - **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` naming the layer's builder, CPI and logging module copies by absolute path, where the step needs them; never from a worktree, local's scripts finding its tree of copies from the clone's place; the branch held by a worktree, its commit checked out detached; the lines its runs wrote into `backlog/`'s log pair ("The logs") committed and pushed to the branch before the clone goes back to `main` (`git push origin HEAD:main-update/<label>`), a fetch and a merge of the branch first where the push is refused.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` the layer's copy of each module the task changes.
 - **The worktree's links**: its `sources` and `scripts/node_modules`, links to CPI's own made by hand, kept out of its commits by CPI's checkout's `.git/info/exclude`.
@@ -105,6 +106,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 "Modules").
 
 - **Changes in `workspace/` only**, never in `sources/`.
+- **Known issue**: on cloud a base not there is fetched into the repository's clone in `sources/code/` ("Bases"), so a task writes git's refs and objects under `sources/`.
 - **The builder of a pre-release**: a package is pre-released by the builder's `package/test` (`scripts/lib/prerelease.js`), requested of the task's builder when `haiccing/base-package-builder` is a package of the task or the release, and of the released builder's bundle in `sources/release/` otherwise.
 - **A builder module elsewhere**: a builder module changed in another package's copy alone is built and tested there, and does not run the pre-release.
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
@@ -175,6 +177,7 @@ package's; when, the task leader's.
   package's code allowed ("The workspace"): code elsewhere is said by
   `test.js`, `push.js` and `rebase.js`, a finding, the work going on, and
   the task leader reads it at package-test, before push is handed over.
+- **Known issue**: `scripts/lib/info.js`'s `codeOf` counts everything under `modules/` as code, a carried module's own pages, `LICENSE` and `package.json`'s info keys too, which `base-docs-hdlc` ("Validation", "Code and info") counts as info.
 - **The push** (push, `push.js`): each repository's change, a changed
   module's and the base package's among them ("Modules at push"), from its base
   to the copy at the signed-off commit, applied in local's own copy;
