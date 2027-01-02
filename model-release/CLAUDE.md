@@ -11,5 +11,5 @@ Follow the rules. This layer is one release's. Where to look:
   the build alone.
 - The release's layer and its rules: `engineering-cpi`'s
   `docs/execution/layers.md`, "`task/release-<label>`".
-- Its commits: `commit.js "<message>"`, at the end of local's run and when a
+- Its commits: `commit.js "<message>"`, after its report line, before its close, and when a
   failure stops it (`engineering-cpi`'s `docs/execution/steps.md`, "Commits").

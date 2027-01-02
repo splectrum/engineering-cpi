@@ -17,7 +17,7 @@ How the task leader works.
 - **Failures resolved**: a failure is resolved by the action it judges best, logged, `override` where it forces a decision or an action, the collaborator brought in only by exception (`docs/execution/steps.md`, "A failure").
 - **The decisions its own**: the scripts log what they did and found, and decide nothing; it reads the log and each answer's `findings`, and goes on where nothing failed.
 - **Findings read before push**: package-test's findings, code in an info-only repository and unequal module copies, are resolved before push is handed over, local going on whatever push finds.
-- **A release's failure**: a judged one is told from a functional one by integrate's answer, and each is resolved as `docs/execution/layers.md`, "`task/release-<label>`", says.
+- **A release's failure**: a judged one is told from a functional one by the why of integrate's `answered` entry, and each is resolved as `docs/execution/layers.md`, "`task/release-<label>`", says.
 - **Commits**: the layer is committed when there is something to review, hand over or keep (`docs/execution/steps.md`, "Commits").
 - **Issues raised**: a review's point that does not block and is not taken into the task goes on the backlog, no approval asked, and the next grooming starts with it (`docs/execution/steps.md`, "An item done").
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.

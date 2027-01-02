@@ -58,14 +58,18 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Why apart**: a task ends after its push, and its packages are released after its close, several tasks' in one release where it suits, overnight for one.
 - **Its form**: a branch made from `main`'s `model-release/`, its own list and log, run with the step tools as a task's layer is (`open.js --release`); told by how it was opened, not by its name.
 - **Asked for**: a "For local:" line on `main` names the label, the packages in their order and, where it matters, when (`steps.md`, "The sides").
-- **Run by local**: local opens it, goes down its list where nothing failed, and closes it; the task leader follows its log.
+- **Run by local**: local opens it, goes down its list where nothing failed, and closes it.
+- **Its log as pushed**: the task leader reads it at a failure, and on `main` the report at the end; the layer's last commit comes after the report, before its worktree is removed.
+- **On cloud**: to resolve a failure the task leader checks the layer out as a task's is ("`task/<label>`"), its worktree removed once local is sent on.
 - **Any failure stops it**: a judged one too, logged, committed and pushed by local, the task leader's to resolve, a "For local:" line sending local on.
 - **In three**: integrate tests and reports, sign-off writes the sign-off, release publishes, each a script of its own, none deciding for another.
 - **What is built**: each package at the commit its `signoff.package` names, the one its release is tagged at, an info commit after it left for the next.
+- **One commit throughout**: that commit is the layer's base in `workspace/bases.json`, and integrate, sign-off and release each take it from there, never from the package's `main` as it is then.
+- **`main` moved on meanwhile**: a later `signoff.package` there is a finding, said by each of the three, the release going on at its own commit, the later one left for the next release.
 - **The full run**: integrate runs every test and judges every page, whatever package-test ran, and is not ok on any failure.
 - **The sign-off**: `signoff.integration` and the full report, written into the package's repository in one commit (`release-signoff.js`), its line reached when integrate did not fail or the task leader has resolved its failure.
 - **A package at a time**: each is integrated, signed off and released before the next (`base-docs-hdlc`, "Released on its own").
-- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result; the task leader reads which from integrate's answer.
+- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result; the task leader reads which from the why of integrate's `answered` entry, in the layer's log.
 - **Released as tested**: the build published is the one in `workspace/build/`, integrate's; with none there release stops.
 - **Its notes say its state**: release asks for no sign-off and no passed report, and its notes name each judged failure, or that the report is failed or not current.
 - **Refused after its report**: a pre-release refused after its report was written is functional.

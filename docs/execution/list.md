@@ -38,7 +38,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **Its limit**: as the walk places from the position down, the position included, a line repeated directly below the position, nothing between, is not reached, each entry naming it landing on the position; above only when none is at or below.
 - **Managing it**: the limit is the task leader's to manage, so a plan's item is done again in place, never routed to its own copy while open.
 - **A failure's route**: it is added after the failed line's evaluation where there is one, the evaluation the line between, else directly after the failed line, its lines reached once that line's `done` is logged.
-- **A failure resolved**: a `failed` is resolved by its line's `done`, no evaluation needed, the walk going on from there.
+- **A failure resolved**: a `failed` is resolved by its line's `done`, a review's by its `signed-off`, no evaluation needed, the walk going on from there.
 - **A failure evaluated**: where the task leader wants one, a failure's evaluation is a line added directly after it, `- [A <side>] evaluate <label>: <label>'s failure; resume, route or halt (the task leader)`.
 - **The evaluation's line**: its pointer is the failed line's label, the line it names the nearest above it with that label (a second evaluation of the same line the same again), its side the failed line's.
 - **The evaluation's entry**: its entry's `step` is `evaluate <label>`, placed on its own.
@@ -118,7 +118,7 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **With no step**: a run with `step` null is no step's, counted apart (`between`).
 - **Between steps**: in a layer without `--step` every run, a wrapper's refusal among them, takes the step under way; `step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed).
 - **Per step**: there is an entry for each step logged or carrying a run, in the list's order, an entry counted for the line it is placed on, one whose label is no line for the step under way.
-- **The entry**: an entry is `{ step, group, directive, timeMs, waitMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`commit`, `evaluate`, ...).
+- **The entry**: an entry is `{ step, group, directive, timeMs, waitMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`evaluate`, ...).
 - **Its group**: `group` is its first line's number's first part where it has one (the plan's items under 9), else `null`.
 - **The type**: its fields are the `measure` type's `byStep` fields (`digests`, `types/measure.avsc`) beside the directive.
 

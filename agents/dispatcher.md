@@ -28,7 +28,7 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 - **Its result checked**: the commits are on GitHub and the layer is clean and pushed before the next run or the report.
 - **Higher capability when needed**: a result that does not check out, or a question needing analysis, goes to an Opus agent before it goes to the collaborator.
 - **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
-- **No decision**: a decision is the collaborator's.
+- **No decision**: a decision is the task leader's, which brings in the collaborator.
 
 ## Owned rules
 

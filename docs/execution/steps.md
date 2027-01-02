@@ -298,7 +298,7 @@ changed module, nothing more.
 - **`commit.js "<message>"`**: it commits the layer's every change and pushes, and does nothing else: no list, no step log, no report.
 - **Its message**: always given, what the commit holds.
 - **The handover's**: the last thing run in the layer before the other side has it ("The sides").
-- **Local's**: by a fixed rule, at the end of its run and when a failure stops it, its message its last entry's, `<label>: <note>`.
+- **Local's**: by a fixed rule, at the end of its run and when a failure stops it, its message its last entry's, `<label>: <note>`; a release's last after its report line, before its worktree is removed.
 - **A refused push**: it stops the commit, nothing merged, a second writer ("The sides"); what was committed goes with the next push.
 - **Its record**: the commit itself and its run's entry (`layers.md`, "The logs").
 - **The signed-off commit**: the one `push.js` is given is the one the "For local:" line names, a rerun's the one the later line names.
@@ -352,7 +352,8 @@ A step that fails is logged `failed`, its note what failed, by whoever
 ran it, and is the task leader's to resolve, by the action it judges
 best; the happy path expected, and recovered when it did not hold.
 
-- **Resolved**: the step's `done` is logged once it holds, its note how;
+- **Resolved**: the step's `done` is logged once it holds, its note how, a
+  review's its `signed-off` ("Plan resets");
   a step above run again for it is logged again first; the next line then
   follows, no evaluation and no route needed.
 - **The collaborator, by exception**: when the task leader cannot resolve
