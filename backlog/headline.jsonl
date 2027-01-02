@@ -9,3 +9,8 @@
 {"action":"cpi/plan/close","event":"push","level":"verbose","step":null,"guid":"338d2c38-e350-48fe-a149-1148f5d40914","time":"2027-01-02T10:56:28.190Z"}
 {"action":"cpi/plan/close","event":"closed","level":"info","step":null,"guid":"3129204c-f602-4b92-ad56-d0f6f7839df7","time":"2027-01-02T10:56:28.191Z"}
 {"action":"cpi/plan/close","event":"answered","level":"info","step":null,"outcome":"ok","guid":"e8324d44-798b-4025-82b4-f8f42fee0658","time":"2027-01-02T10:56:28.192Z"}
+{"action":"cpi/plan/next","event":"started","level":"info","step":null,"guid":"0bd7fa3e-5f7f-40e8-b42c-74719d6d2f41","time":"2027-01-02T10:58:24.946Z"}
+{"action":"cpi/plan/next","event":"read","level":"verbose","step":null,"guid":"246b7c20-cced-4df6-b939-57a26f85f0a5","time":"2027-01-02T10:58:24.982Z"}
+{"action":"cpi/plan/next","event":"backlog","level":"verbose","step":null,"guid":"3e8e1e60-41ae-431b-86f1-1e2111825b06","time":"2027-01-02T10:58:24.982Z"}
+{"action":"cpi/plan/next","event":"said","level":"info","step":null,"guid":"faa1cd95-18be-49ca-a70d-2f901dc2f00a","time":"2027-01-02T10:58:24.982Z"}
+{"action":"cpi/plan/next","event":"answered","level":"info","step":null,"outcome":"ok","guid":"ba873871-9811-49a6-8964-ce748470b008","time":"2027-01-02T10:58:24.982Z"}
