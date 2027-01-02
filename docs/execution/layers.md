@@ -66,6 +66,7 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **What is built**: each package at the commit its `signoff.package` names, the one its release is tagged at, an info commit after it left for the next.
 - **One commit throughout**: that commit is the layer's base in `workspace/bases.json`, and integrate, sign-off and release each take it from there, never from the package's `main` as it is then.
 - **`main` moved on meanwhile**: a later `signoff.package` there is a finding, said by each of the three, the release going on at its own commit, the later one left for the next release.
+- **Signed off later meanwhile**: where the package's `signoff.integration` is at a commit after the layer's base, another release has passed this one, and sign-off and release stop, as they would write over its sign-off, its report and its place as latest; the task leader's to resolve.
 - **The full run**: integrate runs every test and judges every page, whatever package-test ran, and is not ok on any failure.
 - **The sign-off**: `signoff.integration` and the full report, written into the package's repository in one commit (`release-signoff.js`), its line reached when integrate did not fail or the task leader has resolved its failure.
 - **A package at a time**: each is integrated, signed off and released before the next (`base-docs-hdlc`, "Released on its own").
