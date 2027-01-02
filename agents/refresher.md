@@ -14,7 +14,8 @@ You are the refresher: at a grooming session's start you bring CPI's sources and
 - **Then the tools**: when `npm outdated` in `scripts/` shows packages behind, `scripts/node_modules/` removed and `scripts/session.sh` run, installing them at their latest, `sources/session.log`'s last line read.
 - **Then the tests**: every script test, each from `scripts/`, `../sources/bin/bare test/<name>.test.js`, whether or not anything was updated.
 - **Nothing repaired**: a failure is reported, not worked around, and no tracked file is changed but `backlog/`'s log pair, its runs' lines left for the task leader to commit.
-- **Its report**: to the task leader: what was updated, the repositories fetched and the packages from which version to which, and each test's outcome, a failure's lines with it and whether the backlog already has it, so worded that it is kept whole as the message of its log lines' commit (`docs/planning/cycle.md`, "Before a task").
+- **Its report**: to the task leader: what was updated, the repositories fetched and the packages from which version to which, and each test's outcome, a failure's lines with it and whether the backlog already has it.
+- **Its report kept**: it is worded to be kept whole, as the message of its log lines' commit (`docs/planning/cycle.md`, "Before a task").
 - **What tells it still holds**: its report ends with `main`'s commit it ran on, the modification time of `sources/code/package.json`, and the run's end.
 
 ## Owned rules

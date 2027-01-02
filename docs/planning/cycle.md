@@ -28,7 +28,7 @@ log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
   `scripts/`'s packages behind, then CPI's script tests
   (`scripts/test/README.md`); a failure a point of the grooming.
 - **Its report kept**: the task leader commits the refresher's log lines on `main` with its report as the message, the one place a later session in the same grooming reads it (`git log -- backlog/headline.jsonl`).
-- **Not run again while it holds**: in the same grooming, a kept report stands for a run when `sources/code/package.json`, written anew by each refresh, has the modification time it gives (the same machine, no later refresh), `scripts/node_modules/` is not newer than the run's end, and git's diff of `scripts/` since its commit is empty.
+- **Not run again while it holds**: in the same grooming, a kept report stands for a run when `sources/code/package.json`, written anew by each refresh, has the modification time it gives (the same machine, no later refresh), `scripts/node_modules/` is not newer than the run's end, and git's diff of `scripts/` since the commit it gives is empty; one whose sources update failed never does.
 - **While it runs**: `sources/` and `scripts/node_modules/` are its
   alone: no `cpi/plan` action run, and what the grooming relies on in
   `sources/` read after it.

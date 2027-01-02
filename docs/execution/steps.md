@@ -290,7 +290,7 @@ sources update left them, never brought up to date in a task
 own packages only: another package's copies come to their modules at
 its next task's update; which packages' copies are behind, the Platform
 State Report shows when it is run (`scripts/platform-state.js`, its
-`nextBuild`).
+`nextBuild` and `nextInfo`).
 
 ## Commits
 
