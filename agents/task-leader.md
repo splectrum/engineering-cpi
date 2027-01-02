@@ -24,10 +24,11 @@ How the task leader works.
 
 ### Collaboration
 
-- **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
-- **The log committed**: a run on `main`, the refresher's too, ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
+- **The refresher started**: at a grooming session's start the refresher is started, unless its kept report still holds, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
+- **The log committed**: a run on `main`, the refresher's too, ends with `backlog/`'s log pair committed, the refresher's with its report as the message, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **Each A step reported**: each `A` step is reported with its result.
-- **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
+- **The files shown**: the files are shown before a sign-off is asked.
+- **One point a question**: a question brings one point, with the rule's text and the proposal, the plan's approval too: the task leader's own additions are settled one by one before it is asked.
 - **A question logged**: a question put to the collaborator in a task is logged `waiting` on its line as it is put, so the wait is not the step's work (`docs/execution/steps.md`, "The log").
 - **A line for local**: a commit on `main` that gives local work ends with "For local: <the work>."; no line, no work (`docs/execution/steps.md`, "The sides"); the task leader watches the repository by a script for its result, the collaborator not asked.
 

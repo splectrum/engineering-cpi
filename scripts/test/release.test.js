@@ -36,7 +36,7 @@
 // its content, stopped, no build to release; released;
 // the same from another release's layer, where its bundle, seeded from a
 // release or made by another run, is not taken. An installer through the
-// three, its sign-off alone, its script released as signed off. ripple and report logged, close
+// three, its sign-off alone, its script released as signed off. Report logged, close
 // next, the last commit. close.js release-x: the branch gone.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/release.test.js   (from scripts/; CPI_MODULE, CPI_BUILDER: test/cpi.js)
@@ -205,7 +205,7 @@ try {
   git(root, 'clone', '-q', '-b', 'task/release-x', `${root}/origins/${CPI}`, layer)
   eq('its files the template\'s, its log empty', [git(layer, 'ls-files').split('\n'), read(`${layer}/steps.jsonl`)], [[...git(main, 'ls-files', 'model-release').split('\n').map(f => f.slice('model-release/'.length)), 'steps.jsonl'].sort(), ''])
   const list = readList(`${layer}/steps.md`)
-  eq('its lines, each package\'s in order', list.map(l => `${l.number ?? '-'} ${named(l)}`), ['1 open', '2 setup', '3 integrate-base-a', '4 signoff-base-a', '5 release-base-a', '3 integrate-base-b', '4 signoff-base-b', '5 release-base-b', '6 ripple', '7 report', '- close'])
+  eq('its lines, each package\'s in order', list.map(l => `${l.number ?? '-'} ${named(l)}`), ['1 open', '2 setup', '3 integrate-base-a', '4 signoff-base-a', '5 release-base-a', '3 integrate-base-b', '4 signoff-base-b', '5 release-base-b', '6 report', '- close'])
   eq('its lines: local\'s all, no placeholder of a package', list.filter(l => l.side !== 'local' || l.directive !== 'A' || /<(org|package)>/.test(l.text)).map(named), [])
   eq('a package\'s lines name it', list.filter(l => l.text.includes(`\`${B}\``)).map(named), ['integrate-base-b', 'signoff-base-b', 'release-base-b'])
 
@@ -291,7 +291,7 @@ try {
   has('its notes', created, `${B} released at ${signedAt[B]}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer\n`)
   log('done', 'release-base-b', 'released')
   commits('release-base-b: released')
-  eq('next: ripple', next().value.step, 'ripple')
+  eq('next: report', next().value.step, 'report')
 
   // Nothing the layer ignores committed: the build, the root, its modules.
   eq('the root and the build there', ['build', 'package.json', 'pear-full-square', 'node_modules'].map(n => existsSync(`${layer}/workspace/${n}`)), [true, true, true, true])
@@ -397,11 +397,10 @@ try {
   for (const l of ['release-again', 'release-z', 'release-installer']) ok(`close.js ${l}`, bare(main, 'close.js', l))
 
   // The list to its end: the report, the last commit after it, close next.
-  log('done', 'ripple', 'none')
   eq('next: the report', next().value.step, 'report')
   log('done', 'report', 'base-b released')
   commits('report: base-b released')
-  eq('next: close', [next().value.step, next().value.action], ['close', '`close.js release-<label>`'])
+  eq('next: close', [next().value.step, next().value.action], ['close', 'local, then `close.js release-<label>`'])
 
   // close.js as it is.
   eq('close.js release-x: its branch gone', [ok('close.js release-x', bare(main, 'close.js', 'release-x')).json?.deleted, branches()], [true, ['main', 'task/release-y']])

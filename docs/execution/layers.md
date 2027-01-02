@@ -77,7 +77,6 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Its notes say its state**: release asks for no sign-off and no passed report, and its notes name each judged failure, or that the report is failed or not current.
 - **Refused after its report**: a pre-release refused after its report was written is functional.
 - **Third-party code**: signed off as a module, by its own tests, so its moving on is no reason to test a package again.
-- **Known issue**: a package's repository names its third-party code without versions, so a retried release whose third-party code moved on in `sources/` since is stopped, its content not its report's; left open until it is needed.
 - **Not functional**: the task leader logs integrate's `done`, its note the judged failures let through, adds a backlog line asking for the fix, and sends local on to the sign-off; the page is not touched.
 - **Functional**: the package is not released: the task leader adds an evaluation of the failure after its line, `resume`, marks the package's sign-off and release lines `N/A`, adds a line at the top of the backlog, a new task, and sends local on; the task it came from is not opened again.
 - **Those after it**: the lines of a package whose minimal install includes a failed one are marked `N/A` with them, the others go on.

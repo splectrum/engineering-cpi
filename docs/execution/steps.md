@@ -288,8 +288,9 @@ and `sources/` as the planning list's
 sources update left them, never brought up to date in a task
 (`layers.md`, "The workspace", "`sources/`"). A task regenerates its
 own packages only: another package's copies come to their modules at
-its next task's update; a release's ripple notes the packages carrying a
-changed module, nothing more.
+its next task's update; which packages' copies are behind, the Platform
+State Report shows when it is run (`scripts/platform-state.js`, its
+`nextBuild` and `nextInfo`).
 
 ## Commits
 

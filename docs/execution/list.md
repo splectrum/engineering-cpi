@@ -132,4 +132,3 @@ A task's list and log: their format, how they are walked, the next line, the lis
 ## Known issues
 
 - **Known issue**: many points run long, the step logic carrying too much in each.
-- **Known issue**: the module still reads the label `commit` as a commit line, in the walk's report and in a route, which no list has any more; left until `base-engineering-cpi`'s next task.
