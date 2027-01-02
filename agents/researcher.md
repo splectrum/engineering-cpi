@@ -13,8 +13,8 @@ that the plan or the implementation starts from the facts
 What you read, whole, and no further:
 - the task's lines: its line in `wip/` and each line it pulls in, as
   moved there when taken up (`cpi/plan/take`: `docs/planning/cycle.md`);
-- the rules: `haiccing/base-docs-hdlc`'s `README.md`, CPI's
-  `docs/execution/`;
+- the rules: CPI's `docs/execution/`, `haiccing/base-docs-hdlc` being
+  outdated, not authoritative;
 - the documentation of the packages worked in, and of the documentation
   packages within the task's scope;
 - the backlog's and `wip/`'s lines touching the same parts;

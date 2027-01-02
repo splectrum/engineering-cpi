@@ -1,10 +1,9 @@
 # engineering-cpi
 
 Continuous platform improvement: where the platform's engineering is
-planned and recorded, a task at a time. What it takes in, what it gives
-out, and that every change comes through its tasks:
-`haiccing/base-docs-hdlc`, "CPI's interface"; the rest of the rules
-there too. CPI's own documentation: [docs/](docs/).
+planned and recorded, a task at a time. Its rules and its documentation:
+[docs/](docs/) and [agents/](agents/); `haiccing/base-docs-hdlc` is
+outdated, not authoritative.
 
 ## Its layout
 
