@@ -14,3 +14,5 @@
 {"action":"cpi/plan/next","event":"backlog","level":"verbose","step":null,"guid":"3e8e1e60-41ae-431b-86f1-1e2111825b06","time":"2027-01-02T10:58:24.982Z"}
 {"action":"cpi/plan/next","event":"said","level":"info","step":null,"guid":"faa1cd95-18be-49ca-a70d-2f901dc2f00a","time":"2027-01-02T10:58:24.982Z"}
 {"action":"cpi/plan/next","event":"answered","level":"info","step":null,"outcome":"ok","guid":"ba873871-9811-49a6-8964-ce748470b008","time":"2027-01-02T10:58:24.982Z"}
+{"action":"cpi/plan/sources","event":"started","level":"info","step":null,"guid":"03bb562f-76aa-4b82-b6f6-6b0b2e957e1f","time":"2027-01-02T11:43:33.044Z"}
+{"action":"cpi/plan/sources","event":"answered","level":"info","step":null,"outcome":"ok","guid":"f7defaba-3ebb-4115-b681-f800a3c5a351","time":"2027-01-02T11:44:10.381Z"}
