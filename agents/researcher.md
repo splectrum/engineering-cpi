@@ -49,5 +49,4 @@ Your report, in the task's records: a summary in the layer's `plan.md`,
 "Found"; the detail in files in the layer, `research/`. Your run:
 logged by `researcher`, its note what was found, as
 `docs/execution/steps.md`, "The log", says. No commit: the layer's
-commits are its commit lines (`commit.js`), made by the task leader
-that gave you the work (`agents/README.md`).
+commits are the task leader's (`agents/README.md`).

@@ -10,7 +10,8 @@ The permanent state: the backlog (`backlog/`), the templates
 **Task-based changes only** (from the task after `step-log`; the rule:
 `base-docs-hdlc`, "CPI's interface"), CPI's detail: a task's changes
 to CPI are made on `main-update/<label>` alone ("`main-update/<label>`"),
-CPI never an additional repository of a task. A backlog line found
+CPI never an additional repository of a task, the task leader's to keep,
+no script refusing it. A backlog line found
 mid-task goes into that layer, landing with it.
 
 **Every other commit on `main` the planning list's**
@@ -36,7 +37,7 @@ scratchpad; a fresh container has no checkout of it: restored at the
 task's resumption by the task leader, from CPI's checkout, `git
 worktree add <path> task/<label>`, the same path;
 transient, deleted by the task's last line, close (`close.js`), after
-digest's commit line, before its `wip/` block is closed on `main`
+digest's commit, before its `wip/` block is closed on `main`
 (`cpi/plan/close`, the planning list's: `docs/planning/cycle.md`). Its
 own `CLAUDE.md` says where to look in it.
 
@@ -44,7 +45,7 @@ own `CLAUDE.md` says where to look in it.
 
 - **CPI's changes in a task**: a task's changes to CPI's own pages, profiles and scripts are made in a layer of their own, `main-update/<label>`.
 - **Not live before the end**: a branch from `main`, in a worktree of its own, so nothing goes live before the task is finished.
-- **Committed with the task**: committed and pushed by the task leader, by hand, at the layer's commit lines.
+- **Committed with the task**: committed and pushed by the task leader, by hand, when there is something to review, hand over or keep.
 - **Merged at closure**: merged into `main` by hand, before the task's layer is closed, then the branch deleted, its content in `main`.
 - **A task on its own tools**: where the released tools cannot run a task's local steps, local runs them with `main-update/<label>` checked out in its CPI clone, back to `main` after, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` naming the layer's builder, CPI and logging module copies by absolute path, where the step needs them; never from a worktree, local's scripts finding its tree of copies from the clone's place; the branch held by a worktree, its commit checked out detached; the lines its runs wrote into `backlog/`'s log pair ("The logs") committed and pushed to the branch before the clone goes back to `main` (`git push origin HEAD:main-update/<label>`), a fetch and a merge of the branch first where the push is refused.
 - **An item's tests on its own module**: CPI's script tests of an item changing CPI's scripts run from `scripts/` in the `main-update/<label>` worktree, `CPI_BUILDER`, `CPI_MODULE` and `CPI_LOGGING` the layer's copy of each module the task changes.
@@ -57,21 +58,26 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Why apart**: a task ends after its push, and its packages are released after its close, several tasks' in one release where it suits, overnight for one.
 - **Its form**: a branch made from `main`'s `model-release/`, its own list and log, run with the step tools as a task's layer is (`open.js --release`); told by how it was opened, not by its name.
 - **Asked for**: a "For local:" line on `main` names the label, the packages in their order and, where it matters, when (`steps.md`, "The sides").
-- **Run by local**: local opens it, runs it and closes it; the task leader follows its log.
+- **Run by local**: local opens it, goes down its list where nothing failed, and closes it; the task leader follows its log.
+- **Any failure stops it**: a judged one too, logged, committed and pushed by local, the task leader's to resolve, a "For local:" line sending local on.
+- **In three**: integrate tests and reports, sign-off writes the sign-off, release publishes, each a script of its own, none deciding for another.
 - **What is built**: each package at the commit its `signoff.package` names, the one its release is tagged at, an info commit after it left for the next.
-- **The full run**: integrate runs every test and judges every page, whatever package-test ran, and its report is pushed with `signoff.integration`.
-- **A package at a time**: each is integrated, then released, before the next (`base-docs-hdlc`, "Released on its own").
-- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result.
-- **Released as tested**: judged failures let a package through only when its bundle in `workspace/build/` holds that report, its content the same; a pre-release refused after its report was written is functional.
+- **The full run**: integrate runs every test and judges every page, whatever package-test ran, and is not ok on any failure.
+- **The sign-off**: `signoff.integration` and the full report, written into the package's repository in one commit (`release-signoff.js`), its line reached when integrate did not fail or the task leader has resolved its failure.
+- **A package at a time**: each is integrated, signed off and released before the next (`base-docs-hdlc`, "Released on its own").
+- **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result; the task leader reads which from integrate's answer.
+- **Released as tested**: the build published is the one in `workspace/build/`, integrate's; with none there release stops.
+- **Its notes say its state**: release asks for no sign-off and no passed report, and its notes name each judged failure, or that the report is failed or not current.
+- **Refused after its report**: a pre-release refused after its report was written is functional.
 - **Third-party code**: signed off as a module, by its own tests, so its moving on is no reason to test a package again.
 - **Known issue**: a package's repository names its third-party code without versions, so a retried release whose third-party code moved on in `sources/` since is stopped, its content not its report's; left open until it is needed.
-- **Not functional**: the package is released, its notes naming each page and why, a page with no verdict said apart, and a backlog line asks for the fix; the page is not touched.
-- **Functional**: the package is not released, and the failure is a new task, a line at the top of the backlog; the task it came from is not opened again.
-- **Those after it**: a package whose minimal install includes a failed one is not run, the others go on; a line not run has no entry.
-- **Its report**: local's commit on `main`, its message what was released, each judged failure's backlog line with it, a failed package's line already there, added at once.
-- **A task open on its package**: integrate pushes a sign-off and a report to the package's `main`, so such a task finds its base moved on at push ("Bases").
+- **Not functional**: the task leader logs integrate's `done`, its note the judged failures let through, adds a backlog line asking for the fix, and sends local on to the sign-off; the page is not touched.
+- **Functional**: the package is not released: the task leader adds an evaluation of the failure after its line, `resume`, marks the package's sign-off and release lines `N/A`, adds a line at the top of the backlog, a new task, and sends local on; the task it came from is not opened again.
+- **Those after it**: the lines of a package whose minimal install includes a failed one are marked `N/A` with them, the others go on.
+- **Its report**: local's commit on `main`, its message what was released, `backlog/`'s log pair in it, the backlog's lines the task leader's, added as each failure was resolved.
+- **A task open on its package**: the sign-off pushes a sign-off and a report to the package's `main`, so such a task finds its base moved on at push ("Bases").
 - **No digest**: what persists of its log is its report.
-- **Its end**: the layer is deleted by local once all is released, or, with a package failed, once the task leader has read the log and asks for it.
+- **Its end**: the layer is deleted by local, its list's last line, every failure read by the task leader before local was sent on.
 
 ## `agent/<run>`
 
@@ -98,7 +104,7 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
 - **The task's builder assembled first**: the released builder assembles the task's builder package from that package's own root, so the task's changes to its modules are kept, and only then is the tested package's root made and the builder's `main.js` started; an assembly refused stops the pre-release, its answer said.
 - **What runs**: baseline and package-test run what changed since the package's last release, in `sources/release/`: every `script` test, a test of any other kind always, the unit tests of the changed modules and of those that use them, and the changed pages judged, a judged test whole when its record or an example changed; integrate runs everything.
 - **Without a release**: a package not yet released is run in full, its report in it.
-- **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package's last full report is left where it is, a changed run broken off or killed too, until integrate writes the new one.
+- **Never read as full**: a changed run's report is written in `workspace/build/`, not in the package, and its answer names what it left out; the package's last full report is left where it is, a changed run broken off or killed too, until a release's sign-off writes the new one.
 - **Passed**: a pre-release passed when its answer is ok and its run's report is there, passed, naming the content of the bundle just built.
 - **The report read too**: the report tells a judged failure from another, and the builder released before this answered ok on a run not passed.
 - **An older builder**: one that does not know a changed run runs everything, its full report read as such.
@@ -109,8 +115,10 @@ a module's copy is its repository as is (`haiccing/base-package-builder`, "Packa
   package-test, integrate): the
   workspace the pre-release's root, each carried module the package's
   copy alone; never rebuilt from `sources/`. A module two of the task's
-  packages carry: its copies equal (`test.js` checks), pushed
-  with the first package of the task that carries it. Written by `test.js` at baseline
+  packages carry: its copies equal, pushed
+  with the first package of the task that carries it; unequal ones are
+  said by `test.js`, a finding, the run going on, the task leader's to
+  make equal before push. Written by `test.js` at baseline
   and package-test and by `integrate.js` at integrate, ignored: the root (every module of
   `sources/code/`'s root copied to `pear-full-square/`, each the package
   carries its copy alone, `package.json`, the third-party code below) and
@@ -157,10 +165,10 @@ package's; when, the task leader's.
   (`scripts/lib/info.js`), the repository read where it is (cloud, its
   clone in `sources/code/`; local, its own copy),
   the base fetched there when missing. The additional repositories'
-  changes info only, checked by `test.js` (baseline, package-test),
-  `push.js`, the boundary, and `rebase.js`, never at a commit; the own
-  third-party repositories' and the builder package's code allowed
-  ("The workspace").
+  changes are info only, the own third-party repositories' and the builder
+  package's code allowed ("The workspace"): code elsewhere is said by
+  `test.js`, `push.js` and `rebase.js`, a finding, the work going on, and
+  the task leader reads it at package-test, before push is handed over.
 - **The push** (push, `push.js`): each repository's change, a changed
   module's and the base package's among them ("Modules at push"), from its base
   to the copy at the signed-off commit, applied in local's own copy;
@@ -170,10 +178,10 @@ package's; when, the task leader's.
   date in the layer: `main`'s diff from the base applied to the copy (a
   conflict, the patch not applying, stops it, nothing written), its
   base in `workspace/bases.json` then its `main`, the info check run
-  again; committed at the next commit line. Found at push, a
+  again. Found at push, a
   failure, the task leader's to resolve (`steps.md`, "A failure"): an
   additional repository's change, info, committed, then push again, its
-  `push.js` given that commit; a package's or a module's, back through package-test and
+  `push.js` given that commit (`steps.md`, "Commits"); a package's or a module's, back through package-test and
   closing-review first.
 - **A new repository's request**: the task leader gives the person its name, its description, and what its first commit holds.
 - **A new repository** (created by a person, no commit yet, or to be,

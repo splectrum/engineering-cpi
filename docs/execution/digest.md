@@ -9,7 +9,8 @@ digest, cloud, begun once push is handed to local, its records committed
 after push's outcome is read, and before close, the layer's deletion: from the session's transcript and the layer's logs, read
 while the layer is there (`layers.md`, "The logs"). Done, its `done`
 line in the step log once the records are committed ("The two
-digests"); close after its commit line (`steps.md`, "The sides").
+digests"); close after its commit (`steps.md`,
+"The sides").
 
 ## The two digests
 

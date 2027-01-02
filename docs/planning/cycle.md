@@ -51,8 +51,7 @@ log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
   (`cpi/plan/pull <label> <item>`: "Pulling in"); committed on `main`.
 - **The main-update layer**: CPI's own changes in a task go to
   `main-update/<label>`, opened from `main` by the list's main-update
-  line, committed and pushed by the task leader at the layer's commit
-  lines, and merged into `main` by its main-update-merge line
+  line, committed and pushed by the task leader, and merged into `main` by its main-update-merge line
   (`docs/execution/layers.md`, "`main-update/<label>`").
 
 ## After, on the layer branch's removal
@@ -63,7 +62,7 @@ Once the task's list has run to its end, its layer deleted (`close.js
 - **Closed**: the task's `wip/` block removed, its line and every line
   beneath it (`cpi/plan/close <label>`: "Pulling in"); committed on
   `main`, its message the task's summary.
-- **The release asked for**: a "For local:" line names the packages pushed and when, one task's or several's (`docs/execution/layers.md`, "`task/release-<label>`"); its failures are lines at the backlog's top, and a layer held for a failed package is read, then its close asked for.
+- **The release asked for**: a "For local:" line names the packages pushed and when, one task's or several's (`docs/execution/layers.md`, "`task/release-<label>`"); each failure stops it, the task leader's to resolve, and another "For local:" line sends it on, a functional one a line at the backlog's top.
 - **The upkeep on `main`'s side**: the pending actions
   (`wip/README.md`, "Waiting"); haicc's list of source folders kept to
   the folders there (`scripts/sources-prune.sh`, from CPI's `main` checkout;
