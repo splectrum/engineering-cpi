@@ -15,9 +15,11 @@
 // haiccing/base-docs-empty, new, no commit. The builder's actions update.js
 // invokes the builder module's (test/cpi.js's BUILDER).
 // setup.js: both packages set up, a run each, their bases recorded, the
-// ignore line once; the shared module refused as an additional repository,
-// CPI refused --also, never an additional repository, nothing copied; the
-// info one and the builder package set up --also; --new without
+// ignore line once; the shared module, a package of the task and a
+// repository not there each stopped as an additional repository, said,
+// nothing copied; CPI not checked for, set up --also as any other, then
+// push.js on local and test.js on cloud each stopped on it, nothing of its
+// checkout touched; the info one and the builder package set up --also; --new without
 // --also refused; an empty
 // repository without --new stopped, nothing set up; base-docs-new set up
 // --also --new from the old repository, its copy the old content, its base
@@ -39,7 +41,8 @@
 // (test-reports/full/full.json), then a changed run's, what it left out
 // said, the package's last full report as it was, and a judged failure, not
 // passed;
-// base-b's copy of the shared module made different, refused, both named
+// base-b's copy of the shared module made different, and code in the
+// info-only one, each a finding, in the answer and the log, the run going on
 // (the new repository's info check against the empty tree passing, the
 // builder package's code too); the stand-in told to, base-a's pre-release
 // without a report (the last one, passed, in place before it), the builder's
@@ -76,8 +79,8 @@
 // one's push broken off after the base package, its two commits told
 // apart, its base folders corrected or put back to their base, stopped,
 // named, the other package's push not, then run again, nothing changed,
-// all there. push.js from a CPI not in local's tree: stopped, nothing
-// fetched. integrate.js
+// all there. push.js from a CPI not in local's tree: stopped, exit 1,
+// nothing fetched. integrate.js
 // base-a after its push, no sources.sh: its main the pushed commit, from
 // local's own copy; first a pre-release not passed, the stand-in told to,
 // stopping it, said, nothing signed off; a workspace change not pushed
@@ -88,14 +91,20 @@
 // longer the package's copy, said moved on, the task's module, pushed,
 // not; again, done already. lib/repos.js on base-docs-empty (a child script, a commit
 // in its empty clone): a run stopping, the copy empty again; one ending, a
-// commit left, then copyOf stopped, commits not on GitHub.
+// commit left, then copyOf stopped, commits not on GitHub; copyOf on CPI, its
+// checkout with uncommitted changes and its origin moved on: stopped, nothing
+// fetched, reset or changed. lib/signoff.js on base-e, another's push
+// reaching its origin just before its own: stopped, nothing merged, the copy
+// back where it was; run again, the sign-off written on the other's commit.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/packages.test.js   (from scripts/; CPI_MODULE, CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync, readdirSync, symlinkSync, unlinkSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import Bundle from 'bare-bundle'
-import { scratchCpi, SCRIPTS, BUILDER as BUILDER_COPY } from './cpi.js'
+import { scratchCpi, moduleOf, SCRIPTS, BUILDER as BUILDER_COPY, LOGGING } from './cpi.js'
+
+const { parseToolLog, parseDetail } = await moduleOf()
 
 const failures = []
 const fail = why => failures.push(why)
@@ -253,19 +262,31 @@ try {
   git(layer, 'add', '-A')
   git(layer, 'commit', '-q', '-m', 'open')
   const bases = () => json(`${layer}/workspace/bases.json`)
+  // The layer's last run's entries: each event, a finding's line with it.
+  const lastRun = () => {
+    const all = parseToolLog(read(`${layer}/headline.jsonl`))
+    const details = parseDetail(read(`${layer}/detail.jsonl`))
+    return all.slice(all.findLastIndex(h => h.event === 'started')).map(h => h.event === 'finding' ? details.find(d => d.guid === h.guid).line : [h.event, h.outcome ?? null])
+  }
+  // A run that cannot go on after its started: exit 1, not refused, said.
+  const stopped = (what, r, why) => {
+    eq(`${what}: exit 1, no answer`, [r.status, r.out], [1, ''])
+    has(`${what}: said`, r.err, why)
+    if (existsSync(LOGGING)) eq(`${what}: started, then not ok`, lastRun(), [['started', null], ['answered', 'not ok']])
+  }
 
-  // setup.js: both packages, a run each; the shared module refused --also;
-  // the info repository --also.
+  // setup.js: both packages, a run each; the shared module, a
+  // package of the task and a repository not there stopped --also; the info
+  // repository --also.
   ok('setup.js base-a', bare(layer, 'setup.js', 'haiccing/base-a'))
   ok('setup.js base-b', bare(layer, 'setup.js', 'haiccing/base-b'))
   eq('both set up, their bases', [existsSync(`${layer}/workspace/haiccing/base-a/package.json`), existsSync(`${layer}/workspace/haiccing/base-b/LICENSE`), bases()['haiccing/base-a'], bases()['haiccing/base-b']], [true, true, head('haiccing/base-a'), head('haiccing/base-b')])
   eq('the ignore line once', read(`${layer}/.gitignore`).split('\n').filter(l => l === 'workspace/*/*/modules/node_modules/').length, 1)
   let r = bare(layer, 'setup.js', 'pear-full-square/base-package-builder', '--also')
-  if (r.status !== 2) fail(`setup.js --also, a module a package carries: exit ${r.status}, not 2`)
-  r = bare(layer, 'setup.js', 'splectrum/engineering-cpi', '--also')
-  if (r.status !== 2) fail(`setup.js --also, CPI: exit ${r.status}, not 2`)
-  has('setup.js --also, CPI, said', r.err, 'splectrum/engineering-cpi: CPI, never an additional repository: its changes on main-update/<label>')
-  eq('setup.js --also, CPI, nothing copied', [existsSync(`${layer}/workspace/also/splectrum`), bases()['splectrum/engineering-cpi']], [false, undefined])
+  stopped('setup.js --also, a module a package carries', r, 'pear-full-square/base-package-builder: a module haiccing/base-a carries, its copy there already')
+  stopped('setup.js --also, a package of the task', bare(layer, 'setup.js', 'haiccing/base-a', '--also'), 'haiccing/base-a: a package of the task, its copy there already')
+  stopped('setup.js --also, a repository not there', bare(layer, 'setup.js', 'haiccing/base-none', '--also'), 'https://github.com/haiccing/base-none')
+  eq('setup.js --also, each stopped: nothing copied, no base', [existsSync(`${layer}/workspace/also`), Object.keys(bases())], [false, ['haiccing/base-a', 'haiccing/base-b']])
   r = bare(layer, 'setup.js', NEW, '--new')
   if (r.status !== 2) fail(`setup.js --new without --also: exit ${r.status}, not 2`)
   r = bare(layer, 'setup.js', 'haiccing/base-docs-empty', '--also')
@@ -364,7 +385,7 @@ try {
   // test.js: each package, a run each.
   for (const p of ['haiccing/base-a', 'haiccing/base-b']) {
     r = ok(`test.js ${p}`, bare(layer, 'test.js', p))
-    eq(`test.js ${p}, its totals, a builder that runs all`, [r.json?.package, r.json?.ok, r.json?.run, r.json?.units, r.json?.tests, r.json?.asserts], [p, true, 'full', 1, '1/1', '2/2'])
+    eq(`test.js ${p}, its totals, a builder that runs all`, [r.json?.package, r.json?.ok, r.json?.run, r.json?.units, r.json?.tests, r.json?.asserts, r.json?.findings], [p, true, 'full', 1, '1/1', '2/2', []])
   }
   // a changed run: its totals, what it left out; the package's last full
   // report as it was.
@@ -382,12 +403,17 @@ try {
   r = answering('not passed', 'test.js', 'haiccing/base-a')
   eq('test.js, not passed: exit 1, its line, why', [r.status, r.json?.ok, r.json?.tests, r.json?.failed, r.json?.why], [1, false, '0/1', ['stand-in'], 'not passed: Pre-released: 1 package, not passed.'])
   rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
-  // base-b's copy of the shared module different: refused, both named.
+  // base-b's copy of the shared module different, and code in the info-only
+  // repository: each a finding, the pre-release run all the same.
   write(`${b}/${shared}`, { 'index.js': 'export const changed = false\n' })
-  r = bare(layer, 'test.js', 'haiccing/base-b')
-  if (r.status !== 1) fail(`test.js, the copies unequal: exit ${r.status}, not 1 (${r.err})`)
-  else has('test.js, the copies unequal, named', r.err, 'haiccing/base-b: module copies not equal across the task\'s packages: pear-full-square/base-package-builder (haiccing/base-a)')
+  write(`${layer}/workspace/also/haiccing/base-docs-z`, { 'run.js': '// code\n' })
+  rmSync(`${b}/test-reports`, { recursive: true, force: true })
+  const FOUND = ['haiccing/base-docs-z: code in an additional repository (info only): run.js', `${SHARED}: its copies in haiccing/base-b and haiccing/base-a not equal`]
+  r = ok('test.js, its findings', bare(layer, 'test.js', 'haiccing/base-b'))
+  eq('test.js, its findings: in its answer, the run gone on', [r.json?.findings, r.json?.ok, r.json?.tests, existsSync(`${b}/test-reports/full/full.json`)], [FOUND, true, '1/1', true])
+  if (existsSync(LOGGING)) eq('test.js, its findings: in the log', lastRun(), [['started', null], ...FOUND, ['answered', 'ok']])
   write(`${b}/${shared}`, { 'index.js': 'export const changed = true\n' })
+  rmSync(`${layer}/workspace/also/haiccing/base-docs-z/run.js`)
   rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
   rmSync(`${b}/test-reports`, { recursive: true, force: true })
   git(layer, 'add', '-A')
@@ -440,8 +466,44 @@ try {
   rmSync(`${cloud}/sources/code/haiccing`, { force: true })
   for (const p of [NEW, 'haiccing/base-docs-z', PKG_BUILDER]) git(root, 'clone', '-q', `${root}/origins/${p}`, `${cloud}/sources/code/${p}`)
   const inCloud = spawnSync(process.execPath, [`${cloud}/scripts/push.js`, '--also-only', signed], { cwd: layer, env, stdio: ['ignore', 'pipe', 'pipe'] })
-  eq('push.js in cloud: stopped, nothing fetched', [inCloud.status, String(inCloud.stdout), [NEW, 'haiccing/base-docs-z', PKG_BUILDER].map(p => existsSync(`${cloud}/sources/code/${p}/.git/FETCH_HEAD`)), pushed()], [2, '', [false, false, false], []])
+  eq('push.js in cloud: stopped, nothing fetched', [inCloud.status, String(inCloud.stdout), [NEW, 'haiccing/base-docs-z', PKG_BUILDER].map(p => existsSync(`${cloud}/sources/code/${p}/.git/FETCH_HEAD`)), pushed()], [1, '', [false, false, false], []])
   has('push.js in cloud, said', inCloud.stderr, 'local\'s tree of copies; local only')
+  if (existsSync(LOGGING)) eq('push.js in cloud: started, then not ok', lastRun(), [['started', null], ['answered', 'not ok']])
+  // CPI set up --also, not checked for, its code changed: push.js on local
+  // and test.js on cloud each stopped on it. CPI's checkout on local, here a
+  // scratch one, has changes not committed and its origin moved on: nothing
+  // fetched, reset or changed in it.
+  const CPI = 'splectrum/engineering-cpi'
+  const cpiWork = origin(CPI, { LICENSE, 'README.md': '# CPI\n' })
+  git(cpi, 'remote', 'add', 'origin', `https://github.com/${CPI}`)
+  git(cpi, 'fetch', '-q', 'origin')
+  git(cpi, 'reset', '-q', 'origin/main')
+  git(cpi, 'checkout', '-q', '-B', 'main', 'origin/main')
+  write(cpi, { 'README.md': '# CPI, being changed\n' })
+  rmSync(`${cpi}/.git/FETCH_HEAD`)
+  write(cpiWork, { 'README.md': '# CPI\n\nMoved on.\n' })
+  git(cpiWork, 'commit', '-q', '-am', 'moved on')
+  git(cpiWork, 'push', '-q', `${root}/origins/${CPI}`, 'main')
+  const checkout = () => [git(cpi, 'rev-parse', 'HEAD', 'origin/main'), git(cpi, 'status', '--porcelain'), git(cpi, 'stash', 'list'), read(`${cpi}/README.md`), existsSync(`${cpi}/.git/FETCH_HEAD`)]
+  const live = checkout()
+  eq('CPI\'s checkout: a change not committed, its origin moved on', [live[1].includes('M README.md'), live[3], live[4], head(CPI) === git(cpi, 'rev-parse', 'origin/main')], [true, '# CPI, being changed\n', false, false])
+  r = ok('setup.js --also CPI, not checked for', bare(layer, 'setup.js', CPI, '--also'))
+  eq('setup.js --also CPI: added all the same', [r.json?.commit, bases()[CPI], read(`${layer}/workspace/also/${CPI}/README.md`)], [head(CPI), head(CPI), '# CPI\n\nMoved on.\n'])
+  write(`${layer}/workspace/also/${CPI}`, { 'scripts/x.js': '// code\n' })
+  git(layer, 'add', '-A')
+  git(layer, 'commit', '-q', '-m', 'CPI added')
+  const withCpi = git(layer, 'rev-parse', 'HEAD')
+  for (const given of [['haiccing/base-a', withCpi], ['--also-only', withCpi, '--dry-run']]) {
+    stopped(`push.js, CPI an additional repository, ${given[0]}`, bare(layer, 'push.js', ...given), `${CPI} (${cpi}): CPI, its place the live checkout, no copy to write in; not touched`)
+    eq(`push.js, CPI an additional repository, ${given[0]}: nothing pushed, its checkout untouched`, [pushed(), checkout()], [[], live])
+  }
+  git(root, 'clone', '-q', `${root}/origins/haiccing/base-docs-empty`, `${cloud}/sources/code/haiccing/base-docs-empty`)
+  const cloudTest = spawnSync(process.execPath, [`${cloud}/scripts/test.js`, 'haiccing/base-a'], { cwd: layer, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  eq('test.js in cloud, CPI an additional repository: stopped', [cloudTest.status, String(cloudTest.stdout)], [1, ''])
+  has('test.js in cloud, CPI an additional repository: said', cloudTest.stderr, `${CPI}: not in sources/code/`)
+  git(layer, 'rm', '-q', '-r', `workspace/also/${CPI}`)
+  git(layer, 'checkout', '-q', signed, '--', 'workspace/bases.json')
+  git(layer, 'commit', '-q', '-m', 'CPI out')
   // An additional repository corrected after its push: a file changed, one
   // it added taken away again (the rest of its change there), an exec bit,
   // or put back to its base; the builder package, its commit not info, put
@@ -733,6 +795,7 @@ try {
   r = ok('push.js base-d run again', bare(layer, 'push.js', D, dSigned))
   eq('base-d run again, nothing changed: its base package there, then the package', [r.json?.base, r.json?.also?.every(a => a.already), pushed()], [{ repo: ROOT, already: true }, true, [D]])
 
+  const liveNow = checkout()
   // lib/repos.js on a repository with no commit: a child script takes its
   // empty clone (copyOf), commits in it, then exits.
   const EMPTY = 'haiccing/base-docs-empty'
@@ -746,7 +809,30 @@ try {
   r = bare(root, 'child.js', EMPTY, '0')
   if (r.status !== 1) fail(`copyOf, a commit not on GitHub: exit ${r.status}, not 1 (${r.err})`)
   else has('copyOf, a commit not on GitHub, said', r.err, `${EMPTY} (${emptyCopy}): commits not on GitHub; not touched`)
+  // copyOf on CPI itself: stopped, its checkout, a change in it, untouched.
+  r = bare(root, 'child.js', CPI, '0')
+  eq('copyOf on CPI: stopped, its checkout untouched', [r.status, r.err, checkout()], [1, `${CPI} (${cpi}): CPI, its place the live checkout, no copy to write in; not touched`, liveNow])
   eq('never reset', [unborn(emptyCopy), git(emptyCopy, 'status', '--porcelain'), git(root, 'ls-remote', `${root}/origins/${EMPTY}`)], [false, '', ''])
+  // A sign-off written (lib/signoff.js), another's push reaching its origin
+  // just before its own: stopped, nothing merged nor forced, the copy back
+  // where it was; run again, written on the other's commit, pushed.
+  writeFileSync(`${cpi}/scripts/sign.js`, `import { pushSignoff } from './lib/signoff.js'\nconsole.log(JSON.stringify(pushSignoff({ repo: '${E}', key: 'integration', value: { commit: 'x' }, message: 'signed', dry: false })))\n`)
+  const eCopy = `${root}/tree/${E}`
+  const eWork = `${root}/work/${E}`
+  const eMain = head(E)
+  git(eWork, 'pull', '-q', `${root}/origins/${E}`, 'main')
+  write(eWork, { 'NOTES.md': '# Notes\n' })
+  git(eWork, 'add', '-A')
+  git(eWork, 'commit', '-q', '-m', 'another\'s')
+  const theirs = git(eWork, 'rev-parse', 'HEAD')
+  write(eCopy, { '.git/hooks/pre-push': `#!/bin/sh\nunset GIT_DIR\nexec git -C "${eWork}" push -q "${root}/origins/${E}" HEAD:main\n` })
+  sh(eCopy, 'chmod', ['+x', '.git/hooks/pre-push'])
+  r = bare(root, 'sign.js')
+  rmSync(`${eCopy}/.git/hooks/pre-push`)
+  eq('a sign-off\'s push refused: stopped, its origin the other\'s, the copy back where it was', [r.status, r.out, head(E), git(eCopy, 'rev-parse', 'HEAD'), git(eCopy, 'status', '--porcelain')], [1, '', theirs, eMain, ''])
+  has('a sign-off\'s push refused: said', r.err, `${eCopy}: the push refused; stopped, nothing merged`)
+  r = ok('a sign-off run again', bare(root, 'sign.js'))
+  eq('a sign-off run again: on the other\'s commit, pushed', [r.json, git(root, '--git-dir', `${root}/origins/${E}`, 'rev-parse', 'main^')], [head(E), theirs])
 } catch (err) {
   fail(err.message)
 } finally {

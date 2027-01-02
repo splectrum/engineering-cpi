@@ -11,7 +11,9 @@
 // workspace/bases.json its main; then the info check again, an additional
 // repository's change against the new base info only (lib/info.js's
 // additionalCode: the own third-party repositories' and the builder
-// package's code allowed), else said, exit 1. Nothing committed
+// package's code allowed), else a finding, in the log and in its answer's
+// findings, the work done; its main at its base already, nothing done or
+// checked, no findings in its answer. Nothing committed
 // (commit.js's).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
@@ -22,9 +24,9 @@ import { spawnSync } from 'bare-subprocess'
 import { run, git, inLayer, fail, refuse, temp } from './lib/run.js'
 import { logRun } from './lib/log.js'
 import { bases, setBase, packages, carried, ALSO } from './lib/layer.js'
-import { baseRepo, additionalCode } from './lib/info.js'
+import { baseRepo, additionalCode, codeFound } from './lib/info.js'
 
-const { args, started } = logRun('cpi/task/rebase')
+const { args, started, finding, findings } = logRun('cpi/task/rebase')
 const [name] = args
 if (!name || args.length !== 1 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) refuse('bare <cpi>/scripts/rebase.js <org>/<name> [--step=<label>]')
 inLayer()
@@ -67,7 +69,5 @@ if (files.length) {
 setBase(name, main)
 
 // The info check again, against the new base.
-let code = []
-try { if (also) code = additionalCode([name], { [name]: main }, { repoOf: () => at }).flatMap(x => x.code) } catch (err) { fail(err.message) }
-console.log(JSON.stringify({ repo: name, from: base, to: main, moved: true, files: files.length, code }))
-if (code.length) fail(`${name}: code in an additional repository (info only): ${code.join(', ')}`)
+try { if (also) additionalCode([name], { [name]: main }, { repoOf: () => at }).map(codeFound).forEach(finding) } catch (err) { fail(err.message) }
+console.log(JSON.stringify({ repo: name, from: base, to: main, moved: true, files: files.length, findings }))

@@ -2,25 +2,31 @@
 // <root>/<org>/<name>, CPI one of them (<root>/splectrum/engineering-cpi);
 // what local writes to a repository is written there: synced with GitHub,
 // the change applied, committed, pushed. Not sources/ (read-only).
+//   CPI: 'splectrum/engineering-cpi', CPI's own repository, its place on
+//     local the live checkout, no copy to write in
 //   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
 //     tree, and a git checkout (a cloud session's checkout is not at such
 //     a place; a task layer's copy, workspace/also/splectrum/
 //     engineering-cpi, has the place's shape but no .git: setup.js copies
 //     without it)
-//   root(): the tree's root, from CPI's place
+//   root(): the tree's root, from CPI's place; stopped where CPI is not in
+//     local's tree
+//   placeOf(repo) -> where its copy is, there or not; stopped on CPI,
+//     before anything is touched
 //   EMPTY_TREE: git's empty tree; a repository with no commit (a new one,
 //     before its first) taken as at it: its main, and its base
 //     (docs/execution/layers.md, "Bases")
 //   mainOf(at, ref = 'HEAD') -> the ref's commit; the empty tree where it
 //     has none (main unborn: an empty clone)
-//   copyOf(repo) -> its copy, cloned if not there; clean, on main, synced
-//     with origin/main (fetched, pruned, fast-forwarded); a repository
+//   copyOf(repo) -> its copy, at its place (placeOf), cloned if not there;
+//     clean, on main, synced with origin/main (fetched, pruned,
+//     fast-forwarded); a repository
 //     with no commit, its copy an empty clone; a copy with local changes
 //     or commits not on GitHub stops it, named (never reset): a copy of a
 //     repository whose name a new, empty one took (its origin/main pruned)
 //     among them, to be moved aside first
-//   pushCopy(at): pushed to main; a refused push fetched and merged, then
-//     pushed again, never forced
+//   pushCopy(at): pushed to main; a refused push stops the run, nothing
+//     merged, never forced, the copy back at origin/main as last fetched
 //   writeTree(at, tree, to): a tree's files (a commit's, or a folder's at
 //     one, <commit>:<path>) of the repository at at, written into the
 //     folder to, made; its checkout and index as they are
@@ -30,17 +36,25 @@
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, fail, refuse } from './run.js'
+import { run, read, fail } from './run.js'
 import { cpi } from './sources.js'
+
+export const CPI = 'splectrum/engineering-cpi'
 
 export function isLocal () {
   const r = realpathSync(`${cpi}/../..`)
-  return existsSync(`${cpi}/.git`) && existsSync(`${r}/splectrum/engineering-cpi`) && realpathSync(`${r}/splectrum/engineering-cpi`) === realpathSync(cpi)
+  return existsSync(`${cpi}/.git`) && existsSync(`${r}/${CPI}`) && realpathSync(`${r}/${CPI}`) === realpathSync(cpi)
 }
 
 export function root () {
-  if (!isLocal()) refuse(`${cpi}: not at <root>/splectrum/engineering-cpi, local's tree of copies; local only`)
+  if (!isLocal()) fail(`${cpi}: not at <root>/${CPI}, local's tree of copies; local only`)
   return realpathSync(`${cpi}/../..`)
+}
+
+export function placeOf (repo) {
+  const at = `${root()}/${repo}`
+  if (repo === CPI) fail(`${repo} (${at}): CPI, its place the live checkout, no copy to write in; not touched`)
+  return at
 }
 
 const g = (at, ...args) => run('git', ['-C', at, ...args])
@@ -67,7 +81,7 @@ process.on('exit', code => {
 })
 
 export function copyOf (repo) {
-  const at = `${root()}/${repo}`
+  const at = placeOf(repo)
   if (!existsSync(at)) {
     run('mkdir', ['-p', at.slice(0, at.lastIndexOf('/'))])
     run('git', ['clone', '-q', `https://github.com/${repo}`, at])
@@ -86,11 +100,8 @@ export function copyOf (repo) {
 }
 
 export function pushCopy (at) {
-  const push = () => spawnSync('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'], { stdio: ['ignore', 'ignore', 'pipe'] }).status === 0
-  if (push()) return
-  g(at, 'fetch', '-q', 'origin', 'main')
-  g(at, 'merge', '-q', '--no-edit', 'origin/main')
-  if (!push()) fail(`${at}: the push refused, after a merge too`)
+  const pushed = read('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'])
+  if (pushed.status !== 0) fail(`${at}: the push refused; stopped, nothing merged (${String(pushed.stderr).trim()})`)
 }
 
 export function writeTree (at, tree, to) {

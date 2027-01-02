@@ -16,16 +16,16 @@
 // "The flow"; the own third-party repositories and the builder package,
 // their code too: lib/info.js), copied as is but its .git and
 // modules/node_modules/ into workspace/also/<org>/<name>, its commit
-// recorded; run again, nothing done. CPI, splectrum/engineering-cpi,
-// refused: never an additional repository, its changes on
-// main-update/<label>. --new, with --also: a new repository (created by a
+// recorded; run again, nothing done. CPI not checked for, never an
+// additional repository the task leader's to keep (docs/execution/layers.md,
+// "`main`"). --new, with --also: a new repository (created by a
 // person, no commit yet, or to be, in place of the one there now), its
 // copy the repository as it is, with its commits or empty, its base git's
 // empty tree either way, what the new repository holds (lib/repos.js's
 // EMPTY_TREE; docs/execution/layers.md, "Bases"); a repository with no
 // commit, without --new, stops it.
-// Not a package of the task, nor a module one carries (updated within the
-// package).
+// One the task has a copy of already, a package or a module one carries,
+// stops it: a second copy has no entry of its own in workspace/bases.json.
 // Set up at any time, its base recorded; when, the task leader's (the
 // sequence).
 //   bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]] [--step=<label>]
@@ -35,7 +35,6 @@ import { run, inLayer, fail, refuse, temp } from './lib/run.js'
 import { logRun } from './lib/log.js'
 import { readJson } from './lib/sources.js'
 import { bases, setBase, ALSO, packages } from './lib/layer.js'
-import { CPI } from './lib/info.js'
 import { EMPTY_TREE, mainOf } from './lib/repos.js'
 
 const { args, started } = logRun('cpi/task/setup')
@@ -49,12 +48,11 @@ started()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
 
-// An additional repository is neither a package of the task nor a module
-// one carries (those are updated within the package).
+// A copy the task has already, a package's or a carried module's: no
+// second entry for it in bases.json.
 if (also) {
-  if (name === CPI) refuse(`${name}: CPI, never an additional repository: its changes on main-update/<label>`)
-  const pkgs = packages()
-  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) refuse(`${name}: a package of the task or a module one carries, updated within the package, not --also`)
+  const holding = packages().find(p => p === name || existsSync(`workspace/${p}/modules/${name}`))
+  if (holding) fail(`${name}: ${holding === name ? 'a package of the task' : `a module ${holding} carries`}, its copy there already, a second one no entry of its own in workspace/bases.json`)
 }
 const base = bases()[name]
 const there = existsSync(dir)

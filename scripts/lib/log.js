@@ -2,14 +2,15 @@
 // through base-package-builder-logging (lib/sources.js, logging): no such
 // module, or one that does not load, no entries; a file not opened, that
 // one not written; the run going on. The sh scripts' own: log.sh.
-//   logRun(action, { okSaid }) -> { args, started, finding, need }, a script's run,
-//     its action its protocol and its name (cpi/task/test), called first:
+//   logRun(action, { okSaid }) -> { args, started, finding, findings, need },
+//     a script's run, its action its protocol and its name (cpi/task/test), called first:
 //     args       the command line without --step=<label>, the step its entries
 //                name, taken off for a script that logs into a layer, one not
 //                of its form refused, exit 2; a cpi/plan script's as given
 //     started()  its started entry, called once its usage and its place are
 //                checked, before its work
 //     finding(line)  what it noticed and went on from, warn
+//     findings   each finding's line, in order, its answer's findings: none, []
 //     need(at)   the module at at, imported, which its usage is checked
 //                with; not there, or not loading, the run cannot go on: its
 //                started, then stopped, exit 1, why said
@@ -81,5 +82,7 @@ export function logRun (action, { okSaid = true } = {}) {
   if (step !== null && !isStep(step)) refuse(`${steps.at(-1)}: not a step, --step=<label>[ <pointer>]`)
   const started = () => entry('info', 'started', said)
   const need = at => import(`${at}/index.js`).catch(err => { started(); fail(`${at}: ${String(err?.message ?? err).split('\n')[0]}`) })
-  return { args, started, finding: line => entry('warn', 'finding', line), need }
+  const findings = []
+  const finding = line => { findings.push(line); entry('warn', 'finding', line) }
+  return { args, started, finding, findings, need }
 }
