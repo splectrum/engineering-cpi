@@ -193,8 +193,8 @@ root: `cpi/task/log <event> <label> <by> <note>`, the action for entries
 made by hand, appended as given, refused only on its shape, no
 `--step` required ("The next line").
 
-**A reviewer that cannot write**, an API agent, returns its sign-off in
-its result: the task leader appends it, `by` `reviewer`, its note naming
+**A reviewer that cannot write**, an API agent, returns its sign-off, or
+its `failed` with its points, in its result: the task leader appends it, `by` `reviewer`, its note naming
 the run (`api-agents.md`).
 
 **What it holds**, the task leader's own to judge:

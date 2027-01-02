@@ -21,8 +21,9 @@ a task taken up, its `wip/` block, its line and the lines it pulls in
 beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
 `sources.json` (`scripts/sources-list.js`); backlog management's log
-pair ("The logs"; who commits it, `docs/planning/cycle.md`, "The log"); and local's, a release's
-report, its commit and a failure's backlog line ("`task/release-<label>`"). A task open meanwhile finds
+pair ("The logs"; who commits it, `docs/planning/cycle.md`, "The log"); and a
+release's ("`task/release-<label>`"), its report local's, a failure's
+backlog line the task leader's. A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
 repository (`rebase.js`, "Bases"); a patch onto a moved `main`
 never.
@@ -266,6 +267,7 @@ What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl
 - **The action**: a script's is its protocol and its name, `cpi/task/test`, `cpi/plan/open`.
 - **The step**: a run in a layer names the step given, `--step=<label>`, or the step under way, none where there is none (`list.md`, "Between steps"); a `cpi/plan` run and one outside a layer name none.
 - **Written by**: the scripts on Bare through `pear-full-square/base-package-builder-logging`, two raw streams, fire and forget; the `sh` scripts, which run before it is there, the same shape by themselves.
+- **Known issue**: `sources.js` run on its own, not through `sources.sh`, is not logged; it is run through it.
 - **Never in the way**: a log that cannot be written stops no run.
 - **The step log apart**: `steps.jsonl` is the task's state, not logging, and a failed write there stops the work.
 

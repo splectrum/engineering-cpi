@@ -89,7 +89,7 @@ cpi: cf1263d
 - **The watch**: the task leader watches the branch on GitHub from the message on, about once a minute, until its commit moves; after two hours at most it looks, says so, and watches again or stops.
 - **A new session**: it looks for open `agent/` branches at its start.
 - **Taken over**: the task leader keeps the answer where the work is before the branch goes, a task's `research/`, or outside a task what came of it on `main`.
-- **A sign-off**: a reviewer's is appended to the step log by the task leader (`steps.md`, "The log").
+- **A sign-off**: a reviewer's, or its `failed`, is appended to the step log by the task leader (`steps.md`, "The log").
 - **Another run**: a failure is not run again by local; the task leader makes a new branch.
 
 ## Known issues
