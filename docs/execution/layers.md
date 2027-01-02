@@ -176,7 +176,8 @@ package's; when, the task leader's.
   package's code allowed ("The workspace"): code elsewhere is said by
   `test.js`, `push.js` and `rebase.js`, a finding, the work going on, and
   the task leader reads it at package-test, before push is handed over.
-- **Known issue**: `scripts/lib/info.js`'s `codeOf` counts everything under `modules/` as code, a carried module's own pages, `LICENSE` and `package.json`'s info keys too, which `base-docs-hdlc` ("Validation", "Code and info") counts as info.
+- **An info change, approved**: until further notice, a change is an info change when the collaborator approves it as one.
+- **Known issue**: `scripts/lib/info.js` tells info from code by a file's path and `package.json`'s keys, not by the collaborator's approval, so a finding may name a change approved as info.
 - **The push** (push, `push.js`): each repository's change, a changed
   module's and the base package's among them ("Modules at push"), from its base
   to the copy at the signed-off commit, applied in local's own copy;
