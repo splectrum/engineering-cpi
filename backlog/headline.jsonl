@@ -31,3 +31,5 @@
 {"action":"cpi/plan/take","event":"answered","level":"info","step":null,"outcome":"ok","guid":"4d5c2ce2-e09f-4923-b760-a05986674571","time":"2027-01-02T12:13:05.021Z"}
 {"action":"cpi/plan/open","event":"started","level":"info","step":null,"guid":"c7296896-36ee-4eb9-b6cc-404acd9397fe","time":"2027-01-02T12:13:08.205Z"}
 {"action":"cpi/plan/open","event":"answered","level":"info","step":null,"outcome":"ok","guid":"60bcc7b7-fa93-449a-92c8-1d813985560b","time":"2027-01-02T12:13:10.653Z"}
+{"action":"cpi/plan/platform-state","event":"started","level":"info","step":null,"guid":"60d3d9b2-f445-434c-817b-a0f2045b94d1","time":"2027-01-02T12:13:47.931Z"}
+{"action":"cpi/plan/platform-state","event":"answered","level":"info","step":null,"outcome":"ok","guid":"fad3db81-7a0a-4ddd-91c4-8e857982ac40","time":"2027-01-02T12:13:49.047Z"}
