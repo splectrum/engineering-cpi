@@ -7,16 +7,15 @@ Where a task's work lives.
 The permanent state: the backlog (`backlog/`), the templates
 (`model-task/`, `model-release/`), the tasks in progress (`wip/`), the record of the work.
 
-**Task-based changes only** (from the task after `step-log`; the rule:
-`base-docs-hdlc`, "CPI's interface"), CPI's detail: a task's changes
+**Task-based changes only** (from the task after `step-log`): a task's changes
 to CPI are made on `main-update/<label>` alone ("`main-update/<label>`"),
 CPI never an additional repository of a task, the task leader's to keep,
 no script refusing it. A backlog line found
 mid-task goes into that layer, landing with it.
 
 **Every other commit on `main` the planning list's**
-(`docs/planning/cycle.md`; the rule: `base-docs-hdlc`, "CPI's
-interface", "Its planning, outside that rule"): the backlog's grooming;
+(`docs/planning/cycle.md`): the backlog's grooming, a decision taken at
+it written into the page that owns it among it;
 a task taken up, its `wip/` block, its line and the lines it pulls in
 beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
@@ -71,7 +70,7 @@ A release's layer, apart from any task: what was pushed, tested in full and rele
 - **Signed off later meanwhile**: where the package's `signoff.integration` is at a commit after the layer's base, another release has passed this one, and sign-off and release stop, as they would write over its sign-off, its report and its place as latest; the task leader's to resolve.
 - **The full run**: integrate runs every test and judges every page, whatever package-test ran, and is not ok on any failure.
 - **The sign-off**: `signoff.integration` and the full report, written into the package's repository in one commit (`release-signoff.js`), its line reached when integrate did not fail or the task leader has resolved its failure.
-- **A package at a time**: each is integrated, signed off and released before the next (`base-docs-hdlc`, "Released on its own").
+- **A package at a time**: each is integrated, signed off and released before the next.
 - **A failure told by its test**: a failure of a test judged by an agent (the `by-agent` handler) is not functional, every other is, a run broken off among them, or a judged test's unit that ended with no result; the task leader reads which from the why of integrate's `answered` entry, in the layer's log.
 - **Released as tested**: the build published is the one in `workspace/build/`, integrate's; with none there release stops.
 - **Its notes say its state**: release asks for no sign-off and no passed report, and its notes name each judged failure, or that the report is failed or not current.

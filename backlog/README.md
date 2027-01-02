@@ -1,6 +1,6 @@
 # backlog/
 
-The tasks that have come up and need doing, a line each: CPI's input (`base-docs-hdlc`, "CPI's interface"); its grooming, `docs/planning/`. Beside it, `headline.jsonl` and `detail.jsonl`, the log of what ran around the tasks (`docs/planning/cycle.md`, "The log").
+The tasks that have come up and need doing, a line each: CPI's input; its grooming, `docs/planning/`. Beside it, `headline.jsonl` and `detail.jsonl`, the log of what ran around the tasks (`docs/planning/cycle.md`, "The log").
 
 - `release-layer-points-recommendations`: the digests' recommendations of `release-layer-points`, for the next grooming, a point a question: **a point declined**, "Its non-blocking points" (`docs/execution/steps.md`) having also "declined, why in a note"; **CPI's own pages and the generic rules**, neither the task leader nor the docs reviewer having run them through: the builder's page check run over them as a script test, if it can run on what is no package, not tried, or "Its pages checked first" saying whether it covers them; **what a kept refresher report is compared on**, `scripts/` alone, while the script tests read `model-task/`, `model-release/` and `agents/` too: widened, or a known issue; **`base-engineering-cpi`'s page check**, failing on its `test-reports/README.md` since before the grooming, its cause not looked into.
 - `scripts-hdlc-comments`: the comments of CPI's scripts citing `base-docs-hdlc`, outdated, brought to CPI's own pages: `lib/info.js`, `platform-state.js`, `publish.js`, `setup.js` (grooming, the collaborator).

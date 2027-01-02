@@ -31,7 +31,7 @@ What you bring together, for each line:
 - **What it touches**: each part it changes or depends on, the
   packages, modules and repositories among them.
 - **The boundaries**: where its input enters and which action validates
-  what (`base-docs-hdlc`, "Validated at the boundary, not inside"), so
+  what, so
   the design checks nothing a boundary already guarantees.
 - **The constraints and conflicts found**: a rule, a page, the code or
   another line it meets or contradicts, each with where.

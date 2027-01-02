@@ -6,7 +6,7 @@ task leader with the collaborator; its list, the planning list,
 grooming (agile's), before a task:
 
 - **What comes into the backlog**: a request that needs doing, a line
-  each (`base-docs-hdlc`, "CPI's interface", "Its input"); among them
+  each; among them
   a line a task finds outside its scope (in its copy, landing with it:
   `docs/execution/layers.md`, "`main`"), the digests' notes of what the
   log should have said (`docs/execution/digest.md`, "The profiles in play", the recommendation item), the issues its reviews raised (`docs/execution/steps.md`, "An item done")

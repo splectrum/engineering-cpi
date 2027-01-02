@@ -5,7 +5,7 @@ the task is fired, while it runs, and once its layer is gone. Kept
 simple: run by hand with today's scripts and actions, its structure
 built up as the work goes on. Run by the task leader with the
 collaborator; no step log, its commits on `main` its record, what ran in its
-log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
+log pair. The task's own list, apart:
 `model-task/steps.md` (`docs/execution/steps.md`).
 
 ## The log

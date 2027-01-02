@@ -1,7 +1,6 @@
 # Digest
 
-A task's digest, how it is done; why: it is among a task's outputs
-(`base-docs-hdlc`, "CPI's interface", "Its output").
+A task's digest, how it is done; why: it is among a task's outputs.
 
 ## When
 
