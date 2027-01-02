@@ -11,8 +11,8 @@
 // workspace/bases.json its main; then the info check again, an additional
 // repository's change against the new base info only (lib/info.js's
 // additionalCode: the own third-party repositories' and the builder
-// package's code allowed), else said, exit 1. Nothing committed (the next
-// commit line, commit.js).
+// package's code allowed), else said, exit 1. Nothing committed
+// (commit.js's).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
 //   bare <cpi>/scripts/rebase.js <org>/<name> [--step=<label>]

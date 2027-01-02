@@ -7,14 +7,21 @@
 // repositories (git's url.<base>.insteadOf). Each script: its usage refused,
 // an answered alone, refused; a run of it, started and answered, its outcome
 // from its exit, why where it stopped, its stdout and exit as ever; one
-// killed, started alone; one throwing, its exit Bare's, 134, still answered;
+// killed, started alone; one throwing, its exit Bare's, 134, still answered,
+// said as Bare says it with no log: an error with its cause and a field of
+// its own, a string, a rejection; open.js, close.js and agent.js with
+// base-engineering-cpi's module not there or not loading, started and
+// answered, exit 1, commit.js going on without it; sources-list.js where git
+// has no branch, refused, answered alone;
 // commit.js, started alone, in its commit, the layer clean, and answered
 // where its push is refused. The pair: cpi/plan's in backlog/ from a layer
 // too, cpi/task's and one of neither protocol's in the layer, each in
 // backlog/ outside one. The step: the one given, the one under way, none for
 // cpi/plan, one not of its form refused. A finding. A pair that cannot be
 // written, the run going on. session.sh: each line of its log with its time,
-// its outcome its last line's, its exit 0. Every headline and detail read by
+// its outcome its last line's, its exit 0; sources.sh's last output with no
+// line end, the outcome a line of its own; session.log not writable, the
+// work done, said on stderr, its answer why. Every headline and detail read by
 // the module's parseToolLog and parseDetail. Two sides' lines merged by
 // CPI's .gitattributes, none lost, the step log not so. A script's temporary
 // folder gone after it ended and after it stopped. CPI's own pair as it was.
@@ -99,6 +106,7 @@ const LIST = `# Steps
 
 // The scripts on Bare.
 function onBare () {
+  const given = env.CPI_MODULE
   const cpi = scratchCpi(`${root}/tree/splectrum/engineering-cpi`)
   // sources/platform-state/ the scratch CPI's own, the link taken off
   rmSync(`${cpi}/sources/platform-state`, { force: true })
@@ -140,6 +148,11 @@ function onBare () {
   git(cpi, 'checkout', '-q', '-b', 'aside')
   r = bare(cpi, 'sources-list.js')
   refused('sources-list.js, not on main', 'cpi/plan/sources-list', r.plan, 'exit 2; not on main')
+  // no branch there, git's own failure: as not on main, no run cut short.
+  git(cpi, 'checkout', '-q', '--detach')
+  r = bare(cpi, 'sources-list.js')
+  eq('sources-list.js, no branch: its exit, what it says', [r.status, r.err], [2, 'not on main'])
+  refused('sources-list.js, no branch', 'cpi/plan/sources-list', r.plan, 'exit 2; not on main')
   git(cpi, 'checkout', '-q', 'main')
 
   // open.js, and again: a script ended, and one stopped.
@@ -172,6 +185,25 @@ function onBare () {
   command('gh', 'kill -9 $PPID')
   r = bare(cpi, 'sources-list.js')
   eq('a run killed: a started alone', [r.status === 0, r.plan.map(shape)], [false, [['cpi/plan/sources-list', 'started', 'info', null]]])
+
+  // base-engineering-cpi's module not there, or not loading: their usage
+  // not checked without it, stopped, nothing opened or deleted.
+  write(root, { 'throws/index.js': "throw new Error('not loading')\n", 'throws/package.json': '{ "type": "module" }\n' })
+  const heads = () => git(cpi, 'ls-remote', '--heads', 'origin')
+  const opened = heads()
+  for (const [module, why] of [['none', 'MODULE_NOT_FOUND: Cannot find module'], ['throws', 'not loading']]) {
+    env.CPI_MODULE = `${root}/${module}`
+    for (const [name, ...args] of [['open', 'w'], ['close', 'x'], ['agent', 'agent/none', '0123456']]) {
+      r = bare(layer, `${name}.js`, ...args)
+      eq(`${name}.js, the module ${module}: its exit, nothing in the layer's`, [r.status, r.out, r.layer], [1, '', []])
+      ran(`${name}.js, the module ${module}`, `cpi/plan/${name}`, r.plan, [`cpi/plan/${name}`, ...args].join(' '), 'not ok', `exit 1; ${root}/${module}: ${why}`)
+    }
+  }
+  eq('without the module: nothing opened or deleted', heads(), opened)
+  r = bare(layer, 'commit.js', 'without the module')
+  eq('commit.js, the module not loading: committed, its step none', [r.status, r.layer.map(e => [e.event, e.step]), git(layer, 'log', '-1', '--format=%s', 'origin/task/x')], [0, [['started', null]], 'without the module'])
+  if (given === undefined) delete env.CPI_MODULE
+  else env.CPI_MODULE = given
 
   // cpi/task's, from the layer: in its pair, the step under way, plan.
   const task = (name, args, ...rest) => {
@@ -227,6 +259,22 @@ function onBare () {
   r = bare(layer, 'found.js', 'throw')
   eq('a throw: answered, not ok, why', r.layer.slice(2).map(e => [e.event, e.outcome, e.line]), [['answered', 'not ok', 'cpi/task/found throw: not ok, exit 134; broken']])
   has('a throw: said as ever', r.err, 'Uncaught Error: broken')
+  // Said as Bare says it, the same throw with no log: the traces' own
+  // places aside.
+  const THROWS = `const error = () => Object.assign(new Error('broken', { cause: new Error('the cause') }), { code: 'ITS_CODE' })
+const how = { error: () => { throw error() }, string: () => { throw 'a string' }, rejected: () => { Promise.reject(error()) } }[process.argv[2]]
+how()
+`
+  write(`${cpi}/scripts`, {
+    'plain.js': `import process from 'bare-process'\n${THROWS}`,
+    'logged.js': `import process from 'bare-process'\nimport { logRun } from './lib/log.js'\nlogRun('cpi/task/logged')\n${THROWS}`
+  })
+  const saidOf = (name, how) => bare(layer, name, how).err.replace(/^ *at .*?( \{|,)?$/gm, '$1')
+  for (const [how, parts] of [['error', ['Uncaught Error: broken', '[cause]: Error: the cause', "code: 'ITS_CODE'"]], ['string', ["Uncaught 'a string'"]], ['rejected', ['Uncaught (in promise) Error: broken', '[cause]']]]) {
+    const said = saidOf('logged.js', how)
+    for (const part of parts) has(`a throw, ${how}`, said, part)
+    eq(`a throw, ${how}: as Bare says it`, said.replace(/\n+/g, '\n'), saidOf('plain.js', how).replace(/\n+/g, '\n'))
+  }
   eq('a throw: its exit Bare\'s', sh(layer, 'sh', '-c', `"${process.execPath}" "${cpi}/scripts/found.js" throw 2>/dev/null; echo $?`), '134')
 
   // commit.js: its started alone, in its commit, the layer clean; its push
@@ -305,6 +353,27 @@ function onSh () {
   eq('session.sh: sources.sh\'s own entries within', r.entries.map(e => [e.action, e.event]), [['cpi/plan/session', 'started'], ['cpi/plan/sources', 'started'], ['cpi/plan/sources', 'answered'], ['cpi/plan/session', 'answered']])
   rmSync(`${root}/stop`)
   eq('session.sh: what sources.sh answers in its log', session('session.sh', 'Z session: ok: ', 'ok').length, 2)
+  // sources.sh's last output with no line end: the outcome a line of its own.
+  const SOURCES_SH = readFileSync(`${cpi}/scripts/sources.sh`, 'utf8')
+  write(cpi, { 'scripts/sources.sh': "printf 'no line end' >&2\n" })
+  eq('session.sh, an output with no line end', session('session.sh, an output with no line end', 'Z session: ok: ', 'ok').map(l => l.slice(l.indexOf('Z ') + 2).split(':')[0]), ['no line end', 'session'])
+  // session.log not writable, a folder in its place: the work done, its
+  // output on stderr, the outcome failed, why in its answer.
+  rmSync(`${cpi}/sources/session.log`)
+  mkdirSync(`${cpi}/sources/session.log`)
+  for (const [what, text, why] of [
+    ['ok', `echo done; touch "${root}/worked"`, "ok: scripts/'s packages in place"],
+    ['failed', 'echo done; exit 3', 'failed: sources.sh, exit 3']
+  ]) {
+    write(cpi, { 'scripts/sources.sh': `${text}\n` })
+    r = run('session.sh')
+    eq(`session.log not written, the work ${what}: its exit`, r.status, 0)
+    has(`session.log not written, the work ${what}: its output`, r.err, 'Z done')
+    ran(`session.log not written, the work ${what}`, 'cpi/plan/session', r.entries, 'cpi/plan/session', 'not ok', `not ok, exit 0; session: failed: sources/session.log not written; ${why}`)
+  }
+  eq('session.log not written: the work done', existsSync(`${root}/worked`), true)
+  rmSync(`${cpi}/sources/session.log`, { recursive: true })
+  write(cpi, { 'scripts/sources.sh': SOURCES_SH })
   renameSync(`${cpi}/scripts/node_modules`, `${cpi}/scripts/aside`)
   command('npm', 'echo "npm: no network"; exit 1')
   session('session.sh, npm failed', 'Z session: failed: npm install in scripts/, exit 1', 'not ok', 'session: failed: npm install in scripts/, exit 1')

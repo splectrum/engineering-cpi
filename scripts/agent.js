@@ -34,8 +34,6 @@ import { read, run, fail, refuse } from './lib/run.js'
 import { logRun } from './lib/log.js'
 import { cpi, engineering } from './lib/sources.js'
 
-const { LABEL } = await import(`${engineering}/index.js`)
-
 const MINUTES = 30
 const GRACE = 10
 const MOST = 5
@@ -43,7 +41,8 @@ const TOOLS = ['Read', 'Grep', 'Glob']
 const BRIEF = 'run/brief.md'
 const RESULT = 'run/result.md'
 
-const { args, started } = logRun('cpi/plan/agent')
+const { args, started, need } = logRun('cpi/plan/agent')
+const { LABEL } = await need(engineering)
 const dry = args.includes('--dry-run')
 const [branch, commit, ...more] = args.filter(a => a !== '--dry-run')
 const label = branch?.startsWith('agent/') ? branch.slice('agent/'.length) : ''

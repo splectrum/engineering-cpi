@@ -1,7 +1,7 @@
 // Workspace setup (setup): a package of the task cloned into the layer's
 // workspace/<org>/<package>, as is but its .git; its commit recorded in
-// workspace/bases.json (lib/layer.js), its base; nothing committed (the
-// next commit line, commit.js). A task's packages each set up so, a run
+// workspace/bases.json (lib/layer.js), its base; nothing committed
+// (commit.js's). A task's packages each set up so, a run
 // each, in the plan's order. Run again: its modules/node_modules/
 // restored from its base, the rest as it is (retired: no repository
 // carries it now; a run again stops there). Run from the layer's root.

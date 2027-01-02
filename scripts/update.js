@@ -24,7 +24,7 @@
 // nothing compared or replaced: one without a base, its repository's main
 // (a new principal's, empty but its LICENSE), one with one kept (a module
 // another package of the task carries, its copy that one's). Nothing
-// committed (the next commit line, commit.js). Run from the layer's root.
+// committed (commit.js's). Run from the layer's root.
 //   bare <cpi>/scripts/update.js <org>/<package> [--bases] [--step=<label>]
 import process from 'bare-process'
 import { writeFileSync, existsSync } from 'bare-fs'

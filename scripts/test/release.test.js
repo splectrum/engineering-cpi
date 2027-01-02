@@ -8,7 +8,7 @@
 // PATH, its creates recorded, one failing when told to; nothing released.
 // The template (model-release/steps.md) opened for two packages: the list
 // read by base-engineering-cpi's module, its lines in order, each package's
-// two and a commit line after them, the packages in the order given, no
+// three together, the packages in the order given, no commit line, no
 // placeholder of a package left; the layer's files the template's, its log
 // empty. open.js --release refused: no package, one given twice, one not
 // haiccing's, a malformed label; a label starting release- without the
@@ -18,17 +18,20 @@
 // stopped, nothing copied; with --also refused. The list followed, the
 // module's walk and next line: the first package failing functionally,
 // integrate.js stopped, nothing signed off, publish.js refused, logged
-// failed, its failure then said; the second's lines taken: a judged
+// failed and committed, its failure then said; its evaluation added after
+// its line, resume, its sign-off and its release marked N/A, skipped; the
+// second's lines taken: a judged
 // failure alone and a page with no verdict, integrated, its full report
-// with the sign-off, released, its notes naming them; the commit line then
-// next, closing both; nothing the layer ignores committed. The first then
+// with the sign-off (integrate.js's, its sign-off line logged on it until
+// release-signoff.js is there), released, its notes naming them, committed;
+// nothing the layer ignores committed. The first then
 // passing, integrated, again done already; its release failing (gh told
 // to); the second integrated again since; the first not released without
 // its build, a dry run saying so, integrated again, built from its
 // repository, no test run (each target asked of the builder recorded),
 // nothing pushed, a workspace change, another content, stopped; released;
-// the same from a second release's layer. close.js
-// release-x: the branch gone.
+// the same from a second release's layer. ripple and report logged, close
+// next, the last commit. close.js release-x: the branch gone.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/release.test.js   (from scripts/; CPI_MODULE, CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
@@ -37,7 +40,7 @@ import { spawnSync } from 'bare-subprocess'
 import Bundle from 'bare-bundle'
 import { scratchCpi, moduleOf, SCRIPTS } from './cpi.js'
 
-const { readList, readLog, append, walk, nextIn, named } = await moduleOf()
+const { readList, readLog, append, walk, nextIn, named, evaluationLine } = await moduleOf()
 
 const failures = []
 const fail = why => failures.push(why)
@@ -190,13 +193,18 @@ try {
   git(root, 'clone', '-q', '-b', 'task/release-x', `${root}/origins/${CPI}`, layer)
   eq('its files the template\'s, its log empty', [git(layer, 'ls-files').split('\n'), read(`${layer}/steps.jsonl`)], [[...git(main, 'ls-files', 'model-release').split('\n').map(f => f.slice('model-release/'.length)), 'steps.jsonl'].sort(), ''])
   const list = readList(`${layer}/steps.md`)
-  eq('its lines, each package\'s in order', list.map(l => `${l.number ?? '-'} ${named(l)}`), ['1 open', '2 setup', '- commit', '3 integrate-base-a', '4 release-base-a', '- commit', '3 integrate-base-b', '4 release-base-b', '- commit', '5 ripple', '6 report', '- commit', '- close'])
+  eq('its lines, each package\'s in order', list.map(l => `${l.number ?? '-'} ${named(l)}`), ['1 open', '2 setup', '3 integrate-base-a', '4 signoff-base-a', '5 release-base-a', '3 integrate-base-b', '4 signoff-base-b', '5 release-base-b', '6 ripple', '7 report', '- close'])
   eq('its lines: local\'s all, no placeholder of a package', list.filter(l => l.side !== 'local' || l.directive !== 'A' || /<(org|package)>/.test(l.text)).map(named), [])
-  eq('a package\'s lines name it', list.filter(l => l.text.includes(`\`${B}\``)).map(named), ['integrate-base-b', 'release-base-b'])
+  eq('a package\'s lines name it', list.filter(l => l.text.includes(`\`${B}\``)).map(named), ['integrate-base-b', 'signoff-base-b', 'release-base-b'])
 
   // The list followed as cpi/task/next does: the next line, a line logged.
-  const next = () => { const w = walk(list, readLog(`${layer}/steps.jsonl`)); return nextIn({ list, w }, 'cpi/task/route') }
-  const log = (event, step, note) => append(`${layer}/steps.jsonl`, { event, step, by: 'task-leader', note })
+  const next = () => { const list = readList(`${layer}/steps.md`); return nextIn({ list, w: walk(list, readLog(`${layer}/steps.jsonl`)) }, 'cpi/task/route') }
+  const log = (event, step, note, more = {}) => append(`${layer}/steps.jsonl`, { event, step, by: 'task-leader', note, ...more })
+  // Committed by commit.js: its message, the layer clean, pushed.
+  const commits = message => {
+    const r = ok(`commit.js, ${message}`, bare(layer, 'commit.js', message))
+    eq(`${message}: committed and pushed, the layer clean`, [r.json, git(layer, 'log', '-1', '--format=%s'), mainOf(CPI, 'rev-parse', 'task/release-x'), git(layer, 'status', '--porcelain')], [{ head: git(layer, 'rev-parse', 'HEAD') }, message, git(layer, 'rev-parse', 'HEAD'), ''])
+  }
   log('done', 'open', 'opened')
   eq('after open: setup', next().value.step, 'setup')
 
@@ -209,9 +217,7 @@ try {
   eq('each at its signed-off commit, its base, the later info left out', [json(`${layer}/workspace/bases.json`), [A, B].map(n => read(`${layer}/workspace/${n}/README.md`))], [{ [A]: signedAt[A], [B]: signedAt[B] }, ['# base-a\n', '# base-b\n']])
   eq('again: nothing done', [ok('setup.js again', bare(layer, 'setup.js', A, '--release')).json?.commit, read(`${layer}/workspace/${A}/README.md`)], [signedAt[A], '# base-a\n'])
   log('done', 'setup', 'both set up')
-  eq('after setup: the commit line', next().value.step, 'commit')
-  r = ok('commit.js, setup', bare(layer, 'commit.js'))
-  eq('commit.js: its line closes open and setup', r.json?.closes, ['open', 'setup'])
+  commits('setup: both set up')
 
   // The first package, failing functionally.
   writeFileSync(`${root}/mode-base-a`, 'functional')
@@ -225,7 +231,20 @@ try {
   r = bare(layer, 'publish.js', A)
   eq('its release: refused, nothing released', [r.status, existsSync(`${root}/created-base-a`)], [1, false])
   log('failed', 'integrate-base-a', 'a function not named')
+  commits('integrate-base-a: a function not named')
   eq('a failure: said, until the next entry', next().value.failed, 'integrate-base-a')
+  // The task leader's: its evaluation, resume, its sign-off and its release
+  // N/A; the list goes on to the second package.
+  const lines = read(`${layer}/steps.md`).split('\n')
+  const at = lines.findIndex(l => l.includes('integrate-base-a:'))
+  write(layer, { 'steps.md': lines.toSpliced(at + 1, 2, evaluationLine({ side: 'local', label: 'integrate-base-a' }), ...lines.slice(at + 1, at + 3).map(l => l.replace('[A local]', '[N/A local]'))).join('\n') })
+  eq('a failure: its evaluation next', next().value.step, 'evaluate integrate-base-a')
+  log('done', 'evaluate integrate-base-a', 'functional, a task of its own', { outcome: 'resume' })
+  for (const step of ['signoff-base-a', 'release-base-a']) {
+    eq(`${step}: next, N/A`, [next().value.step, next().value.directive], [step, 'N/A'])
+    log('skipped', step, 'not released')
+  }
+  eq('next: the second package\'s integrate', next().value.step, 'integrate-base-b')
 
   // The second, its judged failures alone: released.
   const JUDGED = [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }]
@@ -233,6 +252,8 @@ try {
   eq('integrate.js base-b: its judged failures, signed off', [r.json?.judged, JSON.parse(mainOf(B, 'show', 'main:package.json')).signoff.integration?.commit], [JUDGED, signedAt[B]])
   eq('its full report with the sign-off, the later info kept', [mainOf(B, 'diff', '--name-only', 'main^', 'main').split('\n'), mainOf(B, 'show', 'main:README.md')], [['package.json', 'test-reports/full/full.json'], '# base-b, said later'])
   log('done', 'integrate-base-b', 'integrated, two judged failures')
+  eq('next: the second package\'s sign-off', next().value.step, 'signoff-base-b')
+  log('done', 'signoff-base-b', 'signed off')
   eq('next: the second package\'s release', next().value.step, 'release-base-b')
   eq('publish.js base-b --dry-run', [ok('publish.js base-b --dry-run', bare(layer, 'publish.js', B, '--dry-run')).json?.judged, existsSync(`${root}/created-base-b`)], [JUDGED, false])
   ok('publish.js base-b', bare(layer, 'publish.js', B))
@@ -240,9 +261,7 @@ try {
   has('its release, at the signed-off commit', created, `release\ncreate\nr-${signedAt[B].slice(0, 7)}\n-R\n${B}\n--target\n${signedAt[B]}\n--latest\n`)
   has('its notes', created, `${B} released at ${signedAt[B]}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer\n`)
   log('done', 'release-base-b', 'released')
-  eq('next: the commit line', next().value.step, 'commit')
-  r = ok('commit.js, the packages', bare(layer, 'commit.js'))
-  eq('commit.js: its line closes the second\'s', r.json?.closes, ['integrate-base-b', 'release-base-b'])
+  commits('release-base-b: released')
   eq('next: ripple', next().value.step, 'ripple')
 
   // Nothing the layer ignores committed: the build, the root, its modules.
@@ -295,6 +314,13 @@ try {
   has('a second layer, base-a released', releasedA(), CREATED)
   eq('nothing pushed by either', [A, B].map(head), integrated)
   ok('close.js release-z', bare(main, 'close.js', 'release-z'))
+
+  // The list to its end: the report, the last commit after it, close next.
+  log('done', 'ripple', 'none')
+  eq('next: the report', next().value.step, 'report')
+  log('done', 'report', 'base-b released')
+  commits('report: base-b released')
+  eq('next: close', [next().value.step, next().value.action], ['close', '`close.js release-<label>`'])
 
   // close.js as it is.
   eq('close.js release-x: its branch gone', [ok('close.js release-x', bare(main, 'close.js', 'release-x')).json?.deleted, branches()], [true, ['main', 'task/release-y']])

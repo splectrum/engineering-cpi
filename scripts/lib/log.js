@@ -2,7 +2,7 @@
 // through base-package-builder-logging (lib/sources.js, logging): no such
 // module, or one that does not load, no entries; a file not opened, that
 // one not written; the run going on. The sh scripts' own: log.sh.
-//   logRun(action, { okSaid }) -> { args, started, finding }, a script's run,
+//   logRun(action, { okSaid }) -> { args, started, finding, need }, a script's run,
 //     its action its protocol and its name (cpi/task/test), called first:
 //     args       the command line without --step=<label>, the step its entries
 //                name, taken off for a script that logs into a layer, one not
@@ -10,6 +10,9 @@
 //     started()  its started entry, called once its usage and its place are
 //                checked, before its work
 //     finding(line)  what it noticed and went on from, warn
+//     need(at)   the module at at, imported, which its usage is checked
+//                with; not there, or not loading, the run cannot go on: its
+//                started, then stopped, exit 1, why said
 //     its answered entry by itself at the script's end, its outcome from its
 //     exit (0 ok, 2 refused, any other not ok), its arguments, why where not
 //     ok (run.js's atEnd) and its ms; okSaid false, none when ok
@@ -25,7 +28,7 @@
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
 import { cpi, engineering, logging } from './sources.js'
-import { atEnd, refuse } from './run.js'
+import { atEnd, fail, refuse } from './run.js'
 
 // catch: no such module, or one that does not load: null, the run going on
 const load = at => import(`${at}/index.js`).catch(() => null)
@@ -75,5 +78,7 @@ export function logRun (action, { okSaid = true } = {}) {
     entry('info', 'answered', `${said}: ${outcome}, exit ${code}${code !== 0 && why ? `; ${why}` : ''}`, { ms: Date.now() - began, outcome })
   })
   if (step !== null && !isStep(step)) refuse(`${steps.at(-1)}: not a step, --step=<label>[ <pointer>]`)
-  return { args, started: () => entry('info', 'started', said), finding: line => entry('warn', 'finding', line) }
+  const started = () => entry('info', 'started', said)
+  const need = at => import(`${at}/index.js`).catch(err => { started(); fail(`${at}: ${String(err?.message ?? err).split('\n')[0]}`) })
+  return { args, started, finding: line => entry('warn', 'finding', line), need }
 }

@@ -2,8 +2,7 @@
 // repository's commit its copy was taken from: the packages, their
 // modules, the additional repositories), the packages
 // (workspace/<org>/<name>), the additional repositories
-// (workspace/also/<org>/<name>), the step list and log (steps.md,
-// steps.jsonl: base-engineering-cpi's module, lib/sources.js).
+// (workspace/also/<org>/<name>).
 //   bases(), setBase(name, commit)
 //   packages() -> ['<org>/<name>', ...], the task's packages
 //   carried(pkg, at) -> ['<org>/<name>', ...], the modules a package carries
@@ -13,15 +12,12 @@
 //     (git ls-tree -d; push.js, the signed-off commit), one result: folders
 //     only (a linked folder none, git listing no link as a folder), names
 //     without a ., sorted; none where the path is not there
-//   LIST, LOG: the step list's and the step log's files
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { git } from './run.js'
 
 const BASES = 'workspace/bases.json'
 export const ALSO = 'workspace/also'
-export const LIST = 'steps.md'
-export const LOG = 'steps.jsonl'
 
 export const bases = () => existsSync(BASES) ? JSON.parse(readFileSync(BASES, 'utf8')) : {}
 export function setBase (name, commit) {

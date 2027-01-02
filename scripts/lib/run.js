@@ -17,8 +17,8 @@
 //   because(why): why a script exits not ok, where it says it itself
 //   atEnd(fn): fn(code, why) as the script ends, its exit code and what fail,
 //     refuse or because gave; a throw nothing caught too, which Bare ends
-//     with no exit event, code 134: said as Bare says it, its message the
-//     why, then ended as Bare ends it
+//     with no exit event, code 134: said as Bare says it, an error's cause
+//     and its own fields with it, its message the why, then ended as Bare ends it
 //   temp() -> a temporary folder of the script's, removed as it ends
 //   inLayer(): refuses unless run from a task layer's root
 import process from 'bare-process'
@@ -59,7 +59,7 @@ export function atEnd (fn) {
   if (ends.length > 1) return
   const end = code => { for (const f of ends) f(code, why) }
   const thrown = how => err => {
-    console.error(`${how} ${err?.stack ?? err}`)
+    console.error(`${how} %o`, err)
     because(err?.message ?? String(err))
     end(ABORTED)
     process.abort()

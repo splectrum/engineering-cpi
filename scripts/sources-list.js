@@ -5,13 +5,13 @@
 // main when it changed. Run from CPI's main checkout.
 //   bare <cpi>/scripts/sources-list.js
 import { readFileSync, writeFileSync } from 'bare-fs'
-import { run, refuse } from './lib/run.js'
+import { run, read, refuse } from './lib/run.js'
 import { logRun } from './lib/log.js'
 import { cpi } from './lib/sources.js'
 
 const { started } = logRun('cpi/plan/sources-list')
 const file = `${cpi}/scripts/sources.json`
-if (run('git', ['-C', cpi, 'symbolic-ref', '--short', 'HEAD']) !== 'main') refuse('not on main')
+if (String(read('git', ['-C', cpi, 'symbolic-ref', '--short', 'HEAD']).stdout).trim() !== 'main') refuse('not on main')
 started()
 const before = JSON.parse(readFileSync(file, 'utf8')).code
 const orgs = [...new Set(before.map(r => r.split('/')[0]))].sort()

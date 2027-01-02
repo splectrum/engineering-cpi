@@ -4,11 +4,9 @@
 // in the format, by its label, in order, numbered for order (2, 4-12,
 // 16), the rest the planning list's
 // (docs/planning/cycle.md), main-update and main-update-merge unnumbered;
-// its commit lines, the template's, after plan, plan-review, items,
-// closing-review, the last line on a side before a side change (push)
-// and digest, each on the side of the line before
-// it, each of the same text but its side; a last line, close, close.js,
-// local, unnumbered; the directives and sides the defaults (`N/A` the
+// no commit line, none in a route; a last line, close, close.js, local,
+// unnumbered; the list walked from open, each line logged, the next the one
+// below it, to close; the directives and sides the defaults (`N/A` the
 // task's copy's only); the sign-off lines those whose action names the
 // reviewer (plan-review, items, closing-review), each carrying its route;
 // plan's action the task leader with the collaborator; the items line
@@ -18,10 +16,10 @@
 import { readFileSync } from 'bare-fs'
 import { moduleOf } from './cpi.js'
 
-const { readList, routeOf, isCommit, named, signs } = await moduleOf()
+const { readList, routeOf, named, signs, walk, nextIn } = await moduleOf()
 const file = new URL('../../model-task/steps.md', import.meta.url).pathname
 // the list's lines, in order, by label, each its number (none: '')
-const LINES = [['open', '2'], ['plan', '4'], ['commit', ''], ['plan-review', '5'], ['commit', ''], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['commit', ''], ['package-test', '10'], ['closing-review', '11'], ['commit', ''], ['push', '12'], ['commit', ''], ['digest', '16'], ['commit', ''], ['main-update-merge', ''], ['close', '']]
+const LINES = [['open', '2'], ['plan', '4'], ['plan-review', '5'], ['setup', '6'], ['main-update', ''], ['update', '7'], ['baseline', '8'], ['items', '9'], ['package-test', '10'], ['closing-review', '11'], ['push', '12'], ['digest', '16'], ['main-update-merge', ''], ['close', '']]
 const C = ['plan']
 const LOCAL = ['push', 'main-update-merge', 'close']
 const SIGNS = ['plan-review', 'items', 'closing-review']
@@ -36,20 +34,21 @@ const shape = steps.map(s => `${named(s)} ${s.number ?? ''}`.trim())
 const want = LINES.map(([l, n]) => `${l} ${n}`.trim())
 if (shape.join() !== want.join()) fail(`lines ${shape.join(', ')}, not ${want.join(', ')}`)
 
-const commits = steps.filter(isCommit)
-for (const [k, s] of steps.entries()) {
+for (const s of steps) {
   if (!s.what || !s.action) fail(`line ${s.position}, ${named(s)}: what or action missing`)
-  if (isCommit(s)) {
-    const before = steps[k - 1]
-    if (before && s.side !== before.side) fail(`line ${s.position}, commit: side ${s.side}, not the line before it's, ${before.side}`)
-    if (s.directive !== 'A' || s.action !== '`commit.js`') fail(`line ${s.position}, commit: not [A <side>] ... (\`commit.js\`): ${s.text}`)
-    if (s.text.replace(`[A ${s.side}]`, '') !== commits[0].text.replace(`[A ${commits[0].side}]`, '')) fail(`line ${s.position}, commit: its text not the other commit lines': ${s.text}`)
-    continue
-  }
   const directive = C.includes(s.label) ? 'C' : 'A'
   if (s.directive !== directive) fail(`${named(s)}: directive ${s.directive}, the default ${directive}`)
   const side = LOCAL.includes(s.label) ? 'local' : 'cloud'
   if (s.side !== side) fail(`${named(s)}: side ${s.side}, the default ${side}`)
+}
+
+// The walk: nothing logged, open next; each line logged, a sign-off line's
+// by its sign-off, the next the one below it.
+const events = []
+for (const [k, s] of steps.entries()) {
+  const next = nextIn({ list: steps, w: walk(steps, events) }, 'cpi/task/route').line
+  if (next !== s) fail(`after ${k ? named(steps[k - 1]) : 'nothing'}: next ${next ? named(next) : 'none'}, not ${named(s)}`)
+  events.push({ event: signs(s) ? 'signed-off' : 'done', step: named(s), by: 'task-leader', note: '' })
 }
 
 const signing = steps.filter(signs).map(named)
@@ -59,7 +58,7 @@ const close = steps.at(-1)
 if (close && (close.number || close.label !== 'close' || close.directive !== 'A' || close.side !== 'local' || close.action !== '`close.js`')) fail(`the last line not close, unnumbered, [A local], \`close.js\`: ${close.text}`)
 
 const step = label => steps.find(s => s.label === label)
-const routes = { 'plan-review': 'plan,commit,plan-review', items: 'item n', 'closing-review': 'commit,item n,package-test,closing-review' }
+const routes = { 'plan-review': 'plan,plan-review', items: 'item n', 'closing-review': 'item n,package-test,closing-review' }
 for (const [label, route] of Object.entries(routes)) {
   let r = null
   try { r = step(label) && routeOf(step(label)) } catch (err) { fail(`${label}: ${err.message}`) }
