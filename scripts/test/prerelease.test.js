@@ -34,7 +34,8 @@
 // its module change still there after base-a's pre-release. The outcome, a
 // passed report of the same content in place before each: passed; not passed
 // (the answer ok; a report naming another content, or an answer not ok
-// over a passed one, too); refused (the task's
+// over a passed one, too); refused, the bundle there before it not taken
+// as its own (the task's
 // builder's assembly too, stopped); broken off before its start; broken off
 // once started, with an answer or none. A changed run: --changed asked with
 // the scratch release, its report read from build/, the package's last one
@@ -258,7 +259,8 @@ Bare.exit(1)
     write(A, { 'test-reports/full/full.json': LAST, 'test-reports/full/full.md': 'passed\n' })
     write(work, { 'build/reports/haiccing/base-a/test-reports/changed/changed.json': JSON.stringify({ ok: true, content: 'built', units: [], last: true }) })
     write(work, { 'build/haiccing/manifest.json': JSON.stringify({ packages: { 'haiccing/base-a': { content: 'built' } } }) })
-    const r = spawnSync(process.execPath, [pre, 'haiccing/base-a', ...changed], { cwd: layer, env, stdio: ['ignore', 'pipe', 'pipe'] })
+    // TMPDIR the test's own: the killed one leaves its folder there
+    const r = spawnSync(process.execPath, [pre, 'haiccing/base-a', ...changed], { cwd: layer, env: { ...env, TMPDIR: root }, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
     return { status: r.status, json: out ? JSON.parse(out) : null, err: String(r.stderr).trim(), asked: read(asked).split('\n').filter(Boolean).map(l => JSON.parse(l)) }
   }
@@ -266,7 +268,7 @@ Bare.exit(1)
 
   // No builder package in the task: the released bundle; each outcome.
   const PASSED = 'Pre-released: 1 package, passed.'
-  const passed = { package: 'haiccing/base-a', ok: true, run: 'full', content: 'built', report: { content: 'built', units: [], ok: true }, judged: null, said: PASSED, why: null }
+  const passed = { package: 'haiccing/base-a', ok: true, run: 'full', built: true, content: 'built', report: { content: 'built', units: [], ok: true }, judged: null, said: PASSED, why: null }
   let p = ok('preRelease, passed', preOf('passed'))
   eq('no builder package in the task: the released bundle asked', p.asked, [testOfA('released')])
   eq('passed', p.json, passed)
@@ -282,6 +284,7 @@ Bare.exit(1)
   ]) {
     p = ok(`preRelease, ${mode}`, preOf(mode))
     eq(`${mode}, told`, [p.json?.ok, p.json?.report !== null, p.json?.judged, p.json?.why], [false, report, null, why])
+    eq(`${mode}: its bundle this run's, or the one there before`, p.json?.built, mode !== 'refused')
   }
 
   // A changed run: --changed the release asked for; its report from build/,

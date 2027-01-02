@@ -8,8 +8,8 @@ to this folder; some also run on API credits, by local
 ## The task leader and the collaborator
 
 - **The task leader** leads the task: runs its steps by the next
-  line, briefs and checks the agents, commits at its commit
-  lines, hands over between the sides, digests its own task
+  line, briefs and checks the agents, reads the log and decides, commits,
+  hands over between the sides, digests its own task
   (`docs/execution/digest.md`); today the session, Claude
   (`task-leader.md`).
 - **The collaborator**, the human, attends to specific points: the `C`
@@ -26,7 +26,7 @@ to this folder; some also run on API credits, by local
 - `task-creator.md`: the next task created once grooming is done and the refresher has finished: the backlog's first entry taken up and its layer opened.
 - `dispatcher.md`: the local session; each run of local lines given to an agent, its profile and model by the lines, an API agent run by its script, and each checked.
 - `local.md`: a task's push and a release, from its open to its close; no decision.
-- `local-close.md`: a task's closing lines, main-update-merge and close, a held release layer's close, an API agent's branch deleted, and local's waiting entries.
+- `local-close.md`: a task's closing lines, main-update-merge and close, an API agent's branch deleted, and local's waiting entries.
 - `local-upkeep.md`: `sources/` pruned and refreshed, and Codeberg brought up to date.
 - `plan-reviewer.md`: a task's plan and step list reviewed cold, rule by rule, both sides reported.
 - `docs-reviewer.md`: each page checked against the plan and the rules, both sides reported.

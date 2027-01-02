@@ -9,10 +9,14 @@
 #   sh <cpi>/scripts/sources-prune.sh
 set -eu
 cpi=$(cd "$(dirname "$0")/.." && pwd)
-[ -d "$cpi/sources" ] || { echo "$cpi/sources: not there; nothing pruned" >&2; exit 1; }
+. "$cpi/scripts/lib/log.sh"
+log_run cpi/plan/sources-prune "$@"
+trap 'log_ended $?' EXIT
+log_started
+[ -d "$cpi/sources" ] || stop 1 "$cpi/sources: not there; nothing pruned"
 src=$(cd "$cpi/sources" && pwd -P)
 list=$src/haicc/sources.list
-[ -f "$list" ] || { echo "$list: not there; nothing pruned" >&2; exit 1; }
+[ -f "$list" ] || stop 1 "$list: not there; nothing pruned"
 # read whole first: each unlink writes the list again
 entries=$(grep '^folder:' "$list" || true)
 [ -n "$entries" ] || exit 0

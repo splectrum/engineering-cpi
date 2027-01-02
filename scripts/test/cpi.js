@@ -16,10 +16,11 @@
 //                 too, but code/pear-full-square/base-engineering-cpi,
 //                 MODULE, code/pear-full-square/base-package-builder,
 //                 BUILDER, and code/pear-full-square/base-package-builder-logging,
-//                 LOGGING, where there is one; -> at
+//                 LOGGING, where there is one, and its backlog/ with an
+//                 empty log pair, so that no test writes into CPI's own; -> at
 //   SCRIPTS       these scripts' folder
 import process from 'bare-process'
-import { readdirSync, mkdirSync, symlinkSync, existsSync } from 'bare-fs'
+import { readdirSync, mkdirSync, symlinkSync, existsSync, writeFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 
 export const SCRIPTS = new URL('..', import.meta.url).pathname.replace(/\/$/, '')
@@ -46,5 +47,7 @@ export function scratchCpi (at) {
   symlinkSync(MODULE, `${at}/sources/code/pear-full-square/base-engineering-cpi`)
   symlinkSync(BUILDER, `${at}/sources/code/pear-full-square/base-package-builder`)
   if (existsSync(LOGGING)) symlinkSync(LOGGING, `${at}/sources/code/pear-full-square/base-package-builder-logging`)
+  mkdirSync(`${at}/backlog`)
+  for (const f of ['headline.jsonl', 'detail.jsonl']) writeFileSync(`${at}/backlog/${f}`, '')
   return at
 }

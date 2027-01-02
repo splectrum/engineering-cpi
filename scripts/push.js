@@ -19,8 +19,8 @@
 //     base, or the folders there already
 //   each additional repository changed: its change info only (lib/info.js's
 //     additionalCode; the own third-party repositories, their code too,
-//     the builder package's code too; push the boundary: no code in an
-//     info-only repository reaching its main), its
+//     the builder package's code too), code in another a finding, in the log
+//     and in the answer's findings, pushed all the same; its
 //     main its base, or the change there
 //     already (a rerun); a repository with no commit on GitHub (a new one,
 //     setup.js --also --new) as at its base, git's empty tree
@@ -38,7 +38,8 @@
 // A file's exec bit is part of its change, all through.
 // Then, in this order: each additional repository's change applied as a
 // diff (modules/node_modules/ left out: not in the copy), committed
-// (`<label>: info, ...`, but one whose code changed), pushed; each changed
+// (`<label>: info, ...`, but one whose code changed), pushed (a refused push
+// stops the run, nothing merged: lib/repos.js's pushCopy); each changed
 // module's so, always as code; the base folders written into the base
 // package, committed (`<label>: base folders of <org>/<package>, ...`, told
 // from the base package's push as an additional repository and from
@@ -54,27 +55,28 @@
 // sources/. Run from the layer's root; --dry-run: everything but the push,
 // each copy then back to origin/main (with no commit on GitHub, empty again).
 // Its answer a JSON line: also, modules and, where its folders changed,
-// base, each { repo, commit, already }.
-//   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
-//   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
-import process from 'bare-process'
+// base, each { repo, commit, already }; findings, a line each.
+//   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run] [--step=<label>]
+//   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run] [--step=<label>]
 import { openSync, closeSync, writeFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, git, inLayer, fail } from './lib/run.js'
+import { run, read, git, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { writeSignoff } from './lib/signoff.js'
 import { builder } from './lib/sources.js'
 import { bases, additional, carried } from './lib/layer.js'
-import { changesAgainst, codeAgainst, baseRepo, carriesCode, codeAllowed } from './lib/info.js'
+import { changesAgainst, codeAgainst, baseRepo, carriesCode, codeAllowed, codeFound } from './lib/info.js'
 import { root, copyOf, pushCopy, resetCopy, mainOf, writeTree, EMPTY_TREE } from './lib/repos.js'
 
-const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
-const args = process.argv.slice(2)
+const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run] [--step=<label>]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run] [--step=<label>]'
+const { args, started, finding, findings } = logRun('cpi/task/push')
 const dry = args.includes('--dry-run')
 const alsoOnly = args.includes('--also-only')
 const given = args.filter(a => !a.startsWith('--'))
 const [name, signed] = alsoOnly ? [null, given[0]] : given
-if (given.length !== (alsoOnly ? 1 : 2) || !signed || (name !== null && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) || args.some(a => a.startsWith('--') && !['--dry-run', '--also-only'].includes(a))) { console.error(USAGE); process.exit(2) }
+if (given.length !== (alsoOnly ? 1 : 2) || !signed || (name !== null && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) || args.some(a => a.startsWith('--') && !['--dry-run', '--also-only'].includes(a))) refuse(USAGE)
 inLayer()
+started()
 root() // local only: stopped here, before anything is fetched
 const dir = name && `workspace/${name}`
 const label = git('symbolic-ref', '--short', 'HEAD').slice('task/'.length)
@@ -83,14 +85,14 @@ const pkgBase = name && base[name]
 if (name && !pkgBase) fail(`${name}: no base in workspace/bases.json`)
 const signedFull = git('rev-parse', `${signed}^{commit}`)
 const between = (a, b) => spawnSync('git', ['merge-base', '--is-ancestor', a, b]).status === 0
-if (!between(signedFull, 'HEAD')) { console.error(`${signed}: not in the layer's history`); process.exit(2) }
+if (!between(signedFull, 'HEAD')) fail(`${signed}: not in the layer's history`)
 const date = git('log', '-1', '--format=%cs', signedFull)
 const FROM = `${label}: from engineering-cpi task/${label} at `
 const INFO_FROM = `${label}: info, from engineering-cpi task/${label} at `
 const msg = `${FROM}${signedFull}`
 const FOLDERS_FROM = `${label}: base folders of ${name}, from engineering-cpi task/${label} at `
 const SIGNOFF = `${label}: signoff.package, `
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 const slug = r => r.replace('/', '-')
 const moved = (r, main, next = `the copy brought up to date first: rebase.js ${r}`) => fail(`${r}: its main ${main} moved on from its base ${base[r]}; ${next}`)
 
@@ -219,11 +221,11 @@ async function baseFolders (pj) {
 
 // The checks, before anything is pushed.
 // Each additional repository, this task's push on its main of this copy;
-// each changed from its base: info only, but the code
+// each changed from its base: info only, else a finding, but the code
 // allowed (lib/info.js's codeAllowed: the own third-party repositories'
 // and the builder package's); its main its base (with no commit, the empty
 // tree), or the change there already (a rerun). Its commit `info`, but the
-// own third-party repositories' always as code, the builder package's when its code changed.
+// own third-party repositories' always as code, any other's when its code changed.
 const alsoAt = []
 for (const r of additional(signedFull)) {
   if (!base[r]) fail(`${r}: no base in workspace/bases.json (setup.js --also)`)
@@ -236,7 +238,7 @@ for (const r of additional(signedFull)) {
     code = all ? all.filter(p => !codeAllowed(r, p)) : []
     coded = !all || all.length > 0
   } catch (err) { fail(err.message) }
-  if (code.length) fail(`${r}: code in an additional repository (info only): ${code.join(', ')}`)
+  if (code.length) finding(codeFound({ repo: r, code }))
   alsoAt.push({ repo: r, at: clone(r), sub, coded })
 }
 for (const { repo, at, sub } of alsoAt) {
@@ -279,7 +281,7 @@ if (folders) {
 
 // The pushes: the additional repositories, the modules, the base folders,
 // the package last (its signoff.package the end of the push).
-const out = { package: name, signed: signedFull, dry, also: [] }
+const out = { package: name, signed: signedFull, dry, findings, also: [] }
 for (const { repo, at, sub, coded } of alsoAt) {
   out.also.push(applyDiff(repo, at, sub) ? { repo, already: true } : committed(repo, at, coded ? msg : `${INFO_FROM}${signedFull}`))
 }
@@ -306,5 +308,4 @@ else {
 }
 // A dry run: each copy back to origin/main, nothing left of it.
 if (dry) for (const at of touched) resetCopy(at)
-run('rm', ['-rf', tmp])
 console.log(JSON.stringify(out))

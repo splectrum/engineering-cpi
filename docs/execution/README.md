@@ -6,8 +6,8 @@ close, a page a concern:
 - [layers.md](layers.md): where a task's work lives: `main`, its layer,
   the workspace and its bases, cloud and local, the logs, `sources/`.
 - [steps.md](steps.md): how the steps run: the template and the task's
-  copy, the directives, the sides, the log, the next line, the commit
-  points, plan resets, a failure, autonomy by step.
+  copy, the directives, the sides, the log, the next line, the
+  commits, plan resets, a failure, autonomy by step.
 - [list.md](list.md): the list and the log: the line's format, the log's,
   the walk, the next line, the list's maintenance, the steps measured,
   the commits.

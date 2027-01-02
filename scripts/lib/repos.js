@@ -2,48 +2,61 @@
 // <root>/<org>/<name>, CPI one of them (<root>/splectrum/engineering-cpi);
 // what local writes to a repository is written there: synced with GitHub,
 // the change applied, committed, pushed. Not sources/ (read-only).
+//   CPI: 'splectrum/engineering-cpi', CPI's own repository, its place on
+//     local the live checkout, no copy to write in
 //   isLocal() -> whether CPI is at <root>/splectrum/engineering-cpi, local's
 //     tree, and a git checkout (a cloud session's checkout is not at such
 //     a place; a task layer's copy, workspace/also/splectrum/
 //     engineering-cpi, has the place's shape but no .git: setup.js copies
 //     without it)
-//   root(): the tree's root, from CPI's place
+//   root(): the tree's root, from CPI's place; stopped where CPI is not in
+//     local's tree
+//   placeOf(repo) -> where its copy is, there or not; stopped on CPI,
+//     before anything is touched
 //   EMPTY_TREE: git's empty tree; a repository with no commit (a new one,
 //     before its first) taken as at it: its main, and its base
 //     (docs/execution/layers.md, "Bases")
 //   mainOf(at, ref = 'HEAD') -> the ref's commit; the empty tree where it
 //     has none (main unborn: an empty clone)
-//   copyOf(repo) -> its copy, cloned if not there; clean, on main, synced
-//     with origin/main (fetched, pruned, fast-forwarded); a repository
-//     with no commit, its copy an empty clone; a copy with local changes
+//   copyOf(repo) -> its copy, at its place (placeOf), cloned if not there;
+//     clean, on main, synced with origin/main (fetched, pruned,
+//     fast-forwarded); a repository
+//     with no commit, its copy an empty clone; a copy with local changes,
+//     a file its main ignores no more among them,
 //     or commits not on GitHub stops it, named (never reset): a copy of a
 //     repository whose name a new, empty one took (its origin/main pruned)
 //     among them, to be moved aside first
-//   pushCopy(at): pushed to main; a refused push fetched and merged, then
-//     pushed again, never forced
+//   pushCopy(at): pushed to main; a refused push stops the run, nothing
+//     merged, never forced, the copy back at origin/main as last fetched
 //   writeTree(at, tree, to): a tree's files (a commit's, or a folder's at
 //     one, <commit>:<path>) of the repository at at, written into the
 //     folder to, made; its checkout and index as they are
 //   resetCopy(at): back to origin/main (after a dry run); with no commit on
 //     GitHub, empty again, main unborn
-// A run that stops leaves each copy it was handed back so.
+// A run that stops, or that a throw nothing caught ends, leaves each copy it
+// was handed back so, a file git does not track but was there before it kept.
 import process from 'bare-process'
-import { existsSync, realpathSync } from 'bare-fs'
+import { existsSync, realpathSync, rmSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, fail } from './run.js'
+import { run, read, fail, atEnd } from './run.js'
 import { cpi } from './sources.js'
+
+export const CPI = 'splectrum/engineering-cpi'
 
 export function isLocal () {
   const r = realpathSync(`${cpi}/../..`)
-  return existsSync(`${cpi}/.git`) && existsSync(`${r}/splectrum/engineering-cpi`) && realpathSync(`${r}/splectrum/engineering-cpi`) === realpathSync(cpi)
+  return existsSync(`${cpi}/.git`) && existsSync(`${r}/${CPI}`) && realpathSync(`${r}/${CPI}`) === realpathSync(cpi)
 }
 
 export function root () {
-  if (!isLocal()) {
-    console.error(`${cpi}: not at <root>/splectrum/engineering-cpi, local's tree of copies; local only`)
-    process.exit(2)
-  }
+  if (!isLocal()) fail(`${cpi}: not at <root>/${CPI}, local's tree of copies; local only`)
   return realpathSync(`${cpi}/../..`)
+}
+
+export function placeOf (repo) {
+  const at = `${root()}/${repo}`
+  if (repo === CPI) fail(`${repo} (${at}): CPI, its place the live checkout, no copy to write in; not touched`)
+  return at
 }
 
 const g = (at, ...args) => run('git', ['-C', at, ...args])
@@ -55,28 +68,35 @@ export function mainOf (at, ref = 'HEAD') {
 }
 
 // A copy back to origin/main, its tracked files and main; with no
-// origin/main (no commit on GitHub), to the empty tree, main unborn.
-const back = (at, git) => mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE
-  ? git('reset', '-q', '--hard', 'origin/main')
-  : (git('read-tree', '-u', '--reset', EMPTY_TREE), git('update-ref', '-d', 'refs/heads/main'))
+// origin/main (no commit on GitHub), to the empty tree, main unborn; then
+// each file git does not track removed but those there when copyOf handed
+// the copy out (ignored ones, whatever main ignores since): the run's own.
+const others = at => String(read('git', ['-C', at, 'ls-files', '--others', '-z']).stdout).split('\0').filter(Boolean)
+const back = (at, git) => {
+  if (mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE) git('reset', '-q', '--hard', 'origin/main')
+  else { git('read-tree', '-u', '--reset', EMPTY_TREE); git('update-ref', '-d', 'refs/heads/main') }
+  for (const f of others(at)) if (!handed.get(at).has(f)) rmSync(`${at}/${f}`, { recursive: true, force: true })
+}
 
 // The copies handed out: a run that stops (any exit but 0) leaves none of
 // its writes in them, each back (copyOf took them clean and synced, so
-// what is there is the run's own).
-const handed = new Set()
-process.on('exit', code => {
+// what is there is the run's own); each with the files git did not track
+// in it then.
+const handed = new Map()
+atEnd(code => {
   if (code === 0) return
-  for (const at of handed) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
+  for (const at of handed.keys()) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
 })
 
 export function copyOf (repo) {
-  const at = `${root()}/${repo}`
+  const at = placeOf(repo)
   if (!existsSync(at)) {
     run('mkdir', ['-p', at.slice(0, at.lastIndexOf('/'))])
     run('git', ['clone', '-q', `https://github.com/${repo}`, at])
   }
   const stop = why => fail(`${repo} (${at}): ${why}`)
-  if (g(at, 'status', '--porcelain')) stop('local changes; not touched')
+  const changed = () => g(at, 'status', '--porcelain', '--untracked-files=normal')
+  if (changed()) stop('local changes; not touched')
   if (g(at, 'symbolic-ref', '--short', 'HEAD') !== 'main') stop('not on main; not touched')
   // origin fetched, pruned: no origin/main on a repository with no commit,
   // a stale one (the name taken by a new repository) dropped.
@@ -84,16 +104,15 @@ export function copyOf (repo) {
   const origin = mainOf(at, 'refs/remotes/origin/main')
   if (mainOf(at) !== EMPTY_TREE && (origin === EMPTY_TREE || g(at, 'rev-list', '--count', `${origin}..HEAD`) !== '0')) stop('commits not on GitHub; not touched')
   if (origin !== EMPTY_TREE) g(at, 'merge', '-q', '--ff-only', origin)
-  handed.add(at)
+  // A file ignored until main dropped its rule: the run would commit it.
+  if (changed()) stop('files its main ignores no more; not touched')
+  if (!handed.has(at)) handed.set(at, new Set(others(at)))
   return at
 }
 
 export function pushCopy (at) {
-  const push = () => spawnSync('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'], { stdio: ['ignore', 'ignore', 'pipe'] }).status === 0
-  if (push()) return
-  g(at, 'fetch', '-q', 'origin', 'main')
-  g(at, 'merge', '-q', '--no-edit', 'origin/main')
-  if (!push()) fail(`${at}: the push refused, after a merge too`)
+  const pushed = read('git', ['-C', at, 'push', '-q', 'origin', 'HEAD:main'])
+  if (pushed.status !== 0) fail(`${at}: the push refused; stopped, nothing merged (${String(pushed.stderr).trim()})`)
 }
 
 export function writeTree (at, tree, to) {

@@ -30,10 +30,9 @@
 import process from 'bare-process'
 import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, renameSync, rmSync } from 'bare-fs'
 import { spawn } from 'bare-subprocess'
-import { read, run, fail } from './lib/run.js'
+import { read, run, fail, refuse } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { cpi, engineering } from './lib/sources.js'
-
-const { LABEL } = await import(`${engineering}/index.js`)
 
 const MINUTES = 30
 const GRACE = 10
@@ -42,11 +41,13 @@ const TOOLS = ['Read', 'Grep', 'Glob']
 const BRIEF = 'run/brief.md'
 const RESULT = 'run/result.md'
 
-const args = process.argv.slice(2)
+const { args, started, need } = logRun('cpi/plan/agent')
+const { LABEL } = await need(engineering)
 const dry = args.includes('--dry-run')
 const [branch, commit, ...more] = args.filter(a => a !== '--dry-run')
 const label = branch?.startsWith('agent/') ? branch.slice('agent/'.length) : ''
-if (!LABEL.test(label) || !/^[0-9a-f]{7,40}$/.test(commit ?? '') || more.length) { console.error('bare <cpi>/scripts/agent.js agent/<run> <commit> [--dry-run]'); process.exit(2) }
+if (!LABEL.test(label) || !/^[0-9a-f]{7,40}$/.test(commit ?? '') || more.length) refuse('bare <cpi>/scripts/agent.js agent/<run> <commit> [--dry-run]')
+started()
 
 const git = (...args) => run('git', ['-C', cpi, ...args])
 const folder = `${process.env.HOME}/agent-runs/${label}`

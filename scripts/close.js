@@ -1,19 +1,20 @@
 // close: a task's layer, task/<label>, deleted, a branch carrying a step
 // log (steps.jsonl); nothing else checked, the sequence the task leader's
-// (the task's last line, close, after digest's commit line: model-task/steps.md;
+// (the task's last line, close, after digest's commit: model-task/steps.md;
 // cpi/plan/close on main on its removal: docs/planning/cycle.md). Local (a
 // cloud session's git proxy refuses the deletion).
 // The label's form the module's LABEL (base-engineering-cpi, from its clone
-// in sources/code/: lib/sources.js, engineering), as commit.js reads it.
+// in sources/code/: lib/sources.js, engineering).
 //   bare <cpi>/scripts/close.js <label>
 import process from 'bare-process'
-import { git, fail } from './lib/run.js'
+import { git, fail, refuse } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { engineering } from './lib/sources.js'
 
-const { LABEL } = await import(`${engineering}/index.js`)
-
-const label = process.argv[2]
-if (!label || !LABEL.test(label)) { console.error('bare <cpi>/scripts/close.js <label>'); process.exit(2) }
+const { args: [label], started, need } = logRun('cpi/plan/close')
+const { LABEL } = await need(engineering)
+if (!label || !LABEL.test(label)) refuse('bare <cpi>/scripts/close.js <label>')
+started()
 const branch = `task/${label}`
 const head = git('ls-remote', '--heads', 'origin', branch).split(/\s/)[0]
 if (!head) { console.log(JSON.stringify({ branch, deleted: false, why: 'not there' })); process.exit(0) }

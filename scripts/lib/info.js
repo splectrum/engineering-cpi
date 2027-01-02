@@ -9,10 +9,7 @@
 // their own), never reported: the own third-party repositories, every
 // GitHub entry of CPI's one list (scripts/third-party.json,
 // lib/third-party.js's LIST, its entries as githubOf parses them); and the
-// builder package, any of its code (codeAllowed). CPI, never an additional
-// repository (its changes on main-update/<label>), none of its code
-// allowed.
-//   CPI: 'splectrum/engineering-cpi', named for setup.js's refusal
+// builder package, any of its code (codeAllowed).
 //   BUILDER: 'haiccing/base-package-builder'
 //   ownThirdParty(list = LIST) -> the own third-party repositories,
 //     <org>/<name>, sorted
@@ -24,9 +21,9 @@
 //   codeOf(path, before, after) -> whether the change is code
 //   baseRepo(repo, commit) -> a git repository holding the commit: cloud,
 //     sources/code/<repo>; local, its own copy
-//     (lib/repos.js, cloned when not there); the commit fetched there when
-//     it is missing (objects only: its checkout as it is), git's empty
-//     tree, a new repository's base (lib/repos.js's EMPTY_TREE), never:
+//     (lib/repos.js, cloned when not there; CPI stopped on, placeOf); the
+//     commit fetched there when it is missing (objects only: its checkout
+//     as it is), git's empty tree, a new repository's base (lib/repos.js's EMPTY_TREE), never:
 //     every repository holds it; throws when there is none
 //   changesAgainst(repoAt, base, sub, at = null) -> [{ path, before,
 //     after }]: the layer's folder sub, its working tree (untracked files
@@ -41,6 +38,8 @@
 //     allowed (codeAllowed), each against its base; those whose code may
 //     change (carriesCode) left out first, their base never read; repoOf
 //     baseRepo unless given, list LIST; a repository with no base throws
+//   codeFound({ repo, code }) -> the finding, said: code in an additional
+//     repository, info only
 // Paths and contents compared by their blob ids, a symlink's its link
 // text, as git stores it, and by their modes, git's: a file whose exec bit
 // alone changed is changed, code unless its path is info's.
@@ -48,10 +47,9 @@ import { existsSync, lstatSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { read } from './run.js'
 import { sources, readJson } from './sources.js'
-import { isLocal, root, copyOf } from './repos.js'
+import { isLocal, placeOf, copyOf } from './repos.js'
 import { githubOf, LIST } from './third-party.js'
 
-export const CPI = 'splectrum/engineering-cpi'
 export function ownThirdParty (list = LIST) {
   return [...new Set(Object.values(readJson(list).dependencies || {}).map(s => githubOf(s)?.repo).filter(Boolean))].sort()
 }
@@ -80,7 +78,7 @@ const out = (cmd, args) => {
 const has = (at, commit) => spawnSync('git', ['-C', at, 'cat-file', '-e', `${commit}^{tree}`]).status === 0
 
 export function baseRepo (repo, commit) {
-  const at = isLocal() ? `${root()}/${repo}` : `${sources}/code/${repo}`
+  const at = isLocal() ? placeOf(repo) : `${sources}/code/${repo}`
   if (!existsSync(at)) {
     if (!isLocal()) throw new Error(`${repo}: not in sources/code/ (sources.json, sources.sh)`)
     copyOf(repo)
@@ -139,3 +137,5 @@ export function additionalCode (repos, bases, { at = null, repoOf = baseRepo, li
     return { repo: r, code: codeAgainst(repoOf(r, bases[r]), bases[r], `workspace/also/${r}`, at).filter(p => !codeAllowed(r, p, list)) }
   }).filter(x => x.code.length)
 }
+
+export const codeFound = ({ repo, code }) => `${repo}: code in an additional repository (info only): ${code.join(', ')}`

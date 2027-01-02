@@ -19,8 +19,8 @@ Follow the rules. This layer is one task's. Where to look:
   this task changes it, its copy in `workspace/also/` from setup
   (`engineering-cpi`'s `docs/execution/layers.md`, "The workspace").
 - How a task runs, its rules: `engineering-cpi`'s `docs/execution/`.
-- Its commits: `commit.js`, at its commit lines (`engineering-cpi`'s
-  `docs/execution/steps.md`, "Commit points").
+- Its commits: `commit.js "<message>"` (`engineering-cpi`'s
+  `docs/execution/steps.md`, "Commits").
 - Every package and module, read-only, and the release set:
   `engineering-cpi`'s `sources/`, filled where absent at a session's
   start (`scripts/session.sh`), brought up to date before a task only,

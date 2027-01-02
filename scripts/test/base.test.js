@@ -10,38 +10,43 @@
 // repositories, a stand-in list's GitHub entries (CPI's
 // scripts/third-party.json, lib/third-party.js's parse: an npm entry, an
 // alias and a spec with a commit none); theirs code allowed, no base asked
-// for; CPI's not, never an additional repository, its base asked for; a
+// for; CPI's not, its base asked for; a
 // repository with no base refused; the builder package (haiccing/base-package-builder,
 // a stand-in copy) its code allowed, any path of it, no other repository's.
 // A second additional repository, an own third-party
 // one (the scratch CPI's list a stand-in naming it), its code
 // changed throughout: commit.js, push.js and rebase.js passing it.
-// commit.js after closing-review, code in the additional repository: no
-// info check at a commit, committed; push.js --also-only --dry-run on it
-// stopped, the info check there (push the boundary); the code out,
-// committed with a note. push.js --also-only
+// commit.js, code in the additional repository: no info check at a commit,
+// committed; push.js --also-only --dry-run on it going on, the code a
+// finding, in its answer and its entry, its commit not `info`, nothing
+// pushed; the code out, committed. push.js --also-only
 // --dry-run: the repository's main at its base, pushed in the dry run, the
 // copy back after, its commit `info`, the own third-party one's not; main
 // moved on, stopped, rebase.js named; its usage.
 // rebase.js: main moved on, the copy brought up and its base updated;
-// push's failure (a fixture list, closing-review, its commit line and
-// push, and its log), its evaluation and its route (commit, push) added: the route's
-// commit line committing rebase.js's change by commit.js, `Step push,
-// evaluate push:`, and push.js going on
-// with that commit; a conflicting main stopping it, nothing written; the
-// own third-party one's main moved on, brought up, its code passing. The
+// push's failure (a fixture list, closing-review and push, and its log), the
+// change committed by commit.js, push.js going on with that commit; a conflicting main stopping it, nothing written; the
+// own third-party one's main moved on, brought up, its code passing. Last,
+// code in the info-only one: rebase.js bringing it up, its base updated, the
+// code a finding, exit 0; push.js, another's push reaching its origin just
+// before its own (a pre-push hook in local's copy), stopped, nothing merged
+// nor forced, the copy back where it was, and run again stopped on the main
+// moved on, rebase.js named; brought up and run again, pushed, the code a
+// finding, and so at a rerun, there already. push.js's commit not in the
+// layer's history: started, then stopped, exit 1, not refused. The
 // scripts run from local's tree, a scratch CPI (test/cpi.js), a git
 // checkout; without .git, a copy at that place (a task layer's) is not
 // local's tree.
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/base.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, codeAllowed, CPI, BUILDER } from '../lib/info.js'
-import { scratchCpi, moduleOf } from './cpi.js'
+import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, codeAllowed, BUILDER } from '../lib/info.js'
+import { CPI } from '../lib/repos.js'
+import { scratchCpi, moduleOf, LOGGING } from './cpi.js'
 
-const { append } = await moduleOf()
+const { append, parseToolLog, parseDetail } = await moduleOf()
 
 const failures = []
 const fail = why => failures.push(why)
@@ -150,8 +155,7 @@ try {
   identity(layer)
   const sub = `workspace/also/${repo}`
   const PUSH = '- 12. [A local] push: `--dry-run` first, then the run (`push.js`)\n'
-  const COMMIT = side => `- [A ${side}] commit: the layer committed and pushed (\`commit.js\`)\n`
-  const LIST = `# Steps\n\n- 11. [C cloud] closing-review: the change whole (the reviewer)\n${COMMIT('cloud')}${PUSH}`
+  const LIST = `# Steps\n\n- 11. [C cloud] closing-review: the change whole (the reviewer)\n${PUSH}`
   const ownSub = `workspace/also/${own}`
   write(layer, { 'steps.md': LIST, 'steps.jsonl': '', 'workspace/bases.json': JSON.stringify({ [repo]: base, [own]: ownBase }, null, 2) + '\n' })
   write(`${layer}/${sub}`, BASE)
@@ -204,9 +208,22 @@ try {
   rmSync(builderSub, { recursive: true, force: true })
   rmSync(`${layer}/workspace/also/splectrum`, { recursive: true, force: true })
 
-  // closing-review's commit, code in the additional repository: no info
-  // check at a commit, committed; push.js's dry run on it stopped, the info
-  // check there, push the boundary.
+  // A run's entries, the last of the layer's: [event, line, outcome].
+  const entriesOf = () => existsSync(`${layer}/headline.jsonl`) ? parseToolLog(read(`${layer}/headline.jsonl`)) : []
+  const lastRun = () => {
+    const all = entriesOf()
+    const details = parseDetail(read(`${layer}/detail.jsonl`))
+    return all.slice(all.findLastIndex(h => h.event === 'started')).map(h => [h.event, details.find(d => d.guid === h.guid).line, h.outcome ?? null])
+  }
+  // A finding each, in the answer and, warn, in the log, the run ok.
+  const found = (what, r, lines) => {
+    eq(`${what}: exit 0, its findings`, [r.status, r.json?.findings], [0, lines])
+    if (existsSync(LOGGING)) eq(`${what}: its findings in the log`, lastRun().map(([event, line, outcome]) => event === 'finding' ? line : [event, outcome]), [['started', null], ...lines, ['answered', 'ok']])
+  }
+
+  // The layer's commit, code in the additional repository: no info
+  // check at a commit, committed; push.js's dry run on it going on, the
+  // code a finding.
   write(`${layer}/${sub}`, BASE)
   rmSync(`${layer}/${sub}/lib`, { recursive: true, force: true })
   write(`${layer}/${sub}`, { 'README.md': '# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo.\n', 'docs/new.md': '# New\n', 'index.js': 'export default 3\n' })
@@ -214,13 +231,15 @@ try {
   write(`${layer}/${ownSub}`, { 'index.js': 'export default 2\n', 'lib/more.js': 'export const x = 1\n' })
   append(`${layer}/steps.jsonl`, { event: 'signed-off', step: 'closing-review', by: 'reviewer', note: 'info only' })
   process.chdir(here)
-  let r = bare(layer, 'commit.js')
-  if (r.status !== 0) fail(`commit.js after closing-review, code in an additional repository: exit ${r.status}, ${r.err}`)
-  eq('closing-review committed, its code in it', [git(layer, 'log', '-1', '--format=%s'), git(layer, 'show', '--format=', '--name-only', 'HEAD').split('\n').includes(`${sub}/index.js`)], ['Step closing-review: info only', true])
-  r = bare(layer, 'push.js', '--also-only', git(layer, 'rev-parse', 'HEAD'), '--dry-run')
-  if (r.status !== 1) fail(`push.js dry run, code in an additional repository: exit ${r.status}, not 1 (${r.err})`)
-  has('push.js, the info check', r.err, `${repo}: code in an additional repository (info only): index.js`)
-  // The code out: the signed-off change info only, committed with a note.
+  let r = bare(layer, 'commit.js', 'closing-review signed off')
+  if (r.status !== 0) fail(`commit.js, code in an additional repository: exit ${r.status}, ${r.err}`)
+  eq('committed, its code in it', [git(layer, 'log', '-1', '--format=%s'), git(layer, 'show', '--format=', '--name-only', 'HEAD').split('\n').includes(`${sub}/index.js`)], ['closing-review signed off', true])
+  const withCode = git(layer, 'rev-parse', 'HEAD')
+  r = bare(layer, 'push.js', '--also-only', withCode, '--dry-run')
+  found('push.js dry run, code in an additional repository', r, [`${repo}: code in an additional repository (info only): index.js`])
+  const dryOf = r.json?.also.find(a => a.repo === repo)
+  eq('push.js dry run, code in it: its commit not info, nothing pushed, the copy back', [dryOf?.already, git(copy, 'log', '-1', '--format=%s', dryOf?.commit ?? 'HEAD'), git(work, 'ls-remote', origin, 'main').split(/\s/)[0], git(copy, 'rev-parse', 'HEAD'), git(copy, 'status', '--porcelain')], [false, `x: from engineering-cpi task/x at ${withCode}`, base, base, ''])
+  // The code out: the signed-off change info only, committed.
   write(`${layer}/${sub}`, { 'index.js': BASE['index.js'] })
   r = bare(layer, 'commit.js', 'the code out')
   if (r.status !== 0) fail(`commit.js, the code out: exit ${r.status}, ${r.err}`)
@@ -238,7 +257,7 @@ try {
   r = bare(layer, 'push.js', '--also-only', signed, '--dry-run')
   if (r.status !== 0) fail(`push.js dry run at the base: exit ${r.status}, ${r.err}`)
   else {
-    eq('pushed in the dry run', [r.json.package, r.json.dry, r.json.also.map(a => [a.repo, a.already]), r.json.pushed], [null, true, [[repo, false], [own, false]], null])
+    eq('pushed in the dry run', [r.json.package, r.json.dry, r.json.findings, r.json.also.map(a => [a.repo, a.already]), r.json.pushed], [null, true, [], [[repo, false], [own, false]], null])
     has('said', r.err, `${repo}: would push`)
     has('said, the own third-party one', r.err, `${own}: would push`)
     const subject = (at, r) => git(at, 'log', '-1', '--format=%s', r.json.also.find(a => a.repo === r.repo).commit)
@@ -264,25 +283,21 @@ try {
   // rebase.js: the copy brought up, its base updated, the checks again.
   r = bare(layer, 'rebase.js', repo)
   if (r.status !== 0) fail(`rebase.js: exit ${r.status}, ${r.err}`)
-  else eq('rebase.js, its line', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [base, moved, true, 2, []])
+  else eq('rebase.js, its line', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.findings], [base, moved, true, 2, []])
   eq('the copy brought up', [read(`${layer}/${sub}/README.md`), read(`${layer}/${sub}/docs/other.md`)], ['# base-docs-z\n\nOne, said again.\n\na\n\nb\n\nc\n\nd\n\nTwo, moved on.\n', '# Other\n'])
   eq('its base updated', JSON.parse(read(`${layer}/workspace/bases.json`))[repo], moved)
   r = bare(layer, 'rebase.js', repo)
   eq('rebase.js again: at its base', [r.status, r.json?.moved], [0, false])
 
-  // push failed; its evaluation and its route (commit, push) added, the
-  // evaluation's done route; the route's commit line commits
-  // rebase.js's change, push's failure and its evaluation closed;
-  // push.js goes on with that commit.
+  // push failed; rebase.js's change committed with it; push.js goes on
+  // with that commit.
   const failure = 'push: main moved on; rebase.js'
   append(`${layer}/steps.jsonl`, { event: 'failed', step: 'push', by: 'task-leader', note: failure })
-  write(layer, { 'steps.md': `${LIST}- [A local] evaluate push: push's failure; resume, route or halt (the task leader)\n${COMMIT('local')}${PUSH}` })
-  append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
-  r = bare(layer, 'commit.js')
-  if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)
-  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
-  const routed = git(layer, 'rev-parse', 'HEAD')
-  r = bare(layer, 'push.js', '--also-only', routed, '--dry-run')
+  r = bare(layer, 'commit.js', 'push: the copy brought up')
+  if (r.status !== 0) fail(`commit.js, the copy brought up: exit ${r.status}, ${r.err}`)
+  else eq('the failure and the copy brought up committed', [r.json, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [{ head: git(layer, 'rev-parse', 'HEAD') }, '', ['push: the copy brought up', ...(existsSync(LOGGING) ? ['detail.jsonl', 'headline.jsonl'] : []), 'steps.jsonl', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  const again = git(layer, 'rev-parse', 'HEAD')
+  r = bare(layer, 'push.js', '--also-only', again, '--dry-run')
   if (r.status !== 0) fail(`push.js after rebase.js: exit ${r.status}, ${r.err}`)
   else eq('pushed after it', r.json.also.map(a => [a.repo, a.already]), [[repo, false], [own, false]])
 
@@ -307,8 +322,61 @@ try {
   const ownMoved = git(ownWork, 'rev-parse', 'HEAD')
   r = bare(layer, 'rebase.js', own)
   if (r.status !== 0) fail(`rebase.js, the own third-party one: exit ${r.status}, ${r.err}`)
-  else eq('rebase.js, the own third-party one: its code passing', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.code], [ownBase, ownMoved, true, 1, []])
+  else eq('rebase.js, the own third-party one: its code passing', [r.json.from, r.json.to, r.json.moved, r.json.files, r.json.findings], [ownBase, ownMoved, true, 1, []])
   eq('its copy brought up, its code kept', [read(`${layer}/${ownSub}/README.md`), read(`${layer}/${ownSub}/index.js`), JSON.parse(read(`${layer}/workspace/bases.json`))[own]], ['# p2p-z\n\nMoved on.\n', 'export default 2\n', ownMoved])
+
+  // Code in the info-only one, its main moved on: rebase.js bringing it up,
+  // its base updated, the code a finding.
+  const recorded = () => JSON.parse(read(`${layer}/workspace/bases.json`))
+  const mainAt = () => git(work, 'ls-remote', origin, 'main').split(/\s/)[0]
+  const CODE = `${repo}: code in an additional repository (info only): index.js`
+  const committed = message => { git(layer, 'add', '-A'); git(layer, 'commit', '-q', '-m', message); return git(layer, 'rev-parse', 'HEAD') }
+  git(work, 'checkout', '-q', moved)
+  write(work, { 'docs/third.md': '# Third\n' })
+  git(work, 'add', '-A')
+  git(work, 'commit', '-q', '-m', 'moved on, no conflict')
+  git(work, 'push', '-q', '-f', 'origin', 'HEAD:main')
+  git(copy, 'fetch', '-q', 'origin')
+  git(copy, 'reset', '-q', '--hard', 'origin/main')
+  write(`${layer}/${sub}`, { 'index.js': 'export default 3\n' })
+  r = bare(layer, 'rebase.js', repo)
+  found('rebase.js, code in an info-only one', r, [CODE])
+  eq('rebase.js, code in it: brought up, its base updated', [r.json?.moved, read(`${layer}/${sub}/docs/third.md`), read(`${layer}/${sub}/index.js`), recorded()[repo]], [true, '# Third\n', 'export default 3\n', mainAt()])
+
+  // push.js on it, another's push reaching its origin just before its own:
+  // stopped, nothing merged nor forced, the copy back where it was; again,
+  // stopped on the main moved on; brought up, pushed, then there already.
+  let at = committed('code in it')
+  const ours = mainAt()
+  write(work, { 'docs/fourth.md': '# Fourth\n' })
+  git(work, 'add', '-A')
+  git(work, 'commit', '-q', '-m', 'another\'s')
+  write(copy, { '.git/hooks/pre-push': `#!/bin/sh\nunset GIT_DIR\nexec git -C "${work}" push -q origin HEAD:main\n` })
+  sh(copy, 'chmod', ['+x', '.git/hooks/pre-push'])
+  r = bare(layer, 'push.js', '--also-only', at)
+  rmSync(`${copy}/.git/hooks/pre-push`)
+  const theirs = git(work, 'rev-parse', 'HEAD')
+  eq('a push refused: stopped, no answer', [r.status, r.out], [1, ''])
+  has('a push refused: said', r.err, `${copy}: the push refused; stopped, nothing merged`)
+  eq('a push refused: its origin the other\'s, the copy back where it was', [mainAt(), git(copy, 'rev-parse', 'HEAD'), git(copy, 'status', '--porcelain')], [theirs, ours, ''])
+  r = bare(layer, 'push.js', '--also-only', at)
+  eq('run again: stopped on the main moved on, nothing pushed', [r.status, r.out, mainAt(), git(copy, 'rev-parse', 'HEAD')], [1, '', theirs, theirs])
+  has('run again: rebase.js named', r.err, `rebase.js ${repo}`)
+  found('rebase.js after it', bare(layer, 'rebase.js', repo), [CODE])
+  at = committed('brought up')
+  r = bare(layer, 'push.js', '--also-only', at)
+  found('push.js, code in an info-only one', r, [CODE])
+  eq('push.js, code in it: pushed, its commit not info', [r.json?.also.find(a => a.repo === repo), git(origin, 'log', '-1', '--format=%s', 'main'), git(origin, 'show', 'main:index.js')], [{ repo, commit: mainAt(), already: false }, `x: from engineering-cpi task/x at ${at}`, 'export default 3'])
+  r = bare(layer, 'push.js', '--also-only', at)
+  found('push.js again', r, [CODE])
+  eq('push.js again: there already', r.json?.also.map(a => a.already), [true, true])
+
+  // push.js's commit not in the layer's history: started, then stopped.
+  const apart = git(layer, 'commit-tree', 'HEAD^{tree}', '-m', 'apart')
+  r = bare(layer, 'push.js', '--also-only', apart)
+  eq('push.js, a commit not in the layer\'s history: exit 1, no answer', [r.status, r.out], [1, ''])
+  has('push.js, a commit not in the layer\'s history: said', r.err, `${apart}: not in the layer's history`)
+  if (existsSync(LOGGING)) eq('push.js, a commit not in the layer\'s history: started, then not ok', lastRun().map(e => [e[0], e[2]]), [['started', null], ['answered', 'not ok']])
 } catch (err) {
   fail(err.message)
 } finally {

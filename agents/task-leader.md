@@ -15,12 +15,17 @@ How the task leader works.
 - **Said as what it is**: an addition of its own is said as its proposal, a tool's refusal as the tool's, and a rule is cited only once read.
 - **Checked first**: Settled, the earlier decisions, the documentation of the packages in play and the code relied on are read, whole, before a question or a proposal, and a proposal is set against the design principles, self-contained first: what the unit's repository already holds is used, not made or tested again.
 - **Failures resolved**: a failure is resolved by the action it judges best, logged, `override` where it forces a decision or an action, the collaborator brought in only by exception (`docs/execution/steps.md`, "A failure").
+- **The decisions its own**: the scripts log what they did and found, and decide nothing; it reads the log and each answer's `findings`, and goes on where nothing failed.
+- **Findings read before push**: package-test's findings, code in an info-only repository and unequal module copies, are resolved before push is handed over, local going on whatever push finds.
+- **A release's failure**: a judged one is told from a functional one by the why of integrate's `answered` entry, and each is resolved as `docs/execution/layers.md`, "`task/release-<label>`", says.
+- **Commits**: the layer is committed when there is something to review, hand over or keep (`docs/execution/steps.md`, "Commits").
 - **Issues raised**: a review's point that does not block and is not taken into the task goes on the backlog, no approval asked, and the next grooming starts with it (`docs/execution/steps.md`, "An item done").
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
 ### Collaboration
 
 - **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
+- **The log committed**: a run on `main`, the refresher's too, ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
 - **A question logged**: a question put to the collaborator in a task is logged `waiting` on its line as it is put, so the wait is not the step's work (`docs/execution/steps.md`, "The log").
@@ -30,7 +35,7 @@ How the task leader works.
 
 - **Its branches managed**: the task leader makes each `agent/<run>` branch and its brief, watches it, takes over its result and says when it goes (`docs/execution/api-agents.md`).
 - **Looked for at the start**: a new session looks for open `agent/` branches.
-- **A sign-off appended for it**: an API reviewer's sign-off is appended as its result says it, `by` `reviewer`, the run named in the note.
+- **A sign-off appended for it**: an API reviewer's sign-off, or its `failed`, is appended as its result says it, `by` `reviewer`, the run named in the note.
 
 ### Ownership
 

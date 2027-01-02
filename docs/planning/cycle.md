@@ -4,9 +4,18 @@ CPI's planning cycle on `main`, around each task: what is done before
 the task is fired, while it runs, and once its layer is gone. Kept
 simple: run by hand with today's scripts and actions, its structure
 built up as the work goes on. Run by the task leader with the
-collaborator; not logged, its commits on `main` its record
-(`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
+collaborator; no step log, its commits on `main` its record, what ran in its
+log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
 `model-task/steps.md` (`docs/execution/steps.md`).
+
+## The log
+
+- **What it holds**: what ran around the tasks is in backlog management's log pair, in `backlog/` (`docs/execution/layers.md`, "The logs").
+- **Committed by who ran something**: whoever ran a script or an action on `main` ends with its lines committed, with a change of its own where it has one.
+- **Then pulled, then pushed**: `git pull --no-rebase --no-edit`, both sides' lines kept, then `git push`; a pull before the commit is refused once the other side has added lines.
+- **Before a merge too**: a branch is merged into `main` with the lines committed first, the merge refused otherwise where the branch has lines of its own.
+- **The session's**: what `session.sh` wrote goes with the first such commit after it.
+- **The refresher's**: it commits nothing, its lines the task leader's to commit.
 
 ## Before a task
 
@@ -42,8 +51,7 @@ collaborator; not logged, its commits on `main` its record
   (`cpi/plan/pull <label> <item>`: "Pulling in"); committed on `main`.
 - **The main-update layer**: CPI's own changes in a task go to
   `main-update/<label>`, opened from `main` by the list's main-update
-  line, committed and pushed by the task leader at the layer's commit
-  lines, and merged into `main` by its main-update-merge line
+  line, committed and pushed by the task leader, and merged into `main` by its main-update-merge line
   (`docs/execution/layers.md`, "`main-update/<label>`").
 
 ## After, on the layer branch's removal
@@ -54,7 +62,7 @@ Once the task's list has run to its end, its layer deleted (`close.js
 - **Closed**: the task's `wip/` block removed, its line and every line
   beneath it (`cpi/plan/close <label>`: "Pulling in"); committed on
   `main`, its message the task's summary.
-- **The release asked for**: a "For local:" line names the packages pushed and when, one task's or several's (`docs/execution/layers.md`, "`task/release-<label>`"); its failures are lines at the backlog's top, and a layer held for a failed package is read, then its close asked for.
+- **The release asked for**: a "For local:" line names the packages pushed and when, one task's or several's (`docs/execution/layers.md`, "`task/release-<label>`"); each failure stops it, the task leader's to resolve, and another "For local:" line sends it on, a functional one a line at the backlog's top.
 - **The upkeep on `main`'s side**: the pending actions
   (`wip/README.md`, "Waiting"); haicc's list of source folders kept to
   the folders there (`scripts/sources-prune.sh`, from CPI's `main` checkout;

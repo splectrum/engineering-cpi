@@ -11,21 +11,21 @@
 //           standard error, <level> <event>: <line>, a step's (<ms> ms)
 //           after it, its line said once its result is there (a function
 //           of it), a step that throws logged (its line's last period off,
-//           then ": failed, <why>"), then thrown on; in a task layer
-//           (steps.md in the folder it is run from) also to its two log
-//           files; outside one, standard error only
-//   the log files  in a layer, each entry, whatever its level, through
-//           base-package-builder-logging's log (lib/sources.js, logging) to
-//           headline.jsonl, { action, event, level, step }: action the target
-//           as given (cpi/task/next), null for none, event the entry's own
-//           name (answered), step its task step, a string, the step log's
+//           then ": failed, <why>"), then thrown on; and to the log pair
+//   the log pair  the one its protocol chooses (docs/execution/layers.md,
+//           "The logs"; lib/log.js's logFor), each entry, whatever its level,
+//           to headline.jsonl, { action, event, level, step }: action the
+//           target as given (cpi/task/next), null for none, event the entry's
+//           own name (answered), step its task step, a string, the step log's
 //           step ('baseline', 'evaluate push'), the one given or the step
 //           under way as the entry is logged (below), and on the boundary's
 //           entry outcome (ok, not ok, refused); and to detail.jsonl,
 //           { line }, a step's and the boundary's ms; each with the guid and
 //           time the module adds; no such module, or one that does not load:
 //           neither; a file not opened: that one not written; the run going
-//           on (docs/execution/layers.md, "The logs")
+//           on
+//   started  one info entry before the bundle is called, the target and its
+//           arguments; none where it refuses before that
 //   the boundary  one info entry a run, its own refusals among them,
 //           <protocol>.<action>.answered on standard error (what of it
 //           reads), answered in the headline: the target, its arguments,
@@ -37,11 +37,12 @@
 //           its pointer where it has one, as the step log names it (plan,
 //           baseline, 'evaluate push'), its form the module's STEP
 //           (base-engineering-cpi, from sources/code/: lib/sources.js);
-//           never required. In a layer without it, every run, a refusal of
-//           this script's among them, takes the step under way, the
+//           never required; none on a cpi/plan action or outside a layer. In
+//           a layer without it, every other run, a refusal of this script's
+//           among them, takes the step under way, the
 //           position's label, from the module's walk over steps.md and
 //           steps.jsonl (docs/execution/list.md, "The position", "The step
-//           under way"); its step null only for cpi/task/next (the next
+//           under way"); its step null there only for cpi/task/next (the next
 //           line, run between steps: no step its own), a walk that cannot
 //           run (a list or log not of its format, an older module
 //           throwing) and no position yet (nothing placed); outside a
@@ -69,16 +70,11 @@
 import process from 'bare-process'
 import { existsSync, statSync, readFileSync } from 'bare-fs'
 import Bundle from 'bare-bundle'
-import { engineering, logging } from './lib/sources.js'
+import { logFor, isStep } from './lib/log.js'
 
 // The run's own time: from here, the script's start, to its answer.
 const started = Date.now()
 const USAGE = 'bare <cpi>/scripts/action.js <bundle> <protocol>/<action> [args...] [--step=<label>] [--log=<level>] [--json] [--dry-run]'
-// A task step: a line's label with its pointer where it has one, as the
-// step log names it: base-engineering-cpi's module's STEP, from its clone
-// in sources/code/ (lib/sources.js, engineering), as commit.js reads it.
-const engine = await import(`${engineering}/index.js`)
-const { STEP } = engine
 // The levels, the most kept first: error and warn always.
 const LEVELS = ['error', 'warn', 'info', 'verbose', 'debug']
 
@@ -107,11 +103,12 @@ for (const a of process.argv.slice(4)) {
 const answer = (ok, message, attachments = []) => ({ target: target ?? null, ok, message, attachments })
 const refusal = message => ({ target: target ?? null, ok: false, refused: true, message, attachments: [] })
 const codeOf = a => a.refused ? 2 : a.ok ? 0 : 1
+const asked = [target ?? '', ...given].join(' ').trim()
 function done (a) {
   // the boundary: one info entry a run, what was asked and how it was answered
   const outcome = a.refused ? 'refused' : a.ok ? 'ok' : 'not ok'
   // the boundary's entry kept whatever the level, its ms the run's own time
-  write('info', 'answered', `${[target ?? '', ...given].join(' ').trim()}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`, Date.now() - started, outcome)
+  write('info', 'answered', `${asked}: ${outcome}, exit ${codeOf(a)}; ${String(a.message ?? '').split('\n')[0]}`, Date.now() - started, outcome)
   console.log(own.json ? JSON.stringify(a) : rendered(a).join('\n'))
   process.exit(codeOf(a))
 }
@@ -133,14 +130,7 @@ function rendered (a) {
 const counted = c => c ? `${c.passed}/${c.total}` : 'none'
 const unitLine = u => `${u.unit}: ${u.ok ? 'passed' : 'failed'}, tests ${counted(u.tests)}, asserts ${counted(u.asserts)}`
 
-const layer = existsSync('steps.md')
-
-// The log files' streams, in a layer: each to its own file.
-// catch: no such module, or one that does not load: no streams, the run going on
-const streams = layer ? await import(`${logging}/index.js`).catch(() => null) : null
-for (const s of ['headline', 'detail']) streams?.attach(s, streams.toFile(`${s}.jsonl`))
-
-// The exec: log and step only, each entry to the log files and, kept to the
+// The exec: log and step only, each entry to the log pair and, kept to the
 // level given, the boundary's answered entry, the one with an outcome,
 // always, on standard error.
 // A target's protocol and action, as far as it reads, its events' prefix:
@@ -150,30 +140,12 @@ for (const s of ['headline', 'detail']) streams?.attach(s, streams.toFile(`${s}.
 const named = target?.includes('/') ? target.split('/').map(n => n.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase())).join('.') : null
 const most = Math.max(LEVELS.includes(own.level) ? LEVELS.indexOf(own.level) : LEVELS.indexOf('info'), 1)
 const kept = lvl => LEVELS.indexOf(lvl) <= most
+const entry = logFor(target ?? null, own.step)
 function write (lvl, event, line, ms = null, outcome = null) {
-  streams?.log({ action: target ?? null, event, level: lvl, step: taskStep(), ...(outcome === null ? {} : { outcome }) }, { line, ...(ms === null ? {} : { ms }) })
+  entry(lvl, event, line, { ms, outcome })
   if (outcome === null && !kept(lvl)) return
   // console: the exec's entries, a line each on standard error
   console.error(`${lvl} ${[named, event].filter(Boolean).join('.')}: ${line}${ms === null ? '' : ` (${ms} ms)`}`)
-}
-// The task step an entry carries: the one given (a step not of its form,
-// what it refused, none); without one the step under way, null for
-// cpi/task/next, read at each entry (an action may append to the step log
-// between two).
-const STEPLESS = ['cpi/task/next']
-function taskStep () {
-  if (own.step !== null) return STEP.test(own.step) ? own.step : null
-  return STEPLESS.includes(target) ? null : underwayOf()
-}
-// The step under way from the module's walk, its label with its pointer;
-// null with no position yet.
-function underwayOf () {
-  // catch: a walk that cannot run (a list or log not of its format, an
-  // older module throwing or without it): null, the run not refused
-  try {
-    const w = engine.walk(engine.readList('steps.md'), engine.readLog('steps.jsonl'))
-    return w.underway ? engine.named(w.underway) : null
-  } catch { return null }
 }
 const log = (lvl, event, line) => write(lvl, event, line)
 const step = async (event, line, fn, lvl = 'verbose') => {
@@ -197,7 +169,7 @@ const exec = new Proxy({ log, step }, {
 if (!file || !target || file.startsWith('--') || !/^[^/]+\/.*$/.test(target)) done(refusal(`Refused: the usage, ${USAGE}.`))
 if (own.bare.length) done(refusal(`Refused: ${own.bare.join(', ')} without its value: --step=<label>, --log=<level>; the usage, ${USAGE}.`))
 if (!LEVELS.includes(own.level)) done(refusal(`Refused: --log=${own.level}, not a level: ${LEVELS.join(', ')}.`))
-if (own.step !== null && !STEP.test(own.step)) done(refusal(`Refused: --step=${own.step}, not a step, <label>[ <pointer>].`))
+if (own.step !== null && !isStep(own.step)) done(refusal(`Refused: --step=${own.step}, not a step, <label>[ <pointer>].`))
 if (target === 'bundle/run') done(refusal('Refused: bundle/run is a program, run from the command line (bare <bundle> bundle/run), not through this.'))
 if (!existsSync(file) || !statSync(file).isFile()) done(refusal(`Refused: no such bundle, ${file}.`))
 // catch: a file that does not read as a bundle: refused, said
@@ -207,8 +179,14 @@ try { Bundle.from(readFileSync(file)) } catch { done(refusal(`Refused: not a bun
 process.env.HAICC_BUILD = '1'
 const at = new URL('file:///')
 at.pathname = file.startsWith('/') ? file : `${process.cwd()}/${file}`
-const { run } = await import(at.href)
+let run
+try { ({ run } = await import(at.href)) } catch (err) {
+  // catch: a bundle that does not load: logged, then thrown on, Bare ending the run (exit 134)
+  write('info', 'answered', `${asked}: not ok, exit 134; ${err?.message ?? err}`, Date.now() - started, 'not ok')
+  throw err
+}
 if (typeof run !== 'function') done(refusal(`Refused: not a bundle: ${file}, its main has no run().`))
+write('info', 'started', asked)
 let a
 try {
   a = await run(target, { args, flags, exec, dryRun: own.dryRun })

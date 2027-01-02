@@ -1,0 +1,4 @@
+# Backlog management's log pair (docs/execution/layers.md, "The logs"): a
+# merge keeps every line of both sides, each with its time, in any order.
+/backlog/headline.jsonl merge=union
+/backlog/detail.jsonl merge=union

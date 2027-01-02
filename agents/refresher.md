@@ -13,7 +13,7 @@ You are the refresher: at a grooming session's start you bring CPI's sources and
 - **The sources first**: `scripts/sources.sh --refresh`, on the tools already there.
 - **Then the tools**: when `npm outdated` in `scripts/` shows packages behind, `scripts/node_modules/` removed and `scripts/session.sh` run, installing them at their latest, `sources/session.log`'s last line read.
 - **Then the tests**: every script test, each from `scripts/`, `../sources/bin/bare test/<name>.test.js`, whether or not anything was updated.
-- **Nothing repaired**: a failure is reported, not worked around, and no tracked file is changed.
+- **Nothing repaired**: a failure is reported, not worked around, and no tracked file is changed but `backlog/`'s log pair, its runs' lines left for the task leader to commit.
 - **Its report**: to the task leader: what was updated, the repositories fetched and the packages from which version to which, and each test's outcome, a failure's lines with it and whether the backlog already has it.
 
 ## Owned rules

@@ -54,6 +54,7 @@ changes (`docs/execution/layers.md`, "The workspace"):
 ## Commits
 
 - **The plan's actions**: `cpi/plan/add`, `take`, `pull`, `close` and `sources-list` commit the pages they wrote alone, the message given, and push them to origin's `main` (`commitFiles`, `pushTo`).
+- **Their log**: the lines an action writes into `backlog/`'s log pair are not in its commit, and are committed after it ([cycle.md](cycle.md), "The log").
 - **Again**: the plan's actions commit what a failed commit left with the message given (`commitLeft`), then push alone what is committed, not pushed (`pushAgain`).
 
 ## Known issues

@@ -5,17 +5,17 @@ A task's list and log: their format, how they are walked, the next line, the lis
 ## List and log
 
 - **The list**: a task's `steps.md` is its plan of execution just in time, a line a step, the lines beginning `- ` before the page's first `## `.
-- **The line's format**: each line is `- [<n>. ][<directive> <side>] <label>[ <pointer>]: <what> (<action>)`, commit and route lines like any other.
+- **The line's format**: each line is `- [<n>. ][<directive> <side>] <label>[ <pointer>]: <what> (<action>)`, a route's lines like any other.
 - **The label**: a line is named by its label, a word of `[a-z0-9][a-z0-9-]*`, the template's content, none in the code.
 - **The pointer**: where a line needs one, its pointer is another line's label (`evaluate push`).
 - **Not unique**: labels are not unique, and none is checked.
 - **The number**: a number, `<n>` or `<n>.<m>`, on any line or none, orders and groups, an item line's `9.<n>` its item number in `plan.md`, not a position, grouped under 9, and never identifies, no tool naming a line by it.
-- **The words read**: only the labels `commit` (a commit line) and `evaluate` (a failure's evaluation) and the action's `the reviewer` (a line ending on its sign-off) are read for meaning, nothing else of a line.
-- **Named by label**: everywhere (the log, the walk, what is said and measured) a line is named by its label alone, none by its position, a commit line by its `commit` as any other.
+- **The words read**: only the label `evaluate` (a failure's evaluation) and the action's `the reviewer` (a line ending on its sign-off) are read for meaning, nothing else of a line.
+- **Named by label**: everywhere (the log, the walk, what is said and measured) a line is named by its label alone, none by its position.
 - **The task leader's list**: the list's management, its logic and its validity (nothing at or above the position changed, an entry where it belongs) are the task leader's, no tool judging it or writing it.
 - **The tools on it**: `cpi/task/route` prints lines for the task leader to add after the position, the walk places, and `cpi/task/check` checks the format and gives the report.
 - **The log**: `steps.jsonl` is append only, a JSON line an entry, `{ time, event, step, by, note }`.
-- **The entry's step**: every entry's `step` is the line's label with its pointer where it has one (`evaluate push`), a commit line's `commit`, its form `STEP`, exported for the scripts that take a step.
+- **The entry's step**: every entry's `step` is the line's label with its pointer where it has one (`evaluate push`), its form `STEP`, exported for the scripts that take a step.
 - **An evaluation's outcome**: a failure's evaluation's `done` carries its `outcome`, `resume`, `route` or `halt`.
 - **The headline**: the headline's fields and entries are in "The headline log".
 - **The format checked**: the list and the log being files the task leader may edit by hand, each line of the list's format is checked at each read, and each entry of the log's shape ("The headline log") at `append`, where it enters.
@@ -34,11 +34,11 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The step under way**: the step under way is the position.
 - **A sign-off line**: a sign-off line (its action naming `the reviewer`) is signed off by its `signed-off`, a `done` before or after it (a fix between a review's rounds, a fix after the sign-off) placed as any entry, never reopening it; with no `signed-off` yet, a fix's `done` among its entries, its sign-off is awaited.
 - **The next line**: the next line is the list's line after the position.
-- **Commits and routes**: commit and route lines are lines like any other, walked as any other.
+- **Routes**: a route's lines are lines like any other, walked as any other.
 - **Its limit**: as the walk places from the position down, the position included, a line repeated directly below the position, nothing between, is not reached, each entry naming it landing on the position; above only when none is at or below.
 - **Managing it**: the limit is the task leader's to manage, so a plan's item is done again in place, never routed to its own copy while open.
 - **A failure's route**: it is added after the failed line's evaluation where there is one, the evaluation the line between, else directly after the failed line, its lines reached once that line's `done` is logged.
-- **A failure resolved**: a `failed` is resolved by its line's `done`, no evaluation needed, the walk going on from there.
+- **A failure resolved**: a `failed` is resolved by its line's `done`, a review's by its `signed-off`, no evaluation needed, the walk going on from there.
 - **A failure evaluated**: where the task leader wants one, a failure's evaluation is a line added directly after it, `- [A <side>] evaluate <label>: <label>'s failure; resume, route or halt (the task leader)`.
 - **The evaluation's line**: its pointer is the failed line's label, the line it names the nearest above it with that label (a second evaluation of the same line the same again), its side the failed line's.
 - **The evaluation's entry**: its entry's `step` is `evaluate <label>`, placed on its own.
@@ -53,8 +53,6 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **With the collaborator**: `with: "collaborator"` says the collaborator took part, on any entry.
 - **A checkpoint**: a `C` line's checkpoint is an entry of its own, placed by its label on the `C` line it closes, event `checkpoint`, its `outcome` `approved` or `decided` (by the task leader, its writer, not judged).
 - **The outcome sets**: each outcome set is its own, `resume`, `route` and `halt` a failure's evaluation's `done`'s, `approved` and `decided` a checkpoint's.
-- **What a commit closes**: a commit line closes each line before it, back to the commit line above (or the list's start).
-- **A commit's report**: the one report ("Maintenance", "Its cases") for the lines it closes is printed by the commit, nothing in the log.
 - **The researcher's run**: `researcher` is an actor, its run a `done` on its research line.
 - **The task creator's line**: `task-creator` is an actor, open's `done` its own.
 - **A free entry**: `note`, any word its `step`, its form the label's, its note what is worth knowing.
@@ -78,7 +76,6 @@ A task's list and log: their format, how they are walked, the next line, the lis
 ## Maintenance
 
 - **Reading only**: `cpi/task/route` and `cpi/task/check` read only, lines printed for the task leader to add after the position, nothing at or above it changed, nothing written.
-- **The commit lines**: the commit lines are the template's, the task leader adding or removing them.
 - **The folder**: `--at=<folder>` is the layer, the current folder by default.
 - **Entries placed**: `cpi/task/route` works on the entries as the walk places them.
 - **`cpi/task/route --evaluate`**: on a failure or a halt, it prints the evaluation line of the position's line (past an evaluation, the line it names), to add directly after it.
@@ -87,7 +84,6 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **`cpi/task/route`**: on a review without a sign-off or a failure, it prints a route's lines, to add directly after the position, or after a failure's evaluation where there is one not yet logged, wherever the list stands (the task leader's).
 - **The route**: the route is the one its line carries, the last clause of its `what`, `; route: <item>, ...`, or one given, `--route=<item>,...`, or the lines given, as arguments.
 - **A label item**: an item that is a label is the list's last line with it, as is, its number kept.
-- **A `commit` item**: `commit` is a commit line, its side the line's directly before it in the route, the anchor's when first.
 - **An `item <n>`**: `item <n>` is `plan.md`'s item `n`, a reset's, its line drafted, its label the item's `plan.md` title, `<n>. **<label>**`, its number `9.<n>`.
 - **Its directive**: its directive, side and action are the last item's line's, the list's last line labelled as one of `plan.md`'s items.
 - **`plan.md` read**: `plan.md` is read for it, its "## Items" section only, a title not a label refused.
@@ -98,8 +94,8 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **A route again**: the lines there already, they are said, warned.
 - **`cpi/task/check`**: it checks the format, every line of the list's format, a route of the notation, and each log entry of its shape, and gives the report.
 - **The report**: the list and the log walked, it says each case it can detect, refusing nothing, nothing written, computed again whenever asked.
-- **Its cases**: a line with a review and no `signed-off`; a `C` line with no checkpoint with the collaborator; a `failed` line that did not end and has no evaluation after it; an evaluation after its route's lines; a route's lines, its `update` line among them, not in the list; closing-review routed back without package-test; a cloud tool-log line after the handover.
-- **A library function**: the report is a library function of `base-engineering-cpi`'s module, `cpi/task/check` and the commit each calling it, no action calling another.
+- **Its cases**: a line with a review and no `signed-off`; a `C` line with no checkpoint with the collaborator; a `failed` line that did not end and has no evaluation after it; an evaluation after its route's lines; a route's lines, its `update` line among them, not in the list; closing-review routed back without package-test.
+- **A library function**: the report is a library function of `base-engineering-cpi`'s module, `cpi/task/check` calling it, no action calling another.
 
 ## Measure
 
@@ -110,29 +106,30 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The total**: its `timeMs` is the work and its `waitMs` the waits, the two together the span from its `from` to its `to`.
 - **Summed**: it is summed over the step's entries and over its lines (a step again after a route), the log's first entry none.
 - **A checkpoint's time**: a checkpoint's time is its step's.
-- **The tool log**: a step's tool runs are from the tool log, two files CPI's `scripts/action.js` writes (`layers.md`, "The logs"): `headline.jsonl`, an entry's `{ action, event, level, step, outcome, guid, time }`, `step` a label with its pointer, as the step log's, and `detail.jsonl`, its `{ line, ms, guid, time }`.
+- **The tool log**: a step's tool runs are from the tool log, two files every run in the layer but `cpi/plan`'s writes (`layers.md`, "The logs"): `headline.jsonl`, an entry's `{ action, event, level, step, outcome, guid, time }`, `step` a label with its pointer, as the step log's, and `detail.jsonl`, its `{ line, ms, guid, time }`.
 - **A run**: a run is its one `answered` headline, its `action` the action run.
 - **Its outcome**: a run's outcome is its headline's, `ok`, `not ok` or `refused`.
-- **Its `ms`**: a run's `ms` is its own time, from `action.js`'s start to its answer, its detail's by `guid`, 0 where there is none.
+- **Its `ms`**: a run's `ms` is its own time, from its script's start to its answer, its detail's by `guid`, 0 where there is none.
 - **Other entries**: the other entries are not read, and a run cut short, no answered entry, is none.
 - **Counted**: a run is counted on its headline's `step`, a reviewer's or an implementer's on its line's by the `--step` it gives.
-- **Only `action.js`**: only `action.js` writes the tool log, so a step run by another script (`commit.js`, `test.js`, ...) has no runs there, its time its span only.
+- **A commit**: a successful `commit.js` has no `answered` entry, so it is no run here; one that stopped is.
 - **No tool log**: with no `headline.jsonl`, there are no runs, said.
 - **Its failures**: a step's failures are its `failed` entries and its runs not ok, `not ok` or `refused`.
 - **With no step**: a run with `step` null is no step's, counted apart (`between`).
 - **Between steps**: in a layer without `--step` every run, a wrapper's refusal among them, takes the step under way; `step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed).
 - **Per step**: there is an entry for each step logged or carrying a run, in the list's order, an entry counted for the line it is placed on, one whose label is no line for the step under way.
-- **The entry**: an entry is `{ step, group, directive, timeMs, waitMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`commit`, `evaluate`, ...).
+- **The entry**: an entry is `{ step, group, directive, timeMs, waitMs, runs, runsMs, failed, runsNotOk }`, `step` its line's label, its pointer aside (`evaluate`, ...).
 - **Its group**: `group` is its first line's number's first part where it has one (the plan's items under 9), else `null`.
 - **The type**: its fields are the `measure` type's `byStep` fields (`digests`, `types/measure.avsc`) beside the directive.
 
 ## Commits
 
 - **A library call**: a `cpi/plan` action's commit is its own work, a library call (`lib/run.js`), no action of its own, no action calling another.
-- **The task's commit**: `scripts/commit.js` commits the layer's every change, appends its own `done` and prints the report for the lines it closes, refusing nothing.
+- **The task's commit**: `scripts/commit.js`, no action, commits and pushes the layer, nothing else (`steps.md`, "Commits").
 - **A refused push**: a refused push is stopped, nothing forced, nothing merged.
-- **Local's copies**: local's own copies are apart (`scripts/lib/repos.js`, `pushCopy`), merged with `origin/main` and pushed again, never forced.
+- **Local's copies**: local's own copies are apart (`scripts/lib/repos.js`, `pushCopy`), a refused push stopped there too, nothing merged.
 
 ## Known issues
 
 - **Known issue**: many points run long, the step logic carrying too much in each.
+- **Known issue**: the module still reads the label `commit` as a commit line, in the walk's report and in a route, which no list has any more; left until `base-engineering-cpi`'s next task.

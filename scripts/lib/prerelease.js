@@ -38,8 +38,8 @@
 // its unit's record in the package, test/<unit>.json, naming a handler
 // .../byAgent, each failed test of it ended with its result; every other
 // functional: another handler's, a unit or a test that ended with no
-// result, a run broken off, its report with no failed unit. Released as
-// tested (judgedOf): judged failures let a package through only when its
+// result, a run broken off, its report with no failed unit. Judged failures
+// alone (judgedOf) only when its
 // bundle in build/ holds that very report, its content the same; a
 // pre-release refused after its report was written is functional.
 // The root, the workspace (workspaceRoot): every module of sources/code/'s
@@ -63,14 +63,15 @@
 // it; one whose file is not there said (stderr), nothing removed.
 //   seedBuild(build, org, packages)
 //   workspaceRoot(name) -> the root, the current folder's workspace/
-//   preRelease(work, name, { changed }) -> { package, ok, run, content,
-//     report, judged, said, why }: its root made, the builder run; content
-//     the bundle's, report the run's report as data, null when none was
+//   preRelease(work, name, { changed }) -> { package, ok, run, built, content,
+//     report, judged, said, why }: its root made, the builder run; built
+//     whether this run wrote its bundle (not the release's, seeded);
+//     content the bundle's, report the run's report as data, null when none was
 //     written, said the builder's answer's message, null when it gave
 //     none, why null when passed; judged where judged failures alone kept
 //     a full run from passing, judgedOf's list, else null
 //   judgedOf(work, name, report) -> judgedIn's list, null too when the
-//     package's bundle in build/ is not released as tested; report the
+//     package's bundle in build/ does not hold that report; report the
 //     package's full report
 //   buildAgain(work, name, main) -> null, or why not: an integrated
 //     package's build/ made again, nothing tested: its root made, its full
@@ -78,12 +79,17 @@
 //     package/assemble and package/bundle requested of the same builder;
 //     build/ the package's alone; the content the report names, else no
 //     build left
-//   builtOf(work, name) -> { entry, report, judged } (a promise), what a
-//     release takes (publish.js, and integrate.js, done already only with
-//     it): the package's entry in build/, null where it is not there; its
-//     full report against that build (the builder's lib/report.js's
-//     statusOf); judged its judged failures, none where it passed, null
-//     where the release does not take it
+//   buildAt(work, name, commit): the package's build integrate's, its entry
+//     in build/ given the signed-off commit it was made from, in place of
+//     the builder's own, the root's: its package checked against that commit
+//     first (integrate.js)
+//   builtOf(work, name, commit) -> { entry, report, judged } (a promise),
+//     what a release takes (publish.js, and integrate.js, done already):
+//     the package's entry in build/, null unless it is at that commit
+//     (buildAt), so never another run's build, nor the release's, seeded
+//     for another package; its full report against that build (the
+//     builder's lib/report.js's statusOf); judged its judged failures, none
+//     where it passed, null where it failed otherwise or is not current
 //   judgedIn(pkg, report) -> [{ page, why, verdict }, ...], a not passed
 //     report's failures, a page each (an example of the rule by its name),
 //     when every one is a judged test's, verdict false where the agent gave
@@ -214,15 +220,18 @@ export function preRelease (work, name, { changed = false } = {}) {
   const top = workspaceRoot(name)
   run('rm', ['-rf', reports, ...(changed ? [] : [`${full}.json`, `${full}.md`])])
   const last = bytesOf(`${full}.json`)
+  const entry = () => entriesOf(`${work}/build`, org)[name]
+  const seeded = JSON.stringify(entry())
   const answer = request(builder, 'package/test', pkg, `--out=${work}/build`, `--root=${top}`, '--force', ...(changed ? [`--changed=${release}`] : []))
-  const content = readJson(`${work}/build/${org}/manifest.json`).packages[name]?.content ?? null
+  const built = JSON.stringify(entry()) !== seeded
+  const content = entry()?.content ?? null
   // the full run's report, where this run wrote one; else the changed one's
   const wrote = bytesOf(`${full}.json`)
   const ran = changed && (!wrote || last?.equals(wrote)) ? 'changed' : 'full'
   const report = reportIn(ran === 'full' ? wrote : bytesOf(`${reports}/test-reports/changed/changed.json`))
   const why = whyNot(answer, report, content)
   const judged = why !== null && answer && report && !report.ok && ran === 'full' ? judgedOf(work, name, report) : null
-  return { package: name, ok: why === null, run: ran, content, report, judged, said: answer?.message ?? null, why }
+  return { package: name, ok: why === null, run: ran, built, content, report, judged, said: answer?.message ?? null, why }
 }
 
 export function buildAgain (work, name, main) {
@@ -278,9 +287,16 @@ export function judgedOf (work, name, report) {
   return judgedIn(`${work}/${name}`, report)
 }
 
-export async function builtOf (work, name) {
+export function buildAt (work, name, commit) {
+  const file = `${work}/build/${name.split('/')[0]}/manifest.json`
+  const manifest = readJson(file)
+  manifest.packages[name].commit = commit
+  writeFileSync(file, JSON.stringify(manifest, null, 2) + '\n')
+}
+
+export async function builtOf (work, name, commit) {
   const entry = entriesOf(`${work}/build`, name.split('/')[0])[name]
-  if (!entry) return { entry: null, report: 'none', judged: null }
+  if (entry?.commit !== commit) return { entry: null, report: 'none', judged: null }
   const { statusOf, reportOf } = await import(`${builderModule}/lib/report.js`)
   const report = statusOf(`${work}/${name}`, entry.content)
   const judged = report === 'current' ? [] : report === 'failed' ? judgedOf(work, name, reportOf(`${work}/${name}`)) : null

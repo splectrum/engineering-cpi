@@ -24,19 +24,21 @@
 // nothing compared or replaced: one without a base, its repository's main
 // (a new principal's, empty but its LICENSE), one with one kept (a module
 // another package of the task carries, its copy that one's). Nothing
-// committed (the next commit line, commit.js). Run from the layer's root.
-//   bare <cpi>/scripts/update.js <org>/<package> [--bases]
+// committed (commit.js's). Run from the layer's root.
+//   bare <cpi>/scripts/update.js <org>/<package> [--bases] [--step=<label>]
 import process from 'bare-process'
 import { writeFileSync, existsSync } from 'bare-fs'
-import { run, inLayer, fail } from './lib/run.js'
+import { run, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { bases, setBase, carried } from './lib/layer.js'
 import { readJson, builder } from './lib/sources.js'
 
-const args = process.argv.slice(2)
+const { args, started } = logRun('cpi/task/update')
 const name = args.find(a => !a.startsWith('--'))
 const only = args.includes('--bases')
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || args.some(a => a.startsWith('--') && a !== '--bases')) { console.error('bare <cpi>/scripts/update.js <org>/<package> [--bases]'); process.exit(2) }
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || args.some(a => a.startsWith('--') && a !== '--bases')) refuse('bare <cpi>/scripts/update.js <org>/<package> [--bases] [--step=<label>]')
 inLayer()
+started()
 const pkg = `workspace/${name}`
 
 // The package's modules, <org>/<name>, none without modules/; its base
@@ -64,7 +66,7 @@ const { moduleUpdate } = await import(`${builder}/external/module-update/index.j
 const { baseUpdate } = await import(`${builder}/external/base-update/index.js`)
 
 // Each repository cloned from its main into a folder of tmp.
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 const commits = {}
 const clone = (r, at) => {
   run('git', ['clone', '-q', '--depth', '1', `https://github.com/${r}`, `${at}/${r}`])
@@ -83,8 +85,7 @@ try {
     const said = await baseUpdate(exec, { args: [pkg], flags: { base: `${tmp}/base/${base}` } })
     out.base = { repo: base, commit: commits[base], files: said.split('\n').filter(l => /^(?:Added|Changed|Removed): /.test(l)) }
   }
-} catch (err) { run('rm', ['-rf', tmp]); fail(`${name}: ${err.message}`) }
-run('rm', ['-rf', tmp])
+} catch (err) { fail(`${name}: ${err.message}`) }
 
 // The bases recorded, the base package's once recorded kept; movedOn
 // removed.

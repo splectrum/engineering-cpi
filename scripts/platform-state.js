@@ -45,14 +45,17 @@
 // modules, problems } (counts). Exit 0: problems said, not failed; 2 an
 // argument refused.
 //   bare <cpi>/scripts/platform-state.js
-import process from 'bare-process'
 import { readFileSync, writeFileSync, readdirSync, existsSync, lstatSync, mkdirSync, rmSync } from 'bare-fs'
+import { refuse } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { sources, readJson } from './lib/sources.js'
 import { orgsOf, listOf, platformsOf } from './lib/packages.js'
 import { differing } from './lib/modules.js'
 import { codeOf } from './lib/info.js'
 
-if (process.argv.length > 2) { console.error('bare <cpi>/scripts/platform-state.js'); process.exit(2) }
+const { args, started } = logRun('cpi/plan/platform-state')
+if (args.length) refuse('bare <cpi>/scripts/platform-state.js')
+started()
 
 const code = `${sources}/code`
 const out = `${sources}/platform-state`

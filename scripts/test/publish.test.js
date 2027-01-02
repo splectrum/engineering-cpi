@@ -16,14 +16,22 @@
 // --split: a release each but those there, on its own repository, target
 // its commit, latest, its assets its bundle, its entry (as in the
 // manifest) and an addons.tar of its own addons only; the old one given
-// its entry and addons (upload); run again, nothing made nor added. A package of the task (a scratch layer, task/x, its workspace and
-// build/; its repository's main, local's own copy, signed off for package
-// and integration): its dry run, the plan, nothing made; a report not
-// current, refused, one with a functional failure too; its release on its own repository, r-<signed-off
-// commit, 7>, its entry with that commit, its bundle and addons; again,
-// there. With judged failures alone, before it: its dry run naming them,
-// released, its notes each page and why, a rule's example and one with no verdict
-// each apart; the build not holding that report, refused. No sources.sh run (a stand-in recording a call). Every temporary
+// its entry and addons (upload); run again, nothing made nor added. A
+// package of a release (a scratch layer, task/release-x, its base the
+// signed-off commit, its workspace and build/; its repository's main,
+// local's own copy, signed off for package alone): no base, stopped; no
+// build, or one not at that commit, its dry run stopped; its dry run, the
+// plan, nothing made; released with no signoff.integration, its notes
+// saying so where its report is not current, is not there, holds a
+// functional failure or is not its bundle's; with judged failures alone,
+// its dry run naming them, its notes each page and why, a rule's example and
+// one with no verdict each apart; passed, its release on its own
+// repository, r-<signed-off commit, 7>, its entry with that commit, its
+// bundle and addons, nothing else in its notes; again, there. A later
+// signoff.package on its main a finding, its tag and its target the base
+// still; signoff.integration at a commit before the base, going on, at the
+// base, going on, at one after it, and at one on another line, stopped, gh
+// creating nothing. No sources.sh run (a stand-in recording a call). Every temporary
 // folder removed. Exit 0 passed, 1 not, each failure a line.
 //   bare test/publish.test.js   (from scripts/; CPI_BUILDER: test/cpi.js)
 import process from 'bare-process'
@@ -184,81 +192,130 @@ try {
   r = publish(root, 'haiccing', '--split')
   eq('split again: all there, nothing made nor added', [r.json?.packages?.map(p => p.there), calls().filter(c => c.startsWith('release create')).length, calls().filter(c => c.startsWith('release upload')).length], [[true, true, true, true], 2, 1])
 
-  // A package of the task: its repository (main signed off), the layer.
-  const S = { package: null, integration: null }
-  const origin = `${root}/origins/haiccing/base-one`
+  // A package of a release: its repository, each sign-off on its main a
+  // commit; the layer, its base the signed-off commit.
+  const ONE = 'haiccing/base-one'
+  const origin = `${root}/origins/${ONE}`
   const work = `${root}/work/base-one`
   git(root, 'init', '-q', '--bare', '-b', 'main', origin)
   git(root, 'init', '-q', '-b', 'main', work)
-  write(work, { 'package.json': json({ name: 'base-one', signoff: S }) })
-  git(work, 'add', '-A'); git(work, 'commit', '-q', '-m', 'the change')
-  const signed = git(work, 'rev-parse', 'HEAD')
-  write(work, { 'package.json': json({ name: 'base-one', signoff: { package: { commit: signed }, integration: { commit: signed } } }) })
-  git(work, 'commit', '-q', '-am', 'signoff')
-  git(work, 'push', '-q', origin, 'main')
+  const pushes = (files, message) => { write(work, files); git(work, 'add', '-A'); git(work, 'commit', '-q', '--allow-empty', '-m', message); git(work, 'push', '-q', origin, 'main'); return git(work, 'rev-parse', 'HEAD') }
+  const signsOff = (at, integration) => pushes({ 'package.json': json({ name: 'base-one', signoff: { package: { commit: at }, integration: integration && { commit: integration } } }) }, 'signoff')
+  const earlier = pushes({ 'package.json': json({ name: 'base-one', signoff: { package: null, integration: null } }) }, 'an earlier change')
+  const signed = pushes({ 'a.md': 'a\n' }, 'the change')
+  signsOff(signed, null)
   const layer = `${root}/layer`
-  git(root, 'init', '-q', '-b', 'task/x', layer)
+  git(root, 'init', '-q', '-b', 'task/release-x', layer)
   const build = `${layer}/workspace/build`
-  const built = entry(build, 'base-one', 'bundle one, built\n', [], 'f'.repeat(40))
+  const built = entry(build, 'base-one', 'bundle one, built\n', [], signed)
   const ownAddon = addon(build, 'base-one\'s new addon\n')
   built.addons = [ownAddon]
+  const builds = packages => write(build, { 'haiccing/manifest.json': json({ packages, depends: [] }) })
+  const report = `${layer}/workspace/${ONE}/test-reports/full/full.json`
+  const PASSED = JSON.stringify({ ok: true, content: built.content, units: [] })
   write(layer, {
     'steps.md': '# Steps\n',
-    'workspace/haiccing/base-one/package.json': json({ name: 'base-one', signoff: S }),
-    'workspace/haiccing/base-one/modules/README.md': '# modules/\n',
-    'workspace/haiccing/base-one/test-reports/full/full.json': JSON.stringify({ ok: true, content: built.content, units: [] }),
-    'workspace/build/haiccing/manifest.json': json({ packages: { 'haiccing/base-one': built }, depends: [] })
+    'steps.jsonl': '',
+    [`workspace/${ONE}/package.json`]: json({ name: 'base-one' }),
+    [`workspace/${ONE}/modules/README.md`]: '# modules/\n',
+    [`workspace/${ONE}/test-reports/full/full.json`]: PASSED
   })
   const t1 = `r-${signed.slice(0, 7)}`
-  const before = calls().length
-  r = publish(layer, 'haiccing/base-one', '--dry-run')
-  eq('a package, dry run: the plan', r.json, { package: 'haiccing/base-one', commit: signed, dry: true, repo: 'haiccing/base-one', tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], judged: [], there: false, done: false })
-  eq('a package, dry run: gh only asked', calls().slice(before), [`release view ${t1} -R haiccing/base-one`])
-  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: 'another', units: [] }))
-  r = publish(layer, 'haiccing/base-one')
-  eq('a report not current: refused, named', [r.status, r.err.includes('its report is stale')], [1, true])
-  // a report not passed: a functional failure in it, refused; its judged
-  // ones alone, released, in the notes
+  const at = made(ONE, t1)
+  const created = () => calls().filter(c => c.startsWith('release create')).length
+  const before = created()
+  builds({ [ONE]: built })
+  r = publish(layer, ONE, '--dry-run')
+  eq('a package, no base: stopped, named', [r.status, r.out, r.err], [1, '', `${ONE}: no base in workspace/bases.json (setup.js --release)`])
+  write(layer, { 'workspace/bases.json': json({ [ONE]: signed }) })
+  for (const [what, packages] of [['no build there', {}], ['a build of another commit, a release\'s seeded or another run\'s', { [ONE]: { ...built, commit: 'f'.repeat(40) } }]]) {
+    builds(packages)
+    for (const args of [[ONE, '--dry-run'], [ONE]]) {
+      r = publish(layer, ...args)
+      eq(`${what}, ${args.at(-1)}: stopped, named, nothing made`, [r.status, r.out, r.err, created()], [1, '', `${ONE}: no build of ${signed} in workspace/build/ (integrate.js)`, before])
+    }
+  }
+  builds({ [ONE]: built })
+  const asked = calls().length
+  const PLAN = { package: ONE, commit: signed, dry: true, repo: ONE, tag: t1, assets: ['base-one.bundle', 'base-one.json', 'addons.tar'], report: 'current', judged: [], there: false, findings: [], done: false }
+  r = publish(layer, ONE, '--dry-run')
+  eq('a package not signed off, dry run: the plan', r.json, PLAN)
+  eq('a package, dry run: gh only asked', calls().slice(asked), [`release view ${t1} -R ${ONE}`])
+
+  // Released whatever its report: its notes, then that release taken away.
+  const released = (what, state, notes) => {
+    const k = readFileSync(env.GH_LOG, 'utf8').length
+    r = publish(layer, ONE)
+    const said = readFileSync(env.GH_LOG, 'utf8').slice(k)
+    eq(`${what}: released, its report's state, its notes`, [r.status, r.json?.report, r.json?.done, said.split(' --notes ')[1]?.split(` ${tmp}/`)[0]], [0, state, true, `${ONE} released at ${signed}${notes}`])
+    eq(`${what}: its tag, its target the base, latest`, said.includes(`release create ${t1} -R ${ONE} --target ${signed} --latest`), true)
+    return () => { rmSync(at, { recursive: true }); writeFileSync(env.GH_TAGS, readFileSync(env.GH_TAGS, 'utf8').replace(`${ONE} ${t1}\n`, '')) }
+  }
+  writeFileSync(report, JSON.stringify({ ok: true, content: 'another', units: [] }))
+  released('a report not current', 'stale', '\n\nIts full report is not current: it is of another content.')()
+  rmSync(report)
+  released('no report', 'none', '\n\nIts full report is not current: there is none.')()
+  // a report not passed: a functional failure in it, or its judged ones alone
   const unit = (name, ...failed) => ({ unit: `base-one/atomic/rules/${name}`, ok: false, tests: { passed: 0, total: 1 }, asserts: { passed: 0, total: 1 }, failures: failed.map(([test, message]) => ({ test, asserts: [{ message, actual: null, expected: null }] })) })
-  write(`${layer}/workspace/haiccing/base-one/test/base-one/atomic/rules`, { 'what.json': '{ "handler": "pear-full-square/base-package-builder-test/byAgent" }\n', 'code.json': '{ "handler": "pear-full-square/base-package-builder-test/script" }\n' })
+  write(`${layer}/workspace/${ONE}/test/base-one/atomic/rules`, { 'what.json': '{ "handler": "pear-full-square/base-package-builder-test/byAgent" }\n', 'code.json': '{ "handler": "pear-full-square/base-package-builder-test/script" }\n' })
   const judged = unit('what', ['README.md', 'what: it retells the code'], ['docs/a.md', 'what: no verdict: no answer'], ['docs/b.md', 'what: no verdict is said there'], ['example bad-1.md', 'what: bad-1.md: judged to hold, breaking the rule'])
   // the report written, the build's bundle holding it, or not
   const plain = readFileSync(`${build}/haiccing/base-one.bundle`)
   const notPassed = (units, held = true) => {
     const text = JSON.stringify({ ok: false, content: built.content, units })
-    writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, text)
+    writeFileSync(report, text)
     const b = new Bundle()
     b.write('/main.js', '', { main: true })
     if (held) b.write('/test-reports/full/full.json', text)
     writeFileSync(`${build}/haiccing/base-one.bundle`, b.toBuffer())
   }
+  const FAILED = '\n\nIts full report is failed, not by pages an agent judged alone, or not the one its bundle holds.'
   notPassed([judged, unit('code', ['rules', 'no'])])
-  r = publish(layer, 'haiccing/base-one')
-  eq('a functional failure: refused, nothing made', [r.status, r.err.includes('its report is failed, not current and passed, a functional failure in it'), existsSync(made('haiccing/base-one', t1))], [1, true, false])
+  released('a functional failure', 'failed', FAILED)()
   notPassed([judged], false)
-  r = publish(layer, 'haiccing/base-one')
-  eq('only judged failures, the build not holding the report: refused, nothing made', [r.status, existsSync(made('haiccing/base-one', t1))], [1, false])
+  released('only judged failures, the build not holding the report', 'failed', FAILED)()
   notPassed([judged])
-  r = publish(layer, 'haiccing/base-one', '--dry-run')
+  r = publish(layer, ONE, '--dry-run')
   eq('only judged failures, dry run: named', r.json?.judged, [{ page: 'README.md', why: 'what: it retells the code', verdict: true }, { page: 'docs/a.md', why: 'what: no verdict: no answer', verdict: false }, { page: 'docs/b.md', why: 'what: no verdict is said there', verdict: true }, { page: 'example bad-1.md', why: 'what: bad-1.md: judged to hold, breaking the rule', verdict: true }])
-  r = publish(layer, 'haiccing/base-one')
-  eq('only judged failures: released, its notes', [r.status, readFileSync(env.GH_LOG, 'utf8').includes(`--notes haiccing/base-one released at ${signed}\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n- docs/b.md: what: no verdict is said there\n\nExamples of a rule an agent did not judge as their names say:\n\n- example bad-1.md: what: bad-1.md: judged to hold, breaking the rule\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer `)], [0, true])
-  // that release taken away, its bundle put back, for the passed one
+  released('only judged failures', 'failed', '\n\nKnown issues, pages an agent judged to fail a rule:\n\n- README.md: what: it retells the code\n- docs/b.md: what: no verdict is said there\n\nExamples of a rule an agent did not judge as their names say:\n\n- example bad-1.md: what: bad-1.md: judged to hold, breaking the rule\n\nPages an agent gave no verdict on:\n\n- docs/a.md: what: no verdict: no answer')()
+
+  // Passed, signed off: its assets; again, there.
   writeFileSync(`${build}/haiccing/base-one.bundle`, plain)
-  rmSync(made('haiccing/base-one', t1), { recursive: true })
-  writeFileSync(env.GH_TAGS, readFileSync(env.GH_TAGS, 'utf8').replace(`haiccing/base-one ${t1}\n`, ''))
-  writeFileSync(`${layer}/workspace/haiccing/base-one/test-reports/full/full.json`, JSON.stringify({ ok: true, content: built.content, units: [] }))
-  r = publish(layer, 'haiccing/base-one')
-  eq('a package: released', [r.status, r.err, r.json?.done], [0, '', true])
-  const at = made('haiccing/base-one', t1)
+  writeFileSync(report, PASSED)
+  signsOff(signed, signed)
+  const undo = released('a package, signed off', 'current', '')
+  eq('a package: nothing said on stderr', r.err, '')
   eq('a package: its release, its assets', existsSync(at) ? readdirSync(at).sort() : null, ['addons.tar', 'base-one.bundle', 'base-one.json'])
   if (existsSync(at)) {
     eq('a package: its entry, the signed-off commit', readFileSync(`${at}/base-one.json`, 'utf8'), json({ ...built, commit: signed }))
     eq('a package: its bundle the build\'s, its addons', [sha256(`${at}/base-one.bundle`), sh('tar', ['-tf', `${at}/addons.tar`]).split('\n').filter(f => !f.endsWith('/'))], [built.sha256, [`addons/${ownAddon}`]])
   }
-  eq('a package: target its commit, latest', (calls().find(c => c.startsWith(`release create ${t1} -R haiccing/base-one`)) || '').includes(`--target ${signed} --latest`), true)
-  r = publish(layer, 'haiccing/base-one')
-  eq('a package again: there, nothing made', [r.json?.there, calls().filter(c => c.startsWith('release create')).length], [true, 4])
+  const all = created()
+  r = publish(layer, ONE)
+  eq('a package again: there, nothing made', [r.json?.there, r.json?.done, created()], [true, true, all])
+  undo()
+
+  // Its main gone on: the layer's base released still, a later sign-off of
+  // the package a finding; its integration sign-off at a commit before the
+  // base no matter, after it or on another line, stopped.
+  const later = pushes({ 'a.md': 'a, later\n' }, 'a later change')
+  const FOUND = [`${ONE}: signoff.package on its main at ${later}, later than the layer's base ${signed}; left for the next release`]
+  for (const [what, integration] of [['none', null], ['one before it', earlier], ['one at it', signed]]) {
+    signsOff(later, integration)
+    const gone = released(`a later signoff.package, signoff.integration ${what}`, 'current', '')
+    eq(`a later signoff.package, signoff.integration ${what}: a finding`, r.json?.findings, FOUND)
+    gone()
+  }
+  const apart = git(work, 'commit-tree', `${earlier}^{tree}`, '-p', earlier, '-m', 'on another line')
+  git(work, 'push', '-q', origin, `${apart}:refs/heads/apart`)
+  const nowMade = created()
+  for (const [what, integration] of [['after it', later], ['on another line', apart]]) {
+    signsOff(later, integration)
+    for (const args of [[ONE, '--dry-run'], [ONE]]) {
+      r = publish(layer, ...args)
+      eq(`signoff.integration at a commit ${what}, ${args.at(-1)}: stopped, named, nothing made`, [r.status, r.out, r.err, created()], [1, '', `${ONE}: signoff.integration on its main at ${integration}, not before the layer's base ${signed}: another release has passed this one; nothing written`, nowMade])
+    }
+  }
   eq('no sources.sh', existsSync(`${root}/sources-sh-called`), false)
   leftover('a package')
 } catch (err) {
