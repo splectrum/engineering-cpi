@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b27ada92-e47c-4262-8496-816c9f54498c/correction/1",
+  "offset": 1801100000011,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "b27ada92-e47c-4262-8496-816c9f54498c",
+    "timestamp": "2027-01-02T11:54:14.580Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Checked first",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The proposal to take setup-one-copy in turned down: \"cpi is an exception - a data repo. so it is a non-issue.\" Half of the line had no case in any repository, found only on the human's question, where the rule has the code relied on read before a proposal. Struck whole, its first case with it, which was said to the human."
+  }
+}

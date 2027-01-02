@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d09b5d0f-9357-42df-bc88-542e6220867a/question/1",
+  "offset": 1801100000041,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "d09b5d0f-9357-42df-bc88-542e6220867a",
+    "timestamp": "2027-01-02T12:23:34.133Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked to approve the plan and the step list, both files sent, nothing in them new."
+  }
+}

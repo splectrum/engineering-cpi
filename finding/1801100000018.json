@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "539b3fa4-bf64-43f0-a001-3465bf1b23ed/correction/1",
+  "offset": 1801100000018,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "539b3fa4-bf64-43f0-a001-3465bf1b23ed",
+    "timestamp": "2027-01-02T11:57:07.412Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#The workspace/An issue found in a module",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Said mid-turn of commit-label-left, which had been left in CPI's own docs/execution/list.md alone: \"The known issue is in the package\". The pages have a module's issue go with the module. The task leader looked, found it in no page of the package, and said so."
+  }
+}

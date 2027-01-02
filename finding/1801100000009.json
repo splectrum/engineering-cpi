@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "ad13ab78-5986-4617-911b-31cf1aa22942/question/1",
+  "offset": 1801100000009,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "ad13ab78-5986-4617-911b-31cf1aa22942",
+    "timestamp": "2027-01-02T11:51:11.504Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether setup-one-copy is taken into release-layer-points. Put again at 11:51:44, the refresher's report having come between."
+  }
+}

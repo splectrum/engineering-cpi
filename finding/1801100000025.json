@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "78877700-d154-4ccc-b4bf-5bcb00c04d30/decision/1",
+  "offset": 1801100000025,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "78877700-d154-4ccc-b4bf-5bcb00c04d30",
+    "timestamp": "2027-01-02T12:06:34.568Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Said mid-turn, a new part of a task: \"when starting work on a package as part of the task we look at known issues and include those into the plan that fit with the work being done.\" In the plan line of the template the same hour, and first used by this task."
+  }
+}

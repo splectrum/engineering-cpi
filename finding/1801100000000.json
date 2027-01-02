@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "d2713077-aaca-4a0a-a103-fba4b1f9ca69/slip/1",
+  "offset": 1801100000000,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "d2713077-aaca-4a0a-a103-fba4b1f9ca69",
+    "timestamp": "2027-01-02T10:53:26.812Z",
+    "task": "dumb-scripts",
+    "step": "main-update-merge",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The handover to local asks for an entry after the log's end, the watch's result \"in main-update-merge's note\", where the page has main-update-merge and close \"not logged\" and the log ending at the handover. Local logged it, and the task leader could read it only from the deleted branch's head, by its commit through GitHub's API. No one reacted; the result itself was told to the human."
+  }
+}

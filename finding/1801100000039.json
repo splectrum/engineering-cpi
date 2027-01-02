@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "01714c78-7dea-4c89-aa60-b8b80483279a/question/1",
+  "offset": 1801100000039,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "01714c78-7dea-4c89-aa60-b8b80483279a",
+    "timestamp": "2027-01-02T12:22:06.099Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the commit-line known issue also leaves CPI's list.md, the task leader's own addition, put alone before the plan's approval as the amended rule has it."
+  }
+}

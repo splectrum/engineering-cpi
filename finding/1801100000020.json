@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "132f1542-b21c-45c0-9317-4ead3c608d04/correction/1",
+  "offset": 1801100000020,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "132f1542-b21c-45c0-9317-4ead3c608d04",
+    "timestamp": "2027-01-02T11:58:27.121Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#CPI's interface/Every change through a task",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task turned down: \"add it to the package repo in sources now and commit/push (not a task issue, info data)\". Whether it was documented cannot be told, the page saying both: every change through a task, and an info change \"made at any time\". Done at once, 9a3a464; neither page says since that a known issue goes to its package directly, so a later session reads the same rule and proposes a task again. Not resolved."
+  }
+}

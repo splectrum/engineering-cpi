@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fc74e69e-a36a-4f0c-834e-192efe601a13/correction/1",
+  "offset": 1801100000038,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "fc74e69e-a36a-4f0c-834e-192efe601a13",
+    "timestamp": "2027-01-02T12:21:37.876Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/layers.md#`task/release-<label>`",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Two of the three known issues are none: \"sign-off without a test run is not a known issue, it is handled. I don't think the retry is a known issue either. Please remove both (as part of task)\". The task leader's own table had said of the first that the list's order prevents it and publish stops anyway, and still proposed to leave it standing. Settled 5, done in item 1."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "0118be3a-1524-42b7-92b6-80c5ab0eaf10/slip/1",
+  "offset": 1801100000043,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "0118be3a-1524-42b7-92b6-80c5ab0eaf10",
+    "timestamp": "2027-01-02T12:26:46.150Z",
+    "task": "release-layer-points",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The next line",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The main-update branch and its worktree opened while plan-review stood failed, its second round running, where the next line was still plan-review. Logged `done` fifty seconds later with the skips, so the log has it after the sign-off. It held nothing yet and harmed nothing; no one reacted."
+  }
+}

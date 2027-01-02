@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f4760813-a5e4-42a7-b509-6cb83ed8e925/question/1",
+  "offset": 1801100000007,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "f4760813-a5e4-42a7-b509-6cb83ed8e925",
+    "timestamp": "2027-01-02T11:49:40.824Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether copyOf hands out a fresh clone a run, or cleans the standing copy, after reading the human's words as a change to build."
+  }
+}

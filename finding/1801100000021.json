@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "19ddb6a8-e3e9-4603-a28b-74ae6b3cf4d4/question/1",
+  "offset": 1801100000021,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "19ddb6a8-e3e9-4603-a28b-74ae6b3cf4d4",
+    "timestamp": "2027-01-02T11:59:01.263Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether release-layer-points is the next task, with the lines it pulls in. Put four times, at 11:59, 12:07, 12:10 and 12:11, the human's other words coming before the answer each time."
+  }
+}

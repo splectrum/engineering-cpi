@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "94e7e48c-afaf-466f-8f85-377d97e51fe0/question/1",
+  "offset": 1801100000023,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "94e7e48c-afaf-466f-8f85-377d97e51fe0",
+    "timestamp": "2027-01-02T12:04:09.114Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether the twelve lines found move off the backlog as known issues. Twelve in one question, as the human had asked for them."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "19a52a1e-6b2f-4263-9b44-1dcde6c44287/question/1",
+  "offset": 1801100000014,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "19a52a1e-6b2f-4263-9b44-1dcde6c44287",
+    "timestamp": "2027-01-02T11:56:04.436Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether commit-label-left stays on the backlog until base-engineering-cpi's next task."
+  }
+}

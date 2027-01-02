@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c22c638e-0a88-4917-bd28-542d11a28f3e/question/1",
+  "offset": 1801100000005,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "c22c638e-0a88-4917-bd28-542d11a28f3e",
+    "timestamp": "2027-01-02T11:47:40.104Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether ignored-file-in-copy, an issue dumb-scripts' reviews raised, is taken into release-layer-points."
+  }
+}

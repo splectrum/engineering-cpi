@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "009553a3-dd7f-4365-bb7a-5016f582cfea/decision/1",
+  "offset": 1801100000035,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "009553a3-dd7f-4365-bb7a-5016f582cfea",
+    "timestamp": "2027-01-02T12:18:14.121Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Leave it as it is\": Settled 3."
+  }
+}

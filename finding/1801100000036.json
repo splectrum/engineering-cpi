@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b4ef47c3-6881-40b8-9772-4351d789bff9/question/1",
+  "offset": 1801100000036,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "b4ef47c3-6881-40b8-9772-4351d789bff9",
+    "timestamp": "2027-01-02T12:18:30.670Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the three known issues on a release are left out of the task, the new plan step's first use. Logged `waiting` with the note \"none taken into the task\", the proposal and not the answer: the log never says that the human had two removed, plan.md's Settled 5 alone does. What the log should have said: each question's answer, in the next entry's note or the step's done."
+  }
+}

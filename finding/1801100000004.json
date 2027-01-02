@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "84dae012-9146-4c12-b713-eff1d810fa4a/decision/1",
+  "offset": 1801100000004,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "84dae012-9146-4c12-b713-eff1d810fa4a",
+    "timestamp": "2027-01-02T11:47:21.247Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Amend the rule\": the second recommendation settled as proposed. Written in this task's item 2."
+  }
+}

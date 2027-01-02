@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "b4ef47c3-6881-40b8-9772-4351d789bff9/slip/1",
+  "offset": 1801100000037,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "b4ef47c3-6881-40b8-9772-4351d789bff9",
+    "timestamp": "2027-01-02T12:18:30.670Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Three known issues put as one question, \"take in none of them\", where \"a question brings one point\", half an hour after the same rule was sharpened. The answer split them, two removed and one left. No one reacted to the form; the plan's other points, and the addition before its approval, were each put alone."
+  }
+}

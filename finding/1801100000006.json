@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "c4848053-4fcc-46fc-8bb1-530c65d4208a/decision/1",
+  "offset": 1801100000006,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "c4848053-4fcc-46fc-8bb1-530c65d4208a",
+    "timestamp": "2027-01-02T11:49:25.938Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/layers.md#Cloud and local",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The guard on each `git add -A` turned into what the copy should be: \"copyOf should only copy what is not git ignored\". Overtaken a minute later by the human's own \"non-issue\"."
+  }
+}

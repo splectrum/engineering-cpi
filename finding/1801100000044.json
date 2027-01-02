@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5e50f4c4-aab8-4bb6-bd93-a77eacd2d7f2/slip/1",
+  "offset": 1801100000044,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "5e50f4c4-aab8-4bb6-bd93-a77eacd2d7f2",
+    "timestamp": "2027-01-02T12:27:10.392Z",
+    "task": "release-layer-points",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The second round blocked on what the first had named, how a kept report is compared, and no smaller task was proposed, as at dumb-scripts. The fix was the reviewer's own three values, signed off six seconds after it was sent, so a smaller task would have cost more than it saved: the rule's case here is wider than its aim. Resolved by the third round."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "566cb34a-617f-44ea-94ff-bc374743c6c5/question/1",
+  "offset": 1801100000030,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "566cb34a-617f-44ea-94ff-bc374743c6c5",
+    "timestamp": "2027-01-02T12:14:11.932Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the ripple step is dropped or ripple.js written, with what was found: nobody acts on ripple's note and the Platform State Report says the same."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e4288e62-4e4c-4e41-9a41-c6d80b27226a/slip/1",
+  "offset": 1801100000048,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "e4288e62-4e4c-4e41-9a41-c6d80b27226a",
+    "timestamp": "2027-01-02T12:29:59.387Z",
+    "task": "release-layer-points",
+    "step": "release-test",
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Changes/Documentation first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The release test was given to the implementer as following \"the signed-off model-release/steps.md\", whose close line, the one the test reads, had been reworded seconds before, after the sign-off (2dc27dc), and was signed off only at closing-review. The change was named to the next reviewer, as the rule on a page changed after its sign-off has it; the item's reviewer named the condition. Resolved at closing-review."
+  }
+}

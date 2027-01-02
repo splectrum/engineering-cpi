@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "270a9703-d480-4176-984f-7ae3427d8cb6/correction/1",
+  "offset": 1801100000028,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "270a9703-d480-4176-984f-7ae3427d8cb6",
+    "timestamp": "2027-01-02T12:11:08.977Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The overview asked for at 12:03 had been answered with counts by group and the known issue candidates, no lines, and the next task proposed again twice since: \"can you just print a backlog overview before we set this task?\". Printed, every line with what it is."
+  }
+}

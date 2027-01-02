@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "70e9f60f-2d2e-4ed2-90ef-af1382e27d86/correction/1",
+  "offset": 1801100000027,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "70e9f60f-2d2e-4ed2-90ef-af1382e27d86",
+    "timestamp": "2027-01-02T12:09:51.868Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/model-task/steps.md",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The new step had been put on the backlog, for a task: \"no, not on the backlog but as part of the task preparation - when planning a task we know which package and modules it touches\". Written into model-task/steps.md's plan line on main at once, 2d36de1, its script test run. Resolved."
+  }
+}

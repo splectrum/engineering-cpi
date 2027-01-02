@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "db2948d9-09e7-4093-b717-e901c6e9e24a/slip/1",
+  "offset": 1801100000026,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "db2948d9-09e7-4093-b717-e901c6e9e24a",
+    "timestamp": "2027-01-02T12:07:43.572Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Documentation/True to the code",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Two backlog entries, minimal-runtime and cpi-managers-and-rules, still name lines just removed (runtime-package, howtos-known-issues, cpi-by-hand-landing), found by the task leader's own check and left: \"I left those as they are\". No one reacted; still there at the segment's end. The closing review found task-layer-tools in the same list."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "95b79851-c344-4718-a54b-ed3d93ba2e43/correction/1",
+  "offset": 1801100000008,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "95b79851-c344-4718-a54b-ed3d93ba2e43",
+    "timestamp": "2027-01-02T11:50:54.041Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Both ways to rebuild copyOf turned down: the clone holds its git ignore directives, so \"non-issue\". The line was struck. The case the line was about, a push that itself drops an ignore rule, was named once more by the task leader and left, as the human's decision."
+  }
+}

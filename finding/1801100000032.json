@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "01f13248-d546-4cbc-b419-d9f85bd03f05/question/1",
+  "offset": 1801100000032,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "01f13248-d546-4cbc-b419-d9f85bd03f05",
+    "timestamp": "2027-01-02T12:15:22.223Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the release layer's checkout is said in the open and close lines, with no line of its own."
+  }
+}

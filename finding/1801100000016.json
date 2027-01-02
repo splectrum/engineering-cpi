@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "733f5c81-cf88-4b74-86a3-1ede073fc792/question/1",
+  "offset": 1801100000016,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "733f5c81-cf88-4b74-86a3-1ede073fc792",
+    "timestamp": "2027-01-02T11:57:03.564Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether commit-check-places is folded into cpi-managers-and-rules."
+  }
+}

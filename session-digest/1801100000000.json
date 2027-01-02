@@ -1,0 +1,41 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/55",
+  "offset": 1801100000000,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "start": "2027-01-02T10:43:57.089Z",
+    "end": "2027-01-02T12:37:57.813Z",
+    "tasks": [
+      "dumb-scripts",
+      "release-layer-points"
+    ],
+    "steps": [
+      "closing-review",
+      "digest",
+      "commit",
+      "main-update-merge",
+      "open",
+      "plan",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "release-pages",
+      "grooming-rules",
+      "docs-review",
+      "release-test",
+      "package-test",
+      "push"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "92580aaa-834e-4672-ba0b-0800b7be6fb3",
+    "summary": "The end of dumb-scripts: its two digests compared and committed, the backlog line of their recommendations read by the closing reviewer, its merge and close by local. Then the clear, the human's, and a grooming in a fresh context: the refresher run with nothing to update, both recommendations settled, and the issues the reviews had raised, of which the human kept none on the backlog, most of them no issue. The human then had the backlog searched for known issues and twelve lines moved to their packages' pages, pushed directly, and the review of a package's known issues made part of every plan. release-layer-points taken up by the task creator: its plan made with the human point by point, the ripple step dropped instead of its script written, two known issues taken away as none. Plan-review in three rounds, on where the refresher's kept report is named and how it is compared; the pages of two items and the documentation as a whole read by one docs reviewer; the release test by an implementer; the item and the closing review by one reviewer, all signed off. CPI alone changed, so every package step skipped. No compaction took effect inside the segment; one did just after its end, its summary written during plan-review's second round."
+  }
+}

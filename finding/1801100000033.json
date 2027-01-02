@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a51275ce-893e-445e-98a4-378dcbcaf5cc/decision/1",
+  "offset": 1801100000033,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "a51275ce-893e-445e-98a4-378dcbcaf5cc",
+    "timestamp": "2027-01-02T12:17:06.764Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Use open and close\": Settled 2."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "6369474e-4f1a-45bd-aa77-30e0a3f5d2ea/slip/1",
+  "offset": 1801100000049,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "6369474e-4f1a-45bd-aa77-30e0a3f5d2ea",
+    "timestamp": "2027-01-02T12:33:36.292Z",
+    "task": "release-layer-points",
+    "step": "release-test",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The item's one non-blocking point, a check asked twice in release.test.js, declined: \"stays as it is\", with a good reason, in a message to the reviewer alone. The page has such a point fixed, a known issue or an issue raised, and the log does not say it was declined. So too plan-review's last, that the script tests read model-task/, model-release/ and agents/, which a kept report does not see: told to the human, on no page. Not resolved."
+  }
+}

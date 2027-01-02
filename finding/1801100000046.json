@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c169b6ce-5409-4bd7-be72-368756720664/slip/1",
+  "offset": 1801100000046,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "c169b6ce-5409-4bd7-be72-368756720664",
+    "timestamp": "2027-01-02T12:27:46.638Z",
+    "task": "release-layer-points",
+    "step": "release-pages",
+    "concerns": "engineering-cpi/agents/docs-reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "One run briefed for three reviews, release-pages, grooming-rules and docs-review, where the profile has \"a fresh run for each review, the same run only to check its own points closed\"; no exception in Settled. The documentation as a whole was so read by the one who had just passed its parts. Its three sign-offs stand within half a second in the log, which puts all the time on release-pages: what the log should have said, when each item's pages were written. No one reacted; not resolved, done again at closing-review."
+  }
+}

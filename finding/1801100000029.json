@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "afccc10f-1767-4bc7-a95c-7e34615a7537/approval/1",
+  "offset": 1801100000029,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "approval",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "afccc10f-1767-4bc7-a95c-7e34615a7537",
+    "timestamp": "2027-01-02T12:12:28.355Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Make it the next task\": release-layer-points, task-layer-tools and dumb-scripts-recommendations pulled in."
+  }
+}

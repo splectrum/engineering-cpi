@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "7e7794ec-96ed-4d02-a5d8-2c9bdc922f64/question/1",
+  "offset": 1801100000019,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "7e7794ec-96ed-4d02-a5d8-2c9bdc922f64",
+    "timestamp": "2027-01-02T11:57:22.841Z",
+    "task": null,
+    "step": null,
+    "concerns": "haiccing/base-docs-hdlc/README.md#CPI's interface/Every change through a task",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the next task moves the known issue into the package, \"as every change to a repository goes through one\"."
+  }
+}

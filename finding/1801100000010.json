@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "9b426821-a2e0-4249-9cfd-a65dd375cbeb/question/1",
+  "offset": 1801100000010,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "9b426821-a2e0-4249-9cfd-a65dd375cbeb",
+    "timestamp": "2027-01-02T11:53:18.508Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether setup-one-copy is cut to its first case and taken in, after the human's \"which repos don't have a package.json?\" had shown that the second case exists in none of the 104 repositories, which the task leader had not looked at before proposing."
+  }
+}

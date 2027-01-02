@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3f83bbb5-f7c8-4365-af22-c58dbf2a7969/decision/1",
+  "offset": 1801100000002,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "3f83bbb5-f7c8-4365-af22-c58dbf2a7969",
+    "timestamp": "2027-01-02T11:45:46.888Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/refresher.md#Role rules/Its report",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Keep it in the commit\": the first recommendation settled as proposed. Written in this task's item 2; followed by hand the same session, acae0f1."
+  }
+}

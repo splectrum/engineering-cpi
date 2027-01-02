@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "95feff6f-8cf2-4f4a-bf99-7ec8d3f3167a/slip/1",
+  "offset": 1801100000050,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "95feff6f-8cf2-4f4a-bf99-7ec8d3f3167a",
+    "timestamp": "2027-01-02T12:33:42.010Z",
+    "task": "release-layer-points",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/agents/reviewer.md#Role rules/Reads cold",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The closing review run by the reviewer of item 3, told so from its first brief, \"in this same run of yours, so read with both in mind\", where the profile has a fresh run for each review. It was thorough, every script test run and each line checked against its text, and it found the one point left; but it came to its own item signed off. No exception in Settled; neither the reviewer nor anyone else said it. Not resolved."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "19125f05-e198-4e76-8b69-25acb5efe353/slip/1",
+  "offset": 1801100000045,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "19125f05-e198-4e76-8b69-25acb5efe353",
+    "timestamp": "2027-01-02T12:27:42.838Z",
+    "task": "release-layer-points",
+    "step": "release-pages",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/Its pages checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Both items' pages committed and sent to review seconds after they were written, with only the diff and a search for refresher printed, where \"its own pages are run through the generic info and code rules before review\". No one reacted. With the docs reviewer not opening those rules either, no one applied them to these pages. Not resolved."
+  }
+}

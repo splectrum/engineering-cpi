@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bc2d29fc-7c1d-4b2f-9c85-15b93f431f00/question/1",
+  "offset": 1801100000034,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "bc2d29fc-7c1d-4b2f-9c85-15b93f431f00",
+    "timestamp": "2027-01-02T12:17:21.075Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether the doubled label is left as it is."
+  }
+}

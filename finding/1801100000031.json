@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "73873a78-396c-46c9-8ffb-29174819f539/decision/1",
+  "offset": 1801100000031,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "73873a78-396c-46c9-8ffb-29174819f539",
+    "timestamp": "2027-01-02T12:15:06.623Z",
+    "task": "release-layer-points",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Drop the ripple step\": Settled 1. It took the script out of the task, and task-layer-tools with it."
+  }
+}

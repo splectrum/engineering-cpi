@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "5fab3f30-b45c-4e5a-89ba-327f05393241/correction/1",
+  "offset": 1801100000015,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "5fab3f30-b45c-4e5a-89ba-327f05393241",
+    "timestamp": "2027-01-02T11:56:49.059Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Leaving it on the backlog turned down: \"keep as known issue, no action\". The Grooming rule has a line taken into a task, left or struck, and no known issue among its ways. Made at once; the way itself is still in no rule."
+  }
+}

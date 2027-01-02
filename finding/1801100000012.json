@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "4e3858fb-127c-4dcd-a230-e531c621c7c2/question/1",
+  "offset": 1801100000012,
+  "timestamp": "2027-01-02T12:50:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 55,
+    "event": "4e3858fb-127c-4dcd-a230-e531c621c7c2",
+    "timestamp": "2027-01-02T11:54:36.405Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether same-report-read-broken is struck, the builder's report read first and its date found to make two runs differ."
+  }
+}
