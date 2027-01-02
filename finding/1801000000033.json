@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fb51d4da-c5c2-4f6e-81bb-0c13b36f7618/question/1",
+  "offset": 1801000000033,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "fb51d4da-c5c2-4f6e-81bb-0c13b36f7618",
+    "timestamp": "2027-01-02T08:22:51.634Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked two points in one: whether setup.js `--also`'s three stops stay, and whether a gap between two dates in session.log is to be left untraced. Logged `waiting`; answered after a quarter of an hour."
+  }
+}

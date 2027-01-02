@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "d8f48437-f08a-473f-85b3-d80ee5563cdc/decision/1",
+  "offset": 1801000000024,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "d8f48437-f08a-473f-85b3-d80ee5563cdc",
+    "timestamp": "2027-01-02T08:01:30.064Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/layers.md#The logs",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The human settles what chooses the log: backlog management is another protocol, not the task's, so the protocol an action belongs to says the pair it goes to. A settled point, said on the pages."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a49e64db-51e6-4196-b269-5cdd581349f9/question/1",
+  "offset": 1801000000026,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "a49e64db-51e6-4196-b269-5cdd581349f9",
+    "timestamp": "2027-01-02T08:05:33.125Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked who signs off a release in the three-step flow, local or the task leader, with the log point's trial told."
+  }
+}

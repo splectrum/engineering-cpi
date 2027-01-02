@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "473c3787-e6ff-4e11-a7c8-a7fb3fcd1171/question/1",
+  "offset": 1801000000021,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "473c3787-e6ff-4e11-a7c8-a7fb3fcd1171",
+    "timestamp": "2027-01-02T07:58:39.869Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked where a script run outside a layer logs, `sources/` proposed."
+  }
+}

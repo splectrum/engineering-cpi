@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "802d0859-06c6-4569-8583-a309551a9ed8/decision/1",
+  "offset": 1801000000005,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "802d0859-06c6-4569-8583-a309551a9ed8",
+    "timestamp": "2027-01-02T07:27:45.510Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Grooming",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The human has the grooming start with the issues raised: \"grooming of backlog (after digest review) starts with review of issues raised\". Written in the page on main at once."
+  }
+}

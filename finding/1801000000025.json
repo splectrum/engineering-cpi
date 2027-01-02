@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fefef9cb-eae7-4f64-86ec-f2d40fe7fa90/correction/1",
+  "offset": 1801000000025,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "fefef9cb-eae7-4f64-86ec-f2d40fe7fa90",
+    "timestamp": "2027-01-02T08:05:04.884Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/layers.md#The logs",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The new pair had been proposed untracked, for collisions between branches: \"why untracked? it are append only logs\". The collision had been claimed twice without a try; tried then, one `merge=union` line prevents it. Resolved: the pair is tracked."
+  }
+}

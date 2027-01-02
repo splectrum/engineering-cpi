@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5f2a5767-1541-49b0-a5a3-4eacaad775d6/slip/1",
+  "offset": 1801000000032,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "5f2a5767-1541-49b0-a5a3-4eacaad775d6",
+    "timestamp": "2027-01-02T08:22:34.874Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Shrinking proposed",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The second round found the first's seam again, pages made untrue and named in no item, and no smaller task was proposed, a minute after \"If the same problem comes back a second time, I'll suggest making the task smaller\". Docs-review found more of it. No one reacted; the task held its scope to the end."
+  }
+}

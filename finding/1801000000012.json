@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "8c93871a-d942-4efa-bde0-cffddca9cb4a/slip/1",
+  "offset": 1801000000012,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "8c93871a-d942-4efa-bde0-cffddca9cb4a",
+    "timestamp": "2027-01-02T07:43:10.615Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Checked first",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The human told \"none of the three reviewer profiles says anything about logging\", untrue: each says its `signed-off` is \"appended by itself\". The profiles had been read through a grep cut at 330 characters, which ended before the clause; the rule has them read \"whole\" before a proposal. No one caught it; the profiles' new wording was settled later without harm."
+  }
+}

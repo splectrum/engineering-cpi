@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "f71bd2e5-bfb7-45da-a509-aa6dcd1043aa/question/1",
+  "offset": 1801000000007,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "f71bd2e5-bfb7-45da-a509-aa6dcd1043aa",
+    "timestamp": "2027-01-02T07:28:31.154Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Asked whether release-layer-points, five backlog lines together, is the next task. Put again after the clear, at 07:36 and 07:38. Never answered: overtaken by commit-for-review, which became dumb-scripts."
+  }
+}

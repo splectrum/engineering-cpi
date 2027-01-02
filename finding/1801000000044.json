@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "5901eed1-2145-4f1d-837a-2a7f942d9790/slip/1",
+  "offset": 1801000000044,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "5901eed1-2145-4f1d-837a-2a7f942d9790",
+    "timestamp": "2027-01-02T10:43:11.261Z",
+    "task": "dumb-scripts",
+    "step": "closing-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/A page changed after its sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Three older backlog lines changed on main-update at a1d7d8a, closing the closing review's own point, after that review's sign-off, and no reviewer named, where \"with none left, a reviewer reads it before the merge\". The same as at builder-copy-merge. No one reacted; open at the segment's end, the merge still ahead. Read and signed off by the closing reviewer at a3acdf4, after the segment and before the merge."
+  }
+}

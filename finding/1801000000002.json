@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e30f41cd-71fd-414f-997e-7aba7022242a/question/1",
+  "offset": 1801000000002,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "e30f41cd-71fd-414f-997e-7aba7022242a",
+    "timestamp": "2027-01-02T07:01:42.972Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked to take in builder-copy-merge's digest's recommendations as proposed. Put three times, at 07:01, 07:09 and 07:12, the release and the human's other words between, until answered."
+  }
+}

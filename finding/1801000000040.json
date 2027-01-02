@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "2bf5fb68-be33-469d-b6ef-7ba2684ec031/slip/1",
+  "offset": 1801000000040,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "2bf5fb68-be33-469d-b6ef-7ba2684ec031",
+    "timestamp": "2027-01-02T09:20:42.607Z",
+    "task": "dumb-scripts",
+    "step": "script-log",
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Script-log's reviewer wrote its `signed-off` with a script of its own calling the module's append, not `cpi/task/log`, \"the action for entries\", so that run is in no tool log, in the very item that has every run logged. Its brief had not given the command; the next reviewers' briefs did, and they used it. No one said it."
+  }
+}

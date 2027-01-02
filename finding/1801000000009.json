@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "fc7c632f-8915-44cc-a870-ffc6d9e108f4/correction/1",
+  "offset": 1801000000009,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "fc7c632f-8915-44cc-a870-ffc6d9e108f4",
+    "timestamp": "2027-01-02T07:40:16.078Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#Commit points",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader's reading, a `--review` option on commit.js, turned down: \"close is not a concern of commit. tasks steps have to be dumb, task leader is the brains\". The page said the opposite, a commit closing the lines before it. The start of what became dumb-scripts; resolved there."
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "a877633a-570a-4222-86cb-eb343ff001ff/decision/1",
+  "offset": 1801000000027,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "a877633a-570a-4222-86cb-eb343ff001ff",
+    "timestamp": "2027-01-02T08:09:04.709Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "\"Local runs it\": the release's sign-off is a step local runs, deciding nothing. A settled point."
+  }
+}

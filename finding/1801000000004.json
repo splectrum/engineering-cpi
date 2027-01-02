@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "802d0859-06c6-4569-8583-a309551a9ed8/correction/1",
+  "offset": 1801000000004,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "802d0859-06c6-4569-8583-a309551a9ed8",
+    "timestamp": "2027-01-02T07:27:45.510Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/An issue raised",
+    "written": false,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The task leader had proposed asking the human before a review's point is deferred. Reversed: \"put it on the backlog to be dealt with during grooming. Change profile to remove C approval\". The page then asked the approval; it and the profile were changed on main at once. Resolved."
+  }
+}

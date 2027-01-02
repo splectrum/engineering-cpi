@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7b755f90-94cc-4d88-a6fa-685b68da70a3/slip/1",
+  "offset": 1801000000042,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "7b755f90-94cc-4d88-a6fa-685b68da70a3",
+    "timestamp": "2027-01-02T10:22:16.808Z",
+    "task": "dumb-scripts",
+    "step": "release-split",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done",
+    "written": true,
+    "by": [
+      "task-leader"
+    ],
+    "what": "Three non-blocking points made in code after the item's sign-off by the task leader, one of them (git clean) deleting a file the copy held before; caught by the same reviewer, blocking, no human needed. The fix's reach had not been checked against the page's \"never reset\"."
+  }
+}

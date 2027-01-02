@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f71bd2e5-bfb7-45da-a509-aa6dcd1043aa/slip/1",
+  "offset": 1801000000006,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "f71bd2e5-bfb7-45da-a509-aa6dcd1043aa",
+    "timestamp": "2027-01-02T07:28:31.154Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Ownership/The rules and the profiles",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The digest's earlier start, while push runs, written into digest.md on main on the human's silence: \"You didn't object to this one, so I took it in\". The rule has a rule \"decided with the collaborator\". Said openly in the same message; no one reacted."
+  }
+}

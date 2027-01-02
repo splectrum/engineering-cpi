@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "067d7de9-73b9-4344-9f11-4e23e9057e63/question/1",
+  "offset": 1801000000015,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "067d7de9-73b9-4344-9f11-4e23e9057e63",
+    "timestamp": "2027-01-02T07:48:19.014Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether the scripts' line, rewritten after all were read, becomes the next task, dumb-scripts, and which of their stops stay."
+  }
+}

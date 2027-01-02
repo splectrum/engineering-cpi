@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f760ab79-945c-4319-a72d-4928b3c99c2c/question/1",
+  "offset": 1801000000010,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "f760ab79-945c-4319-a72d-4928b3c99c2c",
+    "timestamp": "2027-01-02T07:40:31.087Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether the reading of commit-for-review is right and its line can be rewritten. Put in four forms from 07:38 to 07:46, each overtaken by the human's next correction before it was answered."
+  }
+}

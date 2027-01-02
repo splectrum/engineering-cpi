@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "29c1b57e-823a-4b38-9a80-8cea2be4ae25/decision/1",
+  "offset": 1801000000014,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "29c1b57e-823a-4b38-9a80-8cea2be4ae25",
+    "timestamp": "2027-01-02T07:47:35.128Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The human widens the line to every script: \"go through all scripts, make sure they log their activity (dumb) and leave decision making to the task leader\". The task leader had wanted commit.js alone, the others left to a later line."
+  }
+}

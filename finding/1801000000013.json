@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "bd369e5c-5f5c-4965-89ce-0ec36042ce94/correction/1",
+  "offset": 1801000000013,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "bd369e5c-5f5c-4965-89ce-0ec36042ce94",
+    "timestamp": "2027-01-02T07:45:58.219Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The task leader had left commits out of the log, git holding them: \"Every action that is executed needs to be logged, with no strings attached.\" Admitted, and made the task's first point. Resolved in the task."
+  }
+}

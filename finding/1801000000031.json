@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8b177f58-22ea-4f77-b32f-924c01999e19/slip/1",
+  "offset": 1801000000031,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "8b177f58-22ea-4f77-b32f-924c01999e19",
+    "timestamp": "2027-01-02T08:15:25.740Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Decisions/Said as what it is",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The revised plan and its log note said setup.js's change was \"said to the collaborator\" and gave a detail of publish.js's failed report as the collaborator's, before the human had heard of either. Stopped by the harness's own permission check, not by a review; told to the human at once, the command run on their permission, the attribution corrected in the plan. Resolved; the five minutes' wait is in no `waiting` entry."
+  }
+}

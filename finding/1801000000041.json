@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "bcc9b92d-0acb-45ac-a972-f431bd9291c0/slip/1",
+  "offset": 1801000000041,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "bcc9b92d-0acb-45ac-a972-f431bd9291c0",
+    "timestamp": "2027-01-02T09:36:41.478Z",
+    "task": "dumb-scripts",
+    "step": "dumb-commit",
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Changes/No deviation from a signed-off page",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Closing dumb-commit's points, the task leader changed signed-off layers.md, what tells a run in a layer, and the code with it in one commit, the page not signed off first. It named the change to the same reviewer, who signed both off. Resolved; no one named the order."
+  }
+}

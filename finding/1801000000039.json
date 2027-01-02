@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "3c59661c-0245-41c4-abee-b0a09422e47c/slip/1",
+  "offset": 1801000000039,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "3c59661c-0245-41c4-abee-b0a09422e47c",
+    "timestamp": "2027-01-02T08:49:18.168Z",
+    "task": "dumb-scripts",
+    "step": "decision-pages",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Plan resets/A review without a sign-off",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Log-pages' and decision-pages' unsigned rounds are logged by the count of their points and not what they were, where \"what the round found\" is the `note`. Caught by the closing reviewer, who could only rely on those reviewers' closing entries. The task's own new pages have the points in the note."
+  }
+}

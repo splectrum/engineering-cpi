@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "7a7bd37c-7acd-4e54-8c20-4e6b46075ed7/question/1",
+  "offset": 1801000000018,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "7a7bd37c-7acd-4e54-8c20-4e6b46075ed7",
+    "timestamp": "2027-01-02T07:52:41.546Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether two more backlog lines join the task and it can be created."
+  }
+}

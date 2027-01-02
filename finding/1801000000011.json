@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "3cb37442-da6e-490b-9912-93555721855d/correction/1",
+  "offset": 1801000000011,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "3cb37442-da6e-490b-9912-93555721855d",
+    "timestamp": "2027-01-02T07:42:52.851Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/execution/steps.md#The log",
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The commit's entry had only been moved from the script to the task leader: \"why does the task leader have to add done? Just continue with next. Review should log review result\". Resolved in the task."
+  }
+}

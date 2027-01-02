@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "c7ace8a2-bdac-43f7-9a70-8ac627bb2823/question/1",
+  "offset": 1801000000035,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "c7ace8a2-bdac-43f7-9a70-8ac627bb2823",
+    "timestamp": "2027-01-02T08:37:31.031Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": null,
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether that is the rule for every script's stop, the reading given back in words."
+  }
+}

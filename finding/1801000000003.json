@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "e30f41cd-71fd-414f-997e-7aba7022242a/slip/1",
+  "offset": 1801000000003,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "e30f41cd-71fd-414f-997e-7aba7022242a",
+    "timestamp": "2027-01-02T07:01:42.972Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/agents/task-leader.md#Role rules/Collaboration/The files shown",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Four recommendations and two deferred points put to the human as one question, \"as proposed\", where the rule has \"a question brings one point, with the rule's text and the proposal\". No one reacted to the form; the human answered on one of them alone, and the others' answers were then read from silence."
+  }
+}

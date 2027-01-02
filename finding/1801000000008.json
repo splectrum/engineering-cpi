@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "1c7e78a4-bbda-4f26-8448-d7b605012ae2/correction/1",
+  "offset": 1801000000008,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "1c7e78a4-bbda-4f26-8448-d7b605012ae2",
+    "timestamp": "2027-01-02T07:29:39.758Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#After, on the layer branch's removal/The clear",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The next task proposed with the clear not said at builder-copy-merge's close: \"what about digest and clear?\". The page has the closing message say it. Admitted, \"I should have said this when the task closed\", and the human cleared the session. Resolved for this task."
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "f51c9458-a026-4b0d-bd22-d9ef7310dd9b/question/1",
+  "offset": 1801000000028,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "f51c9458-a026-4b0d-bd22-d9ef7310dd9b",
+    "timestamp": "2027-01-02T08:10:28.095Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/steps.md#Autonomy by step",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked to approve the plan and its step list, both shown."
+  }
+}

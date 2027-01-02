@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "79513fd0-e90c-4d2c-b99e-8580357110c3/question/1",
+  "offset": 1801000000023,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "79513fd0-e90c-4d2c-b99e-8580357110c3",
+    "timestamp": "2027-01-02T08:00:56.423Z",
+    "task": "dumb-scripts",
+    "step": "plan",
+    "concerns": "engineering-cpi/docs/execution/layers.md#The logs",
+    "written": null,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether backlog management's log pair is kept in `backlog/`, untracked by git, for the collisions it would bring on main. Put again at 08:01 with the protocol choosing the pair; answered by the human's correction."
+  }
+}

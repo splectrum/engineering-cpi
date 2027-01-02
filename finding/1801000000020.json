@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "77ebdb30-7089-4d14-8bbf-c75d8390b567/context-lost/1",
+  "offset": 1801000000020,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "context-lost",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "77ebdb30-7089-4d14-8bbf-c75d8390b567",
+    "timestamp": "2027-01-02T07:53:45.154Z",
+    "task": null,
+    "step": null,
+    "concerns": "engineering-cpi/docs/planning/cycle.md#Before a task/Brought up to date",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The refresher's report of 07:12, sources, tools and every script test, was written nowhere and went with the clear: \"the report of that run is not at hand, so the whole run is wanted again\". The run was done again and nothing had moved. It was also started 17 minutes into the grooming session, not at its start. Found by the task leader, told to the human at 07:55. Not resolved: no page keeps the outcome."
+  }
+}

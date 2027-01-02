@@ -1,0 +1,44 @@
+{
+  "topic": "/session-digest",
+  "key": "session_01WxkeD4VhA7PhjzD7frzXQ5/54",
+  "offset": 1801000000000,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/session-digest"
+  },
+  "value": {
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "start": "2027-01-02T06:52:56.636Z",
+    "end": "2027-01-02T10:43:53.308Z",
+    "tasks": [
+      "builder-copy-merge",
+      "dumb-scripts"
+    ],
+    "steps": [
+      "push",
+      "cpi-pages",
+      "digest",
+      "commit",
+      "open",
+      "plan",
+      "plan-review",
+      "setup",
+      "main-update",
+      "update",
+      "baseline",
+      "log-pages",
+      "decision-pages",
+      "docs-review",
+      "script-log",
+      "dumb-commit",
+      "dumb-checks",
+      "release-split",
+      "package-test",
+      "closing-review"
+    ],
+    "stepsAgain": [],
+    "lastEvent": "d1fe8eca-9d1f-4b46-a861-9612203becbf",
+    "summary": "The end of builder-copy-merge: its push, its two digests compared and committed, its close, the release, fired off and not waited for, and the refresher. A grooming in which the human took away the approval for a review's deferred points, then the clear, done by the human after asking for it. A second grooming, where the human's corrections turned a small line on commit.js into dumb-scripts: every script logs and decides nothing. The refresher's run done again, its first report lost with the clear. The plan made with the human: the protocol choosing the log pair, backlog management's pair tracked, a release in three steps, local deciding nothing. Plan-review in three rounds and a last check, a proposal marked as the human's stopped on the way; the pages in two items, then read as a whole; four code items, each by a fresh implementer and a fresh reviewer, the last failed once after its sign-off, on the task leader's own fix. The closing review signed off; no package, so no push. The digest begun. Two automatic compactions, in log-pages and in release-split, nothing found lost over either."
+  }
+}

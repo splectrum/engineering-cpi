@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "17fe4b17-9019-4139-ba1c-73943b15a803/question/1",
+  "offset": 1801000000000,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "question",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "17fe4b17-9019-4139-ba1c-73943b15a803",
+    "timestamp": "2027-01-02T06:53:24.647Z",
+    "task": "builder-copy-merge",
+    "step": "push",
+    "concerns": "engineering-cpi/docs/execution/steps.md#An item done/Its non-blocking points",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "Asked whether the closing review's two last points, a bare `/` said nowhere and a test of it in base-engineering-cpi, stay on the backlog for the grooming. Asked after the lines were already written, the question the digest under way had missed. Answered at once."
+  }
+}

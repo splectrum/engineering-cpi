@@ -1,0 +1,24 @@
+{
+  "topic": "/finding",
+  "key": "99dfe511-05ae-4709-93ba-00fd118e2f13/slip/1",
+  "offset": 1801000000038,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "slip",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "99dfe511-05ae-4709-93ba-00fd118e2f13",
+    "timestamp": "2027-01-02T08:39:30.945Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/plan-reviewer.md#Role rules/Blocking or not",
+    "written": true,
+    "by": [
+      "fresh-agent"
+    ],
+    "what": "The plan reviewer's `signed-off` appended by the task leader, `by` `reviewer`, and likewise log-pages', decision-pages' and docs-review's and each round's note, where the three profiles have it \"appended by itself\". The briefs' \"Change no file\" was read as the log too: \"I changed no file, so my `signed-off` is not in the log\". No exception was taken from Settled. The code items' reviewers, briefed to, logged their own. No one reacted to it; the later briefs named the log and resolved it."
+  }
+}

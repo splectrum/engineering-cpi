@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "8a9d898c-2512-4951-9b90-f4484b01d7cd/decision/1",
+  "offset": 1801000000017,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "decision",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "8a9d898c-2512-4951-9b90-f4484b01d7cd",
+    "timestamp": "2027-01-02T07:52:00.673Z",
+    "task": null,
+    "step": null,
+    "concerns": null,
+    "written": false,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "Three points settled with the yes: the stops on what cannot continue stay, local has no decision power to start with, every log line carries its time. Settled points of the plan."
+  }
+}

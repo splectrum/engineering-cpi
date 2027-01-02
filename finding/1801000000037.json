@@ -1,0 +1,25 @@
+{
+  "topic": "/finding",
+  "key": "e65a0836-57f9-4307-a5b1-16b625896808/correction/1",
+  "offset": 1801000000037,
+  "timestamp": "2027-01-02T11:10:00.000Z",
+  "headers": {
+    "valueType": "dev-env/digests/finding"
+  },
+  "value": {
+    "kind": "correction",
+    "session": "session_01WxkeD4VhA7PhjzD7frzXQ5",
+    "segment": 54,
+    "event": "e65a0836-57f9-4307-a5b1-16b625896808",
+    "timestamp": "2027-01-02T08:38:58.546Z",
+    "task": "dumb-scripts",
+    "step": "plan-review",
+    "concerns": "engineering-cpi/agents/task-leader.md#Owned rules/Design/Single concern",
+    "written": true,
+    "by": [
+      "task-leader",
+      "fresh-agent"
+    ],
+    "what": "The cause of session.log's gap had been traced and written into the plan: \"the 'why is there no entry between two dates' is not a concern of the session date\". The pulled-in line itself had asked why. Out of the plan, reviewed again. Resolved."
+  }
+}
