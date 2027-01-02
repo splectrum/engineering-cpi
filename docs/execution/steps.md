@@ -359,7 +359,7 @@ best; the happy path expected, and recovered when it did not hold.
   follows, no evaluation and no route needed.
 - **The collaborator, by exception**: when the task leader cannot resolve
   it, or the action is irreversible, outward-facing or changes what was
-  agreed (`base-docs-hdlc`, "Autonomy").
+  agreed (`agents/README.md`, "Always discussed").
 - **Picked up after**: by the reviews; what they miss, by the digest.
 - **On local**: local logs it, commits and pushes the layer, which hands
   it to cloud, and stops; the task leader resolves it, and a "For local:"

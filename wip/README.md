@@ -2,7 +2,7 @@
 
 ## Waiting
 
-The planning list's pending actions on `main`, in order, each with the collaborator's go-ahead where irreversible (`base-docs-hdlc`, "Autonomy"); an entry added and removed here directly, committed on `main` as a task's block is (`docs/planning/cycle.md`).
+The planning list's pending actions on `main`, in order, each with the collaborator's go-ahead where irreversible (`agents/README.md`, "Always discussed"); an entry added and removed here directly, committed on `main` as a task's block is (`docs/planning/cycle.md`).
 
 ## In progress
 

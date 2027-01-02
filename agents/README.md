@@ -16,8 +16,10 @@ to this folder; some also run on API credits, by local
   steps are the collaborator's (`docs/execution/steps.md`, "The
   directives"); beside them, a failure the task leader brings by
   exception (`docs/execution/steps.md`, "A failure"), the issues raised,
-  at the grooming (`docs/planning/cycle.md`), and what is always discussed (`base-docs-hdlc`,
-  "Autonomy").
+  at the grooming (`docs/planning/cycle.md`), and what is always discussed.
+- **Always discussed**: anything touching meaning, the philosophy or a
+  settled commitment; a change to the principles or the working
+  practices; anything irreversible or outward-facing.
 
 ## The profiles
 
