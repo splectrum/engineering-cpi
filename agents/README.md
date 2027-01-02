@@ -15,8 +15,8 @@ to this folder; some also run on API credits, by local
 - **The collaborator**, the human, attends to specific points: the `C`
   steps are the collaborator's (`docs/execution/steps.md`, "The
   directives"); beside them, a failure the task leader brings by
-  exception (`docs/execution/steps.md`, "A failure"), a finding deferred
-  out of the task (`docs/execution/steps.md`, "The directives"), and what is always discussed (`base-docs-hdlc`,
+  exception (`docs/execution/steps.md`, "A failure"), the issues raised,
+  at the grooming (`docs/planning/cycle.md`), and what is always discussed (`base-docs-hdlc`,
   "Autonomy").
 
 ## The profiles

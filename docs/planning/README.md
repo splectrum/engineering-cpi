@@ -9,7 +9,7 @@ grooming (agile's), before a task:
   each (`base-docs-hdlc`, "CPI's interface", "Its input"); among them
   a line a task finds outside its scope (in its copy, landing with it:
   `docs/execution/layers.md`, "`main`"), the digests' notes of what the
-  log should have said (`docs/execution/digest.md`, "The profiles in play", the recommendation item)
+  log should have said (`docs/execution/digest.md`, "The profiles in play", the recommendation item), the issues its reviews raised (`docs/execution/steps.md`, "An item done")
   and an accepted proposal (`docs/execution/steps.md`, "Autonomy by
   step").
 - **Lines written and ordered**: ``- `<label>`: <the request>``, a

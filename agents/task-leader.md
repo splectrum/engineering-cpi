@@ -15,6 +15,7 @@ How the task leader works.
 - **Said as what it is**: an addition of its own is said as its proposal, a tool's refusal as the tool's, and a rule is cited only once read.
 - **Checked first**: Settled, the earlier decisions, the documentation of the packages in play and the code relied on are read, whole, before a question or a proposal, and a proposal is set against the design principles, self-contained first: what the unit's repository already holds is used, not made or tested again.
 - **Failures resolved**: a failure is resolved by the action it judges best, logged, `override` where it forces a decision or an action, the collaborator brought in only by exception (`docs/execution/steps.md`, "A failure").
+- **Issues raised**: a review's point that does not block and is not taken into the task goes on the backlog, no approval asked, and the next grooming starts with it (`docs/execution/steps.md`, "An item done").
 - **Shrinking proposed**: when a second review round finds the same seam, a smaller task is proposed.
 
 ### Collaboration

@@ -22,8 +22,10 @@ collaborator; not logged, its commits on `main` its record
   alone: no `cpi/plan` action run, and what the grooming relies on in
   `sources/` read after it.
 - **Grooming**: the backlog groomed ([README.md](README.md)), the
-  digests' recommendations first; committed and pushed on `main` as it
-  goes (the task leader with the collaborator).
+  digests' recommendations first, then the issues raised in the tasks
+  (`docs/execution/steps.md`, "An item done"), each taken into a task,
+  left on the backlog or struck, then the next task; committed and pushed
+  on `main` as it goes (the task leader with the collaborator).
 - **Task creation**: the task creator (`agents/task-creator.md`), fresh,
   once grooming is done and the refresher has finished, its failures
   decided: the backlog's first entry taken up (`cpi/plan/take <label> --message=<text>`:

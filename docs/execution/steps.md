@@ -59,8 +59,7 @@ plan-review with the plan.
   several together.
 - **`A`, autonomous**: run by the task leader, which takes the action it
   judges best, a failure's among them ("A failure"); stopped only for the
-  collaborator's exception there, and for a finding within the task's
-  scope deferred to the backlog.
+  collaborator's exception there.
 - **`N/A`**, the task's copy only: skipped, said so.
 
 The template's directives are defaults, a task's marking its own: how
@@ -352,8 +351,11 @@ line ("The log"), once every blocking point is closed.
 
 - **Its non-blocking points**: named in the sign-off's note, closed by
   the task leader before closing-review, closing-review's own before
-  digest, fixed or a known issue, deferred to the backlog only on the
-  collaborator's decision.
+  digest: fixed, a known issue, or an issue raised.
+- **An issue raised**: a point the task leader does not take into the
+  task, a line on the backlog naming the task and the review that raised
+  it, no approval asked: the next grooming starts with it
+  (`docs/planning/cycle.md`, "Before a task"). A blocking point is never one.
 
 ## Plan resets
 
@@ -369,8 +371,8 @@ where they stand, each logged again, or a route, added when it wants one.
   packages or an additional repository), it is made, reviewed and signed
   off on its item's line, then package-test again where code changed, then
   closing-review.
-- **A finding within the task's scope, at any review**, taken in;
-  deferred to the backlog only on the collaborator's decision.
+- **A finding within the task's scope, at any review**, taken in,
+  or, not blocking, an issue raised ("An item done").
 - **A new item**: added to `plan.md`, the next number, and to the list, a
   route.
 - **A route**: lines added directly after the position, or after a
