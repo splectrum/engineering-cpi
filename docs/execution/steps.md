@@ -312,7 +312,8 @@ line ("The log"), once every blocking point is closed.
 
 - **Its non-blocking points**: named in the sign-off's note, closed by
   the task leader before closing-review, closing-review's own before
-  digest: fixed, a known issue, or an issue raised.
+  digest: fixed, a known issue, an issue raised, or declined, why in a
+  note. A blocking point is never declined.
 - **An issue raised**: a point the task leader does not take into the
   task, a line on the backlog naming the task and the review that raised
   it, no approval asked: the next grooming starts with it
