@@ -12,7 +12,15 @@
 //   git(...args) -> run('git', args)
 //   fail(why): the script stopped, the reason on stderr, exit 1: the work
 //     cannot be done
-//   inLayer(): stops unless run from a task layer's root
+//   refuse(why): the script refused, its usage or where it is run from, the
+//     reason on stderr, exit 2
+//   because(why): why a script exits not ok, where it says it itself
+//   atEnd(fn): fn(code, why) as the script ends, its exit code and what fail,
+//     refuse or because gave; a throw nothing caught too, which Bare ends
+//     with no exit event, code 134: said as Bare says it, its message the
+//     why, then ended as Bare ends it
+//   temp() -> a temporary folder of the script's, removed as it ends
+//   inLayer(): refuses unless run from a task layer's root
 import process from 'bare-process'
 import { spawnSync } from 'bare-subprocess'
 import { mkdtempSync, openSync, closeSync, readFileSync, rmSync } from 'bare-fs'
@@ -38,10 +46,40 @@ export function run (cmd, args, opts = {}) {
 
 export const git = (...args) => run('git', args)
 
-export function fail (why) { console.error(why); process.exit(1) }
+let why = null
+export function because (said) { why = said }
+function stop (said, code) { because(said); console.error(said); process.exit(code) }
+export const fail = said => stop(said, 1)
+export const refuse = said => stop(said, 2)
+
+const ends = []
+const ABORTED = 134
+export function atEnd (fn) {
+  ends.push(fn)
+  if (ends.length > 1) return
+  const end = code => { for (const f of ends) f(code, why) }
+  const thrown = how => err => {
+    console.error(`${how} ${err?.stack ?? err}`)
+    because(err?.message ?? String(err))
+    end(ABORTED)
+    process.abort()
+  }
+  process.on('exit', end)
+  process.on('uncaughtException', thrown('Uncaught'))
+  process.on('unhandledRejection', thrown('Uncaught (in promise)'))
+}
+
+const folders = []
+export function temp () {
+  // catch: a folder that cannot be removed: left, the script ending as it was
+  if (!folders.length) atEnd(() => { for (const d of folders) try { rmSync(d, { recursive: true, force: true }) } catch {} })
+  const dir = mkdtempSync(`${process.env.TMPDIR || '/tmp'}/cpi-temp-`)
+  folders.push(dir)
+  return dir
+}
 
 export function inLayer () {
   const branch = String(read('git', ['symbolic-ref', '--short', 'HEAD']).stdout).trim()
   const steps = spawnSync('test', ['-f', 'steps.md']).status === 0
-  if (!branch.startsWith('task/') || !steps) { console.error('not a task layer\'s root'); process.exit(2) }
+  if (!branch.startsWith('task/') || !steps) refuse('not a task layer\'s root')
 }

@@ -30,7 +30,7 @@
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, fail } from './run.js'
+import { run, read, fail, refuse } from './run.js'
 import { cpi } from './sources.js'
 
 export function isLocal () {
@@ -39,10 +39,7 @@ export function isLocal () {
 }
 
 export function root () {
-  if (!isLocal()) {
-    console.error(`${cpi}: not at <root>/splectrum/engineering-cpi, local's tree of copies; local only`)
-    process.exit(2)
-  }
+  if (!isLocal()) refuse(`${cpi}: not at <root>/splectrum/engineering-cpi, local's tree of copies; local only`)
   return realpathSync(`${cpi}/../..`)
 }
 

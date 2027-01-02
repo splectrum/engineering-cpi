@@ -8,7 +8,7 @@
 // planning, sources.sh --refresh; an install; both through haicc sources
 // download). sources/ is never brought up to date here (the
 // planning list's), no earlier release read.
-//   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run]
+//   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] [--step=<label>]
 //     from a release's layer's root: a package released, its build tested in
 //     workspace/build/ (its integrate.js run just before: the
 //     build its own); a release's packages each so, in its list's order. Its main
@@ -24,7 +24,7 @@
 //     (base-linux-haicc): its release r-<commit, 7>, its asset
 //     haicc-install.sh at the signed-off commit, latest (the install
 //     fetches it from there).
-//   bare <cpi>/scripts/publish.js <org> --split [--dry-run]
+//   bare <cpi>/scripts/publish.js <org> --split [--dry-run] [--step=<label>]
 //     from anywhere, once (the move from the organisation's release): each
 //     package of sources/release/<org>/manifest.json (as downloaded from
 //     that release, its bundles and addons there) that sources.json lists
@@ -44,20 +44,23 @@
 import process from 'bare-process'
 import { writeFileSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, inLayer, fail } from './lib/run.js'
+import { run, read, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { cpi, sources, readJson, entriesOf } from './lib/sources.js'
 import { listedPackages } from './lib/packages.js'
 import { copyOf } from './lib/repos.js'
 import { builtOf } from './lib/prerelease.js'
 
-const USAGE = 'bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] | <org> --split [--dry-run]'
-const args = process.argv.slice(2)
+const USAGE = 'bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] [--step=<label>] | <org> --split [--dry-run] [--step=<label>]'
+const { args, started } = logRun('cpi/task/publish')
 const given = args.filter(a => !a.startsWith('--'))
 const dry = args.includes('--dry-run')
 const split = args.includes('--split')
 const arg = given[0]
 if (given.length !== 1 || args.some(a => a.startsWith('--') && !['--dry-run', '--split'].includes(a)) ||
-  !(split ? /^[a-z0-9-]+$/.test(arg) : /^haiccing\/[a-z0-9-]+$/.test(arg))) { console.error(USAGE); process.exit(2) }
+  !(split ? /^[a-z0-9-]+$/.test(arg) : /^haiccing\/[a-z0-9-]+$/.test(arg))) refuse(USAGE)
+if (!split) inLayer()
+started()
 const [org] = arg.split('/')
 const gh = (...a) => run('gh', a)
 const has = (...a) => spawnSync('gh', a, { stdio: ['ignore', 'ignore', 'ignore'] }).status === 0
@@ -76,16 +79,14 @@ function assetsOf (name, tag) {
 function ownRelease (name, entry, from, notes, add = null) {
   const pkg = name.split('/')[1]
   const tag = `r-${entry.commit.slice(0, 7)}`
-  const tmp = run('mktemp', ['-d'])
-  try {
-    run('mkdir', ['-p', `${tmp}/x/addons`])
-    run('cp', [`${from}/${entry.file}`, `${tmp}/${pkg}.bundle`])
-    for (const a of entry.addons) run('cp', [`${from}/addons/${a}`, `${tmp}/x/addons/${a}`])
-    run('tar', ['-cf', `${tmp}/addons.tar`, '-C', `${tmp}/x`, 'addons'])
-    writeFileSync(`${tmp}/${pkg}.json`, JSON.stringify(entry, null, 2) + '\n')
-    if (add) { gh('release', 'upload', tag, '-R', name, ...add.map(a => `${tmp}/${a}`)); return }
-    gh('release', 'create', tag, '-R', name, '--target', entry.commit, '--latest', '--title', tag, '--notes', notes, `${tmp}/${pkg}.bundle`, `${tmp}/${pkg}.json`, `${tmp}/addons.tar`)
-  } finally { run('rm', ['-rf', tmp]) }
+  const tmp = temp()
+  run('mkdir', ['-p', `${tmp}/x/addons`])
+  run('cp', [`${from}/${entry.file}`, `${tmp}/${pkg}.bundle`])
+  for (const a of entry.addons) run('cp', [`${from}/addons/${a}`, `${tmp}/x/addons/${a}`])
+  run('tar', ['-cf', `${tmp}/addons.tar`, '-C', `${tmp}/x`, 'addons'])
+  writeFileSync(`${tmp}/${pkg}.json`, JSON.stringify(entry, null, 2) + '\n')
+  if (add) { gh('release', 'upload', tag, '-R', name, ...add.map(a => `${tmp}/${a}`)); return }
+  gh('release', 'create', tag, '-R', name, '--target', entry.commit, '--latest', '--title', tag, '--notes', notes, `${tmp}/${pkg}.bundle`, `${tmp}/${pkg}.json`, `${tmp}/addons.tar`)
 }
 
 // --split: each package of the organisation's release as downloaded, into
@@ -115,7 +116,6 @@ if (split) {
   process.exit(0)
 }
 
-inLayer()
 const name = arg
 const ws = `${process.cwd()}/workspace/${name}`
 const build = `${process.cwd()}/workspace/build`
@@ -133,10 +133,9 @@ if (!existsSync(`${ws}/modules`)) {
   if (!existsSync(`${ws}/haicc-install.sh`)) fail(`${arg}: no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer`)
   const plan = { package: name, commit, dry, installer: true, own: { repo: name, tag, assets: ['haicc-install.sh'], there } }
   if (!dry && !there) {
-    const tmp = run('mktemp', ['-d'])
+    const tmp = temp()
     run('sh', ['-c', `git -C "${main}" show ${commit}:haicc-install.sh > "${tmp}/haicc-install.sh"`])
     gh('release', 'create', tag, '-R', name, '--target', commit, '--latest', '--title', tag, '--notes', `${name} at ${commit}`, `${tmp}/haicc-install.sh`)
-    run('rm', ['-rf', tmp])
   }
   console.log(JSON.stringify({ ...plan, done: !dry || there }))
   process.exit(0)

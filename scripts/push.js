@@ -55,27 +55,28 @@
 // each copy then back to origin/main (with no commit on GitHub, empty again).
 // Its answer a JSON line: also, modules and, where its folders changed,
 // base, each { repo, commit, already }.
-//   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]
-//   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]
-import process from 'bare-process'
+//   bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run] [--step=<label>]
+//   bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run] [--step=<label>]
 import { openSync, closeSync, writeFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, git, inLayer, fail } from './lib/run.js'
+import { run, read, git, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { writeSignoff } from './lib/signoff.js'
 import { builder } from './lib/sources.js'
 import { bases, additional, carried } from './lib/layer.js'
 import { changesAgainst, codeAgainst, baseRepo, carriesCode, codeAllowed } from './lib/info.js'
 import { root, copyOf, pushCopy, resetCopy, mainOf, writeTree, EMPTY_TREE } from './lib/repos.js'
 
-const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run]'
-const args = process.argv.slice(2)
+const USAGE = 'bare <cpi>/scripts/push.js <org>/<package> <signed-off commit> [--dry-run] [--step=<label>]\n  bare <cpi>/scripts/push.js --also-only <signed-off commit> [--dry-run] [--step=<label>]'
+const { args, started } = logRun('cpi/task/push')
 const dry = args.includes('--dry-run')
 const alsoOnly = args.includes('--also-only')
 const given = args.filter(a => !a.startsWith('--'))
 const [name, signed] = alsoOnly ? [null, given[0]] : given
-if (given.length !== (alsoOnly ? 1 : 2) || !signed || (name !== null && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) || args.some(a => a.startsWith('--') && !['--dry-run', '--also-only'].includes(a))) { console.error(USAGE); process.exit(2) }
+if (given.length !== (alsoOnly ? 1 : 2) || !signed || (name !== null && !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) || args.some(a => a.startsWith('--') && !['--dry-run', '--also-only'].includes(a))) refuse(USAGE)
 inLayer()
 root() // local only: stopped here, before anything is fetched
+started()
 const dir = name && `workspace/${name}`
 const label = git('symbolic-ref', '--short', 'HEAD').slice('task/'.length)
 const base = bases()
@@ -83,14 +84,14 @@ const pkgBase = name && base[name]
 if (name && !pkgBase) fail(`${name}: no base in workspace/bases.json`)
 const signedFull = git('rev-parse', `${signed}^{commit}`)
 const between = (a, b) => spawnSync('git', ['merge-base', '--is-ancestor', a, b]).status === 0
-if (!between(signedFull, 'HEAD')) { console.error(`${signed}: not in the layer's history`); process.exit(2) }
+if (!between(signedFull, 'HEAD')) refuse(`${signed}: not in the layer's history`)
 const date = git('log', '-1', '--format=%cs', signedFull)
 const FROM = `${label}: from engineering-cpi task/${label} at `
 const INFO_FROM = `${label}: info, from engineering-cpi task/${label} at `
 const msg = `${FROM}${signedFull}`
 const FOLDERS_FROM = `${label}: base folders of ${name}, from engineering-cpi task/${label} at `
 const SIGNOFF = `${label}: signoff.package, `
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 const slug = r => r.replace('/', '-')
 const moved = (r, main, next = `the copy brought up to date first: rebase.js ${r}`) => fail(`${r}: its main ${main} moved on from its base ${base[r]}; ${next}`)
 
@@ -306,5 +307,4 @@ else {
 }
 // A dry run: each copy back to origin/main, nothing left of it.
 if (dry) for (const at of touched) resetCopy(at)
-run('rm', ['-rf', tmp])
 console.log(JSON.stringify(out))

@@ -34,21 +34,24 @@
 // said, exit 1 (its usage 2).
 // Run from the layer's root. Its answer a JSON line on stdout, { closes,
 // committed, head }, closes the labels closed (or null).
-//   bare <cpi>/scripts/commit.js ["<note>"]
-import process from 'bare-process'
+// Its started entry goes with what it commits; an answered one only when it
+// stops, so the layer is clean after it (docs/execution/layers.md, "The logs").
+//   bare <cpi>/scripts/commit.js ["<note>"] [--step=<label>]
 import { existsSync, readFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { git, inLayer, fail } from './lib/run.js'
+import { git, inLayer, fail, refuse } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { LIST, LOG } from './lib/layer.js'
 import { engineering } from './lib/sources.js'
 
 const { readList, readLog, append, walk, closing, closedBy, isCommit, named, report, parseToolLog, TOOL_LOG } = await import(`${engineering}/index.js`)
 
-const USAGE = 'bare <cpi>/scripts/commit.js ["<note>"]'
-const args = process.argv.slice(2)
+const USAGE = 'bare <cpi>/scripts/commit.js ["<note>"] [--step=<label>]'
+const { args, started } = logRun('cpi/task/commit', { okSaid: false })
 const given = args[0] === undefined ? null : args[0].trim()
-if (args.length > 1 || given === '' || args.some(a => a.startsWith('--'))) { console.error(USAGE); process.exit(2) }
+if (args.length > 1 || given === '' || args.some(a => a.startsWith('--'))) refuse(USAGE)
 inLayer()
+started()
 
 let list, events, w
 try {

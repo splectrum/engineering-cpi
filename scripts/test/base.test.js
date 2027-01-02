@@ -36,10 +36,10 @@
 // Exit 0 passed, 1 not, each failure a line.
 //   bare test/base.test.js   (from scripts/; CPI_MODULE: test/cpi.js)
 import process from 'bare-process'
-import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync } from 'bare-fs'
+import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { codeAgainst, changesAgainst, additionalCode, ownThirdParty, carriesCode, codeAllowed, CPI, BUILDER } from '../lib/info.js'
-import { scratchCpi, moduleOf } from './cpi.js'
+import { scratchCpi, moduleOf, LOGGING } from './cpi.js'
 
 const { append } = await moduleOf()
 
@@ -280,7 +280,7 @@ try {
   append(`${layer}/steps.jsonl`, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up' })
   r = bare(layer, 'commit.js')
   if (r.status !== 0) fail(`commit.js, the route's commit: exit ${r.status}, ${r.err}`)
-  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], true, '', ['Step push, evaluate push: a rerun, the copy brought up', 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
+  else eq('push failed, committed with the copy brought up', [r.json.closes, r.json.committed, git(layer, 'status', '--porcelain'), git(layer, 'show', '--format=%s', '--name-only', 'HEAD').split('\n').filter(Boolean)], [['push', 'evaluate push'], true, '', ['Step push, evaluate push: a rerun, the copy brought up', ...(existsSync(LOGGING) ? ['detail.jsonl', 'headline.jsonl'] : []), 'steps.jsonl', 'steps.md', `${sub}/README.md`, `${sub}/docs/other.md`, 'workspace/bases.json']])
   const routed = git(layer, 'rev-parse', 'HEAD')
   r = bare(layer, 'push.js', '--also-only', routed, '--dry-run')
   if (r.status !== 0) fail(`push.js after rebase.js: exit ${r.status}, ${r.err}`)

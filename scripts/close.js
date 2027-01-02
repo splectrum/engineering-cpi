@@ -7,13 +7,15 @@
 // in sources/code/: lib/sources.js, engineering), as commit.js reads it.
 //   bare <cpi>/scripts/close.js <label>
 import process from 'bare-process'
-import { git, fail } from './lib/run.js'
+import { git, fail, refuse } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { engineering } from './lib/sources.js'
 
 const { LABEL } = await import(`${engineering}/index.js`)
 
-const label = process.argv[2]
-if (!label || !LABEL.test(label)) { console.error('bare <cpi>/scripts/close.js <label>'); process.exit(2) }
+const { args: [label], started } = logRun('cpi/plan/close')
+if (!label || !LABEL.test(label)) refuse('bare <cpi>/scripts/close.js <label>')
+started()
 const branch = `task/${label}`
 const head = git('ls-remote', '--heads', 'origin', branch).split(/\s/)[0]
 if (!head) { console.log(JSON.stringify({ branch, deleted: false, why: 'not there' })); process.exit(0) }

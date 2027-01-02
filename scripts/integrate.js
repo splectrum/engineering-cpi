@@ -48,10 +48,11 @@
 // no pre-release, no report; its workspace compared as is; done already by
 // its sign-off alone.
 // haiccing's packages only.
-//   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]
+//   bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run] [--step=<label>]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
-import { run, read, inLayer, fail } from './lib/run.js'
+import { run, read, inLayer, fail, refuse, because, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { sources, readJson } from './lib/sources.js'
 import { pushSignoff } from './lib/signoff.js'
 import { copyOf, writeTree } from './lib/repos.js'
@@ -60,10 +61,12 @@ import { carried } from './lib/layer.js'
 import { listOf, packagesHere } from './lib/packages.js'
 import { differing, same } from './lib/modules.js'
 
-const name = process.argv.slice(2).find(a => !a.startsWith('--'))
-const dry = process.argv.includes('--dry-run')
-if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run]'); process.exit(2) }
+const { args, started } = logRun('cpi/task/integrate')
+const name = args.find(a => !a.startsWith('--'))
+const dry = args.includes('--dry-run')
+if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) refuse('bare <cpi>/scripts/integrate.js <org>/<package> [--dry-run] [--step=<label>]')
 inLayer()
+started()
 const org = name.split('/')[0]
 const code = `${sources}/code`
 const work = `${process.cwd()}/workspace`
@@ -106,14 +109,13 @@ if (bundled) {
 
 // The workspace package, as pre-released, against the signed-off commit
 const ws = `${work}/${name}`
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 const signed = `${tmp}/signed`
 writeTree(main, commit, signed)
 const diffs = differing(signed, ws)
   .filter(f => f !== 'package.json' && !f.split('/').includes('test-reports'))
 const plain = f => { const j = readJson(f); delete j.signoff; return JSON.stringify(j) }
 if (plain(`${signed}/package.json`) !== plain(`${ws}/package.json`)) diffs.push('package.json (beyond signoff)')
-run('rm', ['-rf', tmp])
 if (diffs.length) fail(`${name}: the workspace differs from its signed-off commit ${commit}: ${diffs.join('; ')}`)
 
 // The carried modules moved on since: said, not built in
@@ -130,7 +132,11 @@ for (const a of affected) {
 }
 const failed = results.filter(r => r.ran && !r.ok)
 const none = results.filter(r => !r.ran).map(r => r.package)
-if (failed.length) { console.log(JSON.stringify({ package: name, commit, results, ok: false })); process.exit(1) }
+if (failed.length) {
+  because(`${name}: deployed tests failed: ${failed.map(r => `${r.package}: ${r.last}`).join('; ')}`)
+  console.log(JSON.stringify({ package: name, commit, results, ok: false }))
+  process.exit(1)
+}
 
 // The release sign-off, the full report with it
 const label = run('git', ['symbolic-ref', '--short', 'HEAD']).slice('task/'.length)

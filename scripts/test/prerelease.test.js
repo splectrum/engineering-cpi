@@ -258,7 +258,8 @@ Bare.exit(1)
     write(A, { 'test-reports/full/full.json': LAST, 'test-reports/full/full.md': 'passed\n' })
     write(work, { 'build/reports/haiccing/base-a/test-reports/changed/changed.json': JSON.stringify({ ok: true, content: 'built', units: [], last: true }) })
     write(work, { 'build/haiccing/manifest.json': JSON.stringify({ packages: { 'haiccing/base-a': { content: 'built' } } }) })
-    const r = spawnSync(process.execPath, [pre, 'haiccing/base-a', ...changed], { cwd: layer, env, stdio: ['ignore', 'pipe', 'pipe'] })
+    // TMPDIR the test's own: the killed one leaves its folder there
+    const r = spawnSync(process.execPath, [pre, 'haiccing/base-a', ...changed], { cwd: layer, env: { ...env, TMPDIR: root }, stdio: ['ignore', 'pipe', 'pipe'] })
     const out = String(r.stdout).trim()
     return { status: r.status, json: out ? JSON.parse(out) : null, err: String(r.stderr).trim(), asked: read(asked).split('\n').filter(Boolean).map(l => JSON.parse(l)) }
   }

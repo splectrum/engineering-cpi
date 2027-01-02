@@ -15,17 +15,20 @@
 // commit line, commit.js).
 // push.js names it when it finds a main moved on. Run from the layer's
 // root.
-//   bare <cpi>/scripts/rebase.js <org>/<name>
+//   bare <cpi>/scripts/rebase.js <org>/<name> [--step=<label>]
 import process from 'bare-process'
 import { existsSync, openSync, closeSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, git, inLayer, fail } from './lib/run.js'
+import { run, git, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { bases, setBase, packages, carried, ALSO } from './lib/layer.js'
 import { baseRepo, additionalCode } from './lib/info.js'
 
-const name = process.argv[2]
-if (!name || process.argv.length !== 3 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/rebase.js <org>/<name>'); process.exit(2) }
+const { args, started } = logRun('cpi/task/rebase')
+const [name] = args
+if (!name || args.length !== 1 || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name)) refuse('bare <cpi>/scripts/rebase.js <org>/<name> [--step=<label>]')
 inLayer()
+started()
 const also = existsSync(`${ALSO}/${name}`)
 // Its copies: a module's, one in each package carrying it (never the
 // root's, workspace/pear-full-square/, the pre-release's); else the
@@ -44,7 +47,7 @@ const main = git('-C', at, 'rev-parse', 'FETCH_HEAD')
 if (main === base) { console.log(JSON.stringify({ repo: name, base, moved: false })); process.exit(0) }
 
 // main's diff from the base, applied to each copy; each checked first.
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 const patch = `${tmp}/base.patch`
 // Written straight to its file, never read through a pipe (lib/run.js).
 const fd = openSync(patch, 'w')
@@ -52,16 +55,15 @@ let d
 try {
   d = spawnSync('git', ['-C', at, 'diff', '--binary', '--no-color', '--no-ext-diff', '--no-textconv', '--src-prefix=a/', '--dst-prefix=b/', base, main, '--', '.', ':(exclude)modules/node_modules'], { stdio: ['ignore', fd, 'pipe'] })
 } finally { closeSync(fd) }
-if (d.status !== 0) { run('rm', ['-rf', tmp]); fail(`${name}: main's diff from its base: ${String(d.stderr).trim()}`) }
+if (d.status !== 0) fail(`${name}: main's diff from its base: ${String(d.stderr).trim()}`)
 const files = git('-C', at, 'diff', '--name-only', base, main, '--', '.', ':(exclude)modules/node_modules').split('\n').filter(Boolean)
 if (files.length) {
   for (const sub of subs) {
     const check = spawnSync('git', ['apply', '--check', '-p1', `--directory=${sub}`, patch], { stdio: ['ignore', 'pipe', 'pipe'] })
-    if (check.status !== 0) { run('rm', ['-rf', tmp]); fail(`${name}: main's change since its base conflicts with the copy; nothing written, ${sub}:\n${String(check.stderr).trim()}`) }
+    if (check.status !== 0) fail(`${name}: main's change since its base conflicts with the copy; nothing written, ${sub}:\n${String(check.stderr).trim()}`)
   }
   for (const sub of subs) run('git', ['apply', '-p1', `--directory=${sub}`, patch])
 }
-run('rm', ['-rf', tmp])
 setBase(name, main)
 
 // The info check again, against the new base.

@@ -39,7 +39,8 @@
 // format, null, the run not refused; a refusal of its own (no such bundle),
 // the step under way; cpi/task/next's null, its events on stderr the target
 // dotted (cpi.task.next.said); outside a layer, CPI_MODULE unset,
-// sources/code/'s module enough, no log file written; cpi/plan/sources-list's
+// sources/code/'s module enough, its entries in the scratch CPI's
+// backlog/; cpi/plan/sources-list's
 // camelCase on stderr (cpi.plan.sourcesList.answered); the answered entry its
 // ms, the run's own time, and on stderr at --log=warn and --log=error, the
 // other info entries not; no log.jsonl written anywhere. Its headline.jsonl
@@ -48,7 +49,8 @@
 // run's outcome, not ok, in the headline; a file that cannot be opened, the
 // run going on; no logging module, or one that does not load, the run going
 // on, neither file; each entry its own step, one not kept on stderr too;
-// outside a layer, neither.
+// outside a layer, both in backlog/. A started entry before each, none where
+// it refuses before the bundle is called.
 // lib/layer.js's carried(pkg, at) and additional(at), on a layer of their
 // own: the working tree's and a commit's, one result (folders only, a
 // linked folder none, names without a ., node_modules left out, sorted), a
@@ -59,9 +61,11 @@ import process from 'bare-process'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, mkdirSync, existsSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import Bundle from 'bare-bundle'
-import { scratchCpi, moduleOf, SCRIPTS, MODULE, LOGGING } from './cpi.js'
+import { scratchCpi, moduleOf, MODULE, LOGGING } from './cpi.js'
 
 const TOOL_LOG = 'headline.jsonl'
+// Where the logging module is there: a run's entries written.
+const logged = existsSync(LOGGING)
 const { append, readLog } = await moduleOf()
 
 const failures = []
@@ -225,10 +229,11 @@ try {
   eq('plan pushed', remote(), 'Step open, plan: the plan made')
   has('the report after plan', r.err, 'plan: a C line, no checkpoint with the collaborator')
   eq('the report not logged', count(), 3)
-  // Run again: nothing appended, nothing to commit; with a note, what is
-  // new committed, its message, nothing appended.
+  // Run again: nothing appended, its own started entry alone to commit; with
+  // a note, what is new committed, its message, nothing appended.
   r = ok('commit.js again', bare(cloud, 'commit.js'))
-  eq('again, nothing new', [r.json?.committed, count()], [false, 3])
+  eq('again, its own entry alone', [r.json?.committed, count(), git(cloud, 'show', '--format=', '--name-only', 'HEAD').split('\n').includes('steps.jsonl')], [logged, 3, !logged])
+  eq('the layer clean after it', git(cloud, 'status', '--porcelain'), '')
   writeFileSync(`${cloud}/notes.md`, 'another note\n')
   r = ok('commit.js again, a note', bare(cloud, 'commit.js', 'another'))
   eq('again with a note, committed, nothing appended', [r.json?.closes, r.json?.committed, count(), remote()], [null, true, 3, 'another'])
@@ -317,7 +322,7 @@ try {
   append(llog, { event: 'done', step: 'evaluate push', by: 'task-leader', outcome: 'route', note: 'a rerun, the copy brought up first' })
   r = ok('commit.js, the route\'s commit', bare(local, 'commit.js'))
   eq('push\'s failure committed', [...line(r, local), remote()], [['push', 'evaluate push'], 'commit', false, 'task-leader', 'Step push, evaluate push: a rerun, the copy brought up first'])
-  eq('the route\'s lines with it', git(local, 'show', '--format=', '--name-only', 'HEAD').split('\n'), ['steps.jsonl', 'steps.md'])
+  eq('the route\'s lines with it', git(local, 'show', '--format=', '--name-only', 'HEAD').split('\n'), [...(logged ? ['detail.jsonl', 'headline.jsonl'] : []), 'steps.jsonl', 'steps.md'])
   append(llog, { event: 'done', step: 'push', by: 'task-leader', note: 'pushed' })
   r = ok('commit.js after push again', bare(local, 'commit.js'))
   eq('push again committed, the handover', [r.json?.closes, remote()], [['push'], 'Step push: pushed'])
@@ -349,7 +354,6 @@ try {
   // log.jsonl; with it, its headlines. The files a run leaves in a folder,
   // each line parsed; null for a file not written.
   const linesOf = f => existsSync(f) ? readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)) : null
-  const logged = existsSync(LOGGING)
   // No log.jsonl in a folder a run was made from.
   const noLog = at => eq(`${at.slice(root.length)}: no log.jsonl`, existsSync(`${at}/log.jsonl`), false)
   // The events a run said on stderr.
@@ -369,7 +373,7 @@ try {
     seen = all.length
   }
   ok('action.js --step=baseline', bare(act, 'action.js', 't.bundle', 'a/b', '--step=baseline'))
-  steps('its headlines\' step', h => h.step, ['baseline', 'baseline'])
+  steps('its headlines\' step', h => [h.event, h.step], [['started', 'baseline'], ['said', 'baseline'], ['answered', 'baseline']])
   // the answered entry: the run's own time, its ms
   if (logged) {
     const answered = linesOf(`${act}/detail.jsonl`)?.at(-1)
@@ -380,10 +384,10 @@ try {
   for (const level of ['warn', 'error']) {
     r = ok(`action.js --log=${level}`, bare(act, 'action.js', 't.bundle', 'a/b', '--step=baseline', `--log=${level}`))
     eq(`--log=${level}, on stderr`, events(r), ['a.b.answered'])
-    steps(`--log=${level}, its headlines`, h => [h.event, h.level, h.step], [['said', 'info', 'baseline'], ['answered', 'info', 'baseline']])
+    steps(`--log=${level}, its headlines`, h => [h.event, h.level, h.step], [['started', 'info', 'baseline'], ['said', 'info', 'baseline'], ['answered', 'info', 'baseline']])
   }
   ok('action.js --step=\'evaluate push\'', bare(act, 'action.js', 't.bundle', 'a/b', '--step=evaluate push'))
-  steps('a label with its pointer, its step', h => h.step, ['evaluate push', 'evaluate push'])
+  steps('a label with its pointer, its step', h => h.step, ['evaluate push', 'evaluate push', 'evaluate push'])
   for (const step of ['9.2', 'Plan', '9.x']) {
     refused(`action.js --step=${step}`, bare(act, 'action.js', 't.bundle', 'a/b', `--step=${step}`), 2, 'not a step, <label>[ <pointer>]')
     steps(`--step=${step}, its refusal's step`, h => [h.event, h.step, h.outcome], [['answered', null, 'refused']])
@@ -391,12 +395,12 @@ try {
   // Without --step in a layer: run, never refused. No position yet (its log
   // empty): its step null.
   ok('action.js a/b without --step, no position yet', bare(act, 'action.js', 't.bundle', 'a/b'))
-  steps('no position yet, its step', h => h.step, [null, null])
+  steps('no position yet, its step', h => h.step, [null, null, null])
   // The step under way, from the walk: plan-review done, its sign-off
   // awaited.
   for (const step of ['open', 'plan', 'commit', 'plan-review']) append(`${act}/steps.jsonl`, { event: 'done', step, by: 'task-leader', note: step })
   ok('action.js a/b without --step', bare(act, 'action.js', 't.bundle', 'a/b'))
-  steps('the step under way, its step', h => h.step, ['plan-review', 'plan-review'])
+  steps('the step under way, its step', h => h.step, ['plan-review', 'plan-review', 'plan-review'])
   // A refusal of its own (no such bundle): the step under way.
   refused('action.js, no such bundle', bare(act, 'action.js', 'none.bundle', 'a/b'), 2, 'no such bundle')
   steps('a refusal, its step', h => [h.event, h.step], [['answered', 'plan-review']])
@@ -404,26 +408,30 @@ try {
   // refused.
   writeFileSync(`${act}/steps.md`, LIST.replace('- 2. [A cloud]', '- 2. [X cloud]'))
   ok('action.js, a list not of its format', bare(act, 'action.js', 't.bundle', 'a/b'))
-  steps('a list not of its format, its step', h => h.step, [null, null])
+  steps('a list not of its format, its step', h => h.step, [null, null, null])
   writeFileSync(`${act}/steps.md`, LIST)
   // cpi/task/next: null, whatever is under way; its events on stderr the
   // target dotted.
   r = ok('action.js cpi/task/next without --step', bare(act, 'action.js', 't.bundle', 'cpi/task/next'))
-  eq('cpi/task/next, on stderr', events(r), ['cpi.task.next.said', 'cpi.task.next.answered'])
-  steps('cpi/task/next, its headlines', h => [h.action, h.event, h.step], [['cpi/task/next', 'said', null], ['cpi/task/next', 'answered', null]])
+  eq('cpi/task/next, on stderr', events(r), ['cpi.task.next.started', 'cpi.task.next.said', 'cpi.task.next.answered'])
+  steps('cpi/task/next, its headlines', h => [h.action, h.event, h.step], [['cpi/task/next', 'started', null], ['cpi/task/next', 'said', null], ['cpi/task/next', 'answered', null]])
   // A two-word action's: each name in camelCase.
   r = ok('action.js cpi/plan/sources-list', bare(act, 'action.js', 't.bundle', 'cpi/plan/sources-list'))
-  eq('cpi/plan/sources-list, on stderr', events(r), ['cpi.plan.sourcesList.said', 'cpi.plan.sourcesList.answered'])
+  eq('cpi/plan/sources-list, on stderr', events(r), ['cpi.plan.sourcesList.started', 'cpi.plan.sourcesList.said', 'cpi.plan.sourcesList.answered'])
+  steps('cpi/plan/sources-list, none in the layer', h => h, [])
   noLog(act)
   // Outside a layer, CPI_MODULE unset: these scripts on sources/code/'s
-  // module, nothing new needed from it; run ok, no log file written.
+  // module, nothing new needed from it; run ok, its entries in the scratch
+  // CPI's backlog/, none where it is run from.
   const outside = `${root}/outside`
   mkdirSync(outside)
   writeFileSync(`${outside}/t.bundle`, b.toBuffer())
   const env = { ...process.env }
   delete env.CPI_MODULE
-  const o = spawnSync(process.execPath, [`${SCRIPTS}/action.js`, 't.bundle', 'a/b'], { cwd: outside, env, stdio: ['ignore', 'pipe', 'pipe'] })
+  const planned = linesOf(`${cpi}/backlog/${TOOL_LOG}`)?.length
+  const o = spawnSync(process.execPath, [`${cpi}/scripts/action.js`, 't.bundle', 'a/b'], { cwd: outside, env, stdio: ['ignore', 'pipe', 'pipe'] })
   eq('outside a layer, sources/code/\'s module', [o.status, String(o.stdout).trim(), ...['log', 'headline', 'detail'].map(f => existsSync(`${outside}/${f}.jsonl`))], [0, 'done', false, false, false])
+  if (logged) eq('outside a layer, its entries in backlog/', linesOf(`${cpi}/backlog/${TOOL_LOG}`).slice(planned).map(h => [h.action, h.event, h.step]), [['a/b', 'started', null], ['a/b', 'said', null], ['a/b', 'answered', null]])
 
   // Its log files: a layer a case, its bundle logging a debug entry and an
   // info one, its target x/fail answered not ok.
@@ -443,7 +451,7 @@ try {
   for (const module of ['none', 'throws']) {
     const without = place(`without-${module}`)
     const w = spawnSync(process.execPath, [`${cpi}/scripts/action.js`, 't.bundle', 'a/b'], { cwd: without, env: { ...process.env, CPI_LOGGING: `${root}/${module}` }, stdio: ['ignore', 'pipe', 'pipe'] })
-    eq(`the logging module, ${module}`, [w.status, events({ err: String(w.stderr) }), existsSync(`${without}/headline.jsonl`), existsSync(`${without}/detail.jsonl`)], [0, ['a.b.said', 'a.b.answered'], false, false])
+    eq(`the logging module, ${module}`, [w.status, events({ err: String(w.stderr) }), existsSync(`${without}/headline.jsonl`), existsSync(`${without}/detail.jsonl`)], [0, ['a.b.started', 'a.b.said', 'a.b.answered'], false, false])
     noLog(without)
   }
   if (logged) {
@@ -452,23 +460,24 @@ try {
     const heads = linesOf(`${on}/headline.jsonl`)
     const details = linesOf(`${on}/detail.jsonl`)
     eq('headline.jsonl', heads?.map(({ guid, time, ...h }) => h), [
+      { action: 'a/b', event: 'started', level: 'info', step: 'baseline' },
       { action: 'a/b', event: 'seen', level: 'debug', step: 'baseline' },
       { action: 'a/b', event: 'said', level: 'info', step: 'baseline' },
       { action: 'a/b', event: 'answered', level: 'info', step: 'baseline', outcome: 'ok' }
     ])
-    eq('the debug entry not on stderr', events(r), ['a.b.said', 'a.b.answered'])
-    eq('detail.jsonl, each its text', details?.map(d => d.line), ['a detail', 'a line', 'a/b: ok, exit 0; done'])
-    eq('detail.jsonl, the run\'s ms on its answered entry alone', details?.map(d => Number.isInteger(d.ms)), [false, false, true])
+    eq('the debug entry not on stderr', events(r), ['a.b.started', 'a.b.said', 'a.b.answered'])
+    eq('detail.jsonl, each its text', details?.map(d => d.line), ['a/b', 'a detail', 'a line', 'a/b: ok, exit 0; done'])
+    eq('detail.jsonl, the run\'s ms on its answered entry alone', details?.map(d => Number.isInteger(d.ms)), [false, false, false, true])
     has('the same ms on stderr', r.err, `a.b.answered: a/b: ok, exit 0; done (${details?.at(-1).ms} ms)`)
     eq('an entry\'s guid, on both', details?.map(d => d.guid), heads?.map(h => h.guid))
     eq('an entry\'s time, on both', details?.map(d => d.time), heads?.map(h => h.time))
-    eq('a guid an entry', new Set(heads?.map(h => h.guid)).size, 3)
+    eq('a guid an entry', new Set(heads?.map(h => h.guid)).size, 4)
     // A step: its ms on its entry, and on the run's.
     const timing = new Bundle()
     timing.write('/main.mjs', "export async function run (target, { exec }) { await exec.step('done', 'a step', async () => 1, 'info'); return { target, ok: true, message: 'done', attachments: [] } }", { main: true })
     const timed = place('timed', true, timing)
     ok('action.js, a step', bare(timed, 'action.js', 't.bundle', 'a/b'))
-    eq('a step\'s ms in detail.jsonl', linesOf(`${timed}/detail.jsonl`)?.map(d => [d.line.split(':')[0], Number.isInteger(d.ms)]), [['a step', true], ['a/b', true]])
+    eq('a step\'s ms in detail.jsonl', linesOf(`${timed}/detail.jsonl`)?.map(d => [d.line.split(':')[0], Number.isInteger(d.ms)]), [['a/b', false], ['a step', true], ['a/b', true]])
     // A failed run, its outcome.
     refused('action.js x/fail', bare(on, 'action.js', 't.bundle', 'x/fail'), 1)
     eq('a failed run\'s outcome', linesOf(`${on}/headline.jsonl`)?.at(-1).outcome, 'not ok')
@@ -476,7 +485,7 @@ try {
     const shut = place('shut')
     mkdirSync(`${shut}/headline.jsonl`)
     ok('action.js, headline.jsonl not opened', bare(shut, 'action.js', 't.bundle', 'a/b'))
-    eq('headline.jsonl not opened, the other', linesOf(`${shut}/detail.jsonl`)?.length, 3)
+    eq('headline.jsonl not opened, the other', linesOf(`${shut}/detail.jsonl`)?.length, 4)
     // A verbose entry, not kept on stderr, then the step log appended to,
     // then an info one, then the log appended to again: each its own step.
     const moving = new Bundle()
@@ -484,11 +493,14 @@ try {
     const moved = place('moved', true, moving)
     for (const step of ['open', 'plan', 'commit', 'plan-review']) append(`${moved}/steps.jsonl`, { event: 'done', step, by: 'task-leader', note: step })
     ok('action.js, the step log appended to', bare(moved, 'action.js', 't.bundle', 'a/b'))
-    eq('each entry its own step', linesOf(`${moved}/headline.jsonl`)?.map(h => [h.event, h.step]), [['before', 'plan-review'], ['after', 'commit'], ['answered', 'setup']])
-    // Outside a layer: neither.
+    eq('each entry its own step', linesOf(`${moved}/headline.jsonl`)?.map(h => [h.event, h.step]), [['started', 'plan-review'], ['before', 'plan-review'], ['after', 'commit'], ['answered', 'setup']])
+    // Outside a layer: both in backlog/, neither where it is run from.
     const off = place('off', false)
+    const both = () => ['headline', 'detail'].map(f => linesOf(`${cpi}/backlog/${f}.jsonl`).length)
+    const were = both()
     ok('action.js outside a layer', bare(off, 'action.js', 't.bundle', 'a/b'))
     eq('outside a layer, no file', [existsSync(`${off}/headline.jsonl`), existsSync(`${off}/detail.jsonl`)], [false, false])
+    eq('outside a layer, both in backlog/', both().map((n, k) => n - were[k]), [4, 4])
     for (const d of [on, timed, shut, moved, off]) noLog(d)
   }
 

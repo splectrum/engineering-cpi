@@ -27,18 +27,20 @@
 // task's packages carries too: their copies equal (lib/modules.js's same), so the
 // root's copy, the package's, is every package's; a difference stops it,
 // the modules named. Also run at baseline.
-//   bare <cpi>/scripts/test.js <org>/<package>
+//   bare <cpi>/scripts/test.js <org>/<package> [--step=<label>]
 import process from 'bare-process'
-import { inLayer, fail } from './lib/run.js'
+import { inLayer, fail, refuse, because } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { additionalCode } from './lib/info.js'
 import { additional, bases, packages, carried } from './lib/layer.js'
 import { listOf } from './lib/packages.js'
 import { seedBuild, preRelease } from './lib/prerelease.js'
 import { same } from './lib/modules.js'
 
-const name = process.argv[2]
-if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) { console.error('bare <cpi>/scripts/test.js <org>/<package>'); process.exit(2) }
+const { args: [name], started } = logRun('cpi/task/test')
+if (!name || !/^haiccing\/[a-z0-9-]+$/.test(name)) refuse('bare <cpi>/scripts/test.js <org>/<package> [--step=<label>]')
 inLayer()
+started()
 let code
 try { code = additionalCode(additional(), bases()) } catch (err) { fail(err.message) }
 if (code.length) fail(`code in an additional repository (info only): ${JSON.stringify(code)}`)
@@ -53,4 +55,5 @@ const res = pre.report
 if (!res) fail(`${name}: the pre-release ${pre.why}`)
 const sum = k => res.units.reduce((n, u) => n + (u[k]?.passed ?? 0), 0) + '/' + res.units.reduce((n, u) => n + (u[k]?.total ?? 0), 0)
 console.log(JSON.stringify({ package: name, ok: pre.ok, run: pre.run, content: pre.content, units: res.units.length, tests: sum('tests'), asserts: sum('asserts'), failed: res.units.filter(u => !u.ok).map(u => u.unit), said: pre.said, ...(pre.ok ? {} : { why: pre.why }) }))
+if (!pre.ok) because(pre.why)
 process.exit(pre.ok ? 0 : 1)

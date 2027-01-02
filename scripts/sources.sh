@@ -17,17 +17,21 @@
 # release: haicc's download from the packages it writes), its line of JSON
 # the answer. sources/ made, then resolved (pwd -P): run from a copy of
 # CPI, its sources a link to CPI's own, what haicc registers is CPI's own
-# folder, not the copy's.
+# folder, not the copy's. Its run logged, sources.js's with it (lib/log.sh).
 #   sh <cpi>/scripts/sources.sh [--refresh]
 set -eu
+cpi=$(cd "$(dirname "$0")/.." && pwd)
+. "$cpi/scripts/lib/log.sh"
+log_run cpi/plan/sources "$@"
+trap 'log_ended $?' EXIT
 refresh=
 for a in "$@"; do
   case $a in
     --refresh) refresh=1 ;;
-    *) echo "sh <cpi>/scripts/sources.sh [--refresh]" >&2; exit 2 ;;
+    *) stop 2 "sh <cpi>/scripts/sources.sh [--refresh]" ;;
   esac
 done
-cpi=$(cd "$(dirname "$0")/.." && pwd)
+log_started
 mkdir -p "$cpi/sources"
 src=$(cd "$cpi/sources" && pwd -P)
 linux=$src/code/haiccing/base-linux-haicc
@@ -35,10 +39,10 @@ mkdir -p "$src/code/haiccing"
 if [ ! -d "$linux/.git" ]; then
   git clone -q --depth 1 https://github.com/haiccing/base-linux-haicc "$linux"
 elif [ -n "$refresh" ]; then
-  [ -z "$(git -C "$linux" status --porcelain)" ] || { echo "haiccing/base-linux-haicc: local changes in $linux; nothing fetched" >&2; exit 1; }
+  [ -z "$(git -C "$linux" status --porcelain)" ] || stop 1 "haiccing/base-linux-haicc: local changes in $linux; nothing fetched"
   before=$(git -C "$linux" rev-parse HEAD)
   branch=$(git -C "$linux" ls-remote --symref origin HEAD | awk '$1 == "ref:" && $3 == "HEAD" { sub("^refs/heads/", "", $2); print $2 }')
-  [ -n "$branch" ] || { echo "haiccing/base-linux-haicc: no default branch at origin" >&2; exit 1; }
+  [ -n "$branch" ] || stop 1 "haiccing/base-linux-haicc: no default branch at origin"
   git -C "$linux" fetch -q --depth 1 origin "$branch"
   git -C "$linux" checkout -q -B "$branch" FETCH_HEAD
   [ "$(git -C "$linux" rev-parse HEAD)" = "$before" ] || set -- "$@" --fetched=haiccing/base-linux-haicc
@@ -60,8 +64,10 @@ if [ -n "$refresh" ] || [ ! -x "$HAICC_HOME/bare/bin/bare" ]; then
   printf '%s\n' "$pre" >&2
   if [ "$st" -ne 0 ]; then
     missing=$(printf '%s\n' "$pre" | grep '^missing' || true)
-    [ "$st" -eq 3 ] && [ "$(printf '%s\n' "$missing" | grep -c .)" -eq 1 ] && printf '%s\n' "$missing" | grep -q '^missing  sources:' || { echo "haicc prereq: exit $st${missing:+, $missing}" >&2; exit 1; }
+    [ "$st" -eq 3 ] && [ "$(printf '%s\n' "$missing" | grep -c .)" -eq 1 ] && printf '%s\n' "$missing" | grep -q '^missing  sources:' || stop 1 "haicc prereq: exit $st${missing:+, $missing}"
   fi
 fi
 ln -sf "$HAICC_HOME/bare/bin/bare" "$src/bin/bare"
-exec "$HAICC_HOME/bare/bin/bare" "$cpi/scripts/sources.js" "$@"
+st=0; "$HAICC_HOME/bare/bin/bare" "$cpi/scripts/sources.js" "$@" || st=$?
+[ "$st" -eq 0 ] || log_why="sources.js: exit $st, its reason on stderr"
+exit "$st"

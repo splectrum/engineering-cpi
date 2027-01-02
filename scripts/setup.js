@@ -28,36 +28,39 @@
 // package).
 // Set up at any time, its base recorded; when, the task leader's (the
 // sequence).
-//   bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]]
+//   bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]] [--step=<label>]
 import process from 'bare-process'
 import { existsSync } from 'bare-fs'
-import { run, inLayer, fail } from './lib/run.js'
+import { run, inLayer, fail, refuse, temp } from './lib/run.js'
+import { logRun } from './lib/log.js'
 import { readJson } from './lib/sources.js'
 import { bases, setBase, ALSO, packages } from './lib/layer.js'
 import { CPI } from './lib/info.js'
 import { EMPTY_TREE, mainOf } from './lib/repos.js'
 
-const name = process.argv.slice(2).find(a => !a.startsWith('--'))
-const also = process.argv.includes('--also')
-const fresh = process.argv.includes('--new')
-const release = process.argv.includes('--release')
-if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || (fresh && !also) || (release && also)) { console.error('bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]]'); process.exit(2) }
+const { args, started } = logRun('cpi/task/setup')
+const name = args.find(a => !a.startsWith('--'))
+const also = args.includes('--also')
+const fresh = args.includes('--new')
+const release = args.includes('--release')
+if (!name || !/^[a-z0-9-]+\/[a-z0-9-]+$/.test(name) || (fresh && !also) || (release && also)) refuse('bare <cpi>/scripts/setup.js <org>/<name> [--release | --also [--new]] [--step=<label>]')
 inLayer()
+started()
 const dir = also ? `${ALSO}/${name}` : `workspace/${name}`
 const IGNORE = 'workspace/*/*/modules/node_modules/'
 
 // An additional repository is neither a package of the task nor a module
 // one carries (those are updated within the package).
 if (also) {
-  if (name === CPI) { console.error(`${name}: CPI, never an additional repository: its changes on main-update/<label>`); process.exit(2) }
+  if (name === CPI) refuse(`${name}: CPI, never an additional repository: its changes on main-update/<label>`)
   const pkgs = packages()
-  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) { console.error(`${name}: a package of the task or a module one carries, updated within the package, not --also`); process.exit(2) }
+  if (pkgs.includes(name) || pkgs.some(p => existsSync(`workspace/${p}/modules/${name}`))) refuse(`${name}: a package of the task or a module one carries, updated within the package, not --also`)
 }
 const base = bases()[name]
 const there = existsSync(dir)
 if (there && !base) fail(`${dir}: there, but no base in workspace/bases.json`)
 if ((also || release) && base && there) { console.log(JSON.stringify({ name, also, commit: base, restored: false })); process.exit(0) }
-const tmp = run('mktemp', ['-d'])
+const tmp = temp()
 if (base) {
   // at its base; the empty tree never fetched, its copy empty
   run('git', ['init', '-q', `${tmp}/p`])
@@ -67,12 +70,12 @@ if (base) {
 // A release's: at its signed-off commit.
 if (release && !base) {
   const signed = readJson(`${tmp}/p/package.json`).signoff?.package?.commit
-  if (!signed) { run('rm', ['-rf', tmp]); fail(`${name}: no signoff.package on its main, nothing to release`) }
+  if (!signed) fail(`${name}: no signoff.package on its main, nothing to release`)
   run('git', ['-C', `${tmp}/p`, 'fetch', '-q', '--depth', '1', 'origin', signed])
   run('git', ['-C', `${tmp}/p`, 'checkout', '-q', signed])
 }
 const commit = base ?? (fresh ? EMPTY_TREE : mainOf(`${tmp}/p`))
-if (commit === EMPTY_TREE && !fresh && !base) { run('rm', ['-rf', tmp]); fail(`${name}: no commit, a new repository (setup.js --also --new)`) }
+if (commit === EMPTY_TREE && !fresh && !base) fail(`${name}: no commit, a new repository (setup.js --also --new)`)
 if (there) {
   run('rm', ['-rf', `${dir}/modules/node_modules`])
   run('cp', ['-a', `${tmp}/p/modules/node_modules`, `${dir}/modules/`])
@@ -84,5 +87,4 @@ if (there) {
   if (!also) run('sh', ['-c', `grep -qxF '${IGNORE}' .gitignore 2>/dev/null || echo '${IGNORE}' >> .gitignore`])
   setBase(name, commit)
 }
-run('rm', ['-rf', tmp])
 console.log(JSON.stringify({ name, also, commit, restored: there }))
