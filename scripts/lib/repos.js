@@ -67,10 +67,13 @@ export function mainOf (at, ref = 'HEAD') {
 }
 
 // A copy back to origin/main, its tracked files and main; with no
-// origin/main (no commit on GitHub), to the empty tree, main unborn.
-const back = (at, git) => mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE
-  ? git('reset', '-q', '--hard', 'origin/main')
-  : (git('read-tree', '-u', '--reset', EMPTY_TREE), git('update-ref', '-d', 'refs/heads/main'))
+// origin/main (no commit on GitHub), to the empty tree, main unborn; then
+// what is untracked removed, the run's own: copyOf took the copy clean.
+const back = (at, git) => {
+  if (mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE) git('reset', '-q', '--hard', 'origin/main')
+  else { git('read-tree', '-u', '--reset', EMPTY_TREE); git('update-ref', '-d', 'refs/heads/main') }
+  git('clean', '-fdq')
+}
 
 // The copies handed out: a run that stops (any exit but 0) leaves none of
 // its writes in them, each back (copyOf took them clean and synced, so

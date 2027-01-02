@@ -19,7 +19,8 @@
 //   the signed-off commit
 //                    the layer's base (lib/signoff.js's releaseOf), never
 //                    the package's main as it is then, a later
-//                    signoff.package there a finding; that commit's files
+//                    signoff.package or signoff.integration there a
+//                    finding; that commit's files
 //                    read from the package's repository itself: local's own
 //                    copy (lib/repos.js's copyOf, synced with GitHub), the
 //                    one push.js pushed from; not sources/code/
@@ -81,7 +82,8 @@ const build = `${work}/build`
 if (!existsSync(`${work}/${name}/package.json`)) fail(`${name}: not in the workspace (setup.js)`)
 
 // Its signed-off commit, in local's own copy.
-const { at: main, commit, integrated } = releaseOf(name, finding)
+const { at: main, commit, integrated, passed } = releaseOf(name, finding)
+if (passed) finding(`${name}: signoff.integration on its main at ${passed}, not before the layer's base ${commit}: release-signoff.js and publish.js will stop on it`)
 const ws = `${work}/${name}`
 const bundled = existsSync(`${ws}/modules`)
 

@@ -665,6 +665,7 @@ try {
   for (const [what, commit] of [['after the base', aLater], ['on another line', apart]]) {
     const passed = onA(`signoff.integration ${what}`, {}, { integration: { date: '2027-01-02', commit } })
     pushed()
+    eq(`integrate.js --dry-run, signoff.integration ${what}: a finding, going on`, ok('integrate.js --dry-run, passed', bare(layer, 'integrate.js', A, '--dry-run')).json?.findings, [...LATER, `${A}: signoff.integration on its main at ${commit}, not before the layer's base ${aSigned}: release-signoff.js and publish.js will stop on it`])
     for (const dry of [['--dry-run'], []]) {
       r = bare(layer, 'release-signoff.js', A, ...dry)
       eq(`release-signoff.js, signoff.integration ${what}${dry}: exit 1, no answer`, [r.status, r.out], [1, ''])
@@ -675,6 +676,17 @@ try {
   onA('signoff.integration before the base', {}, { integration: { date: '2026-12-01', commit: aMainOf('rev-list', '--max-parents=0', 'main') } })
   eq('release-signoff.js, signoff.integration before the base: signed off', [ok('release-signoff.js, before the base', bare(layer, 'release-signoff.js', A)).json?.already, aSignoff().integration?.commit], [false, aSigned])
   eq('integrate.js, release-signoff.js: no sources.sh', existsSync(`${root}/sources-sh-called`), false)
+  // A base its repository does not have: stopped, nothing written.
+  const aBefore = head(A)
+  pushed()
+  const nowhere = '1'.repeat(40)
+  writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...JSON.parse(taskBases), [A]: nowhere }))
+  for (const script of ['integrate.js', 'release-signoff.js']) {
+    r = bare(layer, script, A)
+    eq(`${script}, a base not in its repository: stopped`, [r.status, r.out], [1, ''])
+    has(`${script}, a base not in its repository: said`, r.err, `${A}: the layer's base ${nowhere} not a commit of its repository`)
+    unwritten(`${script}, a base not in its repository`, aBefore)
+  }
   rmSync(`${layer}/workspace/${A}/test-reports`, { recursive: true, force: true })
   writeFileSync(`${layer}/workspace/bases.json`, taskBases)
   // base-b's dry run: the shared module there already, mod-b, the package;
@@ -901,7 +913,7 @@ try {
   // empty clone (copyOf), commits in it, then exits.
   const EMPTY = 'haiccing/base-docs-empty'
   const emptyCopy = `${root}/tree/${EMPTY}`
-  writeFileSync(`${cpi}/scripts/child.js`, "import process from 'bare-process'\nimport { writeFileSync } from 'bare-fs'\nimport { spawnSync } from 'bare-subprocess'\nimport { copyOf } from './lib/repos.js'\nconst at = copyOf(process.argv[2])\nwriteFileSync(`${at}/a.md`, '# a\\n')\nspawnSync('git', ['-C', at, 'add', '-A'])\nspawnSync('git', ['-C', at, 'commit', '-q', '-m', 'a'])\nif (process.argv[3] === 'throw') throw new Error('broken')\nprocess.exit(Number(process.argv[3]))\n")
+  writeFileSync(`${cpi}/scripts/child.js`, "import process from 'bare-process'\nimport { writeFileSync } from 'bare-fs'\nimport { spawnSync } from 'bare-subprocess'\nimport { copyOf } from './lib/repos.js'\nconst at = copyOf(process.argv[2])\nwriteFileSync(`${at}/a.md`, '# a\\n')\nspawnSync('git', ['-C', at, 'add', '-A'])\nspawnSync('git', ['-C', at, 'commit', '-q', '-m', 'a'])\nif (process.argv[3] === 'throw') { writeFileSync(`${at}/untracked.md`, '# u\\n'); throw new Error('broken') }\nprocess.exit(Number(process.argv[3]))\n")
   r = bare(root, 'child.js', EMPTY, '1')
   eq('a run stopping: its exit', r.status, 1)
   eq('a run stopping: the copy empty again', [unborn(emptyCopy), readdirSync(emptyCopy), git(emptyCopy, 'status', '--porcelain')], [true, ['.git'], ''])

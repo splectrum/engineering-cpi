@@ -10,8 +10,8 @@
 //   releaseOf(name, finding) -> { at, commit, integrated, passed }: a
 //     package in a release's layer (integrate.js, release-signoff.js,
 //     publish.js): local's copy, synced with GitHub; the signed-off commit,
-//     the layer's base in workspace/bases.json, never its main as it is
-//     then; integrated, whether its signoff.integration there is at that
+//     the layer's base in workspace/bases.json, stopped where the copy has
+//     no such commit, never its main as it is then; integrated, whether its signoff.integration there is at that
 //     commit; passed, the later commit that one is at, else null. A later
 //     signoff.package there a finding, left for the next release
 //   releaseStill(name, finding) -> releaseOf's, a passed one stopped on
@@ -23,7 +23,7 @@
 import { readFileSync, writeFileSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
 import { run, fail } from './run.js'
-import { copyOf, pushCopy, resetCopy } from './repos.js'
+import { copyOf, pushCopy, resetCopy, mainOf, EMPTY_TREE } from './repos.js'
 import { bases } from './layer.js'
 import { readJson } from './sources.js'
 
@@ -59,6 +59,7 @@ export function releaseOf (name, finding) {
   const commit = bases()[name]
   if (!commit) fail(`${name}: no base in workspace/bases.json (setup.js --release)`)
   const at = copyOf(name)
+  if (mainOf(at, commit) === EMPTY_TREE) fail(`${name}: the layer's base ${commit} not a commit of its repository`)
   const { package: signed, integration } = readJson(`${at}/package.json`).signoff ?? {}
   const later = s => Boolean(s) && s.commit !== commit && spawnSync('git', ['-C', at, 'merge-base', '--is-ancestor', s.commit, commit]).status !== 0
   if (later(signed)) finding(`${name}: signoff.package on its main at ${signed.commit}, later than the layer's base ${commit}; left for the next release`)
