@@ -1,10 +1,31 @@
-// A package's sign-off: one key of its package.json's signoff written (package,
-// integration, regression), the file's layout kept, the JSON still parsing;
-// and the same into a package's repository, in local's copy, with the full
-// report beside it where given, in one commit, pushed.
+// A package's sign-off.
+//   writeSignoff(file, key, value): one key of its package.json's signoff
+//     written (package, integration, regression), the file's layout kept,
+//     the JSON still parsing
+//   pushSignoff({ at, key, value, message, dry, report }) -> the commit
+//     made, or null when the value was there already: the same into its
+//     repository, in local's copy at at (lib/repos.js's copyOf), in one
+//     commit, pushed unless dry (the copy then back to origin/main); report
+//     a folder whose test-reports/full/ replaces the repository's
+//   releaseOf(name, finding) -> { at, commit, integrated, passed }: a
+//     package in a release's layer (integrate.js, release-signoff.js,
+//     publish.js): local's copy, synced with GitHub; the signed-off commit,
+//     the layer's base in workspace/bases.json, never its main as it is
+//     then; integrated, whether its signoff.integration there is at that
+//     commit; passed, the later commit that one is at, else null. A later
+//     signoff.package there a finding, left for the next release
+//   releaseStill(name, finding) -> releaseOf's, a passed one stopped on
+//     (release-signoff.js, publish.js): another release's sign-off, report
+//     and place as latest not written over
+// Later: neither the base nor an ancestor of it, in the repository's
+// history; so a commit of another line, neither before the base nor after
+// it, and one that is not there, are later: not known to be before it.
 import { readFileSync, writeFileSync } from 'bare-fs'
-import { run } from './run.js'
+import { spawnSync } from 'bare-subprocess'
+import { run, fail } from './run.js'
 import { copyOf, pushCopy, resetCopy } from './repos.js'
+import { bases } from './layer.js'
+import { readJson } from './sources.js'
 
 export function writeSignoff (file, key, value) {
   const text = readFileSync(file, 'utf8')
@@ -19,12 +40,7 @@ export function writeSignoff (file, key, value) {
   JSON.parse(readFileSync(file, 'utf8'))
 }
 
-// In local's own copy (lib/repos.js: synced with GitHub), written,
-// committed; pushed unless dry (then the copy back to origin/main). The
-// commit it made, or null when the value was there already. report: a
-// folder whose test-reports/full/ replaces the repository's.
-export function pushSignoff ({ repo, key, value, message, dry, report = null }) {
-  const at = copyOf(repo)
+export function pushSignoff ({ at, key, value, message, dry, report = null }) {
   if (report) {
     run('rm', ['-rf', `${at}/test-reports/full`])
     run('mkdir', ['-p', `${at}/test-reports`])
@@ -37,4 +53,20 @@ export function pushSignoff ({ repo, key, value, message, dry, report = null }) 
   const commit = run('git', ['-C', at, 'rev-parse', 'HEAD'])
   if (dry) resetCopy(at); else pushCopy(at)
   return commit
+}
+
+export function releaseOf (name, finding) {
+  const commit = bases()[name]
+  if (!commit) fail(`${name}: no base in workspace/bases.json (setup.js --release)`)
+  const at = copyOf(name)
+  const { package: signed, integration } = readJson(`${at}/package.json`).signoff ?? {}
+  const later = s => Boolean(s) && s.commit !== commit && spawnSync('git', ['-C', at, 'merge-base', '--is-ancestor', s.commit, commit]).status !== 0
+  if (later(signed)) finding(`${name}: signoff.package on its main at ${signed.commit}, later than the layer's base ${commit}; left for the next release`)
+  return { at, commit, integrated: integration?.commit === commit, passed: later(integration) ? integration.commit : null }
+}
+
+export function releaseStill (name, finding) {
+  const release = releaseOf(name, finding)
+  if (release.passed) fail(`${name}: signoff.integration on its main at ${release.passed}, not before the layer's base ${release.commit}: another release has passed this one; nothing written`)
+  return release
 }

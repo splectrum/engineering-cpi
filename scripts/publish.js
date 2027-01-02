@@ -1,5 +1,6 @@
-// Release (a release's release, model-release/steps.md), local, after integrate.js, on haicc's
-// Bare, with gh. Each package released on its own, in its own repository
+// Release (a release's release, model-release/steps.md), local, after
+// integrate.js and release-signoff.js, on haicc's Bare, with gh. Each
+// package released on its own, in its own repository
 // (base-docs-hdlc, "Released on its own"): its latest release, r-<commit,
 // 7>, carries <package>.bundle, <package>.json (its manifest entry as the
 // builder writes it, its commit the signed-off one, bare with it) and its
@@ -10,16 +11,20 @@
 // planning list's), no earlier release read.
 //   bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] [--step=<label>]
 //     from a release's layer's root: a package released, its build tested in
-//     workspace/build/ (its integrate.js run just before: the
-//     build its own); a release's packages each so, in its list's order. Its main
-//     read from the package's repository itself, local's own copy
-//     (lib/repos.js's copyOf, synced with GitHub). Refused without
-//     signoff.integration for the signed-off commit, or with a report not
-//     current and passed (base-package-builder's lib/report.js), but for
-//     judged failures alone (lib/prerelease.js's builtOf: the build
-//     holding that report): released, each named in its notes, its page and
-//     why, a rule's failed example and a page with no verdict each apart. Its
-//     bundle and addons as the build wrote them (not checked again).
+//     workspace/build/ (its integrate.js run just before: the build its
+//     own); a release's packages each so, in its list's order. The commit
+//     released the signed-off one, the layer's base (lib/signoff.js's
+//     releaseStill), never its main as it is then; a later signoff.package
+//     there, in local's own copy (lib/repos.js's copyOf, synced with
+//     GitHub), a finding; its signoff.integration there at a later commit,
+//     another release's, stops it. The build integrate.js's of that very
+//     commit (lib/prerelease.js's builtOf), none there stopping it. No
+//     sign-off and no passed report asked for: its notes name its judged
+//     failures, where it has those alone, each its page and why, a rule's
+//     failed example and a page with no verdict each apart; or, its report
+//     (base-package-builder's lib/report.js) failed otherwise or not
+//     current, that state. Its bundle and addons as the build wrote them
+//     (not checked again).
 //     A package with no bundle (no modules/), an installer
 //     (base-linux-haicc): its release r-<commit, 7>, its asset
 //     haicc-install.sh at the signed-off commit, latest (the install
@@ -48,11 +53,11 @@ import { run, read, inLayer, fail, refuse, temp } from './lib/run.js'
 import { logRun } from './lib/log.js'
 import { cpi, sources, readJson, entriesOf } from './lib/sources.js'
 import { listedPackages } from './lib/packages.js'
-import { copyOf } from './lib/repos.js'
+import { releaseStill } from './lib/signoff.js'
 import { builtOf } from './lib/prerelease.js'
 
 const USAGE = 'bare <cpi>/scripts/publish.js <org>/<package> [--dry-run] [--step=<label>] | <org> --split [--dry-run] [--step=<label>]'
-const { args, started } = logRun('cpi/task/publish')
+const { args, started, finding, findings } = logRun('cpi/task/publish')
 const given = args.filter(a => !a.startsWith('--'))
 const dry = args.includes('--dry-run')
 const split = args.includes('--split')
@@ -119,19 +124,15 @@ if (split) {
 const name = arg
 const ws = `${process.cwd()}/workspace/${name}`
 const build = `${process.cwd()}/workspace/build`
-// Its main, the commit push pushed: local's own copy, synced with GitHub.
-const main = copyOf(name)
-const pj = readJson(`${main}/package.json`)
-const commit = pj.signoff?.package?.commit
-if (!commit) fail(`${arg}: no signoff.package on its main`)
-if (pj.signoff?.integration?.commit !== commit) fail(`${arg}: no signoff.integration for ${commit} (integrate.js)`)
+// The commit released, the layer's base, its repository local's own copy.
+const { at: main, commit } = releaseStill(name, finding)
 const tag = `r-${commit.slice(0, 7)}`
 const there = has('release', 'view', tag, '-R', name)
 
 // An installer: its own release alone, latest, from the signed-off commit.
 if (!existsSync(`${ws}/modules`)) {
-  if (!existsSync(`${ws}/haicc-install.sh`)) fail(`${arg}: no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer`)
-  const plan = { package: name, commit, dry, installer: true, own: { repo: name, tag, assets: ['haicc-install.sh'], there } }
+  if (!existsSync(`${ws}/haicc-install.sh`)) fail(`${name}: no modules/ and no haicc-install.sh: neither a package with a bundle nor an installer`)
+  const plan = { package: name, commit, dry, installer: true, own: { repo: name, tag, assets: ['haicc-install.sh'], there }, findings }
   if (!dry && !there) {
     const tmp = temp()
     run('sh', ['-c', `git -C "${main}" show ${commit}:haicc-install.sh > "${tmp}/haicc-install.sh"`])
@@ -141,18 +142,25 @@ if (!existsSync(`${ws}/modules`)) {
   process.exit(0)
 }
 
-const { entry, report, judged } = await builtOf(`${process.cwd()}/workspace`, name)
-if (!entry) fail(`${arg}: not in workspace/build/ (integrate.js)`)
-if (!judged) fail(`${arg}: its report is ${report}, not current and passed${report === 'failed' ? ', a functional failure in it, or not the one its build holds' : ''}`)
-// The notes: what is released, then the judged failures.
+const { entry, report, judged } = await builtOf(`${process.cwd()}/workspace`, name, commit)
+if (!entry) fail(`${name}: no build of ${commit} in workspace/build/ (integrate.js)`)
+// The notes: what is released, then its judged failures, or its report's
+// state where it is neither passed nor failed by those alone.
 const listed = (heading, of) => of.length ? ['', heading, '', ...of.map(j => `- ${j.page}: ${j.why}`)] : []
+const STATE = {
+  failed: 'Its full report is failed, not by pages an agent judged alone, or not the one its bundle holds.',
+  stale: 'Its full report is not current: it is of another content.',
+  none: 'Its full report is not current: there is none.'
+}
 const isExample = j => j.page.startsWith('example ')
-const pages = judged.filter(j => !isExample(j))
+const failures = judged ?? []
+const pages = failures.filter(j => !isExample(j))
 const notes = [`${name} released at ${commit}`,
   ...listed('Known issues, pages an agent judged to fail a rule:', pages.filter(j => j.verdict)),
-  ...listed('Examples of a rule an agent did not judge as their names say:', judged.filter(isExample)),
-  ...listed('Pages an agent gave no verdict on:', pages.filter(j => !j.verdict))].join('\n')
+  ...listed('Examples of a rule an agent did not judge as their names say:', failures.filter(isExample)),
+  ...listed('Pages an agent gave no verdict on:', pages.filter(j => !j.verdict)),
+  ...(judged ? [] : ['', STATE[report]])].join('\n')
 const pkg = name.split('/')[1]
-const plan = { package: name, commit, dry, repo: name, tag, assets: [`${pkg}.bundle`, `${pkg}.json`, 'addons.tar'], judged, there }
+const plan = { package: name, commit, dry, repo: name, tag, assets: [`${pkg}.bundle`, `${pkg}.json`, 'addons.tar'], report, judged: failures, there, findings }
 if (!dry && !there) ownRelease(name, { ...entry, commit }, build, notes)
 console.log(JSON.stringify({ ...plan, done: !dry || there }))

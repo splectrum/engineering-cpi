@@ -4,7 +4,8 @@
 // model-release/ (docs/execution/layers.md, "`task/release-<label>`"), its
 // step list the template's, its lines naming <package> written for each
 // package given, in their order; one given
-// twice, or not haiccing's (integrate.js's and publish.js's alone), refused. Told by the flag, never by the label.
+// twice, or not haiccing's (integrate.js's, release-signoff.js's and
+// publish.js's alone), refused. Told by the flag, never by the label.
 // The label's form the module's LABEL (base-engineering-cpi, from its clone
 // in sources/code/: lib/sources.js, engineering).
 //   bare <cpi>/scripts/open.js <label>

@@ -32,11 +32,12 @@
 //     folder to, made; its checkout and index as they are
 //   resetCopy(at): back to origin/main (after a dry run); with no commit on
 //     GitHub, empty again, main unborn
-// A run that stops leaves each copy it was handed back so.
+// A run that stops, or that a throw nothing caught ends, leaves each copy it
+// was handed back so.
 import process from 'bare-process'
 import { existsSync, realpathSync } from 'bare-fs'
 import { spawnSync } from 'bare-subprocess'
-import { run, read, fail } from './run.js'
+import { run, read, fail, atEnd } from './run.js'
 import { cpi } from './sources.js'
 
 export const CPI = 'splectrum/engineering-cpi'
@@ -75,7 +76,7 @@ const back = (at, git) => mainOf(at, 'refs/remotes/origin/main') !== EMPTY_TREE
 // its writes in them, each back (copyOf took them clean and synced, so
 // what is there is the run's own).
 const handed = new Set()
-process.on('exit', code => {
+atEnd(code => {
   if (code === 0) return
   for (const at of handed) back(at, (...args) => spawnSync('git', ['-C', at, ...args]))
 })

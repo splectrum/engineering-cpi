@@ -80,17 +80,27 @@
 // apart, its base folders corrected or put back to their base, stopped,
 // named, the other package's push not, then run again, nothing changed,
 // all there. push.js from a CPI not in local's tree: stopped, exit 1,
-// nothing fetched. integrate.js
-// base-a after its push, no sources.sh: its main the pushed commit, from
-// local's own copy; first a pre-release not passed, the stand-in told to,
-// stopping it, said, nothing signed off; a workspace change not pushed
-// stopped, named, nothing
-// signed off; undone, a later info commit on its main, a judged failure
-// alone, in its answer: signoff.integration naming the signed-off commit
-// and the full report in one commit, the info kept; mod-a, its main no
-// longer the package's copy, said moved on, the task's module, pushed,
-// not; again, done already. lib/repos.js on base-docs-empty (a child script, a commit
-// in its empty clone): a run stopping, the copy empty again; one ending, a
+// nothing fetched. integrate.js and release-signoff.js
+// base-a after its push, no sources.sh, its base in workspace/bases.json the
+// signed-off commit, as a release's, its repository local's own copy, a
+// stand-in package whose minimal install includes it in sources/code/ and
+// the release, its deployed set told to pass or not. integrate.js, nothing
+// written in the package's repository by any run: a pre-release not passed,
+// the stand-in told to, a functional failure stopping it, said, why in its
+// answered entry, its build at the commit; no report; a workspace change not
+// pushed stopped, named, its build not at the commit; undone, passed, the
+// deployed set run, mod-a, its main no longer the package's copy, said moved
+// on, the task's module, pushed, not; the deployed set failing, alone and
+// with a judged failure, not ok, why; a judged failure alone, not ok, in its
+// answer and why, the deployed set run, a later signoff.package on its main
+// a finding. release-signoff.js: no report there, stopped; after the judged
+// failure, its dry run, then signoff.integration naming the layer's base
+// and the full report in one commit, what its main had kept; again, both
+// done already; signoff.integration at a commit after the base, or on
+// another line, stopped, its main untouched; at one before it, going on.
+// lib/repos.js on base-docs-empty (a child script, a commit
+// in its empty clone): a run stopping, and one a throw nothing caught ends,
+// the copy empty again; one ending, a
 // commit left, then copyOf stopped, commits not on GitHub; copyOf on CPI, its
 // checkout with uncommitted changes and its origin moved on: stopped, nothing
 // fetched, reset or changed. lib/signoff.js on base-e, another's push
@@ -527,34 +537,73 @@ try {
     }
     corrected('undone', () => git(layer, 'checkout', '-q', signed, '--', 'workspace/also'))
   }
-  // integrate.js base-a: no sources.sh (a stand-in recording a call); its
-  // main the commit push pushed, read from local's own copy, an info commit
-  // after it there. A workspace change not pushed: stopped, named, nothing
-  // signed off; undone: the compare with the signed-off commit passing, its
-  // judged failure alone let through, signoff.integration naming that
-  // commit and the full report pushed in one commit; again, done already.
-  const aWork = `${root}/work/haiccing/base-a`
-  git(aWork, 'pull', '-q', `${root}/origins/haiccing/base-a`, 'main')
-  write(aWork, { 'README.md': '# base-a\n\nChanged, then said otherwise.\n' })
-  git(aWork, 'commit', '-q', '-am', 'info')
-  git(aWork, 'push', '-q', `${root}/origins/haiccing/base-a`, 'main')
+  // integrate.js and release-signoff.js base-a, in this layer, its base in
+  // workspace/bases.json the signed-off commit as a release's: no sources.sh
+  // (a stand-in recording a call); the commit push pushed, read from local's
+  // own copy, an info commit after it there.
+  const A = 'haiccing/base-a'
+  const aWork = `${root}/work/${A}`
+  const aMainOf = (...a) => git(root, '--git-dir', `${root}/origins/${A}`, ...a)
+  const aSignoff = () => JSON.parse(aMainOf('show', 'main:package.json')).signoff
+  // A commit on base-a's main, by another: files written, and its package.json's
+  // signoff as given.
+  const onA = (message, files, signoff = null) => {
+    git(aWork, 'pull', '-q', `${root}/origins/${A}`, 'main')
+    write(aWork, files)
+    if (signoff) write(aWork, { 'package.json': JSON.stringify({ ...json(`${aWork}/package.json`), signoff: { ...json(`${aWork}/package.json`).signoff, ...signoff } }, null, 2) + '\n' })
+    git(aWork, 'add', '-A')
+    git(aWork, 'commit', '-q', '-m', message)
+    git(aWork, 'push', '-q', `${root}/origins/${A}`, 'main')
+    return head(A)
+  }
+  onA('info', { 'README.md': '# base-a\n\nChanged, then said otherwise.\n' })
   pushed()
   writeFileSync(`${cpi}/scripts/sources.sh`, `echo called >> "${root}/sources-sh-called"\n`)
-  const aMain = head('haiccing/base-a')
-  const aSigned = JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.package.commit
-  // A pre-release not passed, the workspace its main: stopped, said,
-  // nothing signed off.
-  r = answering('not passed', 'integrate.js', 'haiccing/base-a')
-  eq('integrate.js, not passed: exit 1, no line', [r.status, r.out], [1, ''])
-  has('integrate.js, not passed, said', r.err, 'haiccing/base-a: the pre-release not passed: Pre-released: 1 package, not passed.')
-  eq('integrate.js, not passed: nothing signed off, its main as before', [head('haiccing/base-a'), JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.integration], [aMain, null])
-  rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
-  write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a, not pushed\n' })
-  r = bare(layer, 'integrate.js', 'haiccing/base-a')
-  if (r.status !== 1) fail(`integrate.js, a change not pushed: exit ${r.status}, not 1 (${r.err})`)
-  else has('integrate.js, a change not pushed, named', r.err, `haiccing/base-a: the workspace differs from its signed-off commit ${aSigned}: README.md`)
-  eq('integrate.js, a change not pushed: nothing signed off', head('haiccing/base-a'), aMain)
-  write(`${layer}/workspace/haiccing/base-a`, { 'README.md': '# base-a\n\nChanged.\n' })
+  const aMain = head(A)
+  const aSigned = aSignoff().package.commit
+  const taskBases = read(`${layer}/workspace/bases.json`)
+  writeFileSync(`${layer}/workspace/bases.json`, JSON.stringify({ ...bases(), [A]: aSigned }, null, 2) + '\n')
+  // base-over, a package whose minimal install includes base-a, its deployed
+  // set its released bundle's answer: the file deployed's, passed or not.
+  const OVER = 'haiccing/base-over'
+  const code = `${cpi}/sources/code/haiccing`
+  const realCode = new URL('../../sources/code/haiccing', import.meta.url).pathname
+  unlinkSync(code)
+  mkdirSync(code)
+  for (const e of readdirSync(realCode)) symlinkSync(`${realCode}/${e}`, `${code}/${e}`)
+  write(`${cpi}/sources/code/${OVER}`, { 'package.json': JSON.stringify({ name: 'base-over', status: 'active', signoff: {} }), 'mrepo/packages/.layer.json': JSON.stringify({ packages: [A, OVER] }), 'test/deployed/deployed.json': '{}\n' })
+  const over = new Bundle()
+  over.write('/main.js', `import { readFileSync } from 'file://${SCRIPTS}/node_modules/bare-fs/index.js'\nconst said = readFileSync('${root}/deployed', 'utf8')\nconsole.log('deployed: ' + said)\nif (said !== 'passed') Bare.exit(1)\n`, { main: true })
+  writeFileSync(`${release}/${OVER}.bundle`, over.toBuffer())
+  const manifest = json(`${realRelease}/haiccing/manifest.json`)
+  unlinkSync(`${release}/haiccing/manifest.json`)
+  writeFileSync(`${release}/haiccing/manifest.json`, JSON.stringify({ ...manifest, packages: { ...manifest.packages, [OVER]: { file: `${OVER}.bundle`, content: 'over', addons: [] } } }))
+  writeFileSync(`${root}/deployed`, 'passed')
+  // Its last run's answered entry's line, its findings.
+  const why = () => existsSync(LOGGING) ? parseDetail(read(`${layer}/detail.jsonl`)).at(-1).line : null
+  const whySays = (what, part) => { if (existsSync(LOGGING)) has(what, why(), part) }
+  // Nothing of the package's repository written, its copy as its main.
+  const unwritten = (what, main = aMain) => eq(`${what}: nothing written in the package's repository`, [head(A), git(`${root}/tree/${A}`, 'rev-parse', 'HEAD'), git(`${root}/tree/${A}`, 'status', '--porcelain'), pushed()], [main, main, '', []])
+  const entryOf = () => json(`${layer}/workspace/build/haiccing/manifest.json`).packages[A]
+  // A pre-release not passed, the workspace its main: a functional failure,
+  // stopped, the deployed sets not run, said.
+  r = answering('not passed', 'integrate.js', A)
+  eq('integrate.js, a functional failure: exit 1, no line', [r.status, r.out], [1, ''])
+  has('integrate.js, a functional failure, said', r.err, `${A}: a functional failure: the pre-release not passed: Pre-released: 1 package, not passed.`)
+  whySays('integrate.js, a functional failure: why in its answered entry', `cpi/task/integrate ${A}: not ok, exit 1; ${A}: a functional failure: the pre-release not passed`)
+  eq('integrate.js, a functional failure: its build at the signed-off commit', entryOf()?.commit, aSigned)
+  unwritten('integrate.js, a functional failure')
+  // No report written: release-signoff.js stopped.
+  r = answering('no report', 'integrate.js', A)
+  eq('integrate.js, no report: exit 1, no line', [r.status, r.out], [1, ''])
+  stopped('release-signoff.js, no report', bare(layer, 'release-signoff.js', A), `${A}: no full report in the workspace (integrate.js)`)
+  unwritten('release-signoff.js, no report')
+  // A workspace change not pushed: stopped, named, its build no commit's.
+  write(`${layer}/workspace/${A}`, { 'README.md': '# base-a, not pushed\n' })
+  stopped('integrate.js, a change not pushed', bare(layer, 'integrate.js', A), `${A}: the workspace differs from its signed-off commit ${aSigned}: README.md`)
+  eq('integrate.js, a change not pushed: its build at no signed-off commit', entryOf()?.commit === aSigned, false)
+  unwritten('integrate.js, a change not pushed')
+  write(`${layer}/workspace/${A}`, { 'README.md': '# base-a\n\nChanged.\n' })
   // the carried modules' clones in sources/code/: the builder's the
   // package's copy, pushed with it (not moved on), mod-a's main moved on
   const codeOrg = `${cpi}/sources/code/pear-full-square`
@@ -563,19 +612,71 @@ try {
   write(modAWork, { 'index.js': 'export default 2\n' })
   git(modAWork, 'commit', '-q', '-am', 'moved on')
   git(modAWork, 'push', '-q', `${root}/origins/pear-full-square/mod-a`, 'main')
+  pushed()
   git(root, 'clone', '-q', `${root}/origins/pear-full-square/mod-a`, `${codeOrg}/mod-a`)
-  r = ok('integrate.js base-a', answering('judged', 'integrate.js', 'haiccing/base-a'))
+  r = ok('integrate.js base-a, passed', bare(layer, 'integrate.js', A))
+  const RAN = { package: OVER, deployed: true, ran: true, ok: true, last: 'deployed: passed' }
+  eq('integrate.js base-a, passed: the signed-off commit, ok, its deployed set run', [r.json?.commit, r.json?.ok, r.json?.judged, r.json?.results, r.json?.none, r.json?.empty, r.json?.findings], [aSigned, true, [], [RAN], [], false, []])
+  eq('integrate.js base-a: moved on, a module whose copy is not its repository\'s main; the task\'s, pushed, not', r.json?.movedOn, [{ module: 'pear-full-square/mod-a', main: head('pear-full-square/mod-a') }])
+  unwritten('integrate.js base-a, passed')
   rmSync(`${codeOrg}/base-package-builder`, { recursive: true, force: true })
   rmSync(`${codeOrg}/mod-a`, { recursive: true, force: true })
   symlinkSync(BUILDER_COPY, `${codeOrg}/base-package-builder`)
-  eq('integrate.js base-a: its main the pushed commit, signed off', [r.json?.commit, r.json?.ok, JSON.parse(git(root, '--git-dir', `${root}/origins/haiccing/base-a`, 'show', 'main:package.json')).signoff.integration?.commit], [aSigned, true, aSigned])
-  eq('integrate.js base-a: the judged failure, its page and why', r.json?.judged, [{ page: 'README.md', why: 'what: it retells the code', verdict: true }])
-  const aMainOf = (...a) => git(root, '--git-dir', `${root}/origins/haiccing/base-a`, ...a)
-  eq('integrate.js base-a: the sign-off and the full report in one commit, the info kept', [aMainOf('diff', '--name-only', 'main^', 'main').split('\n'), JSON.parse(aMainOf('show', 'main:test-reports/full/full.json')).ok, aMainOf('show', 'main:README.md')], [['package.json', 'test-reports/full/full.json'], false, '# base-a\n\nChanged, then said otherwise.'])
-  eq('integrate.js base-a: moved on, a module whose copy is not its repository\'s main; the task\'s, pushed, not', r.json?.movedOn, [{ module: 'pear-full-square/mod-a', main: head('pear-full-square/mod-a') }])
-  eq('integrate.js again: done already', ok('integrate.js base-a again', bare(layer, 'integrate.js', 'haiccing/base-a')).json?.already, true)
-  eq('integrate.js: no sources.sh', existsSync(`${root}/sources-sh-called`), false)
-  rmSync(`${layer}/workspace/haiccing/base-a/test-reports`, { recursive: true, force: true })
+  // A deployed set failing: not ok, its last line in its result.
+  writeFileSync(`${root}/deployed`, 'broken')
+  r = bare(layer, 'integrate.js', A)
+  eq('integrate.js, a deployed set failing: not ok, its last line', [r.status, r.json?.ok, r.json?.judged, r.json?.results], [1, false, [], [{ ...RAN, ok: false, last: 'deployed: broken' }]])
+  whySays('integrate.js, a deployed set failing: why', `not ok, exit 1; ${A}: a functional failure: deployed tests failed: ${OVER}: deployed: broken`)
+  unwritten('integrate.js, a deployed set failing')
+  // Judged failures with it: functional still, both said.
+  const JUDGED = [{ page: 'README.md', why: 'what: it retells the code', verdict: true }]
+  r = answering('judged', 'integrate.js', A)
+  eq('integrate.js, both: not ok, each there', [r.status, r.json?.judged, r.json?.results?.[0]?.ok], [1, JUDGED, false])
+  whySays('integrate.js, both: why', `a functional failure: deployed tests failed: ${OVER}: deployed: broken; judged failures too: README.md: what: it retells the code`)
+  writeFileSync(`${root}/deployed`, 'passed')
+  // A judged failure alone, and a later signoff.package on its main, a
+  // finding: the deployed set still run, the layer's base still the commit.
+  const aLater = onA('a later change', { 'later.md': '# Later\n' })
+  const withLater = onA('a later sign-off', {}, { package: { date: '2027-01-02', commit: aLater } })
+  pushed()
+  const LATER = [`${A}: signoff.package on its main at ${aLater}, later than the layer's base ${aSigned}; left for the next release`]
+  eq('integrate.js --dry-run, a later signoff.package: a finding, the base the commit', (r => [r.json?.commit, r.json?.affected, r.json?.findings])(ok('integrate.js --dry-run', bare(layer, 'integrate.js', A, '--dry-run'))), [aSigned, [{ package: OVER, deployed: true }], LATER])
+  r = answering('judged', 'integrate.js', A)
+  eq('integrate.js, a judged failure alone: not ok, its page and why, the deployed set run, the finding', [r.status, r.json?.commit, r.json?.ok, r.json?.judged, r.json?.results, r.json?.findings], [1, aSigned, false, JUDGED, [RAN], LATER])
+  whySays('integrate.js, a judged failure alone: why', `not ok, exit 1; ${A}: judged failures alone: README.md: what: it retells the code`)
+  if (existsSync(LOGGING)) eq('integrate.js, a judged failure alone: its entries', lastRun(), [['started', null], ...LATER, ['answered', 'not ok']])
+  unwritten('integrate.js, a judged failure alone', withLater)
+  // release-signoff.js after it: its dry run; signoff.integration at the
+  // layer's base and the full report in one commit, pushed; again, nothing.
+  r = ok('release-signoff.js --dry-run', bare(layer, 'release-signoff.js', A, '--dry-run'))
+  eq('release-signoff.js --dry-run: the commit, the finding', [r.json?.commit, r.json?.dry, r.json?.already, r.json?.findings], [aSigned, true, false, LATER])
+  unwritten('release-signoff.js --dry-run', withLater)
+  r = ok('release-signoff.js base-a', bare(layer, 'release-signoff.js', A))
+  const aDone = head(A)
+  eq('release-signoff.js base-a: at the layer\'s base, pushed', [r.json, aSignoff().integration?.commit, aSignoff().package?.commit, pushed()], [{ package: A, commit: aSigned, dry: false, already: false, signoff: aDone, findings: LATER }, aSigned, aLater, [A]])
+  eq('release-signoff.js base-a: the sign-off and the full report in one commit, what is later kept', [aMainOf('rev-parse', 'main^'), aMainOf('diff', '--name-only', 'main^', 'main').split('\n'), JSON.parse(aMainOf('show', 'main:test-reports/full/full.json')).ok, aMainOf('show', 'main:README.md'), aMainOf('show', 'main:later.md')], [withLater, ['package.json', 'test-reports/full/full.json'], false, '# base-a\n\nChanged, then said otherwise.', '# Later'])
+  eq('release-signoff.js again: nothing done', ok('release-signoff.js again', bare(layer, 'release-signoff.js', A)).json, { package: A, commit: aSigned, dry: false, already: true, findings: LATER })
+  eq('integrate.js again: done already', ok('integrate.js base-a again', bare(layer, 'integrate.js', A)).json, { package: A, commit: aSigned, already: true, findings: LATER })
+  unwritten('both again', aDone)
+  // Its signoff.integration at a commit after the base: stopped; at one on
+  // neither's line: stopped too; at one before the base: going on.
+  const apart = aMainOf('commit-tree', 'main^{tree}', '-p', aMainOf('rev-list', '--max-parents=0', 'main'), '-m', 'on another line')
+  aMainOf('update-ref', 'refs/heads/apart', apart)
+  for (const [what, commit] of [['after the base', aLater], ['on another line', apart]]) {
+    const passed = onA(`signoff.integration ${what}`, {}, { integration: { date: '2027-01-02', commit } })
+    pushed()
+    for (const dry of [['--dry-run'], []]) {
+      r = bare(layer, 'release-signoff.js', A, ...dry)
+      eq(`release-signoff.js, signoff.integration ${what}${dry}: exit 1, no answer`, [r.status, r.out], [1, ''])
+      has(`release-signoff.js, signoff.integration ${what}${dry}: said`, r.err, `${A}: signoff.integration on its main at ${commit}, not before the layer's base ${aSigned}: another release has passed this one; nothing written`)
+      unwritten(`release-signoff.js, signoff.integration ${what}${dry}`, passed)
+    }
+  }
+  onA('signoff.integration before the base', {}, { integration: { date: '2026-12-01', commit: aMainOf('rev-list', '--max-parents=0', 'main') } })
+  eq('release-signoff.js, signoff.integration before the base: signed off', [ok('release-signoff.js, before the base', bare(layer, 'release-signoff.js', A)).json?.already, aSignoff().integration?.commit], [false, aSigned])
+  eq('integrate.js, release-signoff.js: no sources.sh', existsSync(`${root}/sources-sh-called`), false)
+  rmSync(`${layer}/workspace/${A}/test-reports`, { recursive: true, force: true })
+  writeFileSync(`${layer}/workspace/bases.json`, taskBases)
   // base-b's dry run: the shared module there already, mod-b, the package;
   // the additional repositories there already.
   const mains = [SHARED, 'pear-full-square/mod-b', 'haiccing/base-b'].map(head)
@@ -800,10 +901,13 @@ try {
   // empty clone (copyOf), commits in it, then exits.
   const EMPTY = 'haiccing/base-docs-empty'
   const emptyCopy = `${root}/tree/${EMPTY}`
-  writeFileSync(`${cpi}/scripts/child.js`, "import process from 'bare-process'\nimport { writeFileSync } from 'bare-fs'\nimport { spawnSync } from 'bare-subprocess'\nimport { copyOf } from './lib/repos.js'\nconst at = copyOf(process.argv[2])\nwriteFileSync(`${at}/a.md`, '# a\\n')\nspawnSync('git', ['-C', at, 'add', '-A'])\nspawnSync('git', ['-C', at, 'commit', '-q', '-m', 'a'])\nprocess.exit(Number(process.argv[3]))\n")
+  writeFileSync(`${cpi}/scripts/child.js`, "import process from 'bare-process'\nimport { writeFileSync } from 'bare-fs'\nimport { spawnSync } from 'bare-subprocess'\nimport { copyOf } from './lib/repos.js'\nconst at = copyOf(process.argv[2])\nwriteFileSync(`${at}/a.md`, '# a\\n')\nspawnSync('git', ['-C', at, 'add', '-A'])\nspawnSync('git', ['-C', at, 'commit', '-q', '-m', 'a'])\nif (process.argv[3] === 'throw') throw new Error('broken')\nprocess.exit(Number(process.argv[3]))\n")
   r = bare(root, 'child.js', EMPTY, '1')
   eq('a run stopping: its exit', r.status, 1)
   eq('a run stopping: the copy empty again', [unborn(emptyCopy), readdirSync(emptyCopy), git(emptyCopy, 'status', '--porcelain')], [true, ['.git'], ''])
+  r = bare(root, 'child.js', EMPTY, 'throw')
+  eq('a throw nothing caught: not ended, said as Bare says it', [r.status === 0, r.err.includes('Uncaught Error: broken')], [false, true])
+  eq('a throw nothing caught: the copy empty again', [unborn(emptyCopy), readdirSync(emptyCopy), git(emptyCopy, 'status', '--porcelain')], [true, ['.git'], ''])
   r = ok('a run ending: a commit left', bare(root, 'child.js', EMPTY, '0'))
   eq('its commit left', unborn(emptyCopy), false)
   r = bare(root, 'child.js', EMPTY, '0')
@@ -816,7 +920,7 @@ try {
   // A sign-off written (lib/signoff.js), another's push reaching its origin
   // just before its own: stopped, nothing merged nor forced, the copy back
   // where it was; run again, written on the other's commit, pushed.
-  writeFileSync(`${cpi}/scripts/sign.js`, `import { pushSignoff } from './lib/signoff.js'\nconsole.log(JSON.stringify(pushSignoff({ repo: '${E}', key: 'integration', value: { commit: 'x' }, message: 'signed', dry: false })))\n`)
+  writeFileSync(`${cpi}/scripts/sign.js`, `import { copyOf } from './lib/repos.js'\nimport { pushSignoff } from './lib/signoff.js'\nconsole.log(JSON.stringify(pushSignoff({ at: copyOf('${E}'), key: 'integration', value: { commit: 'x' }, message: 'signed', dry: false })))\n`)
   const eCopy = `${root}/tree/${E}`
   const eWork = `${root}/work/${E}`
   const eMain = head(E)

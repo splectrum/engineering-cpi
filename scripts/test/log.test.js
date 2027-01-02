@@ -132,7 +132,7 @@ function onBare () {
   // backlog/'s pair, no step.
   const USAGES = {
     'cpi/plan': { platform_state: ['x'], open: ['Bad_Label'], close: ['Bad_Label'], agent: [] },
-    'cpi/task': { setup: [], update: [], test: [], rebase: [], commit: ['a', 'b'], push: [], integrate: [], publish: [] }
+    'cpi/task': { setup: [], update: [], test: [], rebase: [], commit: ['a', 'b'], push: [], integrate: [], release_signoff: [], publish: [] }
   }
   let r
   for (const [protocol, scripts] of Object.entries(USAGES)) {
@@ -225,6 +225,7 @@ function onBare () {
   task('rebase', [A], 'not ok', 'neither a package')
   task('push', [A, 'HEAD', '--dry-run'], 'not ok', 'no base in workspace/bases.json')
   task('integrate', [A], 'not ok', 'not in the workspace')
+  task('release-signoff', [A], 'not ok', 'not in the workspace')
   task('publish', ['none', '--split'], 'not ok', 'no manifest')
   r = bare(cpi, 'publish.js', 'none', '--split', '--step=setup')
   ran('publish.js outside a layer', 'cpi/task/publish', r.plan, 'cpi/task/publish none --split', 'not ok', 'no manifest')
