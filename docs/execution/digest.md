@@ -46,9 +46,9 @@ promoted or demoted (`measure.proposals`; `steps.md`, "Autonomy by
 step"); each step's time, tool runs and failures, read beside them
 (`measure.byStep`'s `timeMs`, `waitMs`, `runs`, `runsMs`, `failed`, `runsNotOk`),
 from `cpi/task/measure` (`base-engineering-cpi`) over the layer's list, step
-log and tool log: the tool log `action.js`'s only, a run's time its
-own (its `answered` entry's `ms`), a step another script ran its time
-its span alone; every run in a layer without `--step`, a wrapper's
+log and tool log: the tool log every script's and action's (`layers.md`,
+"The logs"), a run's time its own (its `answered` entry's `ms`), a
+successful `commit.js` none; every run in a layer without `--step`, a wrapper's
 refusal among them, its step under way's;
 the runs with no step (`step` null only for `cpi/task/next`, run between steps, a walk that cannot run (a list or log not of its format, an older module throwing), and no position yet (nothing placed)) not kept;
 measured at digest, so digest and the steps after it partial or none;

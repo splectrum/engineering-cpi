@@ -110,13 +110,13 @@ A task's list and log: their format, how they are walked, the next line, the lis
 - **The total**: its `timeMs` is the work and its `waitMs` the waits, the two together the span from its `from` to its `to`.
 - **Summed**: it is summed over the step's entries and over its lines (a step again after a route), the log's first entry none.
 - **A checkpoint's time**: a checkpoint's time is its step's.
-- **The tool log**: a step's tool runs are from the tool log, two files CPI's `scripts/action.js` writes (`layers.md`, "The logs"): `headline.jsonl`, an entry's `{ action, event, level, step, outcome, guid, time }`, `step` a label with its pointer, as the step log's, and `detail.jsonl`, its `{ line, ms, guid, time }`.
+- **The tool log**: a step's tool runs are from the tool log, two files every script of CPI's and `action.js` write (`layers.md`, "The logs"): `headline.jsonl`, an entry's `{ action, event, level, step, outcome, guid, time }`, `step` a label with its pointer, as the step log's, and `detail.jsonl`, its `{ line, ms, guid, time }`.
 - **A run**: a run is its one `answered` headline, its `action` the action run.
 - **Its outcome**: a run's outcome is its headline's, `ok`, `not ok` or `refused`.
-- **Its `ms`**: a run's `ms` is its own time, from `action.js`'s start to its answer, its detail's by `guid`, 0 where there is none.
+- **Its `ms`**: a run's `ms` is its own time, from its script's start to its answer, its detail's by `guid`, 0 where there is none.
 - **Other entries**: the other entries are not read, and a run cut short, no answered entry, is none.
 - **Counted**: a run is counted on its headline's `step`, a reviewer's or an implementer's on its line's by the `--step` it gives.
-- **Only `action.js`**: only `action.js` writes the tool log, so a step run by another script (`commit.js`, `test.js`, ...) has no runs there, its time its span only.
+- **A commit**: a successful `commit.js` has no `answered` entry, so it is no run here; one that stopped is.
 - **No tool log**: with no `headline.jsonl`, there are no runs, said.
 - **Its failures**: a step's failures are its `failed` entries and its runs not ok, `not ok` or `refused`.
 - **With no step**: a run with `step` null is no step's, counted apart (`between`).

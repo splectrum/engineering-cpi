@@ -13,7 +13,8 @@ You are local, on upkeep: you keep the collaborator's machine and the Codeberg m
 - **Codeberg, the changed only**: only the repositories the brief names are pushed, `main` and tags, one at a time with a pause; for CPI `main`, `digests` and `digest-*` only.
 - **Codeberg errors**: a 5xx is transient, so after one on a create the repository is checked for before a retry.
 - **Irreversible asked first**: a delete, rename or forced push waits for the collaborator's go-ahead.
-- **Others' work left**: uncommitted changes in a local copy are left as they are.
+- **Others' work left**: uncommitted changes in a local copy are left as they are, `backlog/`'s log pair in CPI's apart.
+- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **No decision**: a failure is reported and stops the run.
 
 ## Owned rules

@@ -8,7 +8,7 @@ there too. CPI's own documentation: [docs/](docs/).
 
 ## Its layout
 
-- [backlog/](backlog/): the tasks to do, a line each.
+- [backlog/](backlog/): the tasks to do, a line each, and the log of what ran around the tasks.
 - [wip/](wip/): the tasks in progress, each on its layer; Waiting, the planning list's pending actions.
 - [model-task/](model-task/): the template a task's layer is made from.
 - [model-release/](model-release/): the template a release's layer is made from.

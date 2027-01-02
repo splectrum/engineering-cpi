@@ -27,6 +27,7 @@ You are the dispatcher: the session on the collaborator's machine, which gives l
 - **A whole brief**: the brief names the label, the layer's path, the lines, the packages and what the collaborator has decided.
 - **Its result checked**: the commits are on GitHub and the layer is clean and pushed before the next run or the report.
 - **Higher capability when needed**: a result that does not check out, or a question needing analysis, goes to an Opus agent before it goes to the collaborator.
+- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **No decision**: a decision is the collaborator's.
 
 ## Owned rules

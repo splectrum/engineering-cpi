@@ -4,9 +4,17 @@ CPI's planning cycle on `main`, around each task: what is done before
 the task is fired, while it runs, and once its layer is gone. Kept
 simple: run by hand with today's scripts and actions, its structure
 built up as the work goes on. Run by the task leader with the
-collaborator; not logged, its commits on `main` its record
-(`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
+collaborator; no step log, its commits on `main` its record, what ran in its
+log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
 `model-task/steps.md` (`docs/execution/steps.md`).
+
+## The log
+
+- **What it holds**: what ran around the tasks, every `cpi/plan` script and action, is in backlog management's log pair, `backlog/headline.jsonl` and `backlog/detail.jsonl` (`docs/execution/layers.md`, "The logs").
+- **Committed by who ran something**: whoever ran a script or an action on `main` ends with its lines committed, with a change of its own where it has one.
+- **Then pulled, then pushed**: `git pull --no-rebase --no-edit`, both sides' lines kept, then `git push`; a pull before the commit is refused once the other side has added lines.
+- **The session's**: what `session.sh` wrote goes with the first such commit after it.
+- **The refresher's**: it commits nothing, its lines the task leader's to commit.
 
 ## Before a task
 

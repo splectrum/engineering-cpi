@@ -19,7 +19,8 @@ interface", "Its planning, outside that rule"): the backlog's grooming;
 a task taken up, its `wip/` block, its line and the lines it pulls in
 beneath it; a line pulled in; the block closed (`cpi/plan/`,
 `base-engineering-cpi`); `wip/`'s Waiting entries (`wip/README.md`);
-`sources.json` (`scripts/sources-list.js`); and local's, a release's
+`sources.json` (`scripts/sources-list.js`); backlog management's log
+pair ("The logs"; who commits it, `docs/planning/cycle.md`, "The log"); and local's, a release's
 report, its commit and a failure's backlog line ("`task/release-<label>`"). A task open meanwhile finds
 its base moved at push and is brought up to date first, as for any
 repository (`rebase.js`, "Bases"); a patch onto a moved `main`
@@ -229,23 +230,34 @@ the handover between them: `steps.md`, "The sides". What each can do:
 
 ## The logs
 
-The layer's, gone with it, none kept: the two log files `action.js`
-writes, `headline.jsonl` and `detail.jsonl`; beside them the step log, `steps.jsonl`, what was done (`steps.md`, "The log"). What of
-them persists, the digest extracts (`digest.md`).
+What ran is in the tool log, a pair of files, `headline.jsonl` and `detail.jsonl`; what was done, in the step log, `steps.jsonl` (`steps.md`, "The log").
 
-- **The tool log**: the two together, what the measure and the report read (`list.md`, "Measure").
-- **`headline.jsonl`**: every entry's action, event, level and task step, whatever its level, and on a run's closing entry its outcome, `ok`, `not ok` or `refused`.
+- **Every run logged**: each script of `scripts/` and each action run through `action.js` writes what it did into a pair.
+- **No strings attached**: the tool log changes no line's state and no next line.
+- **The protocol chooses the pair**: a `cpi/plan` run logs into backlog management's pair, wherever it is run from; every other run into the layer it is run from, and where it is run from none, into backlog management's.
+- **Which is which**: `cpi/plan` are `session.sh`, `sources.sh` (`sources.js` with it), `sources-prune.sh`, `sources-list.js`, `platform-state.js`, `open.js`, `close.js` and `agent.js`; `cpi/task` are `setup.js`, `update.js`, `test.js`, `rebase.js`, `commit.js`, `push.js`, `integrate.js`, `release-signoff.js` and `publish.js`.
+- **A layer's pair**: at the layer's root, gone with it, the digest extracting what persists (`digest.md`).
+- **Backlog management's pair**: in `backlog/`, tracked by git, of the CPI checkout the script itself is in: from a worktree of `main-update/<label>`, that branch's, reaching `main` at its merge.
+- **Append only**: a line is added and never changed, each with its time, the lines not in the order of time.
+- **Merged as both sides' lines**: `.gitattributes` has backlog management's pair merged by `union`, every line of both sides kept; the step log is not, its order read.
+- **`headline.jsonl`**: an entry's action, event, level, task step, and on a run's last entry its outcome, `ok`, `not ok` or `refused`.
 - **`detail.jsonl`**: the same entry's text, with a step's or a run's ms.
 - **Linked**: an entry's two lines have the same `guid` and `time`, so what went wrong is found from its headline.
-- **The module of these two**: `headline.jsonl` and `detail.jsonl` are written through `pear-full-square/base-package-builder-logging`, two raw streams, fire and forget.
+- **A run's entries**: `started`, before its work, with its arguments; a `finding` each, what it noticed and went on from; `answered`, its outcome, why where not `ok`, and its ms.
+- **A run cut off**: it has a `started` and no `answered`.
+- **A commit's entry**: `commit.js` writes its `started`, with its message, into what it commits, and an `answered` only when it stops, so the layer is clean after it.
+- **The action**: a script's is its protocol and its name, `cpi/task/test`, `cpi/plan/open`.
+- **The step**: a run in a layer names the step given, `--step=<label>`, or the step under way; a `cpi/plan` run and one outside a layer name none.
+- **Written by**: the scripts on Bare through `pear-full-square/base-package-builder-logging`, two raw streams, fire and forget; the `sh` scripts, which run before it is there, the same shape by themselves.
+- **Never in the way**: a log that cannot be written stops no run.
 - **The step log apart**: `steps.jsonl` is the task's state, not logging, and a failed write there stops the work.
 
 ## `sources/`
 
 CPI's `sources/`, ignored: working folders, not state, filled where
 absent at a session's start (`scripts/sources.sh`, through
-`scripts/session.sh`, its output `session.log`, its last line the
-outcome), brought up to date only by the planning list's sources
+`scripts/session.sh`, its output `session.log`, each line with its
+time, its last line the outcome), brought up to date only by the planning list's sources
 update, at a grooming session's start (`scripts/sources.sh --refresh`;
 `docs/planning/cycle.md`), never in a task:
 

@@ -14,6 +14,7 @@ You are the task creator: once grooming is done and the refresher has finished, 
 - **Taken up**: `cpi/plan/take <label> --message=<text>`, the backlog's first entry, committed and pushed on `main` by the action itself.
 - **Opened**: `scripts/open.js <label>`, the layer `task/<label>` made and pushed, and checked out at `/home/user/<label>` (`git worktree add /home/user/<label> task/<label>`).
 - **Its line logged**: open's `done`, appended through `cpi/task/log` from the layer's root, `by` `task-creator`, `--step=open`.
+- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **Its report**: each step's outcome, to the task leader, who runs the task from plan on.
 
 ## Owned rules

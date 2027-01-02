@@ -21,6 +21,7 @@ How the task leader works.
 ### Collaboration
 
 - **The refresher started**: at a grooming session's start the refresher is started, and no task is created before it has finished (`docs/planning/cycle.md`, "Before a task").
+- **The log committed**: a run on `main`, the refresher's too, ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **Each A step reported**: each `A` step is reported with its result.
 - **The files shown**: the files are shown before a sign-off is asked, and a question brings one point, with the rule's text and the proposal.
 - **A question logged**: a question put to the collaborator in a task is logged `waiting` on its line as it is put, so the wait is not the step's work (`docs/execution/steps.md`, "The log").

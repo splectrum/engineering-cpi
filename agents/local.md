@@ -21,6 +21,7 @@ You are local: you run a task's push and the releases on the collaborator's mach
 - **A release's layer closed**: its worktree is removed, the change in its two log files discarded, before `close.js release-<label>`, and its local branch deleted after.
 - **A package's failure in a release**: it is logged `failed`, a line at the top of `main`'s backlog says it at once, and the run goes on with the packages that do not include the failed one, their next lines taken from the list, `cpi/task/next` saying the failure until the next line's entry, the next package's or ripple's.
 - **A judged failure in a release**: the package goes out, and a backlog line asking for the fix is added with the report's commit.
+- **The log committed**: its run on `main` ends with `backlog/`'s log pair committed, then pulled and pushed (`docs/planning/cycle.md`, "The log").
 - **No decision**: any other failure is logged `failed` and stops the run, the layer committed and pushed, the task leader's to resolve.
 - **Its results in the log**: each step's outcome is in its log line, in words and with its commits, `by` `task-leader` (the step log has no `local` actor), and the layer is committed and pushed at its commit line.
 
