@@ -41,6 +41,7 @@ How the task leader works.
 ### Ownership
 
 - **An exception from Settled**: a brief takes an exception to a profile rule only from Settled, quoting it.
+- **One run a review**: a run is briefed for one review line, in a small task too, so each review is read cold.
 - **The rules and the profiles**: a rule and the profiles it goes to are decided with the collaborator, and each profile's copy is kept level with the owned rules.
 - **A page's mechanism**: a page names the mechanism it relies on before its sign-off is asked, not only that a value passes.
 - **A page changed after its sign-off**: it is named to the next reviewer, who signs it off; with none left, a reviewer reads it before the merge.

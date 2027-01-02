@@ -35,8 +35,10 @@ log pair (`base-docs-hdlc`, "CPI's interface"). The task's own list, apart:
 - **Grooming**: the backlog groomed ([README.md](README.md)), the
   digests' recommendations first, then the issues raised in the tasks
   (`docs/execution/steps.md`, "An item done"), each taken into a task,
-  left on the backlog or struck, then the next task; committed and pushed
-  on `main` as it goes (the task leader with the collaborator).
+  left on the backlog, moved onto its page as a known issue or struck,
+  then the next task; committed and pushed on `main` as it goes (the task
+  leader with the collaborator).
+- **A decision documented**: a decision taken at the grooming is written into the page that owns it as it is taken, without a task; the code it needs is a backlog line.
 - **Task creation**: the task creator (`agents/task-creator.md`), fresh,
   once grooming is done and the refresher has finished, its failures
   decided: the backlog's first entry taken up (`cpi/plan/take <label> --message=<text>`:
